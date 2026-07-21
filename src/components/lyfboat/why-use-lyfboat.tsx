@@ -43,18 +43,18 @@ const reasons = [
 
 export function WhyUseLyfboat() {
   return (
-    <section id="about" className="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+    <section id="about" className="py-16 lg:py-24 bg-gradient-to-b from-white dark:from-slate-900 to-slate-50 dark:to-slate-950">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
             <Globe2 className="h-3.5 w-3.5" />
             WHY USE LYFBOAT
           </div>
-          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 mb-3 text-balance">
+          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
             Your Trusted Partner for Medical Travel
           </h2>
-          <p className="text-slate-600 text-balance">
+          <p className="text-slate-600 dark:text-slate-300 text-balance">
             We make finding the right medical care abroad simple, transparent and stress-free.
           </p>
         </div>
@@ -64,13 +64,13 @@ export function WhyUseLyfboat() {
           {reasons.map((reason) => (
             <div
               key={reason.title}
-              className="group bg-white rounded-2xl p-6 border border-slate-100 hover:border-sky-200 hover:shadow-medical transition-all duration-300 hover:-translate-y-1"
+              className="group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 hover:border-sky-200 dark:hover:border-sky-700 hover:shadow-medical transition-all duration-300 hover:-translate-y-1"
             >
               <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${reason.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
                 <reason.icon className="h-6 w-6 text-white" strokeWidth={2} />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">{reason.title}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{reason.description}</p>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-2">{reason.title}</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{reason.description}</p>
             </div>
           ))}
         </div>
@@ -83,10 +83,10 @@ export function WhyUseLyfboat() {
             { value: '100+', label: 'Countries Served', icon: Compass },
             { value: '24/7', label: 'Customer Support', icon: Headphones },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white rounded-2xl p-6 text-center border border-slate-100 hover:shadow-medical transition-all">
+            <div key={stat.label} className="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800 hover:shadow-medical transition-all">
               <stat.icon className="h-8 w-8 text-sky-500 mx-auto mb-2" />
-              <div className="text-2xl lg:text-3xl font-bold text-slate-900">{stat.value}</div>
-              <div className="text-xs text-slate-500 mt-1">{stat.label}</div>
+              <div className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">{stat.value}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{stat.label}</div>
             </div>
           ))}
         </div>

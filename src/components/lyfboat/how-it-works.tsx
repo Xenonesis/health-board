@@ -37,18 +37,18 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white">
+    <section id="how-it-works" className="py-16 lg:py-24 bg-gradient-to-b from-slate-50 dark:from-slate-950 to-white dark:to-slate-900">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
             <ArrowRight className="h-3.5 w-3.5" />
             AS SIMPLE AS
           </div>
-          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 mb-3 text-balance">
+          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
             Your Medical Journey in 5 Simple Steps
           </h2>
-          <p className="text-slate-600 text-balance">
+          <p className="text-slate-600 dark:text-slate-300 text-balance">
             From finding the right hospital to returning home healthy — we guide you through every step.
           </p>
         </div>
@@ -62,26 +62,26 @@ export function HowItWorks() {
             {steps.map((step, idx) => (
               <div key={step.title} className="relative group">
                 {/* Number badge */}
-                <div className="absolute -top-2 -right-2 z-10 h-7 w-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center ring-4 ring-white">
+                <div className="absolute -top-2 -right-2 z-10 h-7 w-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-900">
                   {idx + 1}
                 </div>
 
                 {/* Card */}
-                <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-medical transition-all duration-300 hover:-translate-y-1 h-full flex flex-col items-center text-center">
+                <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-medical transition-all duration-300 hover:-translate-y-1 h-full flex flex-col items-center text-center">
                   <div className={`h-16 w-16 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
                     <step.icon className="h-8 w-8 text-white" strokeWidth={2} />
                   </div>
-                  <h3 className="font-bold text-slate-900 mb-2 text-sm leading-tight">
+                  <h3 className="font-bold text-slate-900 dark:text-white mb-2 text-sm leading-tight">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
                 {/* Arrow between steps */}
                 {idx < steps.length - 1 && (
-                  <div className="hidden lg:flex absolute top-12 -right-2 z-10 h-6 w-6 items-center justify-center bg-white rounded-full border border-sky-100">
+                  <div className="hidden lg:flex absolute top-12 -right-2 z-10 h-6 w-6 items-center justify-center bg-white dark:bg-slate-800 rounded-full border border-sky-100 dark:border-sky-900">
                     <ArrowRight className="h-3 w-3 text-sky-500" />
                   </div>
                 )}

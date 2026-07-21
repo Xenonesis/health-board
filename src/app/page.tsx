@@ -18,7 +18,7 @@ import { QuoteModal } from '@/components/lyfboat/quote-modal'
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 transition-colors">
       <TopBar />
       <Header />
 

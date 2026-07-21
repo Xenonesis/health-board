@@ -66,7 +66,7 @@ export function QuoteModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border dark:border-slate-700">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -74,7 +74,7 @@ export function QuoteModal() {
                 <Heart className="h-5 w-5 text-white fill-white" />
               </div>
               <div>
-                <DialogTitle className="text-lg font-bold text-slate-900">Get a Free Quote</DialogTitle>
+                <DialogTitle className="text-lg font-bold text-slate-900 dark:text-white">Get a Free Quote</DialogTitle>
                 <DialogDescription className="text-xs">
                   Receive expert opinion within 24 hours — it&apos;s free!
                 </DialogDescription>
@@ -82,7 +82,7 @@ export function QuoteModal() {
             </div>
             <button
               onClick={closeModal}
-              className="p-1 rounded-md text-slate-400 hover:bg-slate-100"
+              className="p-1 rounded-md text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
               aria-label="Close"
             >
               <X className="h-5 w-5" />
@@ -92,11 +92,11 @@ export function QuoteModal() {
 
         {success ? (
           <div className="text-center py-8">
-            <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
-              <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+            <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-950/30 flex items-center justify-center mb-4">
+              <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Request Received!</h3>
-            <p className="text-sm text-slate-600 mb-6">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Request Received!</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
               Thank you for reaching out. Our medical advisory team will contact you within 24 hours
               with expert opinions and cost estimates.
             </p>
@@ -107,15 +107,15 @@ export function QuoteModal() {
         ) : (
           <>
             {/* Trust badges */}
-            <div className="grid grid-cols-3 gap-2 mb-5 p-3 bg-sky-50 rounded-lg">
+            <div className="grid grid-cols-3 gap-2 mb-5 p-3 bg-sky-50 dark:bg-sky-950/30 rounded-lg">
               {[
                 { icon: ShieldCheck, label: 'Confidential' },
                 { icon: Clock, label: '24h Response' },
                 { icon: BadgeCheck, label: 'Free Service' },
               ].map((b) => (
                 <div key={b.label} className="flex flex-col items-center gap-1 text-center">
-                  <b.icon className="h-4 w-4 text-sky-600" />
-                  <span className="text-[10px] font-medium text-slate-600">{b.label}</span>
+                  <b.icon className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                  <span className="text-[10px] font-medium text-slate-600 dark:text-slate-300">{b.label}</span>
                 </div>
               ))}
             </div>
@@ -125,13 +125,13 @@ export function QuoteModal() {
                 <div className="space-y-1.5">
                   <Label htmlFor="name" className="text-xs">Full Name *</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
                     <Input
                       id="name"
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="pl-9 h-10"
+                      className="pl-9 h-10 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                       placeholder="John Doe"
                     />
                   </div>
@@ -139,14 +139,14 @@ export function QuoteModal() {
                 <div className="space-y-1.5">
                   <Label htmlFor="phone" className="text-xs">Phone *</Label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
                     <Input
                       id="phone"
                       required
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="pl-9 h-10"
+                      className="pl-9 h-10 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                       placeholder="+1 234 567 890"
                     />
                   </div>
@@ -156,14 +156,14 @@ export function QuoteModal() {
               <div className="space-y-1.5">
                 <Label htmlFor="email" className="text-xs">Email *</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
                   <Input
                     id="email"
                     required
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="pl-9 h-10"
+                    className="pl-9 h-10 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -173,12 +173,12 @@ export function QuoteModal() {
                 <div className="space-y-1.5">
                   <Label htmlFor="country" className="text-xs">Country</Label>
                   <div className="relative">
-                    <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10" />
+                    <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500 z-10" />
                     <select
                       id="country"
                       value={form.country}
                       onChange={(e) => setForm({ ...form, country: e.target.value })}
-                      className="w-full h-10 pl-9 pr-3 rounded-md border border-input bg-background text-sm appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="w-full h-10 pl-9 pr-3 rounded-md border border-input bg-background text-sm appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                     >
                       <option value="">Select Country</option>
                       {countryOptions.map((c) => (
@@ -193,7 +193,7 @@ export function QuoteModal() {
                     id="procedure"
                     value={form.procedure}
                     onChange={(e) => setForm({ ...form, procedure: e.target.value })}
-                    className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                   >
                     <option value="">Select Procedure</option>
                     {procedureOptions.map((p) => (
@@ -210,7 +210,7 @@ export function QuoteModal() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={3}
-                  className="resize-none text-sm"
+                  className="resize-none text-sm dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
                   placeholder="Briefly describe your medical condition or question..."
                 />
               </div>
@@ -233,7 +233,7 @@ export function QuoteModal() {
                 )}
               </Button>
 
-              <p className="text-[10px] text-center text-slate-400 leading-relaxed">
+              <p className="text-[10px] text-center text-slate-400 dark:text-slate-500 leading-relaxed">
                 By submitting, you agree to our Terms of Use and Privacy Policy.
                 Your information is kept confidential and is never shared with third parties.
               </p>

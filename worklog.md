@@ -116,3 +116,78 @@ Next Phase Recommendations:
 - Add blog article detail pages
 - Enhance search with filters (price range, location, rating)
 - Add comparison feature (compare 2-3 hospitals side by side)
+
+---
+Task ID: DM-1
+Agent: Dark Mode Styling Agent
+Task: Add dark mode (dark: Tailwind variants) to all lyfboat section components
+
+Work Log:
+- Updated hero.tsx: search card (dark:bg-slate-800 dark:border-slate-700), tabs container (dark:bg-slate-900), active tab (dark:bg-slate-900 dark:text-sky-400), input (dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500), results dropdown (dark:bg-slate-800 dark:border-slate-700), popular search chips (dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-sky-950/50). Kept bg-mesh hero gradient and glass trust badges intact.
+- Updated popular-procedures.tsx: section (dark:bg-slate-900), badge (dark:bg-sky-950/50 dark:text-sky-300), category inactive tabs (dark:bg-slate-900 dark:border-slate-700 dark:hover:border-sky-700), card border (dark:border-slate-800 dark:hover:border-sky-700), icon bg (dark:from-sky-950/50 dark:to-slate-800), text colors adapted, skeleton (dark:bg-slate-800).
+- Updated how-it-works.tsx: section gradient (dark:from-slate-950 dark:to-slate-900), badge, number badge ring (dark:ring-slate-900), card (dark:bg-slate-800 dark:border-slate-700), arrow circle (dark:bg-slate-800 dark:border-sky-900).
+- Updated featured-in.tsx: section (dark:bg-slate-900 dark:border-slate-800), amber badge (dark:bg-amber-950/30 dark:text-amber-400), logo text (dark:text-slate-200).
+- Updated testimonials.tsx: section gradient (dark:from-slate-950 dark:to-slate-900), card border (dark:border-slate-800), image ring (dark:ring-slate-800), controls (dark:border-slate-700 dark:hover:bg-sky-950/40), dots (dark:bg-slate-700), flag circles (dark:bg-slate-900 dark:border-slate-800), skeleton (dark:bg-slate-800).
+- Updated featured-hospitals.tsx: section (dark:bg-slate-900), card border (dark:border-slate-800), image bg (dark:bg-slate-800), speciality chips (dark:bg-sky-950/30 dark:text-sky-300), "+N" badge (dark:bg-slate-800 dark:text-slate-400), inactive stars (dark:fill-slate-700 dark:text-slate-700), buttons (dark:border-sky-800 dark:text-sky-400), skeleton (dark:bg-slate-800).
+- Updated accreditations.tsx: section gradient (dark:from-slate-950 dark:to-slate-900 dark:border-slate-800), emerald badge, card (dark:bg-slate-900 dark:border-slate-800), accreditation bg colors (each got dark:bg-{color}-950/30), trust banner (dark:bg-slate-900 dark:border-slate-800), link (dark:text-sky-400).
+- Updated popular-destinations.tsx: section (dark:bg-slate-900), card border (dark:border-slate-800), image bg (dark:bg-slate-800), stats badge (dark:bg-slate-900/90 dark:text-slate-200), text colors adapted.
+- Updated teleconsultation-cta.tsx: Section already dark (bg-slate-900 preserved). Floating cards adapted to (dark:bg-slate-800/95), text (dark:text-white / dark:text-slate-400), calendar card (dark:bg-slate-800 dark:bg-sky-950/50 for icon bg). Image overlay gradient preserved.
+- Updated why-use-lyfboat.tsx: section gradient (dark:from-slate-900 dark:to-slate-950), card (dark:bg-slate-900 dark:border-slate-800 dark:hover:border-sky-700), stat cards (dark:bg-slate-900 dark:border-slate-800), text colors adapted.
+- Updated top-specialities.tsx: section (dark:bg-slate-900), speciality inactive (dark:bg-slate-900 dark:border-slate-700 dark:hover:border-sky-700), card (dark:border-slate-800 dark:hover:border-sky-700), doctor ring (dark:ring-slate-800 dark:group-hover:ring-slate-700), divider (dark:border-slate-800), TabsList (dark:bg-slate-800), TabsTrigger (dark:data-[state=active]:bg-slate-900), treatment/hospital cards (dark:border-slate-800), all text adapted.
+- Updated recent-articles.tsx: section (dark:bg-slate-950), card border (dark:border-slate-800), image bg (dark:bg-slate-800), View All button (dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800), meta divider (dark:border-slate-800), author avatar (dark:bg-sky-950/50), text colors adapted, skeleton (dark:bg-slate-800).
+- Updated footer.tsx: No changes - section is intentionally dark (bg-slate-950) in both themes per spec.
+- Updated sticky-contact.tsx: scroll-top button (dark:bg-slate-700 dark:hover:bg-slate-600), call tooltip (dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700), mobile bottom bar (dark:bg-slate-900 dark:border-slate-800 dark:divide-slate-800), bar links (dark:text-slate-200 dark:hover:text-sky-400).
+- Updated quote-modal.tsx: DialogContent (dark:bg-slate-900 dark:border dark:border-slate-700), title (dark:text-white), close button (dark:text-slate-500 dark:hover:bg-slate-800), success block (dark:bg-emerald-950/30 dark:text-emerald-400), trust badge container (dark:bg-sky-950/30), all Inputs/Selects/Textarea got (dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700), icon placeholders (dark:text-slate-500), disclaimer text (dark:text-slate-500).
+- Ran lint: `bun run lint` exit code 0, 0 errors, 0 warnings.
+
+Stage Summary:
+- All 15 components now support dark mode via `.dark` class on <html>
+- Dark theme uses slate-900/slate-950 backgrounds with slate-100/200/300/400 text per the design system
+- Brand colors (sky-500/600, cyan-500, emerald-500/600, amber-400/500, rose-600, purple-600, teal-400) preserved in both themes
+- Hero bg-mesh gradient and overlay preserved as dark-friendly already
+- TeleconsultationCTA (bg-slate-900) and Footer (bg-slate-950) intentionally-dark sections kept as-is; only their inner white floating cards adapted to dark:bg-slate-800 to blend with dark theme
+- shadcn CSS variables for .dark confirmed set up in globals.css so Dialog/Input auto-adapt; explicit dark variants also added for guaranteed slate look
+- Lint passes with 0 errors, 0 warnings
+
+---
+Task ID: THEME-1
+Agent: Main Orchestrator
+Task: Add dark/light/system theme mode toggle
+
+Work Log:
+- Installed ThemeProvider (next-themes) in src/components/theme-provider.tsx
+- Created ThemeToggle component (src/components/theme-toggle.tsx) with dropdown menu:
+  * Light (Sun icon) - bright theme
+  * Dark (Moon icon) - low-light theme
+  * System (Monitor icon) - follows OS setting
+  * Animated sun/moon icon transition in the trigger button
+  * Hydration-safe (mounted check to avoid mismatch)
+  * Active state highlighted with sky gradient + check mark
+- Updated layout.tsx: wrapped children in ThemeProvider (attribute="class", defaultTheme="system", enableSystem)
+- Added ThemeToggle to header.tsx (both desktop nav actions and mobile menu bar)
+- Updated header.tsx with dark: variants (bg-slate-900, text-slate-200, border-slate-700, etc.)
+- Updated top-bar.tsx with dark mode classes
+- Updated page.tsx wrapper: bg-white dark:bg-slate-950
+- Delegated dark mode styling of all 15 section components to frontend-styling-expert agent (Task DM-1):
+  * hero, popular-procedures, how-it-works, featured-in, testimonials, featured-hospitals,
+    accreditations, popular-destinations, teleconsultation-cta, why-use-lyfboat,
+    top-specialities, recent-articles, footer, sticky-contact, quote-modal
+  * Applied consistent dark: Tailwind variants (slate-900/slate-950 backgrounds, slate-100-500 text)
+  * Preserved brand colors (sky/cyan/emerald/amber) in both themes
+  * TeleconsultationCTA and Footer kept intentionally dark in both modes
+- Verified with agent-browser:
+  * Light mode: htmlClass="light", storedTheme="light" ✓
+  * Dark mode: htmlClass="dark", storedTheme="dark" ✓
+  * System mode: htmlClass="light" (OS default), storedTheme="system" ✓
+  * Theme persists via localStorage across page reloads ✓
+  * 0 broken images in both light and dark modes ✓
+  * 0 console errors ✓
+  * Lint passes (0 errors, 0 warnings) ✓
+
+Stage Summary:
+- Theme toggle fully functional with 3 modes (Light/Dark/System)
+- All 15 section components + header + top-bar + page wrapper support dark mode
+- Default theme is "system" (follows user's OS preference)
+- Theme preference saved to localStorage and persists across sessions
+- No FOUC (flash of unstyled content) thanks to disableTransitionOnChange
+- Animated sun↔moon icon transition on the toggle button

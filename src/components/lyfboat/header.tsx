@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown, Search, User, Stethoscope, Building2, FileText, Heart, Info, Phone, Video } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useQuoteStore } from '@/lib/quote-store'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -59,8 +60,8 @@ export function Header() {
 
   return (
     <header className={cn(
-      'sticky top-0 z-50 bg-white transition-all duration-300',
-      scrolled ? 'shadow-md' : 'shadow-sm'
+      'sticky top-0 z-50 bg-white dark:bg-slate-900 transition-all duration-300',
+      scrolled ? 'shadow-md dark:shadow-slate-950/50' : 'shadow-sm'
     )}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
@@ -71,13 +72,13 @@ export function Header() {
                 <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center shadow-medical">
                   <Heart className="h-5 w-5 text-white fill-white" />
                 </div>
-                <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-white" />
+                <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-900" />
               </div>
               <div className="leading-none">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">
+                <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   Lyf<span className="text-sky-500">boat</span>
                 </span>
-                <div className="text-[10px] font-medium text-slate-500 tracking-wide">MEDICAL ADVISORY</div>
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">MEDICAL ADVISORY</div>
               </div>
             </div>
           </a>
@@ -96,8 +97,8 @@ export function Header() {
                   className={cn(
                     'flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                     item.highlight
-                      ? 'text-sky-600 hover:bg-sky-50'
-                      : 'text-slate-700 hover:text-sky-600 hover:bg-sky-50'
+                      ? 'text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50'
+                      : 'text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50'
                   )}
                 >
                   {item.label}
@@ -107,17 +108,17 @@ export function Header() {
                 {/* Mega Menu */}
                 {item.mega && megaOpen && (
                   <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[760px]">
-                    <div className="bg-white rounded-xl shadow-2xl border border-slate-100 overflow-hidden">
+                    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden">
                       <div className="grid grid-cols-3 gap-0">
                         {item.mega.categories.map((cat) => (
-                          <div key={cat.title} className="p-4 border-r border-slate-50 last:border-r-0 hover:bg-sky-50/50 transition-colors">
-                            <h4 className="text-xs font-bold uppercase tracking-wide text-sky-600 mb-2">{cat.title}</h4>
+                          <div key={cat.title} className="p-4 border-r border-slate-50 dark:border-slate-700 last:border-r-0 hover:bg-sky-50/50 dark:hover:bg-sky-950/30 transition-colors">
+                            <h4 className="text-xs font-bold uppercase tracking-wide text-sky-600 dark:text-sky-400 mb-2">{cat.title}</h4>
                             <ul className="space-y-1.5">
                               {cat.links.map((link) => (
                                 <li key={link}>
                                   <a
                                     href="#procedures"
-                                    className="text-sm text-slate-600 hover:text-sky-600 hover:translate-x-0.5 inline-block transition-all"
+                                    className="text-sm text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:translate-x-0.5 inline-block transition-all"
                                   >
                                     {link}
                                   </a>
@@ -127,8 +128,8 @@ export function Header() {
                           </div>
                         ))}
                       </div>
-                      <div className="bg-gradient-to-r from-sky-50 to-cyan-50 p-3 flex items-center justify-between">
-                        <span className="text-xs text-slate-600">Can&apos;t find your procedure?</span>
+                      <div className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-slate-800 dark:to-slate-800 p-3 flex items-center justify-between">
+                        <span className="text-xs text-slate-600 dark:text-slate-300">Can&apos;t find your procedure?</span>
                         <button
                           onClick={() => openModal()}
                           className="text-xs font-semibold text-sky-600 hover:underline"
@@ -148,11 +149,12 @@ export function Header() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-slate-700"
+              className="text-slate-700 dark:text-slate-200"
             >
               <Search className="h-4 w-4 mr-1" />
               Search
             </Button>
+            <ThemeToggle />
             <Button
               onClick={() => openModal()}
               size="sm"
@@ -163,7 +165,7 @@ export function Header() {
             <Button
               variant="outline"
               size="sm"
-              className="border-slate-200"
+              className="border-slate-200 dark:border-slate-700 dark:text-slate-200"
             >
               <User className="h-4 w-4 mr-1" />
               Login
@@ -171,39 +173,42 @@ export function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <button
-            className="lg:hidden p-2 rounded-md text-slate-700 hover:bg-slate-100"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
+          <div className="lg:hidden flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              className="p-2 rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-100 bg-white">
+        <div className="lg:hidden border-t border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-900">
           <nav className="container mx-auto px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-600"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-sky-600 dark:hover:text-sky-400"
               >
                 <item.icon className="h-4 w-4 text-sky-500" />
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 border-t border-slate-100 space-y-2">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-700 space-y-2">
               <Button
                 onClick={() => { openModal(); setMobileOpen(false) }}
                 className="w-full bg-gradient-to-r from-sky-500 to-sky-600 text-white"
               >
                 Get a Free Quote
               </Button>
-              <a href="tel:+919810147453" className="flex items-center justify-center gap-2 text-sm text-slate-700">
+              <a href="tel:+919810147453" className="flex items-center justify-center gap-2 text-sm text-slate-700 dark:text-slate-200">
                 <Phone className="h-4 w-4 text-sky-500" />
                 +91 981 014 7453
               </a>

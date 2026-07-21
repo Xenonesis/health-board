@@ -81,38 +81,38 @@ export function TeleconsultationCTA() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
 
               {/* Floating cards */}
-              <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-lg flex items-center gap-2 animate-float">
+              <div className="absolute top-4 left-4 bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm rounded-xl p-3 shadow-lg flex items-center gap-2 animate-float">
                 <div className="h-9 w-9 rounded-full bg-emerald-500 flex items-center justify-center">
                   <Video className="h-4 w-4 text-white" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Dr. Online</div>
-                  <div className="text-xs text-emerald-600 flex items-center gap-1">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Dr. Online</div>
+                  <div className="text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Available now
                   </div>
                 </div>
               </div>
 
-              <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-lg">
+              <div className="absolute bottom-4 right-4 bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm rounded-xl p-3 shadow-lg">
                 <div className="flex items-center gap-1.5 text-amber-500 mb-1">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <span key={i} className="text-sm">★</span>
                   ))}
                 </div>
-                <div className="text-xs font-semibold text-slate-900">4.9/5 Rating</div>
-                <div className="text-xs text-slate-500">12,000+ consultations</div>
+                <div className="text-xs font-semibold text-slate-900 dark:text-white">4.9/5 Rating</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">12,000+ consultations</div>
               </div>
             </div>
 
             {/* Decorative calendar */}
-            <div className="absolute -bottom-4 -left-4 bg-white rounded-xl p-3 shadow-xl hidden lg:flex items-center gap-2">
-              <div className="h-9 w-9 rounded-lg bg-sky-100 flex items-center justify-center">
+            <div className="absolute -bottom-4 -left-4 bg-white dark:bg-slate-800 rounded-xl p-3 shadow-xl hidden lg:flex items-center gap-2">
+              <div className="h-9 w-9 rounded-lg bg-sky-100 dark:bg-sky-950/50 flex items-center justify-center">
                 <Calendar className="h-4 w-4 text-sky-600" />
               </div>
               <div>
-                <div className="text-xs font-bold text-slate-900">Free Expert Opinion</div>
-                <div className="text-xs text-slate-500">Within 24 hours</div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Free Expert Opinion</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">Within 24 hours</div>
               </div>
             </div>
           </div>

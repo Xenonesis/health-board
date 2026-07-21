@@ -25,7 +25,7 @@ export function StickyContact() {
           <Button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             size="icon"
-            className="h-11 w-11 rounded-full bg-slate-800 hover:bg-slate-900 text-white shadow-lg"
+            className="h-11 w-11 rounded-full bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white shadow-lg"
             aria-label="Scroll to top"
           >
             <ArrowUp className="h-5 w-5" />
@@ -56,7 +56,7 @@ export function StickyContact() {
             <Phone className="h-5 w-5" />
             <span className="absolute inset-0 rounded-full animate-pulse-ring" />
             {/* Tooltip / dismissable bubble */}
-            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-white text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-slate-100">
+            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold px-3 py-2 rounded-lg shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-slate-100 dark:border-slate-700">
               Call: +91 981 014 7453
             </span>
             <button
@@ -71,17 +71,17 @@ export function StickyContact() {
       </div>
 
       {/* Mobile sticky bottom bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 grid grid-cols-3 divide-x divide-slate-100 shadow-lg">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 divide-x divide-slate-100 dark:divide-slate-800 shadow-lg">
         <a
           href="tel:+919810147453"
-          className="flex flex-col items-center justify-center py-2.5 text-slate-700 hover:text-sky-600"
+          className="flex flex-col items-center justify-center py-2.5 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400"
         >
           <Phone className="h-5 w-5" />
           <span className="text-[10px] font-medium mt-0.5">Call</span>
         </a>
         <a
           href="#teleconsultation"
-          className="flex flex-col items-center justify-center py-2.5 text-slate-700 hover:text-sky-600"
+          className="flex flex-col items-center justify-center py-2.5 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400"
         >
           <MessageCircle className="h-5 w-5" />
           <span className="text-[10px] font-medium mt-0.5">Chat</span>
