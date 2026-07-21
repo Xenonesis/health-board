@@ -1,0 +1,96 @@
+'use client'
+
+import { Search, Clock, Compass, ShieldCheck, Headphones, Gift, Globe2, Building2 } from 'lucide-react'
+
+const reasons = [
+  {
+    icon: Search,
+    title: 'Find the right Hospitals & Doctors',
+    description: 'Researching hospitals and doctors can be time consuming and overwhelming. We simplify the process. Find hospitals by treatment or location with price estimates, imagery, profiles and reviews.',
+    color: 'from-sky-400 to-sky-500',
+  },
+  {
+    icon: Clock,
+    title: 'Quick Responses',
+    description: 'We understand you are probably anxious to get better soon. Each hospital has dedicated international travel teams available to respond to your queries in hours.',
+    color: 'from-cyan-400 to-sky-500',
+  },
+  {
+    icon: Compass,
+    title: 'Medical Travel Facilitation',
+    description: 'Rely on our quality information and guidance to assist with picking the right hospital and doctor. Get help with booking flights, accommodations, transportation, and translation.',
+    color: 'from-teal-400 to-cyan-500',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Accredited Hospitals',
+    description: 'Undergoing any procedure can be scary. We hand pick each hospital — only internationally accredited hospitals are included to ensure you receive high quality care.',
+    color: 'from-emerald-400 to-teal-500',
+  },
+  {
+    icon: Headphones,
+    title: '24/7 Customer Service',
+    description: 'Rest easy knowing real people are ready to help 24 hours a day. Contact us anytime via website chat, email or telephone — we are always here for you.',
+    color: 'from-sky-500 to-blue-500',
+  },
+  {
+    icon: Gift,
+    title: 'It\'s Free to Use',
+    description: 'Patients can create a free account on Lyfboat and do independent research for hospitals and doctors. Patients do not pay anything to Lyfboat for using its services.',
+    color: 'from-violet-400 to-purple-500',
+  },
+]
+
+export function WhyUseLyfboat() {
+  return (
+    <section id="about" className="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-3">
+            <Globe2 className="h-3.5 w-3.5" />
+            WHY USE LYFBOAT
+          </div>
+          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 mb-3 text-balance">
+            Your Trusted Partner for Medical Travel
+          </h2>
+          <p className="text-slate-600 text-balance">
+            We make finding the right medical care abroad simple, transparent and stress-free.
+          </p>
+        </div>
+
+        {/* Reasons grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {reasons.map((reason) => (
+            <div
+              key={reason.title}
+              className="group bg-white rounded-2xl p-6 border border-slate-100 hover:border-sky-200 hover:shadow-medical transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${reason.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
+                <reason.icon className="h-6 w-6 text-white" strokeWidth={2} />
+              </div>
+              <h3 className="font-bold text-slate-900 mb-2">{reason.title}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">{reason.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom stats banner */}
+        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { value: '150+', label: 'Accredited Hospitals', icon: Building2 },
+            { value: '50K+', label: 'Happy Patients', icon: Globe2 },
+            { value: '100+', label: 'Countries Served', icon: Compass },
+            { value: '24/7', label: 'Customer Support', icon: Headphones },
+          ].map((stat) => (
+            <div key={stat.label} className="bg-white rounded-2xl p-6 text-center border border-slate-100 hover:shadow-medical transition-all">
+              <stat.icon className="h-8 w-8 text-sky-500 mx-auto mb-2" />
+              <div className="text-2xl lg:text-3xl font-bold text-slate-900">{stat.value}</div>
+              <div className="text-xs text-slate-500 mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

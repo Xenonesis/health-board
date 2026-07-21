@@ -1,0 +1,111 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Hospital {
+  id          String   @id @default(cuid())
+  name        String
+  location    String
+  country     String
+  image       String
+  description String
+  rating      Float    @default(4.5)
+  reviews     Int      @default(0)
+  accredited  Boolean  @default(true)
+  featured    Boolean  @default(false)
+  specialities String  // JSON array of specialities
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Doctor {
+  id          String   @id @default(cuid())
+  name        String
+  speciality  String
+  hospital    String
+  location    String
+  image       String
+  experience  Int      @default(10)
+  rating      Float    @default(4.5)
+  reviews     Int      @default(0)
+  qualifications String
+  about       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Procedure {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  description String
+  image       String
+  icon        String
+  startingPrice Int
+  priceCurrency String @default("USD")
+  destinations String // JSON array of destinations
+  duration    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Article {
+  id          String   @id @default(cuid())
+  title       String
+  excerpt     String
+  content     String
+  image       String
+  category    String
+  author      String
+  publishedAt DateTime
+  readTime    Int      @default(5)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  patientName String
+  country     String
+  flag        String
+  treatment   String
+  hospital    String
+  image       String
+  rating      Int      @default(5)
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model QuoteRequest {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  country     String
+  procedure   String
+  message     String
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Destination {
+  id          String   @id @default(cuid())
+  name        String
+  country     String
+  image       String
+  description String
+  hospitals   Int      @default(0)
+  treatments  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
