@@ -50,7 +50,8 @@ model Procedure {
   image       String
   icon        String
   startingPrice Int
-  priceCurrency String @default("USD")
+  inrPrice     Int?          // Price in INR for India-first display
+  priceCurrency String        @default("INR")
   destinations String // JSON array of destinations
   duration    String
   createdAt   DateTime @default(now())
@@ -117,6 +118,7 @@ model Destination {
   id          String   @id @default(cuid())
   name        String
   country     String
+  currency    String   @default("INR")
   image       String
   description String
   hospitals   Int      @default(0)

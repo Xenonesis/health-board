@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, Star, MapPin, Clock, DollarSign } from 'lucide-react'
+import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, Star, MapPin, Clock, IndianRupee } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { useQuoteStore } from '@/lib/quote-store'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 interface Procedure {
   id: string
@@ -143,10 +143,10 @@ export function PopularProcedures() {
                     <div className="space-y-2 mb-4 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                          <DollarSign className="h-3.5 w-3.5" /> Starting from
+                          <IndianRupee className="h-3.5 w-3.5" /> Starting from
                         </span>
                         <span className="font-bold text-slate-900 dark:text-white">
-                          ${proc.startingPrice.toLocaleString()}
+                          {formatPrice(proc.startingPrice, 'INR')}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">

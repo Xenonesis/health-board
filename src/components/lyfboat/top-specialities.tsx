@@ -25,14 +25,14 @@ const specialityTabs = [
 ]
 
 const topTreatments = [
-  { name: 'Cochlear Implant Surgery Cost in India', price: '$18,000' },
-  { name: 'Cancer Treatment Cost in India', price: '$3,500' },
-  { name: 'Penile Implant Surgery Cost in India', price: '$5,500' },
-  { name: 'Limb Lengthening Surgery Cost in Turkey', price: '$15,000' },
-  { name: 'Pediatric Liver Transplant Cost in India', price: '$35,000' },
-  { name: 'Proton Beam Therapy Cost in India', price: '$35,000' },
-  { name: 'Spine Surgery Cost in India', price: '$7,500' },
-  { name: 'Thalassemia Treatment Cost in India', price: '$25,000' },
+  { name: 'Cochlear Implant Surgery Cost in India', price: '₹15,00,000' },
+  { name: 'Cancer Treatment Cost in India', price: '₹2,90,000' },
+  { name: 'Penile Implant Surgery Cost in India', price: '₹4,50,000' },
+  { name: 'Limb Lengthening Surgery Cost in India', price: '₹12,00,000' },
+  { name: 'Pediatric Liver Transplant Cost in India', price: '₹29,00,000' },
+  { name: 'Proton Beam Therapy Cost in India', price: '₹29,00,000' },
+  { name: 'Spine Surgery Cost in India', price: '₹6,00,000' },
+  { name: 'Thalassemia Treatment Cost in India', price: '₹20,00,000' },
 ]
 
 const bestHospitals = [

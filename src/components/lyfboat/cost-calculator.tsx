@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { useQuoteStore } from '@/lib/quote-store'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 interface Procedure {
   id: string
@@ -51,8 +51,6 @@ const companionOptions = [
   { id: '2', label: '2 Companions' },
   { id: '3', label: '3 Companions' },
 ]
-
-const formatPrice = (n: number) => '$' + n.toLocaleString()
 
 export function CostCalculator() {
   const [procedures, setProcedures] = useState<Procedure[]>([])

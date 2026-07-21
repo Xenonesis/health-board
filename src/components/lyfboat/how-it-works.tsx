@@ -23,14 +23,14 @@ const steps = [
   },
   {
     icon: Plane,
-    title: 'Plan Your Trip',
-    description: 'Once you decide, our hospital coordinators will help to schedule appointments, accommodation and all other logistics.',
+    title: 'Plan Your Visit',
+    description: 'Indian patients: visit your chosen hospital city. International patients: we help with travel, visa & accommodation. Our coordinators handle all logistics.',
     color: 'from-sky-500 to-blue-500',
   },
   {
     icon: Home,
-    title: 'Return Home Fit',
-    description: 'Get cured, pay hospital after treatment and return home safe. Our care team is available throughout your journey to good health!',
+    title: 'Treatment & Recovery',
+    description: 'Get treated at your chosen hospital, pay directly, and recover with our care team available throughout. Indian patients: EMI options available.',
     color: 'from-emerald-400 to-teal-500',
   },
 ]

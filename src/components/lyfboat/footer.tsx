@@ -81,8 +81,8 @@ export function Footer() {
               </div>
             </a>
             <p className="text-sm text-slate-400 mb-4 max-w-xs leading-relaxed">
-              World&apos;s most trusted medical advisory and discount platform. Find & compare verified,
-              accredited hospitals worldwide.
+              India's most trusted medical advisory and discount platform. Find & compare verified,
+              NABH & JCI accredited hospitals in India and worldwide.
             </p>
 
             {/* Contact info */}
@@ -162,6 +162,16 @@ export function Footer() {
             consultation of the physician. Lyfboat strongly advises against copying or cloning of its web content
             and follows the legal protocols for protection of its intellectual property.
           </p>
+        </div>
+
+        {/* Language */}
+        <div className="border-t border-slate-800 pt-6 pb-2">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <span className="text-slate-500">Language:</span>
+            <a href="#" className="text-slate-400 hover:text-sky-400 transition-colors font-semibold text-sky-300">English</a>
+            <span className="text-slate-700">·</span>
+            <a href="#" className="text-slate-400 hover:text-sky-400 transition-colors">हिन्दी</a>
+          </div>
         </div>
 
         {/* Bottom bar */}

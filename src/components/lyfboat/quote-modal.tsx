@@ -18,8 +18,8 @@ const procedureOptions = [
 ]
 
 const countryOptions = [
-  'India', 'Turkey', 'Thailand', 'UAE', 'Spain', 'Bangladesh', 'Nigeria', 'Kenya',
-  'Ethiopia', 'Uganda', 'Tanzania', 'Sudan', 'United Kingdom', 'United States',
+  'India', 'Bangladesh', 'Nigeria', 'Kenya', 'Ethiopia', 'Uganda', 'Tanzania',
+  'Sudan', 'Turkey', 'Thailand', 'UAE', 'Spain', 'United Kingdom', 'United States',
   'Uzbekistan', 'Zambia', 'Other',
 ]
 
@@ -30,8 +30,8 @@ export function QuoteModal() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    phone: '',
-    country: '',
+    phone: '+91 ',  // India code pre-filled
+    country: 'India',
     procedure: '',
     message: '',
   })
@@ -76,7 +76,7 @@ export function QuoteModal() {
               <div>
                 <DialogTitle className="text-lg font-bold text-slate-900 dark:text-white">Get a Free Quote</DialogTitle>
                 <DialogDescription className="text-xs">
-                  Receive expert opinion within 24 hours — it&apos;s free!
+                  Receive expert opinion within 24 hours — it&apos;s free! Indian patients: EMI options available.
                 </DialogDescription>
               </div>
             </div>

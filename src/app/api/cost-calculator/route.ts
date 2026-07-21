@@ -19,9 +19,9 @@ const roomTypeMultipliers: Record<string, number> = {
 
 const companionOptions = [
   { id: 'none', label: 'None', cost: 0 },
-  { id: '1', label: '1 Companion', cost: 800 },
-  { id: '2', label: '2 Companions', cost: 1600 },
-  { id: '3', label: '3 Companions', cost: 2400 },
+  { id: '1', label: '1 Companion', cost: 8000 },
+  { id: '2', label: '2 Companions', cost: 16000 },
+  { id: '3', label: '3 Companions', cost: 24000 },
 ]
 
 export async function GET(request: Request) {
@@ -51,9 +51,14 @@ export async function GET(request: Request) {
     const companion = companionOptions.find(c => c.id === companions) || companionOptions[0]
 
     const medicalCost = Math.round(basePrice * destMultiplier * roomMultiplier)
-    const accommodationCost = Math.round(days * 120) // $120/night accommodation
+    const currency = searchParams.get('currency') || 'INR'
+    const isINR = currency === 'INR'
+    const accommodationRate = isINR ? 1200 : 120
+    const logisticsRate = isINR ? 500 : 45
+
+    const accommodationCost = Math.round(days * accommodationRate)
     const companionCost = companion.cost
-    const logisticsCost = Math.round(days * 45) // transport, translation, food
+    const logisticsCost = Math.round(days * logisticsRate)
     const lyfboatDiscount = Math.round(medicalCost * 0.05) // 5% discount
 
     const total = medicalCost + accommodationCost + companionCost + logisticsCost - lyfboatDiscount
@@ -68,7 +73,7 @@ export async function GET(request: Request) {
         discount: lyfboatDiscount,
       },
       total: grandTotal,
-      currency: 'USD',
+      currency,
       procedure: procedure.name,
       destination,
       roomType,
@@ -86,7 +91,7 @@ export async function POST(request: Request) {
   // Allow POST with JSON body too
   try {
     const body = await request.json()
-    const { procedureId, destination, roomType = 'Private Room', companions = 'none', days = 7 } = body
+    const { procedureId, destination, roomType = 'Private Room', companions = 'none', days = 7, currency: reqCurrency } = body
 
     if (!procedureId || !destination) {
       return NextResponse.json(
@@ -105,10 +110,15 @@ export async function POST(request: Request) {
     const roomMultiplier = roomTypeMultipliers[roomType] || 1.15
     const companion = companionOptions.find(c => c.id === companions) || companionOptions[0]
 
+    const currency = reqCurrency || 'INR'
+    const isINR = currency === 'INR'
+    const accommodationRate = isINR ? 1200 : 120
+    const logisticsRate = isINR ? 500 : 45
+
     const medicalCost = Math.round(basePrice * destMultiplier * roomMultiplier)
-    const accommodationCost = Math.round(days * 120)
+    const accommodationCost = Math.round(days * accommodationRate)
     const companionCost = companion.cost
-    const logisticsCost = Math.round(days * 45)
+    const logisticsCost = Math.round(days * logisticsRate)
     const lyfboatDiscount = Math.round(medicalCost * 0.05)
 
     const total = Math.max(medicalCost + accommodationCost + companionCost + logisticsCost - lyfboatDiscount, 0)
@@ -122,7 +132,7 @@ export async function POST(request: Request) {
         discount: lyfboatDiscount,
       },
       total,
-      currency: 'USD',
+      currency,
       procedure: procedure.name,
       destination,
       roomType,

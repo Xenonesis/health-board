@@ -21,10 +21,16 @@ export function TopBar() {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <button className="flex items-center gap-1.5 hover:text-sky-300 transition-colors">
-            <Globe className="h-3.5 w-3.5" />
-            <span>EN</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="flex items-center gap-1.5 hover:text-sky-300 transition-colors font-semibold text-sky-300">
+              <Globe className="h-3.5 w-3.5" />
+              <span>EN</span>
+            </button>
+            <span className="text-slate-600 dark:text-slate-500">|</span>
+            <button className="flex items-center gap-1.5 hover:text-sky-300 transition-colors text-slate-400">
+              <span>हिन्दी</span>
+            </button>
+          </div>
           <span className="text-slate-700 dark:text-slate-600">|</span>
           <a href="#login" className="hover:text-sky-300 transition-colors">Login</a>
         </div>

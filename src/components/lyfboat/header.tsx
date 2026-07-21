@@ -78,7 +78,10 @@ export function Header() {
                 <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   Lyf<span className="text-sky-500">boat</span>
                 </span>
-                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">MEDICAL ADVISORY</div>
+                <div className="flex items-center gap-1.5">
+                  <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">MEDICAL ADVISORY</div>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white leading-tight">INDIA</span>
+                </div>
               </div>
             </div>
           </a>

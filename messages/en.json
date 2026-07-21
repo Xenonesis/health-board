@@ -1,0 +1,69 @@
+{
+  "nav": {
+    "findHospitals": "Find Hospitals",
+    "findDoctors": "Find Doctors",
+    "treatments": "Treatments",
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "getQuote": "Get Free Quote"
+  },
+  "hero": {
+    "title": "Find the Best Healthcare in India",
+    "subtitle": "Compare hospitals, get expert opinions, and save on treatment — for patients in India & worldwide",
+    "popular": "Popular Searches",
+    "trustBadgeNABH": "NABH & JCI accredited hospitals",
+    "trustBadgeEMI": "EMI options & affordable treatment",
+    "trustBadge247": "24/7 support (हिन्दी & English)",
+    "trustBadgeFree": "Free expert medical opinions"
+  },
+  "quote": {
+    "title": "Get a Free Quote",
+    "subtitle": "Receive expert opinion within 24 hours — it's free!",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "country": "Your Country",
+    "procedure": "Treatment Needed",
+    "message": "Additional Details",
+    "submit": "Get Free Quote",
+    "success": "Thank you! We'll contact you within 24 hours.",
+    "indianNote": "For Indian patients: EMI options available"
+  },
+  "cost": {
+    "title": "Treatment Cost Calculator",
+    "currencyINR": "₹ (Indian Rupee)",
+    "currencyUSD": "$ (US Dollar)",
+    "startingFrom": "Starting from",
+    "estimatedTotal": "Estimated Total"
+  },
+  "howItWorks": {
+    "title": "Your Medical Journey in Simple Steps",
+    "forInternational": "For International Patients",
+    "forDomestic": "For Indian Patients",
+    "step1": "Find & Compare",
+    "step2": "Get Expert Opinion",
+    "step3": "Select Hospital",
+    "step4": "Plan Your Visit",
+    "step5": "Treatment & Recovery"
+  },
+  "common": {
+    "india": "India",
+    "language": "Language",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "support247": "24/7 Patient Assistance",
+    "callUs": "Call Us"
+  },
+  "faq": {
+    "savingsQuestion": "How much can I save with medical tourism?",
+    "savingsAnswer": "Indian patients save 30-50% compared to other metro hospitals — with EMI options available from partner banks. International patients save 50-80% compared to US/UK prices. For example, a knee replacement costing ₹6,00,000 in top Indian hospitals compares to $35,000 in the US."
+  },
+  "footer": {
+    "about": "About Lyfboat",
+    "treatments": "Top Treatments",
+    "hospitals": "Best Hospitals",
+    "address": "New Delhi, India",
+    "rights": "© 2026 Lyfboat Technologies Pvt. Ltd. All rights reserved."
+  }
+}

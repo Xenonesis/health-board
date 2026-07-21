@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList } from 'recharts'
-import { TrendingDown, BarChart3, DollarSign, Info } from 'lucide-react'
+import { TrendingDown, BarChart3, IndianRupee, Info } from 'lucide-react'
 import { Card } from '@/components/ui/card'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice, formatPriceShort } from '@/lib/utils'
 
 interface Procedure {
   id: string
@@ -30,8 +30,6 @@ const destinationMultipliers: Record<string, number> = {
   UAE: 1.6,
   Spain: 1.9,
 }
-
-const formatPrice = (n: number) => '$' + n.toLocaleString()
 
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
@@ -161,7 +159,7 @@ export function CostComparisonChart() {
                           tickLine={false}
                         />
                         <YAxis
-                          tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+                          tickFormatter={(v) => formatPriceShort(v, 'INR')}
                           tick={{ fontSize: 11 }}
                           axisLine={false}
                           tickLine={false}
@@ -198,7 +196,7 @@ export function CostComparisonChart() {
                     <Card className="p-4 border-emerald-100 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 flex items-center justify-center">
-                          <DollarSign className="h-4 w-4 text-emerald-600" />
+                          <IndianRupee className="h-4 w-4 text-emerald-600" />
                         </div>
                         <div>
                           <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Best Value</div>

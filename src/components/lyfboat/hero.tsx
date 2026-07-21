@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useQuoteStore } from '@/lib/quote-store'
 import { AnimatedCounter } from '@/components/lyfboat/animated-counter'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 const tabs = [
   { id: 'procedure', label: 'Procedure', icon: Heart },
@@ -14,13 +14,13 @@ const tabs = [
   { id: 'doctor', label: 'Doctor', icon: Stethoscope },
 ] as const
 
-const popularSearches = ['Knee Replacement', 'Heart Bypass', 'Cancer Treatment', 'Liver Transplant', 'Hair Transplant']
+const popularSearches = ['Knee Replacement', 'Heart Bypass', 'Cancer Treatment', 'Liver Transplant', 'Hair Transplant', 'Second Opinion', 'Affordable Surgery']
 
 const trustBadges = [
-  { icon: ShieldCheck, label: 'Verified, accredited hospitals' },
-  { icon: Clock, label: '24/7 Patient assistance' },
+  { icon: ShieldCheck, label: 'NABH & JCI accredited hospitals' },
+  { icon: Clock, label: '24/7 support (हिन्दी & English)' },
   { icon: Headphones, label: 'Free expert medical opinions' },
-  { icon: Zap, label: 'Fast inquiry response' },
+  { icon: Zap, label: 'EMI options & affordable treatment' },
 ]
 
 interface SearchResult {
@@ -109,14 +109,14 @@ export function Hero() {
             </span>{' '}
             <span className="relative">
               <span className="bg-gradient-to-r from-cyan-200 via-emerald-200 to-teal-200 bg-clip-text text-transparent">
-                Worldwide
+                in India &amp; Worldwide
               </span>
               <span className="absolute -bottom-1 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400/50 via-emerald-400/50 to-teal-400/50 rounded-full blur-sm" />
             </span>
           </h1>
           <p className="text-base lg:text-lg text-sky-100/90 max-w-2xl mx-auto mb-8 text-balance">
-            Compare verified, accredited hospitals abroad. Get expert medical opinions,
-            price comparisons, teleconsultation and 24/7 patient assistance — all in one place.
+            Compare India's top hospitals & global accredited hospitals. Get expert opinions,
+            price comparisons in ₹, teleconsultation and 24/7 patient assistance — all in one place.
           </p>
 
           {/* Search card */}
@@ -195,7 +195,7 @@ export function Hero() {
                           <div className="text-sm font-semibold text-slate-800 dark:text-slate-100">{r.name}</div>
                           <div className="text-xs text-slate-500 dark:text-slate-400">
                             {r.location || r.speciality || (r.hospital ? `at ${r.hospital}` : '')}
-                            {r.startingPrice && ` · From $${r.startingPrice.toLocaleString()}`}
+                            {r.startingPrice && ` · From ${formatPrice(r.startingPrice, 'INR')}`}
                           </div>
                         </div>
                       </div>

@@ -135,14 +135,63 @@ const reviews = [
   },
 ]
 
+const indianReviews = [
+  {
+    patientName: 'Priya Singh',
+    country: 'India',
+    treatment: 'Knee Replacement',
+    hospital: 'Medanta The Medicity',
+    rating: 5,
+    title: 'Ghutna replacement se nayi zindagi',
+    content: 'मेरे घुटने के दर्द ने मेरी ज़िंदगी मुश्किल कर दी थी। Lyfboat ने मुझे Medanta से जोड़ा और आज मैं बिना दर्द के चल सकती हूँ। सर्जरी का खर्च भी बहुत किफ़ायती था और EMI का ऑप्शन भी मिला। बहुत-बहुत शुक्रिया!',
+    helpful: 34,
+    verified: true,
+  },
+  {
+    patientName: 'Rahul Verma',
+    country: 'India',
+    treatment: 'Hair Transplant',
+    hospital: 'Artemis Hospital',
+    rating: 5,
+    title: 'Affordable hair transplant in Delhi',
+    content: 'I was losing confidence due to hairfall. Got FUE hair transplant at Artemis through Lyfboat. The cost was very reasonable compared to other clinics. 2500 grafts in one session, natural results after 8 months. Best decision I ever made.',
+    helpful: 27,
+    verified: true,
+  },
+  {
+    patientName: 'Sunita Devi',
+    country: 'India',
+    treatment: 'Cataract Surgery',
+    hospital: 'Indraprastha Apollo Hospital',
+    rating: 5,
+    title: 'Aankhon ki roshni wapas mili',
+    content: 'मोतियाबिंद के कारण मुझे ठीक से दिखाई नहीं देता था। Lyfboat ने मेरा इलाज Apollo Hospital में करवाया। सर्जरी के बाद अब मैं बिना चश्मे के भी देख सकती हूँ। खर्चा भी बहुत कम आया, धन्यवाद Lyfboat टीम!',
+    helpful: 19,
+    verified: true,
+  },
+  {
+    patientName: 'Amit Khanna',
+    country: 'India',
+    treatment: 'Cardiology',
+    hospital: 'Fortis Memorial Research Institute',
+    rating: 5,
+    title: 'Heart surgery se bach gaya',
+    content: 'मुझे heart attack आया था और emergency में Lyfboat ने तुरंत Fortis में admission करवाया। Angioplasty successful रही और अब मैं पूरी तरह ठीक हूँ। समय पर मिली मदद ने मेरी जान बचाई। Lyfboat की 24/7 सपोर्ट टीम ने हर कदम पर मेरी मदद की।',
+    helpful: 45,
+    verified: true,
+  },
+]
+
+const allReviews = [...reviews, ...indianReviews]
+
 async function main() {
   console.log('Seeding patient reviews...')
   await db.patientReview.deleteMany()
 
-  for (const r of reviews) {
+  for (const r of allReviews) {
     await db.patientReview.create({ data: r })
   }
-  console.log(`Seeded ${reviews.length} patient reviews`)
+  console.log(`Seeded ${allReviews.length} patient reviews`)
 }
 
 main()

@@ -390,7 +390,7 @@ export function PatientReviews() {
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">{review.content}</p>
 
                     <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-2 border-t border-slate-50 dark:border-slate-800">
-                      <span>{new Date(review.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                      <span>{new Date(review.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                       <button
                         onClick={() => handleHelpful(review.id)}
                         disabled={helpfulLoading === review.id}

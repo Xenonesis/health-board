@@ -219,7 +219,7 @@ const procedures = [
 const articles = [
   {
     title: 'Tetralogy of Fallot Surgery Survival Rate in India',
-    excerpt: 'Tetralogy of Fallot Surgery Success Rate in India. Fallot\'s tetralogy is a difficult and uncommon condition that can only be addressed by surgery. Cost of TOF surgery starts from USD 6,500 in India.',
+    excerpt: 'Tetralogy of Fallot Surgery Success Rate in India. Fallot\'s tetralogy is a difficult and uncommon condition that can only be addressed by surgery. Cost of TOF surgery starts from ₹5,50,000 in India.',
     content: 'Tetralogy of Fallot (TOF) is a congenital heart defect that affects approximately 5 in every 10,000 babies. The condition comprises four heart defects that disrupt normal blood flow...',
     image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80',
     category: 'Cardiology',
@@ -249,7 +249,7 @@ const articles = [
   },
   {
     title: 'Tetralogy of Fallot Surgery in India',
-    excerpt: 'TOF surgery cost in India starts at approximately USD 5,000 and can go up to USD 7,000, depending on the hospital and doctor\'s experience. This guide covers everything you need to know.',
+    excerpt: 'TOF surgery cost in India starts at approximately ₹4,00,000 and can go up to ₹6,00,000, depending on the hospital and doctor\'s experience. This guide covers everything you need to know.',
     content: 'Tetralogy of Fallot (TOF) is a rare congenital heart condition that requires surgical correction. India offers world-class cardiac surgery at significantly lower costs than Western countries...',
     image: 'https://images.unsplash.com/photo-1576091160399-5ba381382b58?w=800&q=80',
     category: 'Cardiology',
@@ -259,7 +259,7 @@ const articles = [
   },
   {
     title: 'Best Hospitals for Knee Replacement in India',
-    excerpt: 'Discover the top accredited hospitals for knee replacement surgery in India, with costs starting at USD 4,500 and success rates comparable to the best in the world.',
+    excerpt: 'Discover the top accredited hospitals for knee replacement surgery in India, with costs starting at ₹3,75,000 and success rates comparable to the best in the world.',
     content: 'Knee replacement surgery in India has become increasingly popular among international patients due to the combination of affordable pricing and world-class medical care...',
     image: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=800&q=80',
     category: 'Orthopedics',
@@ -269,7 +269,7 @@ const articles = [
   },
   {
     title: 'Liver Transplant Cost & Success Rate in India',
-    excerpt: 'Comprehensive guide to liver transplant in India - costs starting at USD 35,000, success rates exceeding 90%, and the best hospitals and surgeons for the procedure.',
+    excerpt: 'Comprehensive guide to liver transplant in India - costs starting at ₹29,00,000, success rates exceeding 90%, and the best hospitals and surgeons for the procedure.',
     content: 'Liver transplant is a life-saving procedure for patients with end-stage liver disease. India has emerged as one of the top destinations globally for liver transplantation...',
     image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80',
     category: 'Transplants',
@@ -456,6 +456,8 @@ async function main() {
     await db.procedure.create({
       data: {
         ...p,
+        priceCurrency: 'INR',
+        inrPrice: Math.round(p.startingPrice * 83), // Approximate INR conversion
         image: `https://placehold.co/600x400/1a9fde/ffffff?text=${encodeURIComponent(p.name)}`
       }
     })

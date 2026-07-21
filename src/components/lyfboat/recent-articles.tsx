@@ -31,7 +31,7 @@ export function RecentArticles() {
   }, [])
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    return new Date(date).toLocaleDateString('en-IN', { month: 'long', day: 'numeric', year: 'numeric' })
   }
 
   return (

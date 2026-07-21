@@ -28,7 +28,7 @@ export function TeleconsultationCTA() {
               </span>
             </h2>
             <p className="text-slate-300 mb-6 max-w-lg text-balance">
-              Book a live teleconsultation with leading specialists across India, Turkey, UAE and Thailand.
+              Book a live teleconsultation with India's top specialists — from anywhere in India or worldwide.
               Get a second opinion, treatment plan and cost estimate — all without traveling.
             </p>
 
