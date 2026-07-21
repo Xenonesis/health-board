@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { Calculator, Heart, Plane, BedDouble, Users, Truck, Tag, RefreshCw, ArrowRight, Info, TrendingDown } from 'lucide-react'
+import { Calculator, Heart, Plane, BedDouble, Users, Truck, Tag, RefreshCw, ArrowRight, Info, TrendingDown, IndianRupee, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
@@ -64,6 +64,7 @@ export function CostCalculator() {
   const [days, setDays] = useState(7)
 
   const [result, setResult] = useState<CostResult | null>(null)
+  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR')
   const { openModal } = useQuoteStore()
 
   useEffect(() => {
@@ -99,7 +100,7 @@ export function CostCalculator() {
       const res = await fetch('/api/cost-calculator', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ procedureId: selectedProcedure, destination, roomType, companions, days }),
+        body: JSON.stringify({ procedureId: selectedProcedure, destination, roomType, companions, days, currency }),
       })
       const data = await res.json()
       setResult(data)
@@ -158,6 +159,35 @@ export function CostCalculator() {
             </div>
 
             <div className="space-y-5">
+              {/* Currency toggle */}
+              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                  <IndianRupee className="h-3.5 w-3.5" /> Currency
+                </span>
+                <div className="flex gap-1">
+                  <button
+                    onClick={() => { setCurrency('INR'); setResult(null) }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 ${
+                      currency === 'INR'
+                        ? 'bg-sky-500 text-white shadow-sm'
+                        : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-sky-600 border border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    <IndianRupee className="h-3 w-3" /> INR
+                  </button>
+                  <button
+                    onClick={() => { setCurrency('USD'); setResult(null) }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 ${
+                      currency === 'USD'
+                        ? 'bg-sky-500 text-white shadow-sm'
+                        : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-sky-600 border border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    <DollarSign className="h-3 w-3" /> USD
+                  </button>
+                </div>
+              </div>
+
               {/* Procedure select */}
               <div className="space-y-2">
                 <Label className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -335,7 +365,7 @@ export function CostCalculator() {
                     </Badge>
                   </div>
                   <div className="text-4xl lg:text-5xl font-bold tracking-tight">
-                    {formatPrice(result.total)}
+                    {formatPrice(result.total, currency as 'INR' | 'USD')}
                   </div>
                   <div className="text-sm text-sky-100 mt-1">
                     {result.procedure} in {result.destination}
@@ -365,7 +395,7 @@ export function CostCalculator() {
                         'text-sm font-bold',
                         item.isDiscount ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'
                       )}>
-                        {item.isDiscount ? '-' : ''}{formatPrice(item.value)}
+                        {item.isDiscount ? '-' : ''}{formatPrice(item.value, currency as 'INR' | 'USD')}
                       </span>
                     </div>
                   ))}
@@ -374,7 +404,7 @@ export function CostCalculator() {
                   <div className="flex items-center justify-between pt-3 mt-2 border-t-2 border-slate-200 dark:border-slate-700">
                     <span className="font-bold text-slate-900 dark:text-white">Grand Total</span>
                     <span className="text-2xl font-bold bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent">
-                      {formatPrice(result.total)}
+                      {formatPrice(result.total, currency as 'INR' | 'USD')}
                     </span>
                   </div>
 

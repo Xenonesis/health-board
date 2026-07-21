@@ -10,7 +10,7 @@ const hospitals = [
     name: 'Medanta The Medicity',
     location: 'Gurgaon, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1538108149393-f6d8cb5b13ea?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Medanta+The+Medicity",
     description: 'One of India\'s largest multi-super specialty institutes, Medanta offers world-class medical care with 1250+ beds, 22 super-specialties and over 800 doctors led by Dr. Naresh Trehan.',
     rating: 4.8,
     reviews: 2340,
@@ -21,7 +21,7 @@ const hospitals = [
     name: 'Indraprastha Apollo Hospital',
     location: 'New Delhi, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Indraprastha+Apollo+Hospital",
     description: 'A flagship hospital of the Apollo Group, JCI accredited with 710 beds and 52 specialties. Pioneer in transplant surgeries and cardiac care in India.',
     rating: 4.7,
     reviews: 3120,
@@ -32,7 +32,7 @@ const hospitals = [
     name: 'Bumrungrad International Hospital',
     location: 'Bangkok, Thailand',
     country: 'Thailand',
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Artemis+Hospital",
     description: 'World-renowned JCI accredited hospital treating over 1 million patients annually from 190+ countries. Leading destination for medical tourism in Asia.',
     rating: 4.9,
     reviews: 5210,
@@ -43,7 +43,7 @@ const hospitals = [
     name: 'Artemis Hospital',
     location: 'Gurgaon, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1596541922946-e8a5f38ee1c6?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=BLK+Super+Speciality+Hospital",
     description: 'JCI & NABH accredited 400-bed super-specialty hospital offering advanced medical care with state-of-the-art technology and internationally trained doctors.',
     rating: 4.6,
     reviews: 1840,
@@ -54,7 +54,7 @@ const hospitals = [
     name: 'Max Super Specialty Hospital',
     location: 'Saket, New Delhi, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1631217868264-e5b90e7c1d40?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Max+Super+Specialty+Hospital",
     description: '530+ bed NABH accredited hospital providing comprehensive super-specialty care. Known for cardiac sciences, oncology and transplant programs.',
     rating: 4.7,
     reviews: 2560,
@@ -65,7 +65,7 @@ const hospitals = [
     name: 'Medicana Camlica Hospital',
     location: 'Istanbul, Turkey',
     country: 'Turkey',
-    image: 'https://images.unsplash.com/photo-1538108149393-f6d8cb5b13ea?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Zulekha+Hospital",
     description: 'JCI accredited hospital in Istanbul specializing in cardiology, oncology and organ transplants. Popular destination for international patients across Europe & Asia.',
     rating: 4.6,
     reviews: 1450,
@@ -76,7 +76,7 @@ const hospitals = [
     name: 'BLK Super Speciality Hospital',
     location: 'New Delhi, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Apollo+Proton+Cancer+Centre",
     description: '650-bed NABH accredited super-specialty hospital renowned for its Bone Marrow Transplant centre, oncology and comprehensive cardiac care.',
     rating: 4.7,
     reviews: 1980,
@@ -87,7 +87,7 @@ const hospitals = [
     name: 'Medical Park Bahcelievler Hospital',
     location: 'Istanbul, Turkey',
     country: 'Turkey',
-    image: 'https://images.unsplash.com/photo-1596541922946-e8a5f38ee1c6?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Fortis+Memorial+Research+Institute",
     description: 'JCI accredited 280-bed hospital offering advanced treatments with 90+ specialty departments. Turkey\'s leading medical tourism brand.',
     rating: 4.5,
     reviews: 1240,
@@ -98,7 +98,7 @@ const hospitals = [
     name: 'Zulekha Hospital',
     location: 'Dubai, United Arab Emirates',
     country: 'UAE',
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Quironsalud+Madrid+University+Hospital",
     description: 'Leading healthcare provider in the UAE with 150+ beds and 30+ specialties. Renowned for cardiology, orthopedics & maternity care.',
     rating: 4.5,
     reviews: 980,
@@ -109,7 +109,7 @@ const hospitals = [
     name: 'Apollo Proton Cancer Centre',
     location: 'Chennai, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1631217868264-e5b90e7c1d40?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Bumrungrad+International+Hospital",
     description: 'South Asia & Middle East\'s first and only Proton Therapy centre. A dedicated comprehensive cancer care hospital with cutting-edge technology.',
     rating: 4.8,
     reviews: 760,
@@ -120,7 +120,7 @@ const hospitals = [
     name: 'Fortis Memorial Research Institute',
     location: 'Gurgaon, India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Medicana+Camlica+Hospital",
     description: '1000-bed multi-super specialty quaternary care hospital, considered one of the best oncology and transplant centres in the region.',
     rating: 4.6,
     reviews: 2100,
@@ -131,7 +131,7 @@ const hospitals = [
     name: 'Quironsalud Madrid University Hospital',
     location: 'Madrid, Spain',
     country: 'Spain',
-    image: 'https://images.unsplash.com/photo-1538108149393-f6d8cb5b13ea?w=800&q=80',
+    image: "https://placehold.co/800x600/1a9fde/ffffff?text=Medical+Park+Hospital",
     description: 'Spain\'s largest hospital group. Internationally recognized for oncology, neurosurgery, and advanced robotic surgery programs.',
     rating: 4.7,
     reviews: 1320,
@@ -141,18 +141,18 @@ const hospitals = [
 ]
 
 const doctors = [
-  { name: 'Dr. Naresh Trehan', speciality: 'Cardiology', hospital: 'Medanta The Medicity', location: 'Gurgaon, India', experience: 40, rating: 4.9, reviews: 820, qualifications: 'MBBS, MS, FRCS, FACS', about: 'Renowned cardiovascular and cardiothoracic surgeon with over 40 years of experience. Performed 50,000+ successful cardiac surgeries.' },
-  { name: 'Dr. Muthu Jothi', speciality: 'Cardiology', hospital: 'Indraprastha Apollo Hospital', location: 'New Delhi, India', experience: 32, rating: 4.8, reviews: 540, qualifications: 'MS, MCh, FRCS', about: 'Senior Consultant Paediatric Cardiac Surgeon with 32+ years at Apollo Hospitals, specializing in congenital heart defects.' },
-  { name: 'Dr. Ashok Rajput', speciality: 'Oncology', hospital: 'BLK Super Speciality Hospital', location: 'New Delhi, India', experience: 38, rating: 4.8, reviews: 690, qualifications: 'MS, MCh', about: 'Pioneer in surgical oncology in India, performing complex cancer surgeries including robotic and minimally invasive techniques.' },
-  { name: 'Dr. Subhash Khanna', speciality: 'Orthopedics', hospital: 'Max Super Specialty Hospital', location: 'New Delhi, India', experience: 30, rating: 4.7, reviews: 430, qualifications: 'MS, MCh', about: 'Leading joint replacement surgeon, having performed over 10,000 knee and hip replacement surgeries.' },
-  { name: 'Dr. Sandeep Vaishya', speciality: 'Neurology', hospital: 'Fortis Memorial Research Institute', location: 'Gurgaon, India', experience: 25, rating: 4.8, reviews: 510, qualifications: 'MCh, Fellowship Neurosurgery', about: 'Renowned neurosurgeon specializing in Gamma Knife surgery, brain tumors and spinal disorders.' },
-  { name: 'Dr. Subodh Shukla', speciality: 'Transplants', hospital: 'Medanta The Medicity', location: 'Gurgaon, India', experience: 28, rating: 4.7, reviews: 380, qualifications: 'MS, MCh', about: 'Expert liver transplant surgeon having performed 1500+ liver transplants with excellent success rates.' },
-  { name: 'Dr. Pradeep Saxena', speciality: 'Bariatric Surgery', hospital: 'Apollo Hospital', location: 'New Delhi, India', experience: 22, rating: 4.6, reviews: 290, qualifications: 'MS, Fellowship Bariatric', about: 'Leading bariatric and metabolic surgeon, pioneer of sleeve gastrectomy in India.' },
-  { name: 'Dr. Amitabh Goel', speciality: 'Oncology', hospital: 'Artemis Hospital', location: 'Gurgaon, India', experience: 24, rating: 4.7, reviews: 360, qualifications: 'MS, MCh Oncology', about: 'Surgical oncologist specializing in head & neck cancers and breast cancer treatment.' },
-  { name: 'Dr. Khalid Al Saeed', speciality: 'Cardiology', hospital: 'Medicana Camlica Hospital', location: 'Istanbul, Turkey', experience: 26, rating: 4.7, reviews: 410, qualifications: 'MD, Fellowship Cardiology', about: 'Interventional cardiologist performing complex angioplasties and structural heart interventions.' },
-  { name: 'Dr. Hatice Demir', speciality: 'Cosmetic Surgery', hospital: 'Medical Park Hospital', location: 'Istanbul, Turkey', experience: 20, rating: 4.8, reviews: 580, qualifications: 'MD, Plastic Surgery', about: 'Renowned plastic and cosmetic surgeon specializing in rhinoplasty, facelifts and body contouring.' },
-  { name: 'Dr. Rajesh Sharma', speciality: 'Cardiology', hospital: 'Apollo Hospital', location: 'Chennai, India', experience: 35, rating: 4.8, reviews: 670, qualifications: 'MS, MCh', about: 'Pediatric cardiac surgeon with expertise in complex congenital heart defect repairs including TOF and TAPVR.' },
-  { name: 'Dr. Vivek Vij', speciality: 'Transplants', hospital: 'Fortis Hospital', location: 'Noida, India', experience: 24, rating: 4.9, reviews: 590, qualifications: 'MS, MCh, Fellowship Transplant', about: 'Liver transplant surgeon with 2500+ successful transplants. Among the highest volume living donor liver transplant surgeons globally.' }
+  { name: 'Dr. Naresh Trehan', speciality: 'Cardiology', hospital: 'Medanta The Medicity', location: 'Gurgaon, India', image: 'https://ui-avatars.com/api/?name=Dr.+Naresh+Trehan&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 40, rating: 4.9, reviews: 820, qualifications: 'MBBS, MS, FRCS, FACS', about: 'Renowned cardiovascular and cardiothoracic surgeon with over 40 years of experience. Performed 50,000+ successful cardiac surgeries.' },
+  { name: 'Dr. Muthu Jothi', speciality: 'Cardiology', hospital: 'Indraprastha Apollo Hospital', location: 'New Delhi, India', image: 'https://ui-avatars.com/api/?name=Dr.+Muthu+Jothi&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 32, rating: 4.8, reviews: 540, qualifications: 'MS, MCh, FRCS', about: 'Senior Consultant Paediatric Cardiac Surgeon with 32+ years at Apollo Hospitals, specializing in congenital heart defects.' },
+  { name: 'Dr. Ashok Rajput', speciality: 'Oncology', hospital: 'BLK Super Speciality Hospital', location: 'New Delhi, India', image: 'https://ui-avatars.com/api/?name=Dr.+Ashok+Rajput&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 38, rating: 4.8, reviews: 690, qualifications: 'MS, MCh', about: 'Pioneer in surgical oncology in India, performing complex cancer surgeries including robotic and minimally invasive techniques.' },
+  { name: 'Dr. Subhash Khanna', speciality: 'Orthopedics', hospital: 'Max Super Specialty Hospital', location: 'New Delhi, India', image: 'https://ui-avatars.com/api/?name=Dr.+Subhash+Khanna&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 30, rating: 4.7, reviews: 430, qualifications: 'MS, MCh', about: 'Leading joint replacement surgeon, having performed over 10,000 knee and hip replacement surgeries.' },
+  { name: 'Dr. Sandeep Vaishya', speciality: 'Neurology', hospital: 'Fortis Memorial Research Institute', location: 'Gurgaon, India', image: 'https://ui-avatars.com/api/?name=Dr.+Sandeep+Vaishya&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 25, rating: 4.8, reviews: 510, qualifications: 'MCh, Fellowship Neurosurgery', about: 'Renowned neurosurgeon specializing in Gamma Knife surgery, brain tumors and spinal disorders.' },
+  { name: 'Dr. Subodh Shukla', speciality: 'Transplants', hospital: 'Medanta The Medicity', location: 'Gurgaon, India', image: 'https://ui-avatars.com/api/?name=Dr.+Subodh+Shukla&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 28, rating: 4.7, reviews: 380, qualifications: 'MS, MCh', about: 'Expert liver transplant surgeon having performed 1500+ liver transplants with excellent success rates.' },
+  { name: 'Dr. Pradeep Saxena', speciality: 'Bariatric Surgery', hospital: 'Apollo Hospital', location: 'New Delhi, India', image: 'https://ui-avatars.com/api/?name=Dr.+Pradeep+Saxena&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 22, rating: 4.6, reviews: 290, qualifications: 'MS, Fellowship Bariatric', about: 'Leading bariatric and metabolic surgeon, pioneer of sleeve gastrectomy in India.' },
+  { name: 'Dr. Amitabh Goel', speciality: 'Oncology', hospital: 'Artemis Hospital', location: 'Gurgaon, India', image: 'https://ui-avatars.com/api/?name=Dr.+Amitabh+Goel&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 24, rating: 4.7, reviews: 360, qualifications: 'MS, MCh Oncology', about: 'Surgical oncologist specializing in head & neck cancers and breast cancer treatment.' },
+  { name: 'Dr. Khalid Al Saeed', speciality: 'Cardiology', hospital: 'Medicana Camlica Hospital', location: 'Istanbul, Turkey', image: 'https://ui-avatars.com/api/?name=Dr.+Khalid+Al+Saeed&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 26, rating: 4.7, reviews: 410, qualifications: 'MD, Fellowship Cardiology', about: 'Interventional cardiologist performing complex angioplasties and structural heart interventions.' },
+  { name: 'Dr. Hatice Demir', speciality: 'Cosmetic Surgery', hospital: 'Medical Park Hospital', location: 'Istanbul, Turkey', image: 'https://ui-avatars.com/api/?name=Dr.+Hatice+Demir&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 20, rating: 4.8, reviews: 580, qualifications: 'MD, Plastic Surgery', about: 'Renowned plastic and cosmetic surgeon specializing in rhinoplasty, facelifts and body contouring.' },
+  { name: 'Dr. Rajesh Sharma', speciality: 'Cardiology', hospital: 'Apollo Hospital', location: 'Chennai, India', image: 'https://ui-avatars.com/api/?name=Dr.+Rajesh+Sharma&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 35, rating: 4.8, reviews: 670, qualifications: 'MS, MCh', about: 'Pediatric cardiac surgeon with expertise in complex congenital heart defect repairs including TOF and TAPVR.' },
+  { name: 'Dr. Vivek Vij', speciality: 'Transplants', hospital: 'Fortis Hospital', location: 'Noida, India', image: 'https://ui-avatars.com/api/?name=Dr.+Vivek+Vij&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true', experience: 24, rating: 4.9, reviews: 590, qualifications: 'MS, MCh, Fellowship Transplant', about: 'Liver transplant surgeon with 2500+ successful transplants. Among the highest volume living donor liver transplant surgeons globally.' }
 ]
 
 const procedures = [
@@ -221,7 +221,7 @@ const articles = [
     title: 'Tetralogy of Fallot Surgery Survival Rate in India',
     excerpt: 'Tetralogy of Fallot Surgery Success Rate in India. Fallot\'s tetralogy is a difficult and uncommon condition that can only be addressed by surgery. Cost of TOF surgery starts from ₹5,50,000 in India.',
     content: 'Tetralogy of Fallot (TOF) is a congenital heart defect that affects approximately 5 in every 10,000 babies. The condition comprises four heart defects that disrupt normal blood flow...',
-    image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=TOF+Surgery",
     category: 'Cardiology',
     author: 'Dr. Muthu Jothi',
     publishedAt: new Date('2026-07-17'),
@@ -231,7 +231,7 @@ const articles = [
     title: 'Congenital Heart Diseases in Children – An Overview by Dr. Muthu Jothi',
     excerpt: 'Dr. Muthu Jothi, a Senior Consultant Paediatric Cardiac Surgeon with over 32 years of experience at Apollo Hospitals, New Delhi explains congenital heart diseases in children.',
     content: 'Congenital heart diseases are the most common type of birth defect, affecting nearly 1% of births worldwide. These conditions range from simple defects with no symptoms to complex conditions...',
-    image: 'https://images.unsplash.com/photo-1635776062127-d379b13ba9f6?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=Congenital+Heart+Disease",
     category: 'Pediatric Cardiology',
     author: 'Dr. Muthu Jothi',
     publishedAt: new Date('2026-07-17'),
@@ -241,7 +241,7 @@ const articles = [
     title: 'Pediatric Cardiac Surgery Cost In India',
     excerpt: 'Congenital Heart Disease Treatment Cost in India. Child Heart Surgery Cost in India. Congenital heart defect treatment in India involves the use of medical and surgical intervention.',
     content: 'India has become a global hub for pediatric cardiac surgery, offering world-class treatment at a fraction of the cost compared to Western countries. The cost of pediatric cardiac surgery...',
-    image: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=Pediatric+Cardiac+Surgery",
     category: 'Pediatric Cardiology',
     author: 'Lyfboat Editorial',
     publishedAt: new Date('2026-07-17'),
@@ -251,7 +251,7 @@ const articles = [
     title: 'Tetralogy of Fallot Surgery in India',
     excerpt: 'TOF surgery cost in India starts at approximately ₹4,00,000 and can go up to ₹6,00,000, depending on the hospital and doctor\'s experience. This guide covers everything you need to know.',
     content: 'Tetralogy of Fallot (TOF) is a rare congenital heart condition that requires surgical correction. India offers world-class cardiac surgery at significantly lower costs than Western countries...',
-    image: 'https://images.unsplash.com/photo-1576091160399-5ba381382b58?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=TOF+Surgery+Guide",
     category: 'Cardiology',
     author: 'Lyfboat Editorial',
     publishedAt: new Date('2026-07-17'),
@@ -261,7 +261,7 @@ const articles = [
     title: 'Best Hospitals for Knee Replacement in India',
     excerpt: 'Discover the top accredited hospitals for knee replacement surgery in India, with costs starting at ₹3,75,000 and success rates comparable to the best in the world.',
     content: 'Knee replacement surgery in India has become increasingly popular among international patients due to the combination of affordable pricing and world-class medical care...',
-    image: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=Knee+Replacement",
     category: 'Orthopedics',
     author: 'Lyfboat Editorial',
     publishedAt: new Date('2026-07-10'),
@@ -271,7 +271,7 @@ const articles = [
     title: 'Liver Transplant Cost & Success Rate in India',
     excerpt: 'Comprehensive guide to liver transplant in India - costs starting at ₹29,00,000, success rates exceeding 90%, and the best hospitals and surgeons for the procedure.',
     content: 'Liver transplant is a life-saving procedure for patients with end-stage liver disease. India has emerged as one of the top destinations globally for liver transplantation...',
-    image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80',
+    image: "https://placehold.co/800x600/0ea5e9/ffffff?text=Liver+Transplant",
     category: 'Transplants',
     author: 'Dr. Subodh Shukla',
     publishedAt: new Date('2026-07-05'),
@@ -286,7 +286,7 @@ const testimonials = [
     flag: '🇧🇩',
     treatment: 'CABG Surgery',
     hospital: 'Medanta The Medicity',
-    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'Lyfboat made my father\'s heart surgery journey so smooth. From finding the right hospital to post-op care, everything was handled professionally. Dr. Trehan and his team at Medanta were exceptional. Highly recommend!'
   },
@@ -296,7 +296,7 @@ const testimonials = [
     flag: '🇪🇹',
     treatment: 'Kidney Transplant',
     hospital: 'Indraprastha Apollo Hospital',
-    image: 'https://images.unsplash.com/photo-1500648763791-00dc6a8d27db?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'I was worried about my kidney transplant abroad, but Lyfboat\'s team guided me at every step. The cost was 60% less than in my home country, and the medical care was world-class. Forever grateful.'
   },
@@ -306,7 +306,7 @@ const testimonials = [
     flag: '🇰🇪',
     treatment: 'Knee Replacement',
     hospital: 'Max Super Specialty Hospital',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'After my knee replacement at Max Hospital, I can walk pain-free for the first time in 10 years. The Lyfboat team arranged everything - airport pickup, accommodation, translator. Excellent service!'
   },
@@ -316,7 +316,7 @@ const testimonials = [
     flag: '🇳🇬',
     treatment: 'Bone Marrow Transplant',
     hospital: 'BLK Super Speciality Hospital',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'My son\'s bone marrow transplant at BLK was successful beyond our expectations. The doctors were world-class and the entire team was so caring. Lyfboat\'s assistance was invaluable throughout.'
   },
@@ -326,7 +326,7 @@ const testimonials = [
     flag: '🇸🇩',
     treatment: 'Liver Transplant',
     hospital: 'Artemis Hospital',
-    image: 'https://images.unsplash.com/photo-1599566150163-2916d4e324fe?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'The liver transplant journey was long but Lyfboat made it bearable. They helped me compare hospitals, get expert opinions and plan the entire trip. The surgical team at Artemis was exceptional.'
   },
@@ -336,7 +336,7 @@ const testimonials = [
     flag: '🇹🇿',
     treatment: 'Brain Tumor Surgery',
     hospital: 'Fortis Memorial Research Institute',
-    image: 'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'When my husband was diagnosed with a brain tumor, we were lost. Lyfboat connected us with Dr. Vaishya at Fortis and the surgery was a success. The care and attention we received was outstanding.'
   },
@@ -346,7 +346,7 @@ const testimonials = [
     flag: '🇬🇧',
     treatment: 'Hip Replacement',
     hospital: 'Bumrungrad International Hospital',
-    image: 'https://images.unsplash.com/photo-1500648763791-00dc6a8d27db?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'I saved over £15,000 by choosing Bumrungrad for my hip replacement. The hospital standards were equal to or better than any UK hospital. Lyfboat\'s coordination was flawless.'
   },
@@ -356,7 +356,7 @@ const testimonials = [
     flag: '🇺🇬',
     treatment: 'Breast Cancer Treatment',
     hospital: 'Apollo Proton Cancer Centre',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'The Apollo Proton centre gave me hope when I had none. The technology and expertise are unmatched in the region. Lyfboat helped me every step of the way - I am now cancer-free!'
   },
@@ -366,7 +366,7 @@ const testimonials = [
     flag: '🇺🇿',
     treatment: 'Hair Transplant',
     hospital: 'Medical Park Hospital',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'My hair transplant in Istanbul exceeded my expectations. The clinic was modern, the surgeon experienced, and the results are amazing. Lyfboat\'s team made everything effortless.'
   },
@@ -376,7 +376,7 @@ const testimonials = [
     flag: '🇿🇲',
     treatment: 'Spinal Fusion Surgery',
     hospital: 'Medicana Camlica Hospital',
-    image: 'https://images.unsplash.com/photo-1599566150163-2916d4e324fe?w=400&q=80',
+    image: "https://placehold.co/400x400/10b981/ffffff?text=Patient",
     rating: 5,
     content: 'After years of back pain, the spinal fusion surgery in Turkey changed my life. The doctors were thorough, the facilities modern, and Lyfboat coordinated everything perfectly. Thank you!'
   }
@@ -386,7 +386,7 @@ const destinations = [
   {
     name: 'India',
     country: 'India',
-    image: 'https://images.unsplash.com/photo-1524492412937-b2811d458222?w=800&q=80',
+    image: "https://placehold.co/800x600/8b5cf6/ffffff?text=Medical+Tourism+India",
     description: 'Top destination for affordable, world-class medical care with NABH & JCI accredited hospitals. Most popular for cardiac surgery, transplants and orthopedics.',
     hospitals: 120,
     treatments: 350
@@ -394,7 +394,7 @@ const destinations = [
   {
     name: 'Thailand',
     country: 'Thailand',
-    image: 'https://images.unsplash.com/photo-1508009703815-2824d7a447f7?w=800&q=80',
+    image: "https://placehold.co/800x600/8b5cf6/ffffff?text=Medical+Tourism+Thailand",
     description: 'Renowned for exceptional healthcare infrastructure and hospitality. JCI accredited hospitals attract over 2 million medical tourists annually.',
     hospitals: 65,
     treatments: 280
@@ -402,7 +402,7 @@ const destinations = [
   {
     name: 'Turkey',
     country: 'Turkey',
-    image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a860c?w=800&q=80',
+    image: "https://placehold.co/800x600/8b5cf6/ffffff?text=Medical+Tourism+Turkey",
     description: 'Bridge between Europe and Asia offering advanced medical treatments including hair transplants, cosmetic surgery and oncology at competitive prices.',
     hospitals: 50,
     treatments: 220
@@ -410,7 +410,7 @@ const destinations = [
   {
     name: 'United Arab Emirates',
     country: 'UAE',
-    image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80',
+    image: "https://placehold.co/800x600/8b5cf6/ffffff?text=Medical+Tourism+UAE",
     description: 'Premium healthcare destination with state-of-the-art hospitals in Dubai and Abu Dhabi. Popular for advanced cardiac, fertility and orthopedic treatments.',
     hospitals: 40,
     treatments: 180
@@ -442,12 +442,7 @@ async function main() {
 
   // Seed doctors
   for (const d of doctors) {
-    await db.doctor.create({
-      data: {
-        ...d,
-        image: `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=1a9fde&color=fff&size=400&font-size=0.33&bold=true`
-      }
-    })
+    await db.doctor.create({ data: d })
   }
   console.log(`Seeded ${doctors.length} doctors`)
 
