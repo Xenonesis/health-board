@@ -86,6 +86,10 @@ export function Hero() {
       {/* Decorative shapes */}
       <div className="absolute top-10 right-10 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-cyan-300/10 rounded-full blur-3xl" />
+      <div className="absolute top-1/3 left-1/4 w-48 h-48 bg-emerald-400/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-1/3 right-1/4 w-56 h-56 bg-purple-400/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }} />
+      {/* Gradient orb */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-sky-500/5 via-cyan-400/5 to-transparent rounded-full blur-3xl" />
 
       <div className="container mx-auto px-4 relative z-10 py-16 lg:py-24">
         <div className="max-w-4xl mx-auto text-center">
@@ -96,11 +100,19 @@ export function Hero() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-balance mb-4">
-            Find & Compare Top{' '}
-            <span className="bg-gradient-to-r from-cyan-300 to-white bg-clip-text text-transparent">
+            Find & Compare{' '}
+            <span className="bg-gradient-to-r from-amber-200 via-yellow-300 to-white bg-clip-text text-transparent">
+              Top
+            </span>{' '}
+            <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-white bg-clip-text text-transparent">
               Hospitals
             </span>{' '}
-            Worldwide
+            <span className="relative">
+              <span className="bg-gradient-to-r from-cyan-200 via-emerald-200 to-teal-200 bg-clip-text text-transparent">
+                Worldwide
+              </span>
+              <span className="absolute -bottom-1 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400/50 via-emerald-400/50 to-teal-400/50 rounded-full blur-sm" />
+            </span>
           </h1>
           <p className="text-base lg:text-lg text-sky-100/90 max-w-2xl mx-auto mb-8 text-balance">
             Compare verified, accredited hospitals abroad. Get expert medical opinions,
@@ -216,44 +228,45 @@ export function Hero() {
 
           {/* Trust badges */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-10 max-w-4xl mx-auto">
-            {trustBadges.map((badge) => (
+            {trustBadges.map((badge, idx) => (
               <div
                 key={badge.label}
-                className="flex flex-col items-center gap-2 p-3 rounded-xl glass hover:bg-white/20 transition-colors"
+                className="flex flex-col items-center gap-2 p-3 rounded-xl glass hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] relative group"
               >
-                <badge.icon className="h-6 w-6 text-cyan-300" />
-                <span className="text-xs text-center text-sky-50 font-medium leading-tight">{badge.label}</span>
+                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <badge.icon className="h-6 w-6 text-cyan-300 group-hover:scale-110 transition-transform" />
+                <span className="text-xs text-center text-sky-50 font-medium leading-tight relative z-10">{badge.label}</span>
               </div>
             ))}
           </div>
 
           {/* Stats */}
           <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-center">
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white flex items-center gap-1.5 justify-center">
+            <div className="group">
+              <div className="text-3xl lg:text-4xl font-bold text-white flex items-center gap-1.5 justify-center bg-gradient-to-r from-cyan-200 to-white bg-clip-text text-transparent">
                 <TrendingUp className="h-6 w-6 text-cyan-300" />
                 <AnimatedCounter end={150} suffix="+" />
               </div>
-              <div className="text-xs text-sky-200 mt-1">Accredited Hospitals</div>
+              <div className="text-xs text-sky-200 mt-1 group-hover:text-cyan-200 transition-colors">Accredited Hospitals</div>
             </div>
-            <div className="h-10 w-px bg-white/20 hidden sm:block" />
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white">
+            <div className="h-10 w-px bg-gradient-to-b from-transparent via-white/40 to-transparent hidden sm:block" />
+            <div className="group">
+              <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-emerald-200 to-white bg-clip-text text-transparent">
                 <AnimatedCounter end={50} suffix="K+" />
               </div>
-              <div className="text-xs text-sky-200 mt-1">Patients Served</div>
+              <div className="text-xs text-sky-200 mt-1 group-hover:text-emerald-200 transition-colors">Patients Served</div>
             </div>
-            <div className="h-10 w-px bg-white/20 hidden sm:block" />
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white">
+            <div className="h-10 w-px bg-gradient-to-b from-transparent via-white/40 to-transparent hidden sm:block" />
+            <div className="group">
+              <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-amber-200 to-white bg-clip-text text-transparent">
                 <AnimatedCounter end={100} suffix="+" />
               </div>
-              <div className="text-xs text-sky-200 mt-1">Countries</div>
+              <div className="text-xs text-sky-200 mt-1 group-hover:text-amber-200 transition-colors">Countries</div>
             </div>
-            <div className="h-10 w-px bg-white/20 hidden sm:block" />
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white">24/7</div>
-              <div className="text-xs text-sky-200 mt-1">Support</div>
+            <div className="h-10 w-px bg-gradient-to-b from-transparent via-white/40 to-transparent hidden sm:block" />
+            <div className="group">
+              <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-200 to-white bg-clip-text text-transparent">24/7</div>
+              <div className="text-xs text-sky-200 mt-1 group-hover:text-purple-200 transition-colors">Support</div>
             </div>
           </div>
         </div>

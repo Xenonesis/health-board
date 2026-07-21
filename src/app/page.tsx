@@ -13,6 +13,9 @@ import { RecentArticles } from '@/components/lyfboat/recent-articles'
 import { TopSpecialities } from '@/components/lyfboat/top-specialities'
 import { TeleconsultationCTA } from '@/components/lyfboat/teleconsultation-cta'
 import { CostCalculator } from '@/components/lyfboat/cost-calculator'
+import { CostComparisonChart } from '@/components/lyfboat/cost-comparison-chart'
+import { PatientReviews } from '@/components/lyfboat/patient-reviews'
+import { FAQSection } from '@/components/lyfboat/faq-section'
 import { Newsletter } from '@/components/lyfboat/newsletter'
 import { Footer } from '@/components/lyfboat/footer'
 import { StickyContact } from '@/components/lyfboat/sticky-contact'
@@ -34,12 +37,15 @@ export default function Home() {
         <FeaturedIn />
         <FeaturedHospitals />
         <CostCalculator />
+        <CostComparisonChart />
         <Testimonials />
+        <PatientReviews />
         <Accreditations />
         <PopularDestinations />
         <TeleconsultationCTA />
         <WhyUseLyfboat />
         <TopSpecialities />
+        <FAQSection />
         <RecentArticles />
         <Newsletter />
       </main>
