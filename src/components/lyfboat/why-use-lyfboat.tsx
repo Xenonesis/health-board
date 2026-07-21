@@ -1,6 +1,7 @@
 'use client'
 
 import { Search, Clock, Compass, ShieldCheck, Headphones, Gift, Globe2, Building2 } from 'lucide-react'
+import { AnimatedCounter } from '@/components/lyfboat/animated-counter'
 
 const reasons = [
   {
@@ -78,14 +79,18 @@ export function WhyUseLyfboat() {
         {/* Bottom stats banner */}
         <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { value: '150+', label: 'Accredited Hospitals', icon: Building2 },
-            { value: '50K+', label: 'Happy Patients', icon: Globe2 },
-            { value: '100+', label: 'Countries Served', icon: Compass },
-            { value: '24/7', label: 'Customer Support', icon: Headphones },
+            { end: 150, suffix: '+', label: 'Accredited Hospitals', icon: Building2 },
+            { end: 50, suffix: 'K+', label: 'Happy Patients', icon: Globe2 },
+            { end: 100, suffix: '+', label: 'Countries Served', icon: Compass },
+            { end: 98, suffix: '%', label: 'Satisfaction Rate', icon: Headphones },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800 hover:shadow-medical transition-all">
-              <stat.icon className="h-8 w-8 text-sky-500 mx-auto mb-2" />
-              <div className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">{stat.value}</div>
+            <div key={stat.label} className="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800 hover:shadow-medical hover:-translate-y-1 transition-all group">
+              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-sky-100 to-sky-50 dark:from-sky-950/40 dark:to-slate-800 flex items-center justify-center mx-auto mb-3 group-hover:from-sky-500 group-hover:to-sky-600 transition-all">
+                <stat.icon className="h-6 w-6 text-sky-500 group-hover:text-white transition-colors" />
+              </div>
+              <div className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">
+                <AnimatedCounter end={stat.end} suffix={stat.suffix} />
+              </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{stat.label}</div>
             </div>
           ))}

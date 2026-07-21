@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { Building2, Star, MapPin, BadgeCheck, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
+import { Building2, Star, MapPin, BadgeCheck, ChevronLeft, ChevronRight, ArrowRight, GitCompareArrows } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { useQuoteStore } from '@/lib/quote-store'
+import { CompareButton } from '@/components/lyfboat/compare-hospitals'
 
 interface Hospital {
   id: string
@@ -166,22 +167,29 @@ export function FeaturedHospitals() {
                     </div>
                   </div>
 
-                  <Button
-                    onClick={() => openModal()}
-                    size="sm"
-                    variant="outline"
-                    className="w-full border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-500 transition-colors"
-                  >
-                    Get Free Quote
-                    <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={() => openModal()}
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-500 transition-colors"
+                    >
+                      Get Free Quote
+                      <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                    </Button>
+                    <CompareButton hospital={h} />
+                  </div>
                 </div>
               </Card>
             ))}
           </div>
         )}
 
-        <div className="text-center mt-8">
+        <div className="text-center mt-8 flex flex-col items-center gap-3">
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <GitCompareArrows className="h-4 w-4 text-emerald-500" />
+            <span>Tip: Use the <strong className="text-emerald-600 dark:text-emerald-400">Compare</strong> button on hospital cards to compare up to 3 hospitals side by side</span>
+          </div>
           <Button variant="outline" className="border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 px-6">
             View All Hospitals
             <ArrowRight className="ml-2 h-4 w-4" />

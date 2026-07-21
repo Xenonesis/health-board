@@ -12,13 +12,18 @@ import { WhyUseLyfboat } from '@/components/lyfboat/why-use-lyfboat'
 import { RecentArticles } from '@/components/lyfboat/recent-articles'
 import { TopSpecialities } from '@/components/lyfboat/top-specialities'
 import { TeleconsultationCTA } from '@/components/lyfboat/teleconsultation-cta'
+import { CostCalculator } from '@/components/lyfboat/cost-calculator'
+import { Newsletter } from '@/components/lyfboat/newsletter'
 import { Footer } from '@/components/lyfboat/footer'
 import { StickyContact } from '@/components/lyfboat/sticky-contact'
 import { QuoteModal } from '@/components/lyfboat/quote-modal'
+import { CompareBar } from '@/components/lyfboat/compare-hospitals'
+import { ScrollProgress } from '@/components/lyfboat/scroll-progress'
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 transition-colors">
+      <ScrollProgress />
       <TopBar />
       <Header />
 
@@ -28,6 +33,7 @@ export default function Home() {
         <HowItWorks />
         <FeaturedIn />
         <FeaturedHospitals />
+        <CostCalculator />
         <Testimonials />
         <Accreditations />
         <PopularDestinations />
@@ -35,6 +41,7 @@ export default function Home() {
         <WhyUseLyfboat />
         <TopSpecialities />
         <RecentArticles />
+        <Newsletter />
       </main>
 
       <Footer />
@@ -42,6 +49,7 @@ export default function Home() {
       {/* Floating elements */}
       <StickyContact />
       <QuoteModal />
+      <CompareBar />
     </div>
   )
 }

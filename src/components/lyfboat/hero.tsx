@@ -5,6 +5,7 @@ import { Search, Stethoscope, Building2, Heart, ShieldCheck, Clock, Headphones, 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useQuoteStore } from '@/lib/quote-store'
+import { AnimatedCounter } from '@/components/lyfboat/animated-counter'
 import { cn } from '@/lib/utils'
 
 const tabs = [
@@ -231,18 +232,22 @@ export function Hero() {
             <div>
               <div className="text-3xl lg:text-4xl font-bold text-white flex items-center gap-1.5 justify-center">
                 <TrendingUp className="h-6 w-6 text-cyan-300" />
-                150+
+                <AnimatedCounter end={150} suffix="+" />
               </div>
               <div className="text-xs text-sky-200 mt-1">Accredited Hospitals</div>
             </div>
             <div className="h-10 w-px bg-white/20 hidden sm:block" />
             <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white">50K+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-white">
+                <AnimatedCounter end={50} suffix="K+" />
+              </div>
               <div className="text-xs text-sky-200 mt-1">Patients Served</div>
             </div>
             <div className="h-10 w-px bg-white/20 hidden sm:block" />
             <div>
-              <div className="text-3xl lg:text-4xl font-bold text-white">100+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-white">
+                <AnimatedCounter end={100} suffix="+" />
+              </div>
               <div className="text-xs text-sky-200 mt-1">Countries</div>
             </div>
             <div className="h-10 w-px bg-white/20 hidden sm:block" />
