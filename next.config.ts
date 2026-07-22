@@ -3,6 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
+const ROOT = import.meta.dirname
+
 const nextConfig: NextConfig = {
 	output: "standalone",
 	reactStrictMode: true,
@@ -22,7 +24,9 @@ const nextConfig: NextConfig = {
 		"@prisma/adapter-better-sqlite3",
 		"@prisma/client",
 	],
-	turbopack: {},
+	turbopack: {
+		root: ROOT,
+	},
 };
 
 export default withNextIntl(nextConfig);
