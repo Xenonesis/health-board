@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Search, HelpCircle, MessageCircle, CreditCard, Plane, Shield, Stethoscope, ChevronRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
+import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { cn } from '@/lib/utils'
 
 interface FAQ {
@@ -83,24 +84,14 @@ export function FAQSection() {
   }, [filteredFaqs, activeCategory])
 
   return (
-    <section id="faq" className="py-16 lg:py-24 bg-white dark:bg-slate-900 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-72 h-72 bg-sky-50/50 dark:bg-sky-950/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-cyan-50/50 dark:bg-cyan-950/20 rounded-full blur-3xl" />
-
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
-            <HelpCircle className="h-3.5 w-3.5" />
-            FAQ
-          </div>
-          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 text-balance">
-            Everything you need to know about medical tourism and how Lyfboat works.
-          </p>
-        </div>
+    <SectionWrapper
+      id="faq"
+      badge="FAQ"
+      badgeIcon={<HelpCircle className="h-3.5 w-3.5" />}
+      title="Frequently Asked Questions"
+      description="Everything you need to know about medical tourism and how Lyfboat works."
+      decorated
+    >
 
         <div className="max-w-4xl mx-auto">
           {/* Search */}
@@ -194,7 +185,6 @@ export function FAQSection() {
             </a>
           </div>
         </div>
-      </div>
-    </section>
+    </SectionWrapper>
   )
 }

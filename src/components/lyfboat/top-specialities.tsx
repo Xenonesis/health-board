@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Stethoscope, ArrowRight, Star, Award, Building2 } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 interface Doctor {
@@ -79,21 +80,13 @@ export function TopSpecialities() {
   }
 
   return (
-    <section id="doctors" className="py-16 lg:py-24 bg-white dark:bg-slate-900">
-      <div className="container mx-auto px-4">
-        {/* Top Specialities / Doctors */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
-            <Stethoscope className="h-3.5 w-3.5" />
-            TOP DOCTORS
-          </div>
-          <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
-            Renowned Specialists Worldwide
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 text-balance">
-            Connect with internationally trained, highly experienced doctors across leading specialties.
-          </p>
-        </div>
+    <SectionWrapper
+      id="doctors"
+      badge="TOP DOCTORS"
+      badgeIcon={<Stethoscope className="h-3.5 w-3.5" />}
+      title="Renowned Specialists Worldwide"
+      description="Connect with internationally trained, highly experienced doctors across leading specialties."
+    >
 
         {/* Speciality tabs */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
@@ -226,7 +219,6 @@ export function TopSpecialities() {
             </TabsContent>
           </Tabs>
         </div>
-      </div>
-    </section>
+    </SectionWrapper>
   )
 }

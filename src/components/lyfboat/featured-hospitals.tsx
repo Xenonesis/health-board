@@ -1,9 +1,12 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { Building2, Star, MapPin, BadgeCheck, ChevronLeft, ChevronRight, ArrowRight, GitCompareArrows } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
+import { SkeletonCard } from '@/components/lyfboat/skeleton-card'
+import { useApi } from '@/lib/hooks/use-api'
 import { useQuoteStore } from '@/lib/quote-store'
 import { CompareButton } from '@/components/lyfboat/compare-hospitals'
 
@@ -21,20 +24,10 @@ interface Hospital {
 }
 
 export function FeaturedHospitals() {
-  const [hospitals, setHospitals] = useState<Hospital[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data, loading } = useApi<{ hospitals: Hospital[] }>('/api/hospitals?featured=true')
   const scrollRef = useRef<HTMLDivElement>(null)
   const { openModal } = useQuoteStore()
-
-  useEffect(() => {
-    fetch('/api/hospitals?featured=true')
-      .then(r => r.json())
-      .then(data => {
-        setHospitals(data.hospitals || [])
-        setLoading(false)
-      })
-      .catch(() => setLoading(false))
-  }, [])
+  const hospitals = data?.hospitals ?? []
 
   const scroll = (dir: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -82,18 +75,7 @@ export function FeaturedHospitals() {
 
         {/* Hospitals carousel */}
         {loading ? (
-          <div className="flex gap-5 overflow-hidden">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="min-w-[320px] animate-pulse overflow-hidden">
-                <div className="h-40 bg-slate-200 dark:bg-slate-800" />
-                <div className="p-5">
-                  <div className="h-5 w-2/3 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
-                  <div className="h-3 w-1/2 bg-slate-100 dark:bg-slate-800 rounded mb-4" />
-                  <div className="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded" />
-                </div>
-              </Card>
-            ))}
-          </div>
+          <SkeletonCard count={4} variant="card" gridCols="grid-cols-4" />
         ) : (
           <div
             ref={scrollRef}
