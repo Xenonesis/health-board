@@ -7,7 +7,7 @@ export async function GET(request: Request) {
     const category = searchParams.get('category')
     const limit = searchParams.get('limit')
 
-    const where: Record<string, unknown> = {}
+    const where: Record<string, string> = {}
     if (category && category !== 'All') {
       where.category = category
     }

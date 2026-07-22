@@ -210,11 +210,10 @@ export function Header() {
                   <item.icon className="h-4 w-4 mr-2" />
                   <span>{item.label}</span>
                   {item.mega && (
-                    <ChevronDown className="h-3 w-3 transition-transform" 
-                               className={cn(
-                                 'transition-transform',
-                                 activeMegaCategory === item.label && 'rotate-180'
-                               )} />
+                    <ChevronDown className={cn(
+                      'h-3 w-3 transition-transform',
+                      activeMegaCategory === item.label && 'rotate-180',
+                    )} />
                   )}
                 </button>
                 {item.mega && activeMegaCategory === item.label && (

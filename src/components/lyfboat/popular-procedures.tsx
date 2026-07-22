@@ -43,7 +43,7 @@ export function PopularProcedures() {
         {categories.map((cat) => (
           <button
             key={cat.id}
-            onClick={() => { setLoading(true); setActiveCategory(cat.id) }}
+            onClick={() => setActiveCategory(cat.id)}
             className={cn(
               'flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all border',
               activeCategory === cat.id

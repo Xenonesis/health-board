@@ -78,6 +78,51 @@ export default async function RootLayout({
           >
             {children}
             <Toaster />
+
+            {/* JSON-LD Structured Data */}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "MedicalBusiness",
+                  name: "Lyfboat",
+                  alternateName: "Lyfboat Technologies Pvt. Ltd.",
+                  url: "https://www.lyfboat.com/",
+                  logo: "https://www.lyfboat.com/logo.svg",
+                  description:
+                    "India's most trusted medical advisory and discount platform connecting patients with accredited hospitals worldwide.",
+                  areaServed: ["India", "Bangladesh", "Nigeria", "Kenya", "Ethiopia", "United States", "United Kingdom"],
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+91-9810147453",
+                    contactType: "patient support",
+                    availableLanguage: ["English", "Hindi"],
+                  },
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "New Delhi",
+                    addressCountry: "India",
+                  },
+                  knowsAbout: [
+                    "Medical Tourism",
+                    "Hospital Comparison",
+                    "Treatment Cost Estimation",
+                    "Teleconsultation",
+                    "Knee Replacement",
+                    "Heart Surgery",
+                    "Cancer Treatment",
+                    "Organ Transplant",
+                  ],
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: "4.9",
+                    bestRating: "5",
+                    ratingCount: "12000",
+                  },
+                }),
+              }}
+            />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

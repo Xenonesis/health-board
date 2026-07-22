@@ -1,6 +1,6 @@
 'use client'
 
-import { Star, MessageSquareText, Filter } from 'lucide-react'
+import { Star, Filter } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'

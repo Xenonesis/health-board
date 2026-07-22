@@ -6,6 +6,19 @@ import { TrendingDown, BarChart3, IndianRupee, Info } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { cn, formatPrice, formatPriceShort } from '@/lib/utils'
 
+interface ChartPayload {
+  name: string
+  value: number
+  color: string
+  fill: string
+}
+
+interface CustomTooltipProps {
+  active?: boolean
+  payload?: { name: string; value: number; color: string; fill: string }[]
+  label?: string
+}
+
 interface Procedure {
   id: string
   name: string
@@ -31,12 +44,12 @@ const destinationMultipliers: Record<string, number> = {
   Spain: 1.9,
 }
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-3">
         <p className="font-bold text-sm text-slate-900 dark:text-white mb-1">{label}</p>
-        {payload.map((entry: any, idx: number) => (
+        {payload.map((entry, idx: number) => (
           <p key={idx} className="text-sm" style={{ color: entry.color }}>
             <span className="font-semibold">{entry.name}:</span> {formatPrice(entry.value)}
           </p>
@@ -168,7 +181,7 @@ export function CostComparisonChart() {
                         <Bar
                           dataKey="cost"
                           radius={[8, 8, 0, 0]}
-                          onMouseEnter={(data) => setActiveBar(data.name)}
+                          onMouseEnter={(data) => setActiveBar(data.name ?? null)}
                           onMouseLeave={() => setActiveBar(null)}
                         >
                           {chartData.map((entry, idx) => (
@@ -181,7 +194,8 @@ export function CostComparisonChart() {
                           <LabelList
                             dataKey="cost"
                             position="top"
-                            formatter={(v: number) => formatPrice(v)}
+                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            formatter={(v: any) => v != null ? formatPrice(Number(v)) : ''}
                             style={{ fontSize: '11px', fontWeight: 600, fill: '#64748b' }}
                           />
                         </Bar>

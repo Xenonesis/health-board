@@ -5,19 +5,24 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
 	output: "standalone",
-	/* config options here */
+	reactStrictMode: true,
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	reactStrictMode: false,
+	images: {
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "**",
+			},
+		],
+	},
 	serverExternalPackages: [
 		"better-sqlite3",
 		"@prisma/adapter-better-sqlite3",
 		"@prisma/client",
 	],
-	turbopack: {
-		root: "/home/xeno/Desktop/workspace-790380f2-b2f4-41e5-a2d8-11c5c7b29d44",
-	},
+	turbopack: {},
 };
 
 export default withNextIntl(nextConfig);

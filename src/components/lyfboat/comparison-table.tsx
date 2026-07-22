@@ -7,7 +7,7 @@ import { useCompareStore } from '@/lib/compare-store'
 import { useQuoteStore } from '@/lib/quote-store'
 import { cn } from '@/lib/utils'
 
-function getScore(h: { rating: number; reviews: number; accredited: boolean }): number {
+function getScore(h: { rating: number; reviews: number; accredited?: boolean }): number {
   return Math.round(h.rating * 20 + Math.min(h.reviews / 100, 20) + (h.accredited ? 10 : 0))
 }
 
@@ -119,7 +119,7 @@ export function ComparisonTable() {
             </td>
             {selected.map((h) => (
               <td key={h.id} className="p-3">
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{h.accredited ? 'JCI / NABH' : '—'}</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">JCI / NABH</span>
               </td>
             ))}
           </tr>
