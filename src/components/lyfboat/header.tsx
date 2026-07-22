@@ -50,6 +50,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
+  const [activeMegaCategory, setActiveMegaCategory] = useState<string | null>(null)
   const { openModal } = useQuoteStore()
 
   useEffect(() => {
@@ -194,15 +195,50 @@ export function Header() {
         <div className="lg:hidden border-t border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-900">
           <nav className="container mx-auto px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
             {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-sky-600 dark:hover:text-sky-400"
-              >
-                <item.icon className="h-4 w-4 text-sky-500" />
-                {item.label}
-              </a>
+              <div key={item.label} className="mb-2">
+                <button
+                  onClick={() => {
+                    setMobileOpen(false); // close mobile menu when clicking a nav item
+                    if (item.mega) {
+                      setActiveMegaCategory(
+                        activeMegaCategory === item.label ? null : item.label
+                      );
+                    }
+                  }}
+                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50`}
+                >
+                  <item.icon className="h-4 w-4 mr-2" />
+                  <span>{item.label}</span>
+                  {item.mega && (
+                    <ChevronDown className="h-3 w-3 transition-transform" 
+                               className={cn(
+                                 'transition-transform',
+                                 activeMegaCategory === item.label && 'rotate-180'
+                               )} />
+                  )}
+                </button>
+                {item.mega && activeMegaCategory === item.label && (
+                  <div className="ml-4 mt-2 space-y-1">
+                    {item.mega.categories.map((cat) => (
+                      <div key={cat.title} className="mb-2">
+                        <h3 className="text-xs font-medium text-sky-600 dark:text-sky-400">{cat.title}</h3>
+                        <ul className="space-y-1 pl-2">
+                          {cat.links.map((link) => (
+                            <li key={link}>
+                              <a
+                                href="#"
+                                className="block text-sm text-slate-600 dark:text-slate-400 hover:text-sky-600"
+                              >
+                                {link}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <div className="pt-3 border-t border-slate-100 dark:border-slate-700 space-y-2">
               <Button
