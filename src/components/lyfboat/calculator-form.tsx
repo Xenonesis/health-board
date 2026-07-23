@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import {
   Calculator, Heart, Plane, BedDouble, Users, Truck,
   RefreshCw, Info, IndianRupee, DollarSign,
@@ -9,23 +9,8 @@ import { Card } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { cn, formatPrice } from '@/lib/utils'
+import { destinations, roomTypes, companionOptions } from '@/components/lyfboat/data/calculator-form'
 import type { Procedure, CostResult } from '@/lib/types'
-
-const destinations = ['India', 'Turkey', 'Thailand', 'UAE', 'Spain']
-
-const roomTypes = [
-  { id: 'Shared Ward', label: 'Shared Ward', desc: 'Economical', icon: '🏥' },
-  { id: 'Private Room', label: 'Private Room', desc: 'Recommended', icon: '🛏️' },
-  { id: 'Deluxe Room', label: 'Deluxe Room', desc: 'Comfortable', icon: '⭐' },
-  { id: 'VIP Suite', label: 'VIP Suite', desc: 'Premium', icon: '👑' },
-]
-
-const companionOptions = [
-  { id: 'none', label: 'Traveling Alone' },
-  { id: '1', label: '1 Companion' },
-  { id: '2', label: '2 Companions' },
-  { id: '3', label: '3 Companions' },
-]
 
 interface CalculatorFormProps {
   procedures: Procedure[]
@@ -98,7 +83,7 @@ export function CalculatorForm({
           </span>
           <div className="flex gap-1">
             <button
-              onClick={() => { onCurrencyChange('INR') }}
+              onClick={() => onCurrencyChange('INR')}
               className={cn(
                 'px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1',
                 currency === 'INR'
@@ -109,7 +94,7 @@ export function CalculatorForm({
               <IndianRupee className="h-3 w-3" /> INR
             </button>
             <button
-              onClick={() => { onCurrencyChange('USD') }}
+              onClick={() => onCurrencyChange('USD')}
               className={cn(
                 'px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1',
                 currency === 'USD'
@@ -130,7 +115,7 @@ export function CalculatorForm({
           </Label>
           <select
             value={selectedProcedure}
-            onChange={(e) => { onProcedureChange(e.target.value) }}
+            onChange={(e) => onProcedureChange(e.target.value)}
             className="w-full h-11 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all"
           >
             {proceduresLoading && <option>Loading procedures...</option>}
@@ -161,7 +146,7 @@ export function CalculatorForm({
               return (
                 <button
                   key={d}
-                  onClick={() => { onDestinationChange(d) }}
+                  onClick={() => onDestinationChange(d)}
                   disabled={!isAvailable}
                   className={cn(
                     'px-2 py-2.5 rounded-lg text-xs font-semibold transition-all border',
@@ -189,7 +174,7 @@ export function CalculatorForm({
             {roomTypes.map((r) => (
               <button
                 key={r.id}
-                onClick={() => { onRoomTypeChange(r.id) }}
+                onClick={() => onRoomTypeChange(r.id)}
                 className={cn(
                   'p-2.5 rounded-lg text-center transition-all border',
                   roomType === r.id
@@ -215,7 +200,7 @@ export function CalculatorForm({
             {companionOptions.map((c) => (
               <button
                 key={c.id}
-                onClick={() => { onCompanionsChange(c.id) }}
+                onClick={() => onCompanionsChange(c.id)}
                 className={cn(
                   'px-2 py-2 rounded-lg text-xs font-medium transition-all border',
                   companions === c.id
@@ -243,7 +228,7 @@ export function CalculatorForm({
             min={3}
             max={45}
             value={days}
-            onChange={(e) => { onDaysChange(parseInt(e.target.value)) }}
+            onChange={(e) => onDaysChange(parseInt(e.target.value))}
             className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-500"
           />
           <div className="flex justify-between text-[10px] text-slate-400">

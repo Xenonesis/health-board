@@ -1,50 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, ChevronDown, Search, User, Stethoscope, Building2, FileText, Heart, Info, Phone, Video } from 'lucide-react'
+import { Menu, X, ChevronDown, Search, User, Phone, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useQuoteStore } from '@/lib/quote-store'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
-
-const navItems = [
-  { label: 'Live Tele Consultations', href: '#teleconsultation', icon: Video, highlight: true },
-  { label: 'Hospitals', href: '#hospitals', icon: Building2 },
-  { label: 'Doctors', href: '#doctors', icon: Stethoscope },
-  { label: 'Procedures', href: '#procedures', icon: Heart,
-    mega: {
-      categories: [
-        {
-          title: 'Bariatric Surgery',
-          links: ['Gastric Ballooning', 'Gastric Band Surgery', 'Sleeve Gastrectomy', 'Gastric Bypass Surgery']
-        },
-        {
-          title: 'Cardiology',
-          links: ['CABG Surgery', 'Coronary Angioplasty', 'Heart Valve Replacement', 'Pacemaker Implantation', 'TAVR Procedure', 'TOF Surgery']
-        },
-        {
-          title: 'Transplants',
-          links: ['Bone Marrow Transplant', 'Kidney Transplant', 'Liver Transplant', 'Hair Transplant', 'Lung Transplant']
-        },
-        {
-          title: 'Neurology',
-          links: ['Brain Tumor Surgery', 'Cyberknife Treatment', 'Deep Brain Stimulation', 'Gamma Knife', 'Spinal Fusion Surgery']
-        },
-        {
-          title: 'Oncology',
-          links: ['Breast Cancer Treatment', 'Lung Cancer Treatment', 'Prostate Cancer Treatment', 'Proton Beam Therapy']
-        },
-        {
-          title: 'Orthopedics',
-          links: ['Hip Replacement', 'Knee Replacement', 'ACL Reconstruction', 'Spinal Fusion Surgery']
-        }
-      ]
-    }
-  },
-  { label: 'Testimonials', href: '#testimonials', icon: Heart },
-  { label: 'Knowledge Center', href: '#articles', icon: FileText },
-  { label: 'About Us', href: '#about', icon: Info },
-]
+import { navItems } from '@/components/lyfboat/data/navigation'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
