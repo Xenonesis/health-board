@@ -117,3 +117,102 @@ export interface SearchResult {
   startingPrice?: number
   rating?: number
 }
+
+// ── Medical Inquiry & Reports (MediserveIndia Intake System) ──
+
+export type InquiryStatus =
+  | 'New'
+  | 'Contacted'
+  | 'Reports Pending'
+  | 'Reports Received'
+  | 'Under Review'
+  | 'Hospital Coordination'
+  | 'Treatment Proposal Shared'
+  | 'Follow-up'
+  | 'Converted'
+  | 'Lost'
+  | 'Closed'
+
+export interface UploadedReportItem {
+  id: string
+  fileName: string
+  fileSize: number
+  fileType: string
+  storagePath: string
+  uploadedAt?: string
+}
+
+export interface MedicalReport {
+  id: string
+  inquiryId: string
+  fileName: string
+  storagePath: string
+  fileType: string
+  fileSize: number
+  createdAt: string | Date
+}
+
+export interface MedicalInquiry {
+  id: string
+  referenceNumber: string
+  patientName: string
+  email: string
+  phone: string
+  whatsapp: string
+  country: string
+  city?: string | null
+  age: number
+  gender: string
+  treatmentId?: string | null
+  treatmentName: string
+  treatmentOther?: string | null
+  diagnosis: string
+  medicalHistory?: string | null
+  currentCondition?: string | null
+  preferredHospitalId?: string | null
+  preferredHospitalName?: string | null
+  preferredCity?: string | null
+  travelTimeline?: string | null
+  additionalNotes?: string | null
+  status: InquiryStatus | string
+  assignedTo?: string | null
+  staffNotes?: string | null
+  nextFollowUpAt?: string | Date | null
+  reports?: MedicalReport[]
+  createdAt: string | Date
+  updatedAt: string | Date
+}
+
+export interface InquiryFormData {
+  // Step 1: Personal Details
+  patientName: string
+  email: string
+  countryDialCode: string
+  phone: string
+  whatsappDialCode: string
+  whatsapp: string
+  sameAsPhone: boolean
+  country: string
+  city: string
+  age: number | ''
+  gender: string
+
+  // Step 2: Medical Information
+  treatmentId: string
+  treatmentName: string
+  treatmentOther: string
+  diagnosis: string
+  medicalHistory: string
+  currentCondition: string
+  preferredHospitalId: string
+  preferredHospitalName: string
+  preferredCity: string
+  travelTimeline: string
+  additionalNotes: string
+
+  // Step 3: Medical Reports
+  reports: UploadedReportItem[]
+
+  // Step 4: Consent
+  consentConfirmed: boolean
+}

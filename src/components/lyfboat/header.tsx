@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Menu, X, ChevronDown, Search, User, Phone, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useQuoteStore } from '@/lib/quote-store'
@@ -112,30 +113,21 @@ export function Header() {
 
           {/* Actions */}
           <div className="hidden lg:flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-slate-700 dark:text-slate-200"
+            <Link
+              href="/medical-inquiry"
+              className="h-9 px-3.5 rounded-lg bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-medical transition-all"
             >
-              <Search className="h-4 w-4 mr-1" />
-              Search
-            </Button>
+              <Heart className="h-3.5 w-3.5 fill-white" />
+              <span>Get Medical Assistance</span>
+            </Link>
             <ThemeToggle />
-            <Button
-              onClick={() => openModal()}
-              size="sm"
-              className="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white shadow-medical"
+            <Link
+              href="/admin/leads"
+              className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors flex items-center gap-1"
             >
-              Get a Free Quote
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-slate-200 dark:border-slate-700 dark:text-slate-200"
-            >
-              <User className="h-4 w-4 mr-1" />
-              Login
-            </Button>
+              <User className="h-3.5 w-3.5 text-slate-400" />
+              <span>Admin CRM</span>
+            </Link>
           </div>
 
           {/* Mobile menu button */}

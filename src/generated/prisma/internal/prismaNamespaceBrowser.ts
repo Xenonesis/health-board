@@ -58,7 +58,9 @@ export const ModelName = {
   Testimonial: 'Testimonial',
   PatientReview: 'PatientReview',
   QuoteRequest: 'QuoteRequest',
-  Destination: 'Destination'
+  Destination: 'Destination',
+  MedicalInquiry: 'MedicalInquiry',
+  MedicalReport: 'MedicalReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -213,6 +215,52 @@ export const DestinationScalarFieldEnum = {
 } as const
 
 export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
+
+
+export const MedicalInquiryScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  patientName: 'patientName',
+  email: 'email',
+  phone: 'phone',
+  whatsapp: 'whatsapp',
+  country: 'country',
+  city: 'city',
+  age: 'age',
+  gender: 'gender',
+  treatmentId: 'treatmentId',
+  treatmentName: 'treatmentName',
+  treatmentOther: 'treatmentOther',
+  diagnosis: 'diagnosis',
+  medicalHistory: 'medicalHistory',
+  currentCondition: 'currentCondition',
+  preferredHospitalId: 'preferredHospitalId',
+  preferredHospitalName: 'preferredHospitalName',
+  preferredCity: 'preferredCity',
+  travelTimeline: 'travelTimeline',
+  additionalNotes: 'additionalNotes',
+  status: 'status',
+  assignedTo: 'assignedTo',
+  staffNotes: 'staffNotes',
+  nextFollowUpAt: 'nextFollowUpAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicalInquiryScalarFieldEnum = (typeof MedicalInquiryScalarFieldEnum)[keyof typeof MedicalInquiryScalarFieldEnum]
+
+
+export const MedicalReportScalarFieldEnum = {
+  id: 'id',
+  inquiryId: 'inquiryId',
+  fileName: 'fileName',
+  storagePath: 'storagePath',
+  fileType: 'fileType',
+  fileSize: 'fileSize',
+  createdAt: 'createdAt'
+} as const
+
+export type MedicalReportScalarFieldEnum = (typeof MedicalReportScalarFieldEnum)[keyof typeof MedicalReportScalarFieldEnum]
 
 
 export const SortOrder = {

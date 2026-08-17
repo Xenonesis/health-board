@@ -126,3 +126,45 @@ model Destination {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model MedicalInquiry {
+  id                    String          @id @default(cuid())
+  referenceNumber       String          @unique
+  patientName           String
+  email                 String
+  phone                 String
+  whatsapp              String
+  country               String
+  city                  String?
+  age                   Int
+  gender                String
+  treatmentId           String?
+  treatmentName         String
+  treatmentOther        String?
+  diagnosis             String
+  medicalHistory        String?
+  currentCondition      String?
+  preferredHospitalId   String?
+  preferredHospitalName String?
+  preferredCity         String?
+  travelTimeline        String?
+  additionalNotes       String?
+  status                String          @default("New")
+  assignedTo            String?
+  staffNotes            String?
+  nextFollowUpAt        DateTime?
+  reports               MedicalReport[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+}
+
+model MedicalReport {
+  id          String         @id @default(cuid())
+  inquiryId   String
+  inquiry     MedicalInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  fileName    String
+  storagePath String
+  fileType    String
+  fileSize    Int
+  createdAt   DateTime       @default(now())
+}

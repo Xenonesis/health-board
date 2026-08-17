@@ -81,3 +81,13 @@ export type QuoteRequest = Prisma.QuoteRequestModel
  * 
  */
 export type Destination = Prisma.DestinationModel
+/**
+ * Model MedicalInquiry
+ * 
+ */
+export type MedicalInquiry = Prisma.MedicalInquiryModel
+/**
+ * Model MedicalReport
+ * 
+ */
+export type MedicalReport = Prisma.MedicalReportModel

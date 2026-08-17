@@ -404,7 +404,9 @@ export const ModelName = {
   Testimonial: 'Testimonial',
   PatientReview: 'PatientReview',
   QuoteRequest: 'QuoteRequest',
-  Destination: 'Destination'
+  Destination: 'Destination',
+  MedicalInquiry: 'MedicalInquiry',
+  MedicalReport: 'MedicalReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "hospital" | "doctor" | "procedure" | "article" | "testimonial" | "patientReview" | "quoteRequest" | "destination"
+    modelProps: "hospital" | "doctor" | "procedure" | "article" | "testimonial" | "patientReview" | "quoteRequest" | "destination" | "medicalInquiry" | "medicalReport"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1016,6 +1018,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MedicalInquiry: {
+      payload: Prisma.$MedicalInquiryPayload<ExtArgs>
+      fields: Prisma.MedicalInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MedicalInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MedicalInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.MedicalInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MedicalInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.MedicalInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.MedicalInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.MedicalInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MedicalInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.MedicalInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        update: {
+          args: Prisma.MedicalInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.MedicalInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MedicalInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MedicalInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.MedicalInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.MedicalInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMedicalInquiry>
+        }
+        groupBy: {
+          args: Prisma.MedicalInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicalInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MedicalInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicalInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
+    MedicalReport: {
+      payload: Prisma.$MedicalReportPayload<ExtArgs>
+      fields: Prisma.MedicalReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MedicalReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MedicalReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        findFirst: {
+          args: Prisma.MedicalReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MedicalReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        findMany: {
+          args: Prisma.MedicalReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>[]
+        }
+        create: {
+          args: Prisma.MedicalReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        createMany: {
+          args: Prisma.MedicalReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MedicalReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>[]
+        }
+        delete: {
+          args: Prisma.MedicalReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        update: {
+          args: Prisma.MedicalReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.MedicalReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MedicalReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MedicalReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.MedicalReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicalReportPayload>
+        }
+        aggregate: {
+          args: Prisma.MedicalReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMedicalReport>
+        }
+        groupBy: {
+          args: Prisma.MedicalReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicalReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MedicalReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicalReportCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1191,6 +1341,52 @@ export const DestinationScalarFieldEnum = {
 } as const
 
 export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
+
+
+export const MedicalInquiryScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  patientName: 'patientName',
+  email: 'email',
+  phone: 'phone',
+  whatsapp: 'whatsapp',
+  country: 'country',
+  city: 'city',
+  age: 'age',
+  gender: 'gender',
+  treatmentId: 'treatmentId',
+  treatmentName: 'treatmentName',
+  treatmentOther: 'treatmentOther',
+  diagnosis: 'diagnosis',
+  medicalHistory: 'medicalHistory',
+  currentCondition: 'currentCondition',
+  preferredHospitalId: 'preferredHospitalId',
+  preferredHospitalName: 'preferredHospitalName',
+  preferredCity: 'preferredCity',
+  travelTimeline: 'travelTimeline',
+  additionalNotes: 'additionalNotes',
+  status: 'status',
+  assignedTo: 'assignedTo',
+  staffNotes: 'staffNotes',
+  nextFollowUpAt: 'nextFollowUpAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicalInquiryScalarFieldEnum = (typeof MedicalInquiryScalarFieldEnum)[keyof typeof MedicalInquiryScalarFieldEnum]
+
+
+export const MedicalReportScalarFieldEnum = {
+  id: 'id',
+  inquiryId: 'inquiryId',
+  fileName: 'fileName',
+  storagePath: 'storagePath',
+  fileType: 'fileType',
+  fileSize: 'fileSize',
+  createdAt: 'createdAt'
+} as const
+
+export type MedicalReportScalarFieldEnum = (typeof MedicalReportScalarFieldEnum)[keyof typeof MedicalReportScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1408,6 +1604,8 @@ export type GlobalOmitConfig = {
   patientReview?: Prisma.PatientReviewOmit
   quoteRequest?: Prisma.QuoteRequestOmit
   destination?: Prisma.DestinationOmit
+  medicalInquiry?: Prisma.MedicalInquiryOmit
+  medicalReport?: Prisma.MedicalReportOmit
 }
 
 /* Types for Logging */
