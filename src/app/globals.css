@@ -16,11 +16,6 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -37,81 +32,96 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
 }
 
 :root {
-  --radius: 0.5rem;
-  /* Lyfboat medical theme - bright medical blue */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.02 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 240);
-  /* Primary: Lyfboat blue #1a9fde */
-  --primary: oklch(0.72 0.14 230);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.02 230);
-  --secondary-foreground: oklch(0.25 0.02 240);
-  --muted: oklch(0.97 0.01 230);
-  --muted-foreground: oklch(0.48 0.02 240);
-  --accent: oklch(0.95 0.04 230);
-  --accent-foreground: oklch(0.30 0.10 230);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.01 230);
-  --input: oklch(0.94 0.01 230);
-  --ring: oklch(0.72 0.14 230);
-  --chart-1: oklch(0.72 0.14 230);
-  --chart-2: oklch(0.7 0.15 160);
-  --chart-3: oklch(0.65 0.18 50);
-  --chart-4: oklch(0.6 0.2 300);
-  --chart-5: oklch(0.7 0.18 20);
-  --sidebar: oklch(0.99 0.005 230);
-  --sidebar-foreground: oklch(0.21 0.02 240);
-  --sidebar-primary: oklch(0.72 0.14 230);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.04 230);
-  --sidebar-accent-foreground: oklch(0.30 0.10 230);
-  --sidebar-border: oklch(0.91 0.01 230);
-  --sidebar-ring: oklch(0.72 0.14 230);
+  --radius: 1.25rem;
+  /* Letters.app Theme: Warm Paper Sanctuary & Editorial Precision */
+  --background: #FBF9F5;
+  --foreground: #1E1A14;
+  --card: #FFFFFF;
+  --card-foreground: #1E1A14;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E1A14;
+  
+  /* Primary: Terracotta Coral */
+  --primary: #E85D42;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary: Warm Oatmeal */
+  --secondary: #F2EFE9;
+  --secondary-foreground: #1E1A14;
+  
+  /* Muted: Soft Taupe/Stone */
+  --muted: #F2EFE9;
+  --muted-foreground: #6E675F;
+  
+  /* Accent: Coral Soft Blush */
+  --accent: #FFF5F2;
+  --accent-foreground: #E85D42;
+  
+  --destructive: #DC2626;
+  --border: #EFECE6;
+  --input: #E4DFD7;
+  --ring: #E85D42;
+  
+  /* Custom brand tokens */
+  --sage: #2D5A43;
+  --sage-foreground: #FFFFFF;
+  --highlight: #FEF08A;
+  
+  --sidebar: #F7F5F0;
+  --sidebar-foreground: #1E1A14;
+  --sidebar-primary: #E85D42;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFF5F2;
+  --sidebar-accent-foreground: #E85D42;
+  --sidebar-border: #EFECE6;
+  --sidebar-ring: #E85D42;
 }
 
 .dark {
-  --background: oklch(0.17 0.02 240);
-  --foreground: oklch(0.97 0.01 230);
-  --card: oklch(0.21 0.02 240);
-  --card-foreground: oklch(0.97 0.01 230);
-  --popover: oklch(0.21 0.02 240);
-  --popover-foreground: oklch(0.97 0.01 230);
-  --primary: oklch(0.75 0.14 230);
-  --primary-foreground: oklch(0.17 0.02 240);
-  --secondary: oklch(0.27 0.02 240);
-  --secondary-foreground: oklch(0.97 0.01 230);
-  --muted: oklch(0.27 0.02 240);
-  --muted-foreground: oklch(0.70 0.02 230);
-  --accent: oklch(0.30 0.04 230);
-  --accent-foreground: oklch(0.95 0.02 230);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.14 230);
-  --chart-1: oklch(0.72 0.14 230);
-  --chart-2: oklch(0.7 0.15 160);
-  --chart-3: oklch(0.65 0.18 50);
-  --chart-4: oklch(0.6 0.2 300);
-  --chart-5: oklch(0.7 0.18 20);
-  --sidebar: oklch(0.21 0.02 240);
-  --sidebar-foreground: oklch(0.97 0.01 230);
-  --sidebar-primary: oklch(0.75 0.14 230);
-  --sidebar-primary-foreground: oklch(0.17 0.02 240);
-  --sidebar-accent: oklch(0.30 0.04 230);
-  --sidebar-accent-foreground: oklch(0.95 0.02 230);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.72 0.14 230);
+  --background: #171512;
+  --foreground: #F4F0E8;
+  --card: #1F1B16;
+  --card-foreground: #F4F0E8;
+  --popover: #1F1B16;
+  --popover-foreground: #F4F0E8;
+  
+  --primary: #EB5A3C;
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #28231D;
+  --secondary-foreground: #F4F0E8;
+  
+  --muted: #28231D;
+  --muted-foreground: #A69E94;
+  
+  --accent: rgba(235, 90, 60, 0.15);
+  --accent-foreground: #F87154;
+  
+  --destructive: #EF4444;
+  --border: rgba(244, 240, 232, 0.1);
+  --input: rgba(244, 240, 232, 0.14);
+  --ring: #EB5A3C;
+  
+  --sage: #366A50;
+  --sage-foreground: #FFFFFF;
+  --highlight: rgba(254, 240, 138, 0.3);
+  
+  --sidebar: #1F1B16;
+  --sidebar-foreground: #F4F0E8;
+  --sidebar-primary: #EB5A3C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(235, 90, 60, 0.15);
+  --sidebar-accent-foreground: #F87154;
+  --sidebar-border: rgba(244, 240, 232, 0.1);
+  --sidebar-ring: #EB5A3C;
 }
 
 @layer base {
@@ -121,90 +131,94 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: var(--background);
+    color: var(--foreground);
   }
   html {
     scroll-behavior: smooth;
   }
 }
 
-/* Custom utilities for the medical theme */
+/* Custom utility classes for Letters.app aesthetic */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-  .bg-gradient-hero {
-    background: linear-gradient(135deg, #0a4d8c 0%, #1a9fde 50%, #26b3e8 100%);
+  .bg-canvas-warm {
+    background-color: #FBF9F5;
   }
-  .bg-gradient-medical {
-    background: linear-gradient(135deg, #0e6ba8 0%, #1a9fde 100%);
+  .bg-paper {
+    background-color: #FFFFFF;
   }
-  .bg-mesh {
-    background-color: #0a4d8c;
-    background-image: 
-      radial-gradient(at 20% 30%, rgba(38, 179, 232, 0.4) 0px, transparent 50%),
-      radial-gradient(at 80% 20%, rgba(26, 159, 222, 0.3) 0px, transparent 50%),
-      radial-gradient(at 60% 80%, rgba(14, 107, 168, 0.4) 0px, transparent 50%);
+  .bg-oatmeal {
+    background-color: #F2EFE9;
   }
-  .shadow-medical {
-    box-shadow: 0 10px 40px -10px rgba(26, 159, 222, 0.3);
+  .text-espresso {
+    color: #1E1A14;
   }
-  .shadow-medical-lg {
-    box-shadow: 0 20px 60px -15px rgba(26, 159, 222, 0.4);
+  .text-taupe {
+    color: #6E675F;
   }
-  .glass {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  .text-coral {
+    color: #E85D42;
   }
-  .glass-light {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .bg-coral {
+    background-color: #E85D42;
   }
+  .border-whisper {
+    border-color: #EFECE6;
+  }
+  
+  /* Letters.app Warm Glowing Card Shadow */
+  .shadow-warm-card {
+    box-shadow: 0 20px 48px -12px rgba(30, 26, 20, 0.06), 0 2px 10px rgba(30, 26, 20, 0.03);
+  }
+  .shadow-warm-hover {
+    box-shadow: 0 28px 60px -14px rgba(30, 26, 20, 0.1), 0 4px 16px rgba(30, 26, 20, 0.04);
+  }
+  .shadow-coral {
+    box-shadow: 0 10px 24px -6px rgba(232, 93, 66, 0.3);
+  }
+  .shadow-sage {
+    box-shadow: 0 10px 24px -6px rgba(45, 90, 67, 0.3);
+  }
+  
+  /* Editorial Highlighter Marker */
+  .highlight-marker {
+    background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(253, 224, 71, 0.7) 90%);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    color: #1E1A14;
+  }
+  
+  .dark .highlight-marker {
+    background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.3) 2.4%, rgba(253, 224, 71, 0.25) 90%);
+    color: #F4F0E8;
+  }
+
+  /* Warm Hero Gradient Background */
+  .bg-warm-hero {
+    background: radial-gradient(ellipse at 50% 0%, rgba(254, 240, 138, 0.22) 0%, rgba(251, 249, 245, 0) 65%), #FBF9F5;
+  }
+  
+  .dark .bg-warm-hero {
+    background: radial-gradient(ellipse at 50% 0%, rgba(235, 90, 60, 0.12) 0%, rgba(23, 21, 18, 0) 65%), #171512;
+  }
+  
   /* Custom scrollbar */
   .scrollbar-medical::-webkit-scrollbar {
     height: 6px;
     width: 6px;
   }
   .scrollbar-medical::-webkit-scrollbar-track {
-    background: oklch(0.96 0.01 230);
+    background: #F2EFE9;
     border-radius: 4px;
   }
   .scrollbar-medical::-webkit-scrollbar-thumb {
-    background: oklch(0.72 0.14 230);
+    background: #D8D2C7;
     border-radius: 4px;
   }
   .scrollbar-medical::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.65 0.14 230);
+    background: #E85D42;
   }
-  .animation-shimmer {
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-    background-size: 200% 100%;
-    animation: shimmer 2s infinite;
-  }
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(26, 159, 222, 0.5); }
-  70% { box-shadow: 0 0 0 12px rgba(26, 159, 222, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(26, 159, 222, 0); }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2s infinite;
 }

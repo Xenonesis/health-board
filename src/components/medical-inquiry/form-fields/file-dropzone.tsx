@@ -156,10 +156,10 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
         onDrop={handleDrop}
         onClick={() => !disabled && fileInputRef.current?.click()}
         className={cn(
-          'relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-xl border-2 border-dashed transition-all cursor-pointer text-center',
+          'relative flex flex-col items-center justify-center p-8 sm:p-10 rounded-3xl border-2 border-dashed transition-all cursor-pointer text-center',
           isDragOver
-            ? 'border-sky-500 bg-sky-50/70 dark:bg-sky-950/30 ring-4 ring-sky-500/10'
-            : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:border-slate-400',
+            ? 'border-[#E85D42] bg-[#FFF5F2] ring-4 ring-[#E85D42]/10'
+            : 'border-[#D8D2C7] dark:border-white/10 bg-[#FAF8F4] dark:bg-black/20 hover:bg-[#FFF5F2] hover:border-[#E85D42]/40',
           disabled && 'opacity-50 cursor-not-allowed'
         )}
       >
@@ -179,26 +179,26 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
           aria-label="Upload Medical Reports"
         />
 
-        <div className="h-12 w-12 rounded-full bg-sky-100 dark:bg-sky-950/60 flex items-center justify-center mb-3 text-sky-600 dark:text-sky-400">
-          <UploadCloud className="h-6 w-6" aria-hidden="true" />
+        <div className="h-14 w-14 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center mb-3.5 text-[#E85D42] shadow-subtle">
+          <UploadCloud className="h-7 w-7" aria-hidden="true" />
         </div>
 
-        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1">
+        <p className="text-sm font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-1">
           Drag and drop medical reports here
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        <p className="text-xs text-[#6E675F] dark:text-[#A69E94] mb-3">
           or{' '}
-          <span className="text-sky-600 dark:text-sky-400 font-semibold underline underline-offset-2">
+          <span className="text-[#E85D42] font-semibold underline underline-offset-2">
             browse from your device
           </span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-          <span className="px-2 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800 font-mono">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-[#6E675F] dark:text-[#A69E94]">
+          <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-white/10 font-mono border border-[#EFECE6] dark:border-white/10">
             PDF, JPG, PNG
           </span>
           <span>•</span>
-          <span>Max 10&nbsp;MB per file</span>
+          <span className="font-mono">Max 10&nbsp;MB per file</span>
           <span>•</span>
           <span>Up to 10 files</span>
         </div>
@@ -209,7 +209,7 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
         <div
           role="alert"
           aria-live="polite"
-          className="p-3 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 flex items-start gap-2"
+          className="p-3.5 rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 flex items-start gap-2.5 shadow-subtle"
         >
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" aria-hidden="true" />
           <div className="flex-1">{generalError}</div>
@@ -230,15 +230,15 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
           {uploadingQueue.map((item) => (
             <div
               key={item.id}
-              className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
+              className="p-3.5 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] flex items-center justify-between gap-3 text-xs shadow-subtle"
             >
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <Loader2 className="h-4 w-4 text-sky-600 animate-spin shrink-0" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 text-[#E85D42] animate-spin shrink-0" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium text-slate-800 dark:text-slate-200 truncate">
+                  <p className="font-medium text-[#1E1A14] dark:text-[#F4F0E8] truncate">
                     {item.name}
                   </p>
-                  <p className="text-[11px] text-slate-500 font-mono tabular-nums">
+                  <p className="text-[11px] text-[#6E675F] font-mono tabular-nums">
                     {formatBytes(item.size)} • Uploading…
                   </p>
                 </div>
@@ -250,7 +250,7 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
                   <button
                     type="button"
                     onClick={() => handleDismissFailedUpload(item.id)}
-                    className="p-1 text-slate-400 hover:text-slate-600"
+                    className="p-1 text-[#A69E94] hover:text-red-600"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -263,42 +263,44 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
 
       {/* Uploaded Files List */}
       {reports.length > 0 && (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 px-1">
-            <span>Attached Reports ({reports.length})</span>
-            <span className="text-[11px] text-slate-400 font-normal">Ready for medical review</span>
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between text-xs font-bold text-[#1E1A14] dark:text-[#F4F0E8] px-1">
+            <span>Attached Medical Records ({reports.length})</span>
+            <span className="text-[11px] text-[#2D5A43] dark:text-[#366A50] font-mono font-semibold">
+              Encrypted &amp; Stored
+            </span>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             {reports.map((report) => {
               const isPdf = report.fileType.includes('pdf') || report.fileName.endsWith('.pdf')
               return (
                 <div
                   key={report.id}
-                  className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-2.5 transition-shadow hover:shadow-sm"
+                  className="p-3.5 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] flex items-center justify-between gap-3 shadow-subtle hover:shadow-warm-card transition-shadow"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div
                       className={cn(
-                        'h-9 w-9 rounded-md flex items-center justify-center shrink-0 text-white',
-                        isPdf ? 'bg-red-500' : 'bg-sky-600'
+                        'h-10 w-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-subtle',
+                        isPdf ? 'bg-[#E85D42]' : 'bg-[#2D5A43]'
                       )}
                     >
                       {isPdf ? (
-                        <FileText className="h-4 w-4" aria-hidden="true" />
+                        <FileText className="h-5 w-5" aria-hidden="true" />
                       ) : (
-                        <FileImage className="h-4 w-4" aria-hidden="true" />
+                        <FileImage className="h-5 w-5" aria-hidden="true" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate">
+                      <p className="text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8] truncate">
                         {report.fileName}
                       </p>
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-mono tabular-nums">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#6E675F] dark:text-[#A69E94] font-mono tabular-nums">
                         <span>{formatBytes(report.fileSize)}</span>
                         <span>•</span>
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                          <CheckCircle2 className="h-3 w-3" /> Saved
+                        <span className="text-[#2D5A43] dark:text-[#366A50] flex items-center gap-0.5 font-sans font-medium">
+                          <CheckCircle2 className="h-3 w-3" /> Ready
                         </span>
                       </div>
                     </div>
@@ -308,7 +310,7 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
                     type="button"
                     onClick={() => handleRemove(report.id)}
                     aria-label={`Remove ${report.fileName}`}
-                    className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    className="p-2 rounded-xl text-[#A69E94] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>

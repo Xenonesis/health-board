@@ -39,7 +39,7 @@ describe('SectionWrapper', () => {
       </SectionWrapper>,
     )
     const section = container.querySelector('section')
-    expect(section?.className).toContain('from-sky-50/50')
+    expect(section?.className).toContain('bg-[#FBF9F5]')
   })
 
   it('assigns the id prop', () => {

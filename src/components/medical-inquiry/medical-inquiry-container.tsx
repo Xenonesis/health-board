@@ -268,18 +268,18 @@ export function MedicalInquiryContainer() {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
       {/* Page Title & Trust Header */}
       {!submittedReference && (
-        <div className="mb-6 sm:mb-8 text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/80 text-sky-700 dark:text-sky-300 text-xs font-semibold uppercase tracking-wider">
-            Patient Intake System
-          </span>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight text-balance">
+        <div className="mb-8 sm:mb-12 text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 border border-[#EFECE6] dark:border-white/10 text-[#E85D42] dark:text-[#EB5A3C] font-mono text-[11px] font-bold uppercase tracking-wider shadow-subtle">
+            <span>Patients, not Paperwork</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight text-balance">
             Get Medical Assistance in India
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto">
-            Share your medical requirements and reports with us. Our patient assistance team will review your inquiry and contact you through WhatsApp.
+          <p className="text-xs sm:text-base text-[#6E675F] dark:text-[#A69E94] leading-relaxed max-w-xl mx-auto text-balance">
+            Share your medical history and diagnostic reports securely. Our medical team obtains direct doctor opinions and transparent hospital quotes for you.
           </p>
         </div>
       )}
@@ -313,7 +313,7 @@ export function MedicalInquiryContainer() {
             <div
               role="alert"
               aria-live="polite"
-              className="p-4 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-xs sm:text-sm text-red-700 dark:text-red-300 flex items-start justify-between gap-3 shadow-sm"
+              className="p-4 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-xs sm:text-sm text-red-700 dark:text-red-300 flex items-start justify-between gap-3 shadow-subtle"
             >
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -331,7 +331,7 @@ export function MedicalInquiryContainer() {
           )}
 
           {/* Form Card Container */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-sm">
+          <div className="rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#1F1B16] p-6 sm:p-10 shadow-warm-card">
             {submittedReference ? (
               <StepSuccess
                 referenceNumber={submittedReference}

@@ -31,84 +31,84 @@ export function RecentArticles() {
   }, [])
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-IN', { month: 'long', day: 'numeric', year: 'numeric' })
+    return new Date(date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
   }
 
   return (
-    <section id="articles" className="py-16 lg:py-24 bg-slate-50 dark:bg-slate-950">
+    <section id="articles" className="py-20 lg:py-28 bg-[#FAF8F4] dark:bg-[#12100E] border-y border-[#EFECE6] dark:border-white/10">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+        <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[#E85D42] dark:text-[#EB5A3C] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-subtle border border-[#EFECE6] dark:border-white/10">
               <FileText className="h-3.5 w-3.5" />
-              KNOWLEDGE CENTER
+              CLINICAL EDITORIAL
             </div>
-            <h2 className="text-2xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-2 text-balance">
-              Recent Articles & Insights
+            <h2 className="text-3xl lg:text-4xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 text-balance tracking-tight">
+              Medical Insights &amp; Travel Guides
             </h2>
-            <p className="text-slate-600 dark:text-slate-300 max-w-xl">
-              Expert medical opinions, treatment guides and patient resources.
+            <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] max-w-xl leading-relaxed">
+              In-depth procedure breakdowns, surgical outcomes, and recovery guides curated by medical advisors.
             </p>
           </div>
-          <Button variant="outline" className="border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800">
-            View All Articles
-            <ArrowRight className="ml-2 h-4 w-4" />
+          <Button variant="outline" className="rounded-full border-[#EFECE6] dark:border-white/10 text-[#1E1A14] dark:text-[#F4F0E8] hover:bg-white dark:hover:bg-[#1F1B16] text-xs font-semibold px-5 h-11 shadow-subtle">
+            View All Editorial
+            <ArrowRight className="ml-2 h-4 w-4 text-[#E85D42]" />
           </Button>
         </div>
 
         {/* Articles grid */}
         {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="overflow-hidden animate-pulse">
-                <div className="h-44 bg-slate-200 dark:bg-slate-800" />
-                <div className="p-5">
-                  <div className="h-3 w-20 bg-slate-100 dark:bg-slate-800 rounded mb-3" />
-                  <div className="h-5 w-full bg-slate-200 dark:bg-slate-800 rounded mb-2" />
-                  <div className="h-3 w-4/5 bg-slate-100 dark:bg-slate-800 rounded" />
+              <Card key={i} className="rounded-3xl overflow-hidden animate-pulse border-[#EFECE6]">
+                <div className="h-44 bg-[#FAF8F4] dark:bg-white/10" />
+                <div className="p-5 space-y-3">
+                  <div className="h-3 w-20 bg-[#FAF8F4] dark:bg-white/10 rounded-full" />
+                  <div className="h-5 w-full bg-[#FAF8F4] dark:bg-white/10 rounded-full" />
+                  <div className="h-3 w-4/5 bg-[#FAF8F4] dark:bg-white/10 rounded-full" />
                 </div>
               </Card>
             ))}
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {articles.map((article, idx) => (
               <Card
                 key={article.id}
-                className={`group overflow-hidden border-slate-100 dark:border-slate-800 hover:shadow-medical transition-all duration-300 hover:-translate-y-1 cursor-pointer ${
+                className={`group overflow-hidden rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] hover:shadow-warm-card transition-all duration-300 hover:-translate-y-1 cursor-pointer ${
                   idx === 0 ? 'lg:col-span-2 lg:row-span-2' : ''
                 }`}
               >
                 {/* Image */}
-                <div className={`relative overflow-hidden bg-slate-100 dark:bg-slate-800 ${idx === 0 ? 'h-64 lg:h-80' : 'h-44'}`}>
+                <div className={`relative overflow-hidden bg-[#FAF8F4] dark:bg-black/20 ${idx === 0 ? 'h-64 lg:h-80' : 'h-48'}`}>
                   <img
                     src={article.image}
                     alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E1A14]/60 via-transparent to-transparent" />
                   {/* Category */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-semibold">
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#E85D42] text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-coral">
                     {article.category}
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className={`p-5 ${idx === 0 ? 'lg:p-6' : ''}`}>
-                  <h3 className={`font-bold text-slate-900 dark:text-white mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-2 ${
-                    idx === 0 ? 'text-lg lg:text-xl' : 'text-sm'
+                <div className={`p-6 ${idx === 0 ? 'lg:p-8' : ''}`}>
+                  <h3 className={`font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 group-hover:text-[#E85D42] transition-colors line-clamp-2 ${
+                    idx === 0 ? 'text-lg lg:text-2xl' : 'text-sm'
                   }`}>
                     {article.title}
                   </h3>
-                  <p className={`text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-4 ${idx === 0 ? 'lg:text-sm lg:line-clamp-3' : ''}`}>
+                  <p className={`text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] leading-relaxed line-clamp-2 mb-4 ${idx === 0 ? 'lg:line-clamp-3' : ''}`}>
                     {article.excerpt}
                   </p>
 
                   {/* Meta */}
-                  <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#A69E94] pt-3 border-t border-[#EFECE6] dark:border-white/5">
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="h-3 w-3" />
+                      <Calendar className="h-3 w-3 text-[#E85D42]" />
                       <span>{formatDate(article.publishedAt)}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -119,13 +119,13 @@ export function RecentArticles() {
 
                   {/* Author */}
                   {idx === 0 && (
-                    <div className="flex items-center gap-2 mt-4">
-                      <div className="h-8 w-8 rounded-full bg-sky-100 dark:bg-sky-950/50 flex items-center justify-center">
-                        <User className="h-4 w-4 text-sky-600" />
+                    <div className="flex items-center gap-2.5 mt-5">
+                      <div className="h-8 w-8 rounded-full bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42]">
+                        <User className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">{article.author}</div>
-                        <div className="text-xs text-slate-400 dark:text-slate-500">Author</div>
+                        <div className="text-xs font-bold text-[#1E1A14] dark:text-[#F4F0E8]">{article.author}</div>
+                        <div className="text-[10px] text-[#A69E94]">Medical Editor</div>
                       </div>
                     </div>
                   )}

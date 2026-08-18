@@ -25,7 +25,7 @@ import { ScrollProgress } from '@/components/lyfboat/scroll-progress'
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#FBF9F5] dark:bg-[#12100E] transition-colors">
       <ScrollProgress />
       <TopBar />
       <Header />

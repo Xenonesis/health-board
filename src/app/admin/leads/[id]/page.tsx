@@ -42,7 +42,7 @@ export default async function LeadDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-4 sm:p-8">
+    <div className="min-h-screen bg-[#FBF9F5] dark:bg-[#12100E] text-[#1E1A14] dark:text-[#F4F0E8] p-4 sm:p-10">
       <LeadDetailView inquiry={serialized as any} />
     </div>
   )

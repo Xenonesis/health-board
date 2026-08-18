@@ -7,39 +7,39 @@ import { AnimatedCounter } from '@/components/lyfboat/animated-counter'
 const reasons = [
   {
     icon: Search,
-    title: 'Find the right Hospitals & Doctors',
-    description: 'Researching hospitals and doctors can be time consuming and overwhelming. We simplify the process. Find hospitals by treatment or location with price estimates, imagery, profiles and reviews.',
-    color: 'from-sky-400 to-sky-500',
+    title: 'Curated Hospital Selection',
+    description: 'Direct access to NABH & JCI accredited hospitals in India with transparent price lists, specialist profiles, and verified clinical histories.',
+    isPrimary: true,
   },
   {
     icon: Clock,
-    title: 'Quick Responses',
-    description: 'We understand you are probably anxious to get better soon. Each hospital has dedicated international travel teams available to respond to your queries in hours.',
-    color: 'from-cyan-400 to-sky-500',
+    title: 'Rapid 24-Hour Review',
+    description: 'Senior medical coordinators and doctor panels evaluate your diagnosis and return doctor opinions within hours.',
+    isPrimary: false,
   },
   {
     icon: Compass,
-    title: 'Medical Travel Facilitation',
-    description: 'Rely on our quality information and guidance to assist with picking the right hospital and doctor. Get help with booking flights, accommodations, transportation, and translation.',
-    color: 'from-teal-400 to-cyan-500',
+    title: 'Full Travel & Visa Support',
+    description: 'We issue official medical visa invitation letters, arrange airport pickup, and coordinate translator support at the hospital.',
+    isPrimary: false,
   },
   {
     icon: ShieldCheck,
-    title: 'Accredited Hospitals',
-    description: 'Undergoing any procedure can be scary. We hand pick each hospital — only internationally accredited hospitals are included to ensure you receive high quality care.',
-    color: 'from-emerald-400 to-teal-500',
+    title: 'Strict Quality Accreditation',
+    description: 'We partner exclusively with top-tier healthcare institutions meeting stringent global clinical safety benchmarks.',
+    isPrimary: false,
   },
   {
     icon: Headphones,
-    title: '24/7 Customer Service',
-    description: 'Rest easy knowing real people are ready to help 24 hours a day. Contact us anytime via website chat, email or telephone — we are always here for you.',
-    color: 'from-sky-500 to-blue-500',
+    title: 'Dedicated WhatsApp Care Desk',
+    description: 'Direct human guidance at every step. Message your personal case manager anytime before, during, and after your trip.',
+    isPrimary: false,
   },
   {
     icon: Gift,
-    title: 'It\'s Free to Use',
-    description: 'Patients can create a free account on Lyfboat and do independent research for hospitals and doctors. Patients do not pay anything to Lyfboat for using its services.',
-    color: 'from-violet-400 to-purple-500',
+    title: '100% Free Advisory for Patients',
+    description: 'Zero hidden fees. Patients never pay for inquiry submission, cost comparisons, doctor second opinions, or travel coordination.',
+    isPrimary: true,
   },
 ]
 
@@ -47,24 +47,24 @@ export function WhyUseLyfboat() {
   return (
     <SectionWrapper
       id="about"
-      badge="WHY USE LYFBOAT"
+      badge="PATIENTS, NOT PAPERWORK"
       badgeIcon={<Globe2 className="h-3.5 w-3.5" />}
-      title="Your Trusted Partner for Medical Travel"
-      description="We make finding the right medical care abroad simple, transparent and stress-free."
-      variant="slate-reverse"
+      title="Why Choose MediserveIndia"
+      description="We simplify cross-border healthcare so you can focus on healing. Humanized guidance with no intermediaries."
+      variant="paper"
     >
       {/* Reasons grid */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {reasons.map((reason) => (
           <div
             key={reason.title}
-            className="group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 hover:border-sky-200 dark:hover:border-sky-700 hover:shadow-medical transition-all duration-300 hover:-translate-y-1"
+            className="bg-white dark:bg-[#1F1B16] rounded-3xl p-7 border border-[#EFECE6] dark:border-white/10 hover:shadow-warm-card transition-all duration-300 group"
           >
-            <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${reason.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
-              <reason.icon className="h-6 w-6 text-white" strokeWidth={2} />
+            <div className={`h-12 w-12 rounded-2xl ${reason.isPrimary ? 'bg-[#FFF5F2] text-[#E85D42]' : 'bg-[#2D5A43]/10 text-[#2D5A43] dark:text-[#366A50]'} flex items-center justify-center mb-5 shadow-subtle group-hover:scale-105 transition-transform`}>
+              <reason.icon className="h-6 w-6" strokeWidth={2} />
             </div>
-            <h3 className="font-bold text-slate-900 dark:text-white mb-2">{reason.title}</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{reason.description}</p>
+            <h3 className="font-bold text-base text-[#1E1A14] dark:text-[#F4F0E8] mb-2">{reason.title}</h3>
+            <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] leading-relaxed">{reason.description}</p>
           </div>
         ))}
       </div>
@@ -73,18 +73,18 @@ export function WhyUseLyfboat() {
       <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { end: 150, suffix: '+', label: 'Accredited Hospitals', icon: Building2 },
-          { end: 50, suffix: 'K+', label: 'Happy Patients', icon: Globe2 },
-          { end: 100, suffix: '+', label: 'Countries Served', icon: Compass },
-          { end: 98, suffix: '%', label: 'Satisfaction Rate', icon: Headphones },
+          { end: 50, suffix: 'K+', label: 'Patients Assisted', icon: Globe2 },
+          { end: 85, suffix: '+', label: 'Countries Supported', icon: Compass },
+          { end: 99, suffix: '%', label: 'Satisfaction Score', icon: Headphones },
         ].map((stat) => (
-          <div key={stat.label} className="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800 hover:shadow-medical hover:-translate-y-1 transition-all group">
-            <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-sky-100 to-sky-50 dark:from-sky-950/40 dark:to-slate-800 flex items-center justify-center mx-auto mb-3 group-hover:from-sky-500 group-hover:to-sky-600 transition-all">
-              <stat.icon className="h-6 w-6 text-sky-500 group-hover:text-white transition-colors" />
+          <div key={stat.label} className="bg-white dark:bg-[#1F1B16] rounded-3xl p-6 text-center border border-[#EFECE6] dark:border-white/10 shadow-subtle hover:shadow-warm-card transition-all">
+            <div className="h-11 w-11 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-[#E85D42]">
+              <stat.icon className="h-5 w-5" />
             </div>
-            <div className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">
+            <div className="text-2xl lg:text-3xl font-bold font-mono text-[#1E1A14] dark:text-[#F4F0E8]">
               <AnimatedCounter end={stat.end} suffix={stat.suffix} />
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{stat.label}</div>
+            <div className="text-xs text-[#6E675F] dark:text-[#A69E94] mt-1 font-medium">{stat.label}</div>
           </div>
         ))}
       </div>

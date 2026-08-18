@@ -5,7 +5,7 @@ import { InquiryFormData } from '@/lib/types'
 import { TreatmentSelect } from '../form-fields/treatment-select'
 import { HospitalSelect } from '../form-fields/hospital-select'
 import { cn } from '@/lib/utils'
-import { AlertCircle, ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react'
 
 const CITY_OPTIONS = [
   'No Preference',
@@ -48,12 +48,12 @@ export function Step2Medical({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+      <div className="border-b border-[#EFECE6] dark:border-white/10 pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight">
           Tell Us About Your Medical Needs
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Provide the information you currently have. You can upload medical documents in the next step.
+        <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mt-1 leading-relaxed">
+          Provide your current diagnosis or symptoms. You can upload diagnostic reports in the next step.
         </p>
       </div>
 
@@ -62,9 +62,9 @@ export function Step2Medical({
         <div className="space-y-1.5">
           <label
             htmlFor="treatment-select"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
           >
-            Treatment Required <span className="text-red-500">*</span>
+            Treatment Required <span className="text-[#E85D42]">*</span>
           </label>
           <TreatmentSelect
             id="treatment-select"
@@ -76,17 +76,17 @@ export function Step2Medical({
             error={errors.treatmentName}
           />
           {errors.treatmentName && (
-            <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium">
+            <p role="alert" className="text-xs text-red-600 font-medium">
               {errors.treatmentName}
             </p>
           )}
 
           {/* Conditional "Other / Not Sure" Text Input */}
           {isOtherTreatment && (
-            <div className="mt-3 p-3.5 rounded-lg border border-sky-200 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/20 space-y-1.5 animate-fadeIn">
+            <div className="mt-3 p-4 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-[#FFF5F2] dark:bg-white/5 space-y-1.5 animate-fadeIn">
               <label
                 htmlFor="treatmentOther"
-                className="block text-xs font-semibold text-sky-950 dark:text-sky-200"
+                className="block text-xs font-semibold text-[#E85D42] dark:text-[#F87154]"
               >
                 Describe Needed Treatment / Medical Issue <span className="text-red-500">*</span>
               </label>
@@ -97,15 +97,15 @@ export function Step2Medical({
                 onChange={(e) => onUpdate({ treatmentOther: e.target.value })}
                 placeholder="e.g. Seeking second opinion for rare cardiac arrhythmia…"
                 className={cn(
-                  'w-full h-10 px-3.5 rounded-lg border bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2',
+                  'w-full h-11 px-3.5 rounded-xl border bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
                   errors.treatmentOther
                     ? 'border-red-500 focus-visible:ring-red-500'
-                    : 'border-slate-300 dark:border-slate-700'
+                    : 'border-[#E4DFD7] dark:border-white/10'
                 )}
               />
               {errors.treatmentOther && (
-                <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium">
+                <p role="alert" className="text-xs text-red-600 font-medium">
                   {errors.treatmentOther}
                 </p>
               )}
@@ -118,11 +118,11 @@ export function Step2Medical({
           <div className="flex items-center justify-between">
             <label
               htmlFor="diagnosis"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Diagnosis / Medical Condition <span className="text-red-500">*</span>
+              Diagnosis / Medical Condition <span className="text-[#E85D42]">*</span>
             </label>
-            <span className="text-[11px] text-slate-400 font-mono tabular-nums">
+            <span className="text-[11px] text-[#A69E94] font-mono tabular-nums">
               {formData.diagnosis.length} / 2000
             </span>
           </div>
@@ -134,19 +134,19 @@ export function Step2Medical({
             onChange={(e) => onUpdate({ diagnosis: e.target.value })}
             placeholder="Please briefly describe the patient's diagnosis or medical condition…"
             className={cn(
-              'w-full p-3.5 rounded-lg border bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors resize-y',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2',
+              'w-full p-4 rounded-2xl border bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors resize-y',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2',
               errors.diagnosis
                 ? 'border-red-500 focus-visible:ring-red-500'
-                : 'border-slate-300 dark:border-slate-700 hover:border-slate-400'
+                : 'border-[#E4DFD7] dark:border-white/10 hover:border-[#D8D2C7]'
             )}
           />
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
-            <HelpCircle className="h-3 w-3 text-sky-600" aria-hidden="true" />
-            If you don&apos;t know the exact medical diagnosis, describe the symptoms or main medical issue.
+          <p className="text-[11px] text-[#6E675F] dark:text-[#A69E94] flex items-center gap-1.5">
+            <HelpCircle className="h-3.5 w-3.5 text-[#E85D42]" aria-hidden="true" />
+            If you do not know the exact medical term, describe symptoms or recent observations.
           </p>
           {errors.diagnosis && (
-            <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium">
+            <p role="alert" className="text-xs text-red-600 font-medium">
               {errors.diagnosis}
             </p>
           )}
@@ -158,9 +158,9 @@ export function Step2Medical({
           <div className="space-y-1.5">
             <label
               htmlFor="medicalHistory"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Medical History <span className="text-slate-400 font-normal">(Optional)</span>
+              Medical History <span className="text-[#A69E94] font-normal">(Optional)</span>
             </label>
             <textarea
               id="medicalHistory"
@@ -168,8 +168,8 @@ export function Step2Medical({
               maxLength={2000}
               value={formData.medicalHistory}
               onChange={(e) => onUpdate({ medicalHistory: e.target.value })}
-              placeholder="Previous treatments, surgeries, ongoing medications…"
-              className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              placeholder="Previous surgeries, ongoing medications…"
+              className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
             />
           </div>
 
@@ -177,9 +177,9 @@ export function Step2Medical({
           <div className="space-y-1.5">
             <label
               htmlFor="currentCondition"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Current Condition <span className="text-slate-400 font-normal">(Optional)</span>
+              Current Condition <span className="text-[#A69E94] font-normal">(Optional)</span>
             </label>
             <textarea
               id="currentCondition"
@@ -187,8 +187,8 @@ export function Step2Medical({
               maxLength={2000}
               value={formData.currentCondition}
               onChange={(e) => onUpdate({ currentCondition: e.target.value })}
-              placeholder="Mobility, pain levels, recent test observations…"
-              className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              placeholder="Mobility, pain levels, test findings…"
+              className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
             />
           </div>
         </div>
@@ -199,9 +199,9 @@ export function Step2Medical({
           <div className="space-y-1.5">
             <label
               htmlFor="hospital-select"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Preferred Hospital in India <span className="text-slate-400 font-normal">(Optional)</span>
+              Preferred Hospital in India <span className="text-[#A69E94] font-normal">(Optional)</span>
             </label>
             <HospitalSelect
               id="hospital-select"
@@ -214,8 +214,8 @@ export function Step2Medical({
                 })
               }
             />
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Leave as &quot;No preference&quot; to receive recommendations from top NABH-accredited hospitals.
+            <p className="text-[11px] text-[#6E675F] dark:text-[#A69E94]">
+              Default is &quot;No preference&quot; to receive multi-hospital quotes.
             </p>
           </div>
 
@@ -223,15 +223,15 @@ export function Step2Medical({
           <div className="space-y-1.5">
             <label
               htmlFor="preferredCity"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Preferred City in India <span className="text-slate-400 font-normal">(Optional)</span>
+              Preferred City in India <span className="text-[#A69E94] font-normal">(Optional)</span>
             </label>
             <select
               id="preferredCity"
               value={formData.preferredCity}
               onChange={(e) => onUpdate({ preferredCity: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              className="w-full h-12 px-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
             >
               {CITY_OPTIONS.map((city) => (
                 <option key={city} value={city}>
@@ -243,12 +243,12 @@ export function Step2Medical({
         </div>
 
         {/* Expected Travel Timeline */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label
             htmlFor="travelTimeline"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
           >
-            Expected Travel Timeline <span className="text-slate-400 font-normal">(Optional)</span>
+            Expected Travel Timeline <span className="text-[#A69E94] font-normal">(Optional)</span>
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {TIMELINE_OPTIONS.map((timeline) => {
@@ -259,10 +259,10 @@ export function Step2Medical({
                   type="button"
                   onClick={() => onUpdate({ travelTimeline: timeline })}
                   className={cn(
-                    'h-10 px-2.5 rounded-lg border text-xs font-medium transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600',
+                    'h-11 px-3 rounded-2xl border text-xs font-semibold transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
                     isSelected
-                      ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/40 text-sky-950 dark:text-sky-100 font-semibold ring-1 ring-sky-600'
-                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                      ? 'border-[#E85D42] bg-[#FFF5F2] dark:bg-white/10 text-[#E85D42] dark:text-[#F87154] ring-1 ring-[#E85D42]'
+                      : 'border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-[#1E1A14] dark:text-[#F4F0E8] hover:bg-[#F2EFE9]'
                   )}
                 >
                   {timeline}
@@ -277,11 +277,11 @@ export function Step2Medical({
           <div className="flex items-center justify-between">
             <label
               htmlFor="additionalNotes"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
             >
-              Additional Notes / Requests <span className="text-slate-400 font-normal">(Optional)</span>
+              Additional Notes / Requests <span className="text-[#A69E94] font-normal">(Optional)</span>
             </label>
-            <span className="text-[11px] text-slate-400 font-mono tabular-nums">
+            <span className="text-[11px] text-[#A69E94] font-mono tabular-nums">
               {formData.additionalNotes.length} / 1000
             </span>
           </div>
@@ -291,18 +291,18 @@ export function Step2Medical({
             maxLength={1000}
             value={formData.additionalNotes}
             onChange={(e) => onUpdate({ additionalNotes: e.target.value })}
-            placeholder="Anything else you would like our team to know? (e.g. language preferences, wheelchair assistance)…"
-            className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            placeholder="Special dietary requirements, translator needs, or wheelchair support…"
+            className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
           />
         </div>
       </div>
 
       {/* Navigation Buttons */}
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[#EFECE6] dark:border-white/10 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="h-12 px-5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 flex items-center gap-2"
+          className="h-12 px-6 rounded-full border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] text-[#1E1A14] dark:text-[#F4F0E8] font-semibold text-xs transition-colors flex items-center gap-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -311,7 +311,7 @@ export function Step2Medical({
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[160px] h-12 px-6 rounded-lg bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold text-sm shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 flex items-center justify-center gap-2"
+          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs shadow-coral transition-all flex items-center justify-center gap-2"
         >
           <span>Continue to Reports</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

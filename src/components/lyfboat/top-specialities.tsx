@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Stethoscope, ArrowRight, Star, Award, Building2 } from 'lucide-react'
 import { Card } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
@@ -26,29 +26,25 @@ const specialityTabs = [
 ]
 
 const topTreatments = [
-  { name: 'Cochlear Implant Surgery Cost in India', price: '₹15,00,000' },
-  { name: 'Cancer Treatment Cost in India', price: '₹2,90,000' },
-  { name: 'Penile Implant Surgery Cost in India', price: '₹4,50,000' },
-  { name: 'Limb Lengthening Surgery Cost in India', price: '₹12,00,000' },
-  { name: 'Pediatric Liver Transplant Cost in India', price: '₹29,00,000' },
-  { name: 'Proton Beam Therapy Cost in India', price: '₹29,00,000' },
-  { name: 'Spine Surgery Cost in India', price: '₹6,00,000' },
-  { name: 'Thalassemia Treatment Cost in India', price: '₹20,00,000' },
+  { name: 'Cochlear Implant Surgery in India', price: '₹15,00,000' },
+  { name: 'Targeted Cancer Immunotherapy', price: '₹2,90,000' },
+  { name: 'Penile Prosthesis Implant Surgery', price: '₹4,50,000' },
+  { name: 'Cosmetic Limb Lengthening Surgery', price: '₹12,00,000' },
+  { name: 'Pediatric Liver Transplant Program', price: '₹29,00,000' },
+  { name: 'Proton Beam Precision Radiotherapy', price: '₹29,00,000' },
+  { name: 'Minimally Invasive Spine Decompression', price: '₹6,00,000' },
+  { name: 'Thalassemia Bone Marrow Transplant', price: '₹20,00,000' },
 ]
 
 const bestHospitals = [
-  'Best Blood Cancer Hospital in India',
-  'Best Bone Marrow Transplant Hospitals in India',
-  'Best Breast Cancer Hospital in India',
-  'Best Cancer Hospitals in India',
-  'Best Hospital for Brain Tumor in India',
-  'Best Hip Replacement Hospital in India',
-  'Best Heart Hospital in India',
-  'Best Kidney Transplant Hospital in India',
-  'Best Liver Transplant Hospital in India',
-  'Best Neurology Hospital in India',
-  'Best Orthopedic Hospital in India',
-  'Best Spine Hospitals in India',
+  'Best Blood & Bone Marrow Cancer Hospital',
+  'Best Robotic Hip & Knee Replacement Center',
+  'Best Comprehensive Cancer Care Institute',
+  'Best Hospital for Complex Brain Surgery',
+  'Best Adult & Pediatric Heart Hospital',
+  'Best Multi-Organ Kidney & Liver Transplant Center',
+  'Best Comprehensive Spine Surgery Institute',
+  'Best Advanced Neurology & Stroke Institute',
 ]
 
 export function TopSpecialities() {
@@ -82,143 +78,142 @@ export function TopSpecialities() {
   return (
     <SectionWrapper
       id="doctors"
-      badge="TOP DOCTORS"
+      badge="RENOWNED SPECIALISTS"
       badgeIcon={<Stethoscope className="h-3.5 w-3.5" />}
-      title="Renowned Specialists Worldwide"
-      description="Connect with internationally trained, highly experienced doctors across leading specialties."
+      title="Internationally Trained Medical Faculty"
+      description="Connect directly with board-certified surgeons and department chairs from India's foremost teaching hospitals."
+      variant="paper"
     >
+      {/* Speciality tabs */}
+      <div className="flex flex-wrap justify-center gap-2 mb-10">
+        {specialityTabs.map((s) => (
+          <button
+            key={s}
+            onClick={() => handleSpecialityChange(s)}
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+              activeSpeciality === s
+                ? 'bg-[#E85D42] text-white border-transparent shadow-coral'
+                : 'bg-[#FAF8F4] dark:bg-white/5 text-[#6E675F] dark:text-[#A69E94] border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9]'
+            }`}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
 
-        {/* Speciality tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {specialityTabs.map((s) => (
-            <button
-              key={s}
-              onClick={() => handleSpecialityChange(s)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border ${
-                activeSpeciality === s
-                  ? 'bg-gradient-to-r from-sky-500 to-sky-600 text-white border-transparent shadow-medical'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700 hover:text-sky-600 dark:hover:text-sky-400'
-              }`}
-            >
-              {s}
-            </button>
+      {/* Doctors grid */}
+      {loading ? (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Card key={i} className="p-6 rounded-3xl animate-pulse bg-white dark:bg-[#1F1B16] border-[#EFECE6]">
+              <div className="h-20 w-20 rounded-full bg-[#FAF8F4] dark:bg-white/10 mx-auto mb-4" />
+              <div className="h-4 w-2/3 bg-[#FAF8F4] dark:bg-white/10 rounded-full mx-auto mb-2" />
+              <div className="h-3 w-1/2 bg-[#FAF8F4] dark:bg-white/10 rounded-full mx-auto" />
+            </Card>
           ))}
         </div>
+      ) : (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {doctors.slice(0, 4).map((doc) => (
+            <Card
+              key={doc.id}
+              className="p-6 text-center rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card hover:shadow-coral/10 transition-all duration-300 group"
+            >
+              <div className="relative w-20 h-20 mx-auto mb-4">
+                <img
+                  src={doc.image}
+                  alt={doc.name}
+                  className="w-full h-full rounded-full object-cover ring-4 ring-[#FAF8F4] dark:ring-white/10 group-hover:ring-[#FFF5F2] transition-all"
+                />
+                <div className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-[#2D5A43] text-white border-2 border-white dark:border-[#1F1B16] flex items-center justify-center shadow-sage">
+                  <Award className="h-3.5 w-3.5" />
+                </div>
+              </div>
+              <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] text-sm">
+                {doc.name}
+              </h3>
+              <div className="text-xs text-[#E85D42] dark:text-[#EB5A3C] font-semibold mt-0.5">{doc.speciality}</div>
+              <div className="text-xs text-[#6E675F] dark:text-[#A69E94] mt-1 line-clamp-1">{doc.hospital}</div>
 
-        {/* Doctors grid */}
-        {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="p-5 animate-pulse">
-                <div className="h-20 w-20 rounded-full bg-slate-200 dark:bg-slate-800 mx-auto mb-3" />
-                <div className="h-4 w-2/3 bg-slate-200 dark:bg-slate-800 rounded mx-auto mb-2" />
-                <div className="h-3 w-1/2 bg-slate-100 dark:bg-slate-800 rounded mx-auto" />
-              </Card>
-            ))}
-          </div>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {doctors.slice(0, 4).map((doc) => (
-              <Card
-                key={doc.id}
-                className="group p-5 text-center border-slate-100 dark:border-slate-800 hover:border-sky-200 dark:hover:border-sky-700 hover:shadow-medical transition-all duration-300 hover:-translate-y-1"
+              <div className="flex items-center justify-center gap-3 mt-4 pt-3 border-t border-[#EFECE6] dark:border-white/10 text-xs font-mono">
+                <div className="flex items-center gap-1">
+                  <Star className="h-3.5 w-3.5 fill-[#E85D42] text-[#E85D42]" />
+                  <span className="font-bold text-[#1E1A14] dark:text-[#F4F0E8]">{doc.rating}</span>
+                </div>
+                <div className="text-[#A69E94]">·</div>
+                <div className="text-[#6E675F] dark:text-[#A69E94]">{doc.experience}+ yrs</div>
+                <div className="text-[#A69E94]">·</div>
+                <div className="text-[#6E675F] dark:text-[#A69E94]">{doc.reviews} cases</div>
+              </div>
+
+              <Link
+                href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}`}
+                className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-full border border-[#EFECE6] dark:border-white/10 bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#E85D42] hover:text-white hover:border-[#E85D42] text-[#1E1A14] dark:text-[#F4F0E8] text-xs font-semibold transition-colors shadow-subtle"
               >
-                <div className="relative w-20 h-20 mx-auto mb-3">
-                  <img
-                    src={doc.image}
-                    alt={doc.name}
-                    className="w-full h-full rounded-full object-cover ring-4 ring-sky-50 dark:ring-slate-800 group-hover:ring-sky-100 dark:group-hover:ring-slate-700 transition-all"
-                  />
-                  <div className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center">
-                    <Award className="h-3.5 w-3.5 text-white" />
-                  </div>
-                </div>
-                <h3 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                  {doc.name}
-                </h3>
-                <div className="text-xs text-sky-600 dark:text-sky-400 font-medium mt-0.5">{doc.speciality}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">{doc.hospital}</div>
-
-                <div className="flex items-center justify-center gap-3 mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 text-xs">
-                  <div className="flex items-center gap-1">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">{doc.rating}</span>
-                  </div>
-                  <div className="text-slate-400 dark:text-slate-500">·</div>
-                  <div className="text-slate-500 dark:text-slate-400">{doc.experience}+ yrs</div>
-                  <div className="text-slate-400 dark:text-slate-500">·</div>
-                  <div className="text-slate-500 dark:text-slate-400">{doc.reviews}</div>
-                </div>
-
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full mt-4 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-500 transition-colors"
-                >
-                  Book Consultation
-                </Button>
-              </Card>
-            ))}
-          </div>
-        )}
-
-        {/* Top Treatments + Best Hospitals tabs */}
-        <div className="mt-16">
-          <Tabs defaultValue="treatments" className="w-full">
-            <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 bg-slate-100 dark:bg-slate-800">
-              <TabsTrigger value="treatments" className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900">
-                Top Treatments
-              </TabsTrigger>
-              <TabsTrigger value="hospitals" className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900">
-                Best Hospitals For
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="treatments">
-              <Card className="p-6 lg:p-8 border-slate-100 dark:border-slate-800 shadow-sm">
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {topTreatments.map((t) => (
-                    <a
-                      key={t.name}
-                      href="#procedures"
-                      className="group flex items-center justify-between p-3 rounded-lg hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors"
-                    >
-                      <span className="text-sm text-slate-700 dark:text-slate-200 group-hover:text-sky-700 dark:group-hover:text-sky-300 font-medium">
-                        {t.name}
-                      </span>
-                      <span className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-sky-600 dark:text-sky-400">{t.price}</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 group-hover:text-sky-500 dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all" />
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="hospitals">
-              <Card className="p-6 lg:p-8 border-slate-100 dark:border-slate-800 shadow-sm">
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {bestHospitals.map((h) => (
-                    <a
-                      key={h}
-                      href="#hospitals"
-                      className="group flex items-center gap-3 p-3 rounded-lg hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors"
-                    >
-                      <div className="h-8 w-8 rounded-lg bg-sky-100 dark:bg-sky-950/50 flex items-center justify-center group-hover:bg-sky-500 transition-colors">
-                        <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400 group-hover:text-white transition-colors" />
-                      </div>
-                      <span className="text-sm text-slate-700 dark:text-slate-200 group-hover:text-sky-700 dark:group-hover:text-sky-300 font-medium flex-1">
-                        {h}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 group-hover:text-sky-500 dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all" />
-                    </a>
-                  ))}
-                </div>
-              </Card>
-            </TabsContent>
-          </Tabs>
+                Request Doctor Review
+              </Link>
+            </Card>
+          ))}
         </div>
+      )}
+
+      {/* Top Treatments + Best Hospitals tabs */}
+      <div className="mt-16">
+        <Tabs defaultValue="treatments" className="w-full">
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 p-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 border border-[#EFECE6] dark:border-white/10">
+            <TabsTrigger value="treatments" className="rounded-full text-xs font-bold data-[state=active]:bg-white dark:data-[state=active]:bg-[#1F1B16] data-[state=active]:text-[#E85D42] data-[state=active]:shadow-subtle">
+              Popular Treatments
+            </TabsTrigger>
+            <TabsTrigger value="hospitals" className="rounded-full text-xs font-bold data-[state=active]:bg-white dark:data-[state=active]:bg-[#1F1B16] data-[state=active]:text-[#E85D42] data-[state=active]:shadow-subtle">
+              Top Speciality Centers
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="treatments">
+            <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
+              <div className="grid sm:grid-cols-2 gap-3">
+                {topTreatments.map((t) => (
+                  <Link
+                    key={t.name}
+                    href={`/medical-inquiry?treatment=${encodeURIComponent(t.name)}`}
+                    className="group flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
+                  >
+                    <span className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold">
+                      {t.name}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className="text-xs font-mono font-bold text-[#2D5A43] dark:text-[#366A50]">{t.price}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="hospitals">
+            <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
+              <div className="grid sm:grid-cols-2 gap-3">
+                {bestHospitals.map((h) => (
+                  <Link
+                    key={h}
+                    href="/hospitals"
+                    className="group flex items-center gap-3 p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
+                  >
+                    <div className="h-9 w-9 rounded-xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42] shadow-subtle shrink-0">
+                      <Building2 className="h-4 w-4" />
+                    </div>
+                    <span className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold flex-1">
+                      {h}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
     </SectionWrapper>
   )
 }

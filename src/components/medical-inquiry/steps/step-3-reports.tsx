@@ -16,29 +16,29 @@ export function Step3Reports({ formData, onUpdate, onNext, onBack }: Step3Report
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
+      <div className="border-b border-[#EFECE6] dark:border-white/10 pb-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight">
             Upload Medical Reports
           </h2>
-          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+          <span className="px-3 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[11px] font-mono font-bold text-[#6E675F] dark:text-[#A69E94]">
             Optional
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Upload any reports that may help us understand the medical case. You can also submit the inquiry without reports and provide them later via WhatsApp.
+        <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mt-1 leading-relaxed">
+          Upload any test results, MRI/CT scans, or discharge summaries. You can also share them later directly over WhatsApp.
         </p>
       </div>
 
       {/* Reassurance Banner */}
-      <div className="p-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/20 flex items-start gap-3">
-        <ShieldCheck className="h-5 w-5 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="text-xs text-slate-700 dark:text-slate-300 space-y-1">
-          <p className="font-semibold text-sky-950 dark:text-sky-200">
-            Confidential Medical Handling
+      <div className="p-4 sm:p-5 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-[#FAF8F4] dark:bg-white/5 flex items-start gap-3 shadow-subtle">
+        <ShieldCheck className="h-5 w-5 text-[#2D5A43] dark:text-[#366A50] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="text-xs text-[#1E1A14] dark:text-[#F4F0E8] space-y-1">
+          <p className="font-bold text-[#2D5A43] dark:text-[#366A50]">
+            Confidential Healthcare Sanctuary
           </p>
-          <p className="leading-relaxed">
-            All documents are stored in secure private healthcare storage and reviewed exclusively by authorized hospital doctors and patient coordinators.
+          <p className="text-[#6E675F] dark:text-[#A69E94] leading-relaxed">
+            All files are encrypted in private storage and reviewed strictly by authorized physicians and patient coordinators.
           </p>
         </div>
       </div>
@@ -50,20 +50,20 @@ export function Step3Reports({ formData, onUpdate, onNext, onBack }: Step3Report
       />
 
       {/* Supporting Guidance */}
-      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
-        <Info className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="p-4 rounded-2xl bg-[#F2EFE9] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 flex items-start gap-3 text-xs text-[#6E675F] dark:text-[#A69E94]">
+        <Info className="h-4 w-4 text-[#E85D42] shrink-0 mt-0.5" aria-hidden="true" />
         <p className="leading-relaxed">
-          <strong className="font-semibold text-slate-700 dark:text-slate-300">Helpful reports include:</strong>{' '}
-          Recent MRI/CT scan reports, blood work, discharge summaries, biopsy reports, or doctor prescription slips.
+          <strong className="font-semibold text-[#1E1A14] dark:text-[#F4F0E8]">Helpful documents include:</strong>{' '}
+          Recent MRI/CT scan reports, blood tests, pathology summaries, biopsy findings, or doctor prescription notes.
         </p>
       </div>
 
       {/* Navigation Buttons */}
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[#EFECE6] dark:border-white/10 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="h-12 px-5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 flex items-center gap-2"
+          className="h-12 px-6 rounded-full border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] text-[#1E1A14] dark:text-[#F4F0E8] font-semibold text-xs transition-colors flex items-center gap-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -72,7 +72,7 @@ export function Step3Reports({ formData, onUpdate, onNext, onBack }: Step3Report
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[160px] h-12 px-6 rounded-lg bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold text-sm shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 flex items-center justify-center gap-2"
+          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs shadow-coral transition-all flex items-center justify-center gap-2"
         >
           <span>Continue to Review</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

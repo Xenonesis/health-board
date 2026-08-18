@@ -1,38 +1,34 @@
 'use client'
 
-import { Search, FileText, CheckCircle2, Plane, Home, ArrowRight } from 'lucide-react'
+import { Search, FileText, CheckCircle2, Plane, Home, ArrowRight, Sparkles } from 'lucide-react'
+import Link from 'next/link'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 
 const steps = [
   {
     icon: Search,
     title: 'Find & Compare Hospitals',
-    description: 'Find extensive information on hospitals & doctors that can treat you. Compare prices, reviews, qualifications & facilities.',
-    gradient: 'from-sky-400 to-sky-500',
+    description: 'Explore verified hospital profiles, surgeon qualifications, and transparent pricing in ₹.',
   },
   {
     icon: FileText,
-    title: 'Get Free Expert Opinion',
-    description: 'Use our inquiry forms to contact providers of interest. Receive an expert medical opinion and treatment cost estimate.',
-    gradient: 'from-cyan-400 to-sky-500',
+    title: 'Get Free Doctor Opinion',
+    description: 'Submit your reports through our intake desk to receive direct specialist recommendations.',
   },
   {
     icon: CheckCircle2,
-    title: 'Select Provider',
-    description: 'Finalize the right provider for your treatment. Make an informed decision based on expert recommendations.',
-    gradient: 'from-teal-400 to-cyan-500',
+    title: 'Select Your Care Plan',
+    description: 'Finalize the right hospital with tailored cost estimates and zero agent markups.',
   },
   {
     icon: Plane,
-    title: 'Plan Your Visit',
-    description: 'Indian patients: visit your chosen hospital city. International patients: we help with travel, visa & accommodation. Our coordinators handle all logistics.',
-    gradient: 'from-sky-500 to-blue-500',
+    title: 'Hassle-free Logistics',
+    description: 'Our care coordinators assist with medical visas, complimentary airport transfers, and local stay.',
   },
   {
     icon: Home,
     title: 'Treatment & Recovery',
-    description: 'Get treated at your chosen hospital, pay directly, and recover with our care team available throughout. Indian patients: EMI options available.',
-    gradient: 'from-emerald-400 to-teal-500',
+    description: 'Receive top-quality medical care in India with dedicated patient concierge throughout your stay.',
   },
 ]
 
@@ -40,39 +36,39 @@ export function HowItWorks() {
   return (
     <SectionWrapper
       id="how-it-works"
-      badge="AS SIMPLE AS"
+      badge="SIMPLE 5-STEP JOURNEY"
       badgeIcon={<ArrowRight className="h-3.5 w-3.5" />}
-      title="Your Medical Journey in 5 Simple Steps"
-      description="From finding the right hospital to returning home healthy — we guide you through every step."
+      title="Patients, Not Paperwork"
+      description="We remove the confusion and administrative burden so you can focus entirely on healing."
       variant="slate"
     >
       <div className="relative">
         {/* Connecting line */}
-        <div className="hidden lg:block absolute top-12 left-0 right-0 h-0.5 bg-gradient-to-r from-sky-200 via-sky-300 to-emerald-200" />
+        <div className="hidden lg:block absolute top-12 left-0 right-0 h-0.5 bg-[#EFECE6] dark:bg-white/10" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 relative">
           {steps.map((step, idx) => (
             <div key={step.title} className="relative group">
-              {/* Number badge */}
-              <div className="absolute -top-2 -right-2 z-10 h-7 w-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-900">
-                {idx + 1}
+              {/* Step number */}
+              <div className="absolute -top-3 -right-2 z-10 h-8 w-8 rounded-full bg-[#1E1A14] dark:bg-[#F4F0E8] text-white dark:text-[#1E1A14] font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-[#1F1B16] shadow-subtle">
+                0{idx + 1}
               </div>
 
-              <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-medical transition-all duration-300 hover:-translate-y-1 h-full flex flex-col items-center text-center">
-                <div className={`h-16 w-16 rounded-2xl bg-gradient-to-br ${step.gradient} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
-                  <step.icon className="h-8 w-8 text-white" strokeWidth={2} />
+              <div className="bg-white dark:bg-[#1F1B16] rounded-3xl p-6 border border-[#EFECE6] dark:border-white/10 shadow-warm-card hover:shadow-warm-hover hover:-translate-y-1 transition-all duration-300 h-full flex flex-col items-center text-center">
+                <div className="h-14 w-14 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center mb-4 group-hover:bg-[#E85D42] text-[#E85D42] group-hover:text-white transition-all shadow-subtle">
+                  <step.icon className="h-6 w-6" />
                 </div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-2 text-sm leading-tight">
+                <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 text-sm leading-snug">
                   {step.title}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-[#6E675F] dark:text-[#A69E94] leading-relaxed">
                   {step.description}
                 </p>
               </div>
 
               {idx < steps.length - 1 && (
-                <div className="hidden lg:flex absolute top-12 -right-2 z-10 h-6 w-6 items-center justify-center bg-white dark:bg-slate-800 rounded-full border border-sky-100 dark:border-sky-900">
-                  <ArrowRight className="h-3 w-3 text-sky-500" />
+                <div className="hidden lg:flex absolute top-12 -right-3 z-10 h-6 w-6 items-center justify-center bg-white dark:bg-[#1F1B16] rounded-full border border-[#EFECE6] dark:border-white/10 shadow-subtle">
+                  <ArrowRight className="h-3 w-3 text-[#E85D42]" />
                 </div>
               )}
             </div>
@@ -81,21 +77,36 @@ export function HowItWorks() {
       </div>
 
       {/* CTA banner */}
-      <div className="mt-14 bg-gradient-to-r from-sky-500 to-sky-600 rounded-2xl p-8 lg:p-10 text-white text-center shadow-medical-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-cyan-300/20 rounded-full blur-3xl" />
-        <div className="relative">
-          <h3 className="text-xl lg:text-2xl font-bold mb-2">Ready to start your medical journey?</h3>
-          <p className="text-sky-100 mb-5 max-w-xl mx-auto text-sm">
-            Get a free expert opinion and treatment cost estimate from our verified hospitals within 24 hours.
+      <div className="mt-14 bg-[#1E1A14] dark:bg-[#171512] rounded-3xl p-8 lg:p-12 text-white text-center shadow-warm-card border border-white/10 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#E85D42]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative z-10 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white font-mono text-[11px] uppercase tracking-wider mb-4">
+            <Sparkles className="h-3 w-3 text-[#FEF08A]" />
+            <span>Direct Hospital Opinions</span>
+          </div>
+          <h3 className="text-2xl lg:text-3xl font-bold tracking-tight mb-3">
+            Begin your medical journey with peace of mind.
+          </h3>
+          <p className="text-[#A69E94] mb-8 text-sm leading-relaxed">
+            Submit your case securely. Our medical coordinators evaluate your diagnosis with top accredited hospital specialists within 24 hours.
           </p>
-          <a
-            href="#quote"
-            className="inline-flex items-center gap-2 bg-white text-sky-600 font-semibold px-6 py-3 rounded-lg hover:bg-sky-50 transition-colors shadow-lg"
-          >
-            Request a Free Quote
-            <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/medical-inquiry"
+              className="inline-flex items-center gap-2 bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold px-7 py-3.5 rounded-full text-xs shadow-coral transition-all"
+            >
+              <span>Submit Medical Inquiry</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="https://wa.me/919810147453"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#2D5A43] hover:bg-[#234734] text-white font-semibold px-6 py-3.5 rounded-full text-xs transition-all"
+            >
+              <span>WhatsApp Coordinator</span>
+            </a>
+          </div>
         </div>
       </div>
     </SectionWrapper>

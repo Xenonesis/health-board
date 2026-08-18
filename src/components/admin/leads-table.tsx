@@ -4,31 +4,27 @@ import * as React from 'react'
 import Link from 'next/link'
 import {
   Search,
-  Filter,
   MessageCircle,
   Eye,
-  Calendar,
-  User,
   Paperclip,
   RefreshCw,
-  ExternalLink,
 } from 'lucide-react'
-import { MedicalInquiry, InquiryStatus } from '@/lib/types'
+import { MedicalInquiry } from '@/lib/types'
 import { createWhatsAppChatUrl } from '@/lib/inquiry-schema'
 import { cn } from '@/lib/utils'
 
 const STATUS_BADGE_CLASSES: Record<string, string> = {
-  New: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800',
-  Contacted: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800',
-  'Reports Pending': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
-  'Reports Received': 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800',
-  'Under Review': 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800',
-  'Hospital Coordination': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800',
-  'Treatment Proposal Shared': 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800',
-  'Follow-up': 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-800',
-  Converted: 'bg-green-50 text-green-700 border-green-200 dark:bg-green-950/40 dark:text-green-300 dark:border-green-800',
-  Lost: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800',
-  Closed: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  New: 'bg-[#FFF5F2] text-[#E85D42] border-[#E85D42]/30',
+  Contacted: 'bg-[#F2EFE9] text-[#1E1A14] border-[#EFECE6]',
+  'Reports Pending': 'bg-amber-50 text-amber-800 border-amber-200',
+  'Reports Received': 'bg-[#2D5A43]/10 text-[#2D5A43] border-[#2D5A43]/20',
+  'Under Review': 'bg-purple-50 text-purple-800 border-purple-200',
+  'Hospital Coordination': 'bg-sky-50 text-sky-800 border-sky-200',
+  'Treatment Proposal Shared': 'bg-teal-50 text-teal-800 border-teal-200',
+  'Follow-up': 'bg-orange-50 text-orange-800 border-orange-200',
+  Converted: 'bg-[#2D5A43] text-white border-[#2D5A43]',
+  Lost: 'bg-rose-50 text-rose-800 border-rose-200',
+  Closed: 'bg-[#F2EFE9] text-[#6E675F] border-[#EFECE6]',
 }
 
 const ALL_STATUSES: string[] = [
@@ -94,18 +90,18 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
         {/* Search input */}
         <div className="relative flex-1 min-w-[240px]">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" aria-hidden="true" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A69E94] pointer-events-none" aria-hidden="true" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search reference, patient, country, treatment…"
-            className="w-full h-10 pl-9 pr-3 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-600"
+            placeholder="Search by case code, patient, country, or treatment…"
+            className="w-full h-11 pl-11 pr-4 text-xs rounded-full border border-[#E4DFD7] dark:border-white/10 bg-[#FAF8F4] dark:bg-black/20 text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] focus:outline-none focus:ring-2 focus:ring-[#E85D42]"
             spellCheck={false}
           />
         </div>
@@ -116,7 +112,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full h-10 px-3 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-600 capitalize"
+              className="w-full h-11 px-4 text-xs rounded-full border border-[#E4DFD7] dark:border-white/10 bg-[#FAF8F4] dark:bg-black/20 text-[#1E1A14] dark:text-[#F4F0E8] focus:outline-none focus:ring-2 focus:ring-[#E85D42] capitalize"
             >
               {ALL_STATUSES.map((status) => (
                 <option key={status} value={status}>
@@ -131,35 +127,35 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
             onClick={fetchLeads}
             disabled={loading}
             aria-label="Refresh Leads List"
-            className="h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors flex items-center justify-center"
+            className="h-11 px-4 rounded-full border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] text-[#1E1A14] dark:text-[#F4F0E8] transition-colors flex items-center justify-center shadow-subtle"
           >
-            <RefreshCw className={cn('h-4 w-4', loading && 'animate-spin')} />
+            <RefreshCw className={cn('h-4 w-4 text-[#E85D42]', loading && 'animate-spin')} />
           </button>
         </div>
       </div>
 
       {/* Table Container */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+      <div className="rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card overflow-hidden">
         <div className="overflow-x-auto scrollbar-medical">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-4">Inquiry Ref</th>
-                <th className="py-3 px-4">Patient</th>
-                <th className="py-3 px-4">Country</th>
-                <th className="py-3 px-4">Treatment</th>
-                <th className="py-3 px-4">WhatsApp</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Reports</th>
-                <th className="py-3 px-4">Received</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+              <tr className="border-b border-[#EFECE6] dark:border-white/10 bg-[#FAF8F4] dark:bg-white/5 text-[#6E675F] dark:text-[#A69E94] font-mono font-bold uppercase tracking-wider text-[10px]">
+                <th className="py-4 px-5">Reference</th>
+                <th className="py-4 px-5">Patient Details</th>
+                <th className="py-4 px-5">Country</th>
+                <th className="py-4 px-5">Treatment</th>
+                <th className="py-4 px-5">WhatsApp</th>
+                <th className="py-4 px-5">Status</th>
+                <th className="py-4 px-5">Reports</th>
+                <th className="py-4 px-5">Received</th>
+                <th className="py-4 px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[#EFECE6] dark:divide-white/5">
               {inquiries.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-slate-500">
-                    {loading ? 'Loading patient inquiries…' : 'No patient inquiries found matching the criteria.'}
+                  <td colSpan={9} className="py-14 text-center text-[#A69E94] font-mono">
+                    {loading ? 'Loading inquiries…' : 'No medical inquiries found matching criteria.'}
                   </td>
                 </tr>
               ) : (
@@ -177,10 +173,10 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                   return (
                     <tr
                       key={inquiry.id}
-                      className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-[#FAF8F4] dark:hover:bg-white/5 transition-colors"
                     >
                       {/* Ref Code */}
-                      <td className="py-3 px-4 font-mono font-bold text-sky-700 dark:text-sky-400">
+                      <td className="py-4 px-5 font-mono font-bold text-[#E85D42] dark:text-[#EB5A3C]">
                         <Link
                           href={`/admin/leads/${inquiry.id}`}
                           className="hover:underline"
@@ -190,39 +186,39 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                       </td>
 
                       {/* Patient Name & Age */}
-                      <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-900 dark:text-slate-100">
+                      <td className="py-4 px-5">
+                        <div className="font-bold text-[#1E1A14] dark:text-[#F4F0E8]">
                           {inquiry.patientName}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-[#6E675F] dark:text-[#A69E94]">
                           {inquiry.age} yrs • {inquiry.gender}
                         </div>
                       </td>
 
                       {/* Country */}
-                      <td className="py-3 px-4 text-slate-800 dark:text-slate-200">
+                      <td className="py-4 px-5 text-[#1E1A14] dark:text-[#F4F0E8] font-medium">
                         {inquiry.country}
                         {inquiry.city && (
-                          <span className="text-[11px] text-slate-400 block truncate max-w-[120px]">
+                          <span className="text-[11px] text-[#A69E94] block truncate max-w-[120px]">
                             {inquiry.city}
                           </span>
                         )}
                       </td>
 
                       {/* Treatment */}
-                      <td className="py-3 px-4">
-                        <span className="font-medium text-slate-900 dark:text-slate-100 block truncate max-w-[180px]">
+                      <td className="py-4 px-5">
+                        <span className="font-semibold text-[#1E1A14] dark:text-[#F4F0E8] block truncate max-w-[180px]">
                           {inquiry.treatmentName}
                         </span>
                       </td>
 
                       {/* WhatsApp Link */}
-                      <td className="py-3 px-4">
+                      <td className="py-4 px-5">
                         <a
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] hover:bg-emerald-100 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2D5A43]/10 text-[#2D5A43] dark:text-[#366A50] font-mono text-[11px] font-semibold hover:bg-[#2D5A43] hover:text-white transition-all shadow-subtle"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>Chat</span>
@@ -230,10 +226,10 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                       </td>
 
                       {/* Status Badge */}
-                      <td className="py-3 px-4">
+                      <td className="py-4 px-5">
                         <span
                           className={cn(
-                            'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border',
+                            'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border font-mono',
                             statusClass
                           )}
                         >
@@ -242,30 +238,30 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                       </td>
 
                       {/* Reports */}
-                      <td className="py-3 px-4">
+                      <td className="py-4 px-5">
                         {reportsCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
-                            <Paperclip className="h-3 w-3" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8F4] dark:bg-white/10 text-[#1E1A14] dark:text-[#F4F0E8] font-mono text-[11px] font-bold border border-[#EFECE6] dark:border-white/10">
+                            <Paperclip className="h-3 w-3 text-[#E85D42]" />
                             {reportsCount}
                           </span>
                         ) : (
-                          <span className="text-slate-400 text-[11px]">None</span>
+                          <span className="text-[#A69E94] text-[11px] font-mono">0</span>
                         )}
                       </td>
 
                       {/* Created At */}
-                      <td className="py-3 px-4 text-slate-500 dark:text-slate-400 text-[11px] font-mono whitespace-nowrap">
+                      <td className="py-4 px-5 text-[#6E675F] dark:text-[#A69E94] text-[11px] font-mono tabular-nums whitespace-nowrap">
                         {formatDate(inquiry.createdAt)}
                       </td>
 
                       {/* Actions */}
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-4 px-5 text-right">
                         <Link
                           href={`/admin/leads/${inquiry.id}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2EFE9] dark:bg-white/10 hover:bg-[#EDE9E1] text-[#1E1A14] dark:text-[#F4F0E8] font-semibold text-xs transition-colors border border-[#EFECE6] dark:border-white/10 shadow-subtle"
                         >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Open</span>
+                          <Eye className="h-3.5 w-3.5 text-[#E85D42]" />
+                          <span>Inspect</span>
                         </Link>
                       </td>
                     </tr>

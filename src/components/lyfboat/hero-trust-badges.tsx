@@ -1,10 +1,10 @@
-import { ShieldCheck, Clock, Headphones, Zap } from 'lucide-react'
+import { ShieldCheck, Clock, FileCheck2, HeartHandshake } from 'lucide-react'
 
 const trustBadges = [
-  { icon: ShieldCheck, label: 'NABH & JCI accredited hospitals' },
-  { icon: Clock, label: '24/7 support (हिन्दी & English)' },
-  { icon: Headphones, label: 'Free expert medical opinions' },
-  { icon: Zap, label: 'EMI options & affordable treatment' },
+  { icon: ShieldCheck, label: 'NABH & JCI accredited hospitals', accent: 'text-[#2D5A43]' },
+  { icon: Clock, label: '24/7 dedicated patient concierge', accent: 'text-[#E85D42]' },
+  { icon: FileCheck2, label: 'Free expert doctor opinions', accent: 'text-[#2D5A43]' },
+  { icon: HeartHandshake, label: 'Transparent hospital pricing in ₹', accent: 'text-[#E85D42]' },
 ]
 
 export function HeroTrustBadges() {
@@ -13,11 +13,12 @@ export function HeroTrustBadges() {
       {trustBadges.map((badge) => (
         <div
           key={badge.label}
-          className="flex flex-col items-center gap-2 p-3 rounded-xl glass hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] relative group"
+          className="flex flex-col items-center gap-2 p-3.5 rounded-2xl bg-white/70 dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 shadow-subtle hover:bg-white dark:hover:bg-white/10 transition-all hover:scale-[1.02]"
         >
-          <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          <badge.icon className="h-6 w-6 text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="text-xs text-center text-sky-50 font-medium leading-tight relative z-10">{badge.label}</span>
+          <badge.icon className={`h-5 w-5 ${badge.accent}`} />
+          <span className="text-xs text-center text-[#1E1A14] dark:text-[#F4F0E8] font-semibold leading-snug">
+            {badge.label}
+          </span>
         </div>
       ))}
     </div>

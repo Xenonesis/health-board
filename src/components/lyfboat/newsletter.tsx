@@ -16,46 +16,37 @@ export function Newsletter() {
       return
     }
     setStatus('loading')
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 1200))
+    await new Promise((r) => setTimeout(r, 1000))
     setStatus('success')
     setEmail('')
     setTimeout(() => setStatus('idle'), 4000)
   }
 
   return (
-    <section className="py-12 lg:py-16 bg-gradient-to-br from-sky-50 to-cyan-50 dark:from-slate-900 dark:to-slate-950 border-y border-slate-100 dark:border-slate-800">
+    <section className="py-16 lg:py-20 bg-[#FAF8F4] dark:bg-[#12100E] border-y border-[#EFECE6] dark:border-white/10">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800 p-6 lg:p-10 relative overflow-hidden">
-          {/* Decorative */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-sky-100 dark:bg-sky-950/40 rounded-full blur-2xl" />
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-cyan-100 dark:bg-cyan-950/30 rounded-full blur-2xl" />
-
+        <div className="max-w-4xl mx-auto bg-white dark:bg-[#1F1B16] rounded-3xl shadow-warm-card border border-[#EFECE6] dark:border-white/10 p-8 lg:p-12 relative overflow-hidden">
           <div className="relative grid lg:grid-cols-2 gap-8 items-center">
             {/* Left content */}
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[#E85D42] dark:text-[#EB5A3C] text-[11px] font-mono font-bold uppercase tracking-wider mb-3 shadow-subtle">
                 <Bell className="h-3.5 w-3.5" />
-                STAY UPDATED
+                WEEKLY ADVISORY
               </div>
-              <h2 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white mb-2 text-balance">
-                Get Health Tips & Treatment Updates
+              <h2 className="text-2xl lg:text-3xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2.5 text-balance tracking-tight">
+                Global Healthcare &amp; Cost Insights
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
-                Subscribe to our newsletter for expert medical insights, cost guides, and exclusive patient offers.
+              <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mb-5 leading-relaxed">
+                Receive doctor editorial articles, hospital procedure comparisons, and transparent medical travel guides directly.
               </p>
-              <div className="flex flex-wrap gap-4 text-xs text-slate-500 dark:text-slate-400">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                  Weekly health insights
+              <div className="flex flex-wrap gap-4 text-xs text-[#6E675F] dark:text-[#A69E94]">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-[#2D5A43]" />
+                  Weekly surgical reviews
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <Gift className="h-3.5 w-3.5 text-amber-500" />
-                  Exclusive subscriber offers
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                  No spam, unsubscribe anytime
+                <span className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-[#2D5A43]" />
+                  Zero spam, unsubscribe anytime
                 </span>
               </div>
             </div>
@@ -64,49 +55,49 @@ export function Newsletter() {
             <div>
               {status === 'success' ? (
                 <div className="text-center py-6 animate-in fade-in zoom-in duration-300">
-                  <div className="h-14 w-14 rounded-full bg-emerald-100 dark:bg-emerald-950/40 flex items-center justify-center mx-auto mb-3">
-                    <CheckCircle2 className="h-7 w-7 text-emerald-600" />
+                  <div className="h-14 w-14 rounded-full bg-[#2D5A43]/10 flex items-center justify-center mx-auto mb-3 text-[#2D5A43]">
+                    <CheckCircle2 className="h-8 w-8" />
                   </div>
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-1">Subscribed!</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Thank you for subscribing. Check your inbox for a confirmation.
+                  <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-1">Subscribed Successfully</h3>
+                  <p className="text-xs text-[#6E675F] dark:text-[#A69E94]">
+                    Thank you. Check your inbox for our latest healthcare edition.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A69E94]" />
                     <Input
                       type="email"
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); setStatus('idle') }}
                       placeholder="Enter your email address"
-                      className="pl-10 h-12 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100"
+                      className="pl-11 h-12 rounded-full bg-[#FAF8F4] dark:bg-black/20 border-[#E4DFD7] dark:border-white/10 text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] focus-visible:ring-2 focus-visible:ring-[#E85D42] text-xs font-medium"
                       required
                     />
                   </div>
                   {status === 'error' && (
-                    <p className="text-xs text-red-500">Please enter a valid email address.</p>
+                    <p className="text-xs text-red-500 pl-3">Please enter a valid email address.</p>
                   )}
                   <Button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="w-full h-12 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold shadow-medical"
+                    className="w-full h-12 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-bold text-xs shadow-coral transition-all"
                   >
                     {status === 'loading' ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Subscribing...
+                        Subscribing…
                       </>
                     ) : (
                       <>
-                        Subscribe Now
+                        Subscribe to Editorial
                         <Send className="ml-2 h-4 w-4" />
                       </>
                     )}
                   </Button>
-                  <p className="text-[10px] text-center text-slate-400">
-                    By subscribing, you agree to our Privacy Policy and Terms of Use.
+                  <p className="text-[11px] text-center text-[#A69E94]">
+                    We respect your privacy. No marketing calls or third-party sharing.
                   </p>
                 </form>
               )}

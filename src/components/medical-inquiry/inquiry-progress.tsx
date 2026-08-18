@@ -31,35 +31,34 @@ export function InquiryProgress({
   highestCompletedStep = 1,
 }: InquiryProgressProps) {
   const activeStepItem = STEPS.find((s) => s.id === currentStep) || STEPS[0]
-  const progressPercent = Math.round(((currentStep - 1) / (STEPS.length - 1)) * 100)
 
   return (
-    <div className="w-full mb-6 sm:mb-8">
+    <div className="w-full mb-8 sm:mb-10">
       {/* Mobile Compact Progress Bar (< 640px) */}
-      <div className="sm:hidden space-y-2">
+      <div className="sm:hidden space-y-2.5 bg-white dark:bg-[#1F1B16] p-3.5 rounded-2xl border border-[#EFECE6] dark:border-white/10 shadow-subtle">
         <div className="flex items-center justify-between text-xs">
-          <div className="flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-200">
-            <span className="h-5 w-5 rounded-full bg-sky-600 text-white flex items-center justify-center text-[10px] font-bold font-mono">
-              {currentStep}
+          <div className="flex items-center gap-2 font-bold text-[#1E1A14] dark:text-[#F4F0E8]">
+            <span className="h-6 w-6 rounded-full bg-[#E85D42] text-white flex items-center justify-center text-[11px] font-bold font-mono">
+              0{currentStep}
             </span>
             <span>{activeStepItem.title}</span>
           </div>
-          <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px] tabular-nums">
+          <span className="text-[#6E675F] dark:text-[#A69E94] font-mono text-[11px] tabular-nums">
             Step {currentStep} of {STEPS.length}
           </span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-[#F2EFE9] dark:bg-black/30 overflow-hidden">
           <div
-            className="h-full bg-sky-600 rounded-full transition-all duration-300 ease-out"
-            style={{ width: `${Math.max(12, ((currentStep) / STEPS.length) * 100)}%` }}
+            className="h-full bg-[#E85D42] rounded-full transition-all duration-300 ease-out"
+            style={{ width: `${Math.max(15, (currentStep / STEPS.length) * 100)}%` }}
           />
         </div>
       </div>
 
       {/* Desktop & Tablet Stepper (>= 640px) */}
       <nav aria-label="Inquiry Progress" className="hidden sm:block">
-        <ol className="grid grid-cols-4 items-center gap-2 sm:gap-4 relative">
-          {STEPS.map((step, index) => {
+        <ol className="grid grid-cols-4 items-center gap-3 sm:gap-4 relative">
+          {STEPS.map((step) => {
             const isCompleted = currentStep > step.id
             const isCurrent = currentStep === step.id
             const isClickable = onStepClick && step.id <= Math.max(highestCompletedStep, currentStep)
@@ -73,26 +72,26 @@ export function InquiryProgress({
                   onClick={() => isClickable && onStepClick && onStepClick(step.id)}
                   aria-current={isCurrent ? 'step' : undefined}
                   className={cn(
-                    'group w-full flex flex-col items-center gap-2 p-2 rounded-lg text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600',
+                    'group w-full flex flex-col items-center gap-2.5 p-3 rounded-2xl text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
                     isClickable ? 'cursor-pointer' : 'cursor-default',
-                    isCurrent && 'bg-sky-50/70 dark:bg-sky-950/30'
+                    isCurrent && 'bg-[#FFF5F2] dark:bg-white/5 shadow-subtle'
                   )}
                 >
                   {/* Step Badge */}
                   <div
                     className={cn(
-                      'relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-xs font-semibold font-mono transition-all',
+                      'relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl text-xs font-semibold font-mono transition-all',
                       isCompleted
-                        ? 'bg-sky-600 text-white shadow-sm ring-4 ring-sky-100 dark:ring-sky-950'
+                        ? 'bg-[#2D5A43] text-white shadow-sage'
                         : isCurrent
-                        ? 'bg-white dark:bg-slate-900 border-2 border-sky-600 text-sky-600 dark:text-sky-400 shadow-md ring-4 ring-sky-500/20'
-                        : 'bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400'
+                        ? 'bg-[#E85D42] text-white shadow-coral ring-4 ring-[#E85D42]/20'
+                        : 'bg-[#F2EFE9] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 text-[#6E675F] dark:text-[#A69E94]'
                     )}
                   >
                     {isCompleted ? (
-                      <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                      <Check className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
                     ) : (
-                      <StepIcon className="h-4 w-4" aria-hidden="true" />
+                      <StepIcon className="h-5 w-5" aria-hidden="true" />
                     )}
                   </div>
 
@@ -100,18 +99,18 @@ export function InquiryProgress({
                   <div className="flex flex-col">
                     <span
                       className={cn(
-                        'text-xs font-semibold transition-colors',
+                        'text-xs font-bold transition-colors',
                         isCurrent
-                          ? 'text-sky-950 dark:text-sky-100'
+                          ? 'text-[#E85D42] dark:text-[#F87154]'
                           : isCompleted
-                          ? 'text-slate-800 dark:text-slate-200'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'text-[#1E1A14] dark:text-[#F4F0E8]'
+                          : 'text-[#6E675F] dark:text-[#A69E94]'
                       )}
                     >
                       {step.title}
                     </span>
-                    <span className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-mono">
-                      Step {step.id}
+                    <span className="text-[10px] text-[#6E675F] dark:text-[#A69E94] uppercase tracking-wider font-mono">
+                      0{step.id} · {step.shortTitle}
                     </span>
                   </div>
                 </button>
