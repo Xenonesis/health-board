@@ -367,6 +367,75 @@ async function main() {
   }
   console.log(`Seeded ${destinations.length} destinations`)
 
+  // Seed testimonials
+  await db.testimonial.deleteMany()
+  const testimonials = [
+    {
+      patientName: 'Rajesh Sharma',
+      country: 'New Delhi, India',
+      flag: '🇮🇳',
+      treatment: 'CABG Cardiac Bypass Surgery',
+      hospital: 'Medanta The Medicity, Gurugram',
+      rating: 5,
+      image: '/images/testimonials/rajesh.jpg',
+      content: 'MediserveIndia made my cardiac surgery journey completely stress-free. From coordinating the second opinion to hospital admission under Dr. Trehan, everything was smooth and transparent.',
+    },
+    {
+      patientName: 'Priya Venkataraman',
+      country: 'Chennai, India',
+      flag: '🇮🇳',
+      treatment: 'Living Donor Liver Transplant',
+      hospital: 'Indraprastha Apollo Hospital',
+      rating: 5,
+      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face',
+      content: 'When my father needed a living donor liver transplant, our medical coordinator obtained itemized quotes from 3 top hospitals within 24 hours. The clinical team provided exceptional care.',
+    },
+    {
+      patientName: 'Amitabh Sen',
+      country: 'Kolkata, India',
+      flag: '🇮🇳',
+      treatment: 'Robotic Knee Replacement',
+      hospital: 'Max Super Specialty Hospital, Saket',
+      rating: 5,
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
+      content: 'After my bilateral robotic knee replacement at Max Hospital, I was walking pain-free within 48 hours. Zero extra agent markups and complete price transparency.',
+    },
+    {
+      patientName: 'Sunita Deshmukh',
+      country: 'Mumbai, India',
+      flag: '🇮🇳',
+      treatment: 'Proton Beam Cancer Therapy',
+      hospital: 'Apollo Proton Cancer Centre, Chennai',
+      rating: 5,
+      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face',
+      content: 'The dedicated coordinator guided us step-by-step through our oncology consultations. Advanced precision proton therapy cured the tumor with minimal side effects.',
+    },
+    {
+      patientName: 'Vikram Malhotra',
+      country: 'Bengaluru, India',
+      flag: '🇮🇳',
+      treatment: 'Bone Marrow Transplant',
+      hospital: 'BLK-Max Super Speciality Hospital',
+      rating: 5,
+      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face',
+      content: 'Our medical advisor was available 24/7 on WhatsApp. The pediatric BMT team at BLK was world-class and the transparent cost estimate saved our family from unexpected hospital bills.',
+    },
+    {
+      patientName: 'Ananya Bannerjee',
+      country: 'Hyderabad, India',
+      flag: '🇮🇳',
+      treatment: 'Complex Neuro-Vascular Surgery',
+      hospital: 'Artemis Hospital, Gurugram',
+      rating: 5,
+      image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop&crop=face',
+      content: 'The care desk coordination was seamless. Dr. Vaishya and the neurosurgical ICU team provided unmatched clinical attention and round-the-clock care.',
+    },
+  ]
+  for (const t of testimonials) {
+    await db.testimonial.create({ data: t })
+  }
+  console.log(`Seeded ${testimonials.length} testimonials`)
+
   console.log('Database seeding complete!')
 }
 

@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Stethoscope, ArrowRight, Star, Award, Building2 } from 'lucide-react'
+import { Stethoscope, ArrowRight, Star, Award, Building2, ShieldCheck } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { formatPrice } from '@/lib/utils'
 
 interface Doctor {
   id: string
@@ -21,42 +22,39 @@ interface Doctor {
   about: string
 }
 
+interface ProcedureItem {
+  id: string
+  name: string
+  category: string
+  startingPrice: number
+  inrPrice?: number
+}
+
+interface HospitalItem {
+  id: string
+  name: string
+  location: string
+  rating: number
+  specialities: string | string[]
+}
+
 const specialityTabs = [
   'Cardiology', 'Oncology', 'Orthopedics', 'Neurology', 'Transplants', 'Bariatric Surgery'
-]
-
-const topTreatments = [
-  { name: 'Cochlear Implant Surgery in India', price: '₹15,00,000' },
-  { name: 'Targeted Cancer Immunotherapy', price: '₹2,90,000' },
-  { name: 'Penile Prosthesis Implant Surgery', price: '₹4,50,000' },
-  { name: 'Cosmetic Limb Lengthening Surgery', price: '₹12,00,000' },
-  { name: 'Pediatric Liver Transplant Program', price: '₹29,00,000' },
-  { name: 'Proton Beam Precision Radiotherapy', price: '₹29,00,000' },
-  { name: 'Minimally Invasive Spine Decompression', price: '₹6,00,000' },
-  { name: 'Thalassemia Bone Marrow Transplant', price: '₹20,00,000' },
-]
-
-const bestHospitals = [
-  'Best Blood & Bone Marrow Cancer Hospital',
-  'Best Robotic Hip & Knee Replacement Center',
-  'Best Comprehensive Cancer Care Institute',
-  'Best Hospital for Complex Brain Surgery',
-  'Best Adult & Pediatric Heart Hospital',
-  'Best Multi-Organ Kidney & Liver Transplant Center',
-  'Best Comprehensive Spine Surgery Institute',
-  'Best Advanced Neurology & Stroke Institute',
 ]
 
 export function TopSpecialities() {
   const [activeSpeciality, setActiveSpeciality] = useState('Cardiology')
   const [doctors, setDoctors] = useState<Doctor[]>([])
+  const [procedures, setProcedures] = useState<ProcedureItem[]>([])
+  const [hospitals, setHospitals] = useState<HospitalItem[]>([])
   const [loading, setLoading] = useState(true)
 
+  // Fetch doctors for selected speciality
   useEffect(() => {
     let cancelled = false
     fetch(`/api/doctors?speciality=${encodeURIComponent(activeSpeciality)}`)
-      .then(r => r.json())
-      .then(data => {
+      .then((r) => r.json())
+      .then((data) => {
         if (!cancelled) {
           setDoctors(data.doctors || [])
           setLoading(false)
@@ -69,6 +67,27 @@ export function TopSpecialities() {
       cancelled = true
     }
   }, [activeSpeciality])
+
+  // Fetch procedures and hospitals dynamically from database
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([
+      fetch('/api/procedures?limit=8').then((r) => r.json()),
+      fetch('/api/hospitals?featured=true&limit=8').then((r) => r.json()),
+    ])
+      .then(([procData, hospData]) => {
+        if (!cancelled) {
+          if (procData.procedures) setProcedures(procData.procedures.slice(0, 8))
+          if (hospData.hospitals) setHospitals(hospData.hospitals.slice(0, 8))
+        }
+      })
+      .catch((err) => {
+        console.warn('Failed to load dynamic procedures/hospitals:', err)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const handleSpecialityChange = (s: string) => {
     setLoading(true)
@@ -157,7 +176,7 @@ export function TopSpecialities() {
         </div>
       )}
 
-      {/* Top Treatments + Best Hospitals tabs */}
+      {/* Top Treatments + Best Hospitals tabs (Dynamic from Database) */}
       <div className="mt-16">
         <Tabs defaultValue="treatments" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 p-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 border border-[#EFECE6] dark:border-white/10">
@@ -172,9 +191,9 @@ export function TopSpecialities() {
           <TabsContent value="treatments">
             <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
               <div className="grid sm:grid-cols-2 gap-3">
-                {topTreatments.map((t) => (
+                {procedures.map((t) => (
                   <Link
-                    key={t.name}
+                    key={t.id}
                     href={`/medical-inquiry?treatment=${encodeURIComponent(t.name)}`}
                     className="group flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
                   >
@@ -182,7 +201,9 @@ export function TopSpecialities() {
                       {t.name}
                     </span>
                     <span className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#2D5A43] dark:text-[#366A50]">{t.price}</span>
+                      <span className="text-xs font-mono font-bold text-[#2D5A43] dark:text-[#366A50]">
+                        {formatPrice(t.startingPrice, 'INR')}
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
                     </span>
                   </Link>
@@ -194,18 +215,23 @@ export function TopSpecialities() {
           <TabsContent value="hospitals">
             <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
               <div className="grid sm:grid-cols-2 gap-3">
-                {bestHospitals.map((h) => (
+                {hospitals.map((h) => (
                   <Link
-                    key={h}
-                    href="/hospitals"
+                    key={h.id}
+                    href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}
                     className="group flex items-center gap-3 p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
                   >
                     <div className="h-9 w-9 rounded-xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42] shadow-subtle shrink-0">
                       <Building2 className="h-4 w-4" />
                     </div>
-                    <span className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold flex-1">
-                      {h}
-                    </span>
+                    <div className="flex-1 truncate">
+                      <div className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold truncate">
+                        {h.name}
+                      </div>
+                      <div className="text-[11px] text-[#6E675F] dark:text-[#A69E94] truncate">
+                        {h.location}
+                      </div>
+                    </div>
                     <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 ))}
