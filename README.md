@@ -60,9 +60,13 @@ The platform functions as an intermediary — connecting patients with verified,
 | **Responsive Design** | Full mobile/desktop experience with collapsible navigation | `Header` / `Footer` |
 | **Dark Mode** | Theme toggle with system preference detection | `ThemeProvider` |
 
-### Business Features
+### Business & Staff Features
 
-- Lead generation through quote requests stored in SQLite
+- **Patient Case CRM** — Protected admin portal (`/admin/leads`) to manage incoming inquiries, clinical reports, and hospital quotes
+- **Admin Authentication** — Secure HMAC-signed session cookies and protected routes (`/admin/login`)
+  - **Admin ID**: `admin` or `admin@mediserveindia.com`
+  - **Default Password**: `MediserveAdmin@2026`
+- Lead generation through quote requests stored in Supabase / SQLite
 - Patient review moderation with verification badges
 - Featured hospital and procedure listings
 - Multi-language support (English + Hindi)
