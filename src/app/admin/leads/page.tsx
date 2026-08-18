@@ -26,15 +26,18 @@ export default async function AdminLeadsPage() {
     },
   })
 
+  // Helper to safely format dates
+  const toIso = (d: any) => (d ? (d instanceof Date ? d.toISOString() : new Date(d).toISOString()) : null)
+
   // Format dates for serialization to client component
   const serialized = initialInquiries.map((inq) => ({
     ...inq,
-    createdAt: inq.createdAt.toISOString(),
-    updatedAt: inq.updatedAt.toISOString(),
-    nextFollowUpAt: inq.nextFollowUpAt ? inq.nextFollowUpAt.toISOString() : null,
-    reports: inq.reports.map((r) => ({
+    createdAt: toIso(inq.createdAt),
+    updatedAt: toIso(inq.updatedAt),
+    nextFollowUpAt: toIso(inq.nextFollowUpAt),
+    reports: (inq.reports || []).map((r: any) => ({
       ...r,
-      createdAt: r.createdAt.toISOString(),
+      createdAt: toIso(r.createdAt),
     })),
   }))
 

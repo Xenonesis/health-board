@@ -30,14 +30,16 @@ export default async function LeadDetailPage({ params }: PageProps) {
     notFound()
   }
 
+  const toIso = (d: any) => (d ? (d instanceof Date ? d.toISOString() : new Date(d).toISOString()) : null)
+
   const serialized = {
     ...inquiry,
-    createdAt: inquiry.createdAt.toISOString(),
-    updatedAt: inquiry.updatedAt.toISOString(),
-    nextFollowUpAt: inquiry.nextFollowUpAt ? inquiry.nextFollowUpAt.toISOString() : null,
-    reports: inquiry.reports.map((r) => ({
+    createdAt: toIso(inquiry.createdAt),
+    updatedAt: toIso(inquiry.updatedAt),
+    nextFollowUpAt: toIso(inquiry.nextFollowUpAt),
+    reports: (inquiry.reports || []).map((r: any) => ({
       ...r,
-      createdAt: r.createdAt.toISOString(),
+      createdAt: toIso(r.createdAt),
     })),
   }
 
