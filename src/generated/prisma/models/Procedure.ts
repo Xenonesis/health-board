@@ -1270,6 +1270,7 @@ export type ProcedureCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many Procedures.
    */
   data: Prisma.ProcedureCreateManyInput | Prisma.ProcedureCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1288,6 +1289,7 @@ export type ProcedureCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many Procedures.
    */
   data: Prisma.ProcedureCreateManyInput | Prisma.ProcedureCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

@@ -1234,6 +1234,7 @@ export type PatientReviewCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many PatientReviews.
    */
   data: Prisma.PatientReviewCreateManyInput | Prisma.PatientReviewCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1252,6 +1253,7 @@ export type PatientReviewCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many PatientReviews.
    */
   data: Prisma.PatientReviewCreateManyInput | Prisma.PatientReviewCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

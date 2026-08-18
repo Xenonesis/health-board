@@ -1178,6 +1178,7 @@ export type DestinationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many Destinations.
    */
   data: Prisma.DestinationCreateManyInput | Prisma.DestinationCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1196,6 +1197,7 @@ export type DestinationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many Destinations.
    */
   data: Prisma.DestinationCreateManyInput | Prisma.DestinationCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

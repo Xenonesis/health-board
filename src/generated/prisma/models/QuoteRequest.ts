@@ -1128,6 +1128,7 @@ export type QuoteRequestCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many QuoteRequests.
    */
   data: Prisma.QuoteRequestCreateManyInput | Prisma.QuoteRequestCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1146,6 +1147,7 @@ export type QuoteRequestCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * The data used to create many QuoteRequests.
    */
   data: Prisma.QuoteRequestCreateManyInput | Prisma.QuoteRequestCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

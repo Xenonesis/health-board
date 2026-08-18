@@ -1200,6 +1200,7 @@ export type ArticleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * The data used to create many Articles.
    */
   data: Prisma.ArticleCreateManyInput | Prisma.ArticleCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1218,6 +1219,7 @@ export type ArticleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many Articles.
    */
   data: Prisma.ArticleCreateManyInput | Prisma.ArticleCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

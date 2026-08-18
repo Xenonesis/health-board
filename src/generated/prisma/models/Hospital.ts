@@ -1290,6 +1290,7 @@ export type HospitalCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many Hospitals.
    */
   data: Prisma.HospitalCreateManyInput | Prisma.HospitalCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1308,6 +1309,7 @@ export type HospitalCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many Hospitals.
    */
   data: Prisma.HospitalCreateManyInput | Prisma.HospitalCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

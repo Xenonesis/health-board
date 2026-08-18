@@ -472,6 +472,7 @@ export type MedicalReportCreateOrConnectWithoutInquiryInput = {
 
 export type MedicalReportCreateManyInquiryInputEnvelope = {
   data: Prisma.MedicalReportCreateManyInquiryInput | Prisma.MedicalReportCreateManyInquiryInput[]
+  skipDuplicates?: boolean
 }
 
 export type MedicalReportUpsertWithWhereUniqueWithoutInquiryInput = {
@@ -1273,6 +1274,7 @@ export type MedicalReportCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many MedicalReports.
    */
   data: Prisma.MedicalReportCreateManyInput | Prisma.MedicalReportCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1291,6 +1293,7 @@ export type MedicalReportCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many MedicalReports.
    */
   data: Prisma.MedicalReportCreateManyInput | Prisma.MedicalReportCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

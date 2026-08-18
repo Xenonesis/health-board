@@ -1268,6 +1268,7 @@ export type DoctorCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * The data used to create many Doctors.
    */
   data: Prisma.DoctorCreateManyInput | Prisma.DoctorCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1286,6 +1287,7 @@ export type DoctorCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many Doctors.
    */
   data: Prisma.DoctorCreateManyInput | Prisma.DoctorCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

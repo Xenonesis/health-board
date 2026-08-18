@@ -1882,6 +1882,7 @@ export type MedicalInquiryCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many MedicalInquiries.
    */
   data: Prisma.MedicalInquiryCreateManyInput | Prisma.MedicalInquiryCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1900,6 +1901,7 @@ export type MedicalInquiryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many MedicalInquiries.
    */
   data: Prisma.MedicalInquiryCreateManyInput | Prisma.MedicalInquiryCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
