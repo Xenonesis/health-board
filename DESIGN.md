@@ -1,106 +1,270 @@
-# Design System: MediserveIndia (Inspired by Letters.app)
-*“Patients, not Paperwork” — Humanized Medical Modernism & Editorial Paper Sanctuary*
+## Overview
 
----
+Webflow positions itself as the visual web development platform — the marketing surface reads as a confident professional product, not a tech startup. The default page is a generous white canvas (`{colors.canvas}`) with a deep near-black `{colors.primary}` (`#080808`) for the brand's primary CTA, typography, and ink. Around this restrained primary, the brand layers a five-stop chromatic accent system — `{colors.accent-purple}` `#7a3dff`, `{colors.accent-pink}` `#ed52cb`, `{colors.accent-blue}` `#3b89ff`, `{colors.accent-orange}` `#ff6b00`, `{colors.accent-green}` `#00d722` — each mapped to one of the platform's product categories (design, CMS, hosting, ecommerce, etc.). These accents appear as full-card fills inside the product-category grid, not as button colours; the brand's primary CTA stays near-black.
 
-## 1. Visual Theme & Atmosphere
+Type carries the second decisive voice. The proprietary `WF Visual Sans Variable` family carries every display, body, and label role at weight 500 / 600 — the brand never goes heavier than semibold, never lighter than regular. Hero display sits at 80 px / weight 600 / `-0.8 px` tracking — confident but not shouting. Uppercase eyebrows in 15 px weight 500 with `1.5 px` positive tracking mark every section header.
 
-- **Atmosphere**: *Warm Paper Sanctuary & Editorial Precision* — Replaces the cold, sterile, corporate-blue aesthetic of traditional medical portals with the warm, humanized, tactile reassurance of high-grade editorial stationery. Distressed international patients are greeted not by intimidating clinical software, but by an inviting, calm, thoughtfully crafted document concierge.
-- **Density**: *Balanced Daily App* (Score: 5/10). Generous touch targets (min 44px–48px), expansive line-heights, and clear visual breathing zones prevent cognitive exhaustion.
-- **Variance**: *Offset Asymmetric* (Score: 7/10). Asymmetric layouts pairing warm editorial typography on the left with tactile document cards, live report previews, and floating reassurance badges on the right.
-- **Motion**: *Fluid & Tactile* (Score: 5/10). Spring physics (`stiffness: 140, damping: 20`) with smooth document-unfolding transitions and subtle micro-feedback.
+The shape system is restrained. Buttons take a tight `{rounded.sm}` 4 px radius — neither pill nor square; the brand reads as engineered. Cards step up to `{rounded.md}` 8 px. Pill (`{rounded.full}` 9999 px) is reserved for circular icon containers. Layered drop-shadows on featured cards add modest elevation but never feel material-heavy.
 
----
+**Key Characteristics:**
+- A two-colour conversion hierarchy — `{colors.primary}` near-black for every primary CTA, white-on-hairline for every secondary. Chromatic accents are used as full surface fills on category cards, never as button backgrounds.
+- The brand's signature is its **five-stop chromatic category palette**: purple / pink / blue / orange / green, each tied to a product surface. Used at full saturation as card fills.
+- Hero typography at 80 px weight 600 with `-0.8 px` tracking — restrained, confident, never billboard-loud.
+- WF Visual Sans Variable is the single family; the brand uses no separate sans for body / display. WFVisualSans-Mono / Inconsolata appears only for technical captions.
+- Tight `{rounded.sm}` 4 px button geometry; cards at `{rounded.md}` 8 px. The brand never uses pill CTAs.
+- Layered multi-offset drop-shadows on featured cards — the brand's only elevation cue.
 
-## 2. Color Palette & Functional Roles
+## Colors
 
-| Token Name | Hex Code / RGB | Role & Application |
+### Brand & Accent
+- **Ink Black** (`{colors.primary}` — `#080808`): The brand's primary conversion colour. Every primary CTA, every heading, every wordmark. Deeper than pure black to read as branded.
+- **Accent Purple** (`{colors.accent-purple}` — `#7a3dff`): One of the five chromatic category accents — used for design / build product surfaces.
+- **Accent Pink** (`{colors.accent-pink}` — `#ed52cb`): Magenta accent — used for animation / interaction product surfaces.
+- **Accent Blue** (`{colors.accent-blue}` — `#3b89ff`): Bright cyan-blue — used for SEO / analytics product surfaces.
+- **Accent Blue Deep** (`{colors.accent-blue-deep}` — `#006acc`): The deeper blue used for emphasis links.
+- **Accent Blue Info** (`{colors.accent-blue-info}` — `#146ef5`): The badge-info blue.
+- **Accent Orange** (`{colors.accent-orange}` — `#ff6b00`): Used for hosting / infrastructure product surfaces.
+- **Accent Green** (`{colors.accent-green}` — `#00d722`): Used for ecommerce / status-success surfaces.
+- **Accent Yellow** (`{colors.accent-yellow}` — `#ffae13`): Used for warning / collaboration product surfaces.
+- **Accent Red** (`{colors.accent-red}` — `#ee1d36`): Used for error / destructive states.
+
+### Surface
+- **Canvas** (`{colors.canvas}` — `#ffffff`): The default page background.
+- **Hairline** (`{colors.hairline}` — `#d8d8d8`): 1 px solid borders — input borders, card chrome, divider lines.
+
+### Text
+- **Ink** (`{colors.ink}` — `#080808`): Default text and headings.
+- **Ink Strong** (`{colors.ink-strong}` — `#222222`): Near-black emphasis.
+- **Body** (`{colors.body}` — `#363636`): Default body paragraph color.
+- **Body Mid** (`{colors.body-mid}` — `#5a5a5a`): Mid-emphasis secondary text — footer lines, captions.
+- **Mute** (`{colors.mute}` — `#898989`): Lower-priority text.
+- **Mute Soft** (`{colors.mute-soft}` — `#ababab`): The lightest text role — placeholder text, fine print.
+
+### Semantic
+- **Info Blue** (`{colors.accent-blue-info}` — `#146ef5`): Info badge / notification.
+- **Success Green** (`{colors.accent-green}` — `#00d722`): Success indicators.
+- **Warning Yellow** (`{colors.accent-yellow}` — `#ffae13`): Warning states.
+- **Error Red** (`{colors.accent-red}` — `#ee1d36`): Validation / destructive.
+
+## Typography
+
+### Font Family
+A single proprietary family carries every typographic role: **WF Visual Sans Variable** (with `Arial` system fallback). Weights 400 / 500 / 550 / 600 are present; the brand never uses 700 / 800 / 900. A monospace variant — **WFVisualSans-Mono** with `Inconsolata` fallback — handles rare technical caption moments and code-style labels. OpenType features `"ss02"`, `"ss10"`, `"zero"` are enabled in the mono variant for the styled zero glyph.
+
+### Hierarchy
+
+| Token | Size | Weight | Line Height | Letter Spacing | Use |
+|---|---|---|---|---|---|
+| `{typography.display-xxl}` | 80px | 600 | 83.2px | -0.8px | Hero headline. |
+| `{typography.display-xl}` | 56px | 600 | 58.24px | 0 | Sub-hero displays. |
+| `{typography.display-lg}` | 44.8px | 600 | 46.6px | 0 | Section headlines. |
+| `{typography.display-md}` | 32px | 500 | 41.6px | 0 | Card-cluster headlines. |
+| `{typography.display-sm}` | 24px | 500 | 31.2px | 0 | Sub-section displays. |
+| `{typography.display-xs}` | 20px | 500 | 28px | 0 | Inline display micro-headings. |
+| `{typography.eyebrow-uppercase}` | 15px | 500 | 19.5px | 1.5px | UPPERCASE eyebrow tags above sections. |
+| `{typography.eyebrow-uppercase-sm}` | 12px | 500 | 12px | 0.6px | Small uppercase metadata. |
+| `{typography.body-lg}` | 28.8px | 400 | 46.08px | -0.288px | Lead paragraphs. |
+| `{typography.body-md}` | 16px | 400 | 25.6px | -0.16px | Default body. |
+| `{typography.body-md-strong}` | 16px | 500 | 25.6px | -0.16px | Bolded inline body. |
+| `{typography.body-sm}` | 14px | 400 | 22.4px | 0 | Secondary body. |
+| `{typography.body-sm-strong}` | 14px | 500 | 22.4px | 0 | Bold caption / nav-link. |
+| `{typography.caption}` | 12.8px | 550 | 15.36px | 0 | Badge labels (the brand's signature 550 weight). |
+| `{typography.caption-mono}` | 12px | 400 | 18px | 0 | Mono code captions. |
+| `{typography.button-md}` | 16px | 500 | 25.6px | -0.16px | Button labels. |
+
+### Principles
+- **Weight ceiling at 600.** The brand never uses 700+. Confident, not loud.
+- **Negative tracking at display sizes.** `-0.8 px` at 80 px, scaling through. Tight kerning is part of the voice.
+- **Uppercase eyebrows mark every section.** 15 px / weight 500 / `1.5 px` positive tracking is the brand's signature label style.
+- **Single family across the system.** No separate display vs body face. The variable axes do the work.
+
+### Note on Font Substitutes
+WF Visual Sans Variable is proprietary. Open-source substitutes:
+- **Display + body** — *Inter* weights 400 / 500 / 600 with `font-feature-settings: "ss01"` enabled is the closest stylistic match.
+- **Mono** — *Inconsolata* (the documented fallback) or *DM Mono*.
+
+## Layout
+
+### Spacing System
+- **Base unit**: 4 px (with frequent 0.4 / 0.8 sub-multiples for fine padding).
+- **Tokens**: `{spacing.xxs}` 2 px · `{spacing.xs}` 4 px · `{spacing.sm}` 8 px · `{spacing.md}` 12 px · `{spacing.lg}` 16 px · `{spacing.xl}` 20 px · `{spacing.2xl}` 24 px · `{spacing.3xl}` 32 px.
+- **Section padding**: hero / content bands use `{spacing.3xl}` 32 px gutters with generous vertical spacing.
+- **Card interior padding**: feature and pricing cards sit at `{spacing.3xl}` 32 px.
+
+### Grid & Container
+- Marketing container is wide (effectively edge-to-edge with `{spacing.3xl}` gutters).
+- Category card grid: 2 / 3-up at desktop with mixed sizing (some larger feature cards span 2 columns).
+- Pricing tier grid: 3-up at desktop, 1-up at mobile.
+
+### Responsive Strategy
+
+#### Breakpoints
+
+| Name | Width | Key Changes |
 |---|---|---|
-| **Canvas Warm Linen** | `#FBF9F5` (Oatmeal Cream) | Primary page canvas background surface |
-| **Parchment White** | `#FFFFFF` | Elevated document cards, intake containers, modals |
-| **Oatmeal Tint** | `#F2EFE9` / `#EDE9E1` | Pill badges, secondary containers, inactive states |
-| **Deep Espresso Ink** | `#1E1A14` / `#23201B` | Primary headings, prominent labels, deep text (never `#000000`) |
-| **Muted Stone / Taupe** | `#6E675F` / `#847D75` | Helper descriptions, timestamps, inactive icons |
-| **Warm Whisper Border** | `#EFECE6` / `rgba(30,26,20,0.08)` | 1px delicate structural dividers and container borders |
-| **Terracotta Coral (Accent)** | `#E85D42` / `#DE5238` | Primary CTAs, active recording pills, milestone rings |
-| **Coral Blush Soft** | `#FFF5F2` | Active field highlights, selected item cards |
-| **Botanical Sage / Forest** | `#2D5A43` / `#366A50` | Security badges, HIPAA/NABH compliance, WhatsApp CTA |
-| **Highlighter Sunbeam** | `#FEF08A` / `#FDE047` | Organic editorial emphasis highlights on key phrases |
-| **Crimson Notice** | `#DC2626` | Inline field error messages, document removal actions |
+| Mobile | < 479px | Hero stacks; all grids 1-up. |
+| Mobile-Large | 479–767px | Same as Mobile. |
+| Tablet | 768–991px | 2-up grids. |
+| Desktop | ≥ 992px | Full multi-up grids. |
 
----
+#### Touch Targets
+Buttons render at ~44 px (12 px vertical padding + 25.6 px line-height). WCAG AAA met.
 
-## 3. Typographic Architecture
+#### Collapsing Strategy
+- Nav: full link row at desktop. Hamburger at mobile.
+- Category card grid: 2 / 3 / 4-up at desktop, drops to 1-up at mobile.
+- Pricing tier: 3 / 4-up at desktop, 1-up at mobile.
 
-- **Primary Display Headings**: `Open Runde` / `Outfit` / `Geist Sans` (Rounded geometric terminals, `font-bold` / `font-semibold`, tracking `-0.03em`, relaxed leading `1.15–1.25`, balanced text wrapping).
-- **Body & Controls**: `Inter` / `Geist Sans` (14px–16px, relaxed line-height `1.65`, color `#23201B`, maximum line width `65ch`).
-- **Metadata & Technical Details**: `Fragment Mono` / `Geist Mono` (`font-variant-numeric: tabular-nums`, letter-spacing `+0.04em`, uppercase tracking for reference codes `MSI-2026-XXXXXX`, file sizes `3.4 MB`, and countdown timers).
-- **Editorial Script Accent**: `The Doctor` / Modern script / Italic serif accents for humanized signatures (e.g. *“Patients, not Paperwork”*, *“Free Doctor Opinion”*).
+#### Image Behavior
+- Category cards: full-bleed solid colour fills (no photography).
+- Product screenshots: 16:9 inside `{rounded.md}` card chrome.
+- No portrait imagery in the marketing surface.
 
----
+## Elevation & Depth
 
-## 4. Component Stylings & Interaction Rules
+| Level | Treatment | Use |
+|---|---|---|
+| Level 0 — Flat | No shadow, no border. | Default bands. |
+| Level 1 — Hairline | 1 px solid `{colors.hairline}` border on `{colors.canvas}`. | Default card chrome and input borders. |
+| Level 2 — Layered Drop | Multi-stop layered shadow with subtle warm offsets — `0 84px 24px rgba(0,0,0,0), 0 54px 22px rgba(0,0,0,0.01), 0 30px 18px rgba(0,0,0,0.04), 0 13px 13px rgba(0,0,0,0.08), 0 3px 7px rgba(0,0,0,0.09)`. | Featured cards needing visible lift. |
+| Level 3 — Layered Drop Strong | Deeper version of Level 2 with `0.12` final offset opacity. | Pricing / modal-level emphasis. |
+| Level 4 — Heavy Modal | Extremely heavy multi-stop — `0 24px 24px rgba(0,0,0,0.26), 0 6px 13px rgba(0,0,0,0.29)` final stops. | Modal / dialog surfaces. |
 
-### A. Buttons & Interactive Controls
-- **Primary Coral Action**:
-  - Background: Terracotta Coral (`#E85D42`), text: `#FFFFFF`.
-  - Radius: Pill `rounded-full` or generous `rounded-2xl` (16px–24px).
-  - Height: `48px` (`h-12`) with `px-7`.
-  - Shadow: Soft warm drop shadow (`0 10px 24px -6px rgba(232, 93, 66, 0.28)`).
-  - Tactile Feedback: `active:scale-[0.98] active:translate-y-[1px]`.
-- **Secondary / Outline Action**:
-  - Background: `#FFFFFF` or `#F2EFE9`, text `#1E1A14`, border `1px solid #E4DFD7`.
-  - Radius: `rounded-full`.
-  - Hover: Background `#EDE9E1`.
-- **WhatsApp Direct Action**:
-  - Background: Botanical Sage/Emerald (`#2D5A43` / `#059669`), text `#FFFFFF`, `rounded-full` or `rounded-2xl`.
+### Decorative Depth
+- The chromatic category cards (full-saturation purple / pink / blue / orange / green fills) provide visual depth through pure colour contrast against the white canvas.
+- Layered shadow recipes are the brand's only true atmospheric effect — they're 5-stop drop-shadow stacks with very low individual opacities.
 
-### B. Cards & Document Containers
-- **Border Radius**: Generous `rounded-3xl` (24px–32px) on main cards; `rounded-2xl` (16px) on inner items.
-- **Borders**: 1px subtle warm border (`#EFECE6`).
-- **Shadows**: Deep whispering shadow (`0 20px 48px -12px rgba(30, 26, 20, 0.06)`).
-- **Padding**: Generous `p-6` to `p-10` creating expansive breathing space.
+## Shapes
 
-### C. Form Fields & Inputs
-- **Label**: Positioned above input in Deep Espresso (`#1E1A14`), `font-semibold`, `text-xs` (13px).
-- **Input Surface**: Clean Parchment White (`#FFFFFF`), border `1px solid #E2DDD5`, height `48px` (`h-12`), `rounded-xl` (12px–14px).
-- **Focus Ring**: `focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2 focus-visible:border-transparent`.
-- **Error State**: Inline text below input in `#DC2626`, `aria-live="polite"`.
+### Border Radius Scale
 
-### D. File Uploader & Medical Reports
-- **Dropzone**: Warm dashed border (`2px dashed #D8D2C7`), background `#FAF8F4` transitioning to `#FFF5F2` on drag over.
-- **Uploaded Document Chips**: `rounded-2xl`, white surface with warm shadow, file type indicator (PDF in coral red, Image in botanical sage), tabular byte sizes (`tabular-nums`), and instant remove button.
+| Token | Value | Use |
+|---|---|---|
+| `{rounded.none}` | 0px | Full-bleed bands. |
+| `{rounded.xs}` | 2px | Tight inline pills. |
+| `{rounded.sm}` | 4px | The brand's canonical button + badge + small-element radius. |
+| `{rounded.md}` | 8px | Card chrome and feature / category cards. |
+| `{rounded.full}` | 9999px | Circular icon containers only. |
 
-### E. Milestone Stepper & Badges
-- **Pill Badges**: `rounded-full`, background `#F2EFE9`, text `#6E675F` (active: background `#FFF5F2`, text `#E85D42`, border `1px solid rgba(232,93,66,0.2)`).
-- **Step Navigation**: Clean numbered milestones (`1. Personal`, `2. Medical`, `3. Reports`, `4. Review`) with `aria-current="step"`.
+## Components
 
----
+### Buttons
 
-## 5. Layout & Responsive Principles
+**`button-primary`** — the canonical near-black CTA.
+- Background `{colors.primary}` (`#080808`), text `{colors.on-primary}` white, label `{typography.button-md}` (16 px weight 500), padding `{spacing.md} {spacing.xl}`, shape `{rounded.sm}` 4 px.
 
-- **Desktop (>= 1024px)**: 60/40 Asymmetric split layout.
-  - Left Pane (60%): Focused 4-step intake document flow.
-  - Right Pane (40%): Sticky patient reassurance card, doctor concierge guarantee, and direct WhatsApp channel.
-- **Mobile (< 768px)**: Single column collapse with 44px+ touch targets and zero horizontal scroll.
-- **Container**: Contained at `max-w-6xl` (1152px) with `px-4 sm:px-6 lg:px-8`.
+**`button-secondary`** — the white outline CTA.
+- Background `{colors.canvas}`, text `{colors.ink}`, 1 px solid `{colors.hairline}` border, same typography + padding + shape.
 
----
+**`button-text-arrow`** — the underlined text-link CTA with arrow used in long-form sections.
+- Background `{colors.canvas}`, text `{colors.ink}`, no border, body in `{typography.button-md}`, padding `{spacing.xl}` 0.
 
-## 6. Motion & Tactile Physics
+**`button-icon-circular`** — the circular icon button for carousel controls.
+- Background `{colors.canvas}`, ink icon, shape `{rounded.full}`.
 
-- **Spring Physics**: `stiffness: 140, damping: 20` for fluid step transitions.
-- **Cascade Reveals**: Staggered fade-up (`opacity: 0 -> 1`, `translateY: 8px -> 0px`, duration `250ms`).
-- **Hardware Acceleration**: Only animate `transform` and `opacity`.
+### Cards & Containers
 
----
+**`card-feature`** — the canonical feature card on canvas.
+- Background `{colors.canvas}`, text `{colors.ink}`, 1 px solid `{colors.hairline}`, padding `{spacing.3xl}`, shape `{rounded.md}`. Often elevated to Level 2 shadow when featured.
 
-## 7. Anti-Patterns (Strictly Banned)
+**`card-feature-dark`** — the polarity-flipped feature card on near-black.
+- Background `{colors.primary}`, text `{colors.on-primary}`, padding `{spacing.3xl}`, shape `{rounded.md}`.
 
-- ❌ **No Cold Tech Blues**: Banned harsh corporate hexes like `#0066FF`, `#0000FF`, or sterile `#F3F4F6`.
-- ❌ **No Pure Black**: Never use `#000000`; use Deep Espresso Ink (`#1E1A14`).
-- ❌ **No Neon or Purple AI Glows**: Banned purple/violet gradients and high-saturation outer glows.
-- ❌ **No Tiny Sharp Corners**: Banned small 2px–4px radius; use warm 16px–32px geometry.
-- ❌ **No Generic Stock AI Copy**: Banned clichés like *"Elevate your care"*, *"Next-Gen healthcare"*.
-- ❌ **No Unsubstantiated Claims**: Banned *"100% cure guaranteed"*, *"Best hospital in the world"*.
-- ❌ **No Blocking Paste**: Pasting is always enabled across all form inputs.
+**`card-pricing`** — the pricing-tier card.
+- Background `{colors.canvas}`, text `{colors.ink}`, hairline border, padding `{spacing.3xl}`, shape `{rounded.md}`. Layered shadow on the featured tier.
+
+### Inputs & Forms
+
+**`text-input`** — the canonical text input.
+- Background `{colors.canvas}`, text `{colors.ink}`, 1 px solid `{colors.hairline}`, body in `{typography.body-md}`, padding `{spacing.md} {spacing.lg}`, shape `{rounded.sm}`.
+
+### Navigation
+
+**`nav-bar`** — the sticky top nav.
+- Background `{colors.canvas}`, text `{colors.ink}`, padding `{spacing.lg} {spacing.3xl}`.
+
+**`nav-link`** — link items inside `nav-bar`.
+- Text `{colors.ink}`, set in `{typography.body-sm-strong}`.
+
+**`footer`** — the footer band.
+- Background `{colors.canvas}`, text `{colors.body-mid}`, padding `{spacing.3xl} {spacing.3xl}`. Body in `{typography.body-sm}`.
+
+### Signature Components
+
+**`hero-band`** — the white hero band.
+- Background `{colors.canvas}`, text `{colors.ink}`, padding `{spacing.3xl} {spacing.3xl}`. Headline in `{typography.display-xxl}` (80 px weight 600).
+
+**`hero-band-dark`** — the polarity-flipped near-black hero band (used on some campaign pages).
+- Background `{colors.primary}`, text `{colors.on-primary}`, same padding / headline scale.
+
+**`content-band`** — the standard content band on canvas.
+- Background `{colors.canvas}`, text `{colors.ink}`, padding `{spacing.3xl} {spacing.3xl}`. Section headline in `{typography.display-lg}`.
+
+**`category-card-purple`** — full-fill purple category card.
+- Background `{colors.accent-purple}`, text white, padding `{spacing.3xl}`, shape `{rounded.md}`.
+
+**`category-card-pink`** — full-fill pink category card.
+- Background `{colors.accent-pink}`, text white, padding `{spacing.3xl}`, shape `{rounded.md}`.
+
+**`category-card-blue`** — full-fill blue category card.
+- Background `{colors.accent-blue}`, text white, padding `{spacing.3xl}`, shape `{rounded.md}`.
+
+**`category-card-orange`** — full-fill orange category card.
+- Background `{colors.accent-orange}`, text white, padding `{spacing.3xl}`, shape `{rounded.md}`.
+
+**`category-card-green`** — full-fill green category card (uses ink text for legibility against the lighter green).
+- Background `{colors.accent-green}`, text `{colors.primary}` (ink), padding `{spacing.3xl}`, shape `{rounded.md}`.
+
+**`badge-info`** + **`badge-info-soft`** — info badges in solid blue or soft outline.
+- Filled: bg `{colors.accent-blue-info}` text white. Soft: bg canvas, text `{colors.accent-blue-info}`. Both at `{typography.caption}` (12.8 px weight 550) — the brand's signature 550-weight caption.
+
+### Examples (illustrative)
+
+> Auto-derived kit-mirror demonstration surfaces (`scripts/derive-examples-block.mjs`). Each `ex-*` entry references brand-native primitives so downstream consumers (`/preview-design`, `/generate-kit`) re-skin the same 10 surfaces consistently. `TO_FILL` markers indicate missing primitives — resolve in the LLM judgment pass.
+
+**`ex-pricing-tier`** — Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface.
+- Properties: `backgroundColor`, `textColor`, `borderColor`, `rounded`, `padding`
+
+**`ex-pricing-tier-featured`** — Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode).
+- Properties: `backgroundColor`, `textColor`, `rounded`, `padding`
+
+**`ex-product-selector`** — What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery).
+- Properties: `backgroundColor`, `rounded`, `padding`
+
+**`ex-cart-drawer`** — Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart).
+- Properties: `backgroundColor`, `rounded`, `padding`, `item-divider`
+
+**`ex-app-shell-row`** — Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator.
+- Properties: `backgroundColor`, `activeIndicator`, `rounded`, `padding`
+
+**`ex-data-table-cell`** — Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm.
+- Properties: `headerBackground`, `headerTypography`, `bodyTypography`, `cellPadding`, `rowBorder`
+
+**`ex-auth-form-card`** — Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside.
+- Properties: `backgroundColor`, `rounded`, `padding`
+
+**`ex-modal-card`** — Modal dialog surface — same chrome as feature-card with elevated shadow.
+- Properties: `backgroundColor`, `rounded`, `padding`
+
+**`ex-empty-state-card`** — Empty-state illustration frame.
+- Properties: `backgroundColor`, `rounded`, `padding`, `captionTypography`
+
+**`ex-toast`** — Toast notification surface — feature-card shape + medium shadow.
+- Properties: `backgroundColor`, `rounded`, `padding`, `typography`
+
+
+## Do's and Don'ts
+
+### Do
+- Reserve `{colors.primary}` (`#080808`) for every primary CTA, every heading, and every wordmark. Near-black is the conversion colour.
+- Use the five chromatic accents (purple / pink / blue / orange / green) as full-fill category cards, NOT as button backgrounds.
+- Set hero headlines in `{typography.display-xxl}` weight 600 with `-0.8 px` tracking.
+- Pair the proprietary WF Visual Sans family across every typographic role.
+- Use `{rounded.sm}` 4 px for buttons, `{rounded.md}` 8 px for cards. The brand never uses pill CTAs.
+- Use layered multi-stop drop-shadows on featured cards — the brand's distinctive elevation recipe.
+
+### Don't
+- Don't promote button-medium weight to 700+. The brand's weight ceiling is 600.
+- Don't use chromatic accents as button backgrounds. They're surface fills, not actions.
+- Don't render CTAs as pills. The brand's button geometry is tight 4 px rectangle.
+- Don't introduce a sixth accent colour. The 5-stop palette is the system.
