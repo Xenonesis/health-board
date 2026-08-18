@@ -1,26 +1,41 @@
 import Link from 'next/link'
-import { Heart, ArrowRight } from 'lucide-react'
+import { ArrowRight, Compass } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-sky-50/50 to-white dark:from-slate-950 dark:to-slate-900 px-4">
-      <div className="max-w-md mx-auto text-center">
-        <div className="h-24 w-24 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center mx-auto mb-6 shadow-medical">
-          <Heart className="h-12 w-12 text-white fill-white" />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4">
+      <div className="max-w-md mx-auto text-center space-y-6">
+        <div className="h-16 w-16 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center mx-auto shadow-layered">
+          <Compass className="h-8 w-8" />
         </div>
-        <div className="text-6xl font-bold text-sky-500 mb-2">404</div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Page Not Found</h1>
-        <p className="text-slate-600 dark:text-slate-300 mb-8 text-balance">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          Let us help you find the right treatment.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold shadow-medical transition-all"
-        >
-          <ArrowRight className="h-4 w-4" />
-          Back to Home
-        </Link>
+
+        <div className="space-y-2">
+          <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            Error 404
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            Page Not Found
+          </h1>
+          <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+            The page you are looking for does not exist or has been moved. Let us guide you back to certified medical care.
+          </p>
+        </div>
+
+        <div className="pt-2 flex items-center justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium transition-colors shadow-sm"
+          >
+            <span>Back to Main Site</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href="/medical-inquiry"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors"
+          >
+            <span>Free Opinion</span>
+          </Link>
+        </div>
       </div>
     </div>
   )

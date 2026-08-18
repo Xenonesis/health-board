@@ -52,7 +52,7 @@ export default async function AdminLeadsPage() {
   }))
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] dark:bg-[#12100E] text-[#1E1A14] dark:text-[#F4F0E8]">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Admin Top Navigation */}
       <AdminNavbar
         adminEmail={session.email}
@@ -63,12 +63,15 @@ export default async function AdminLeadsPage() {
       <div className="p-4 sm:p-8">
         <div className="max-w-7xl mx-auto space-y-6">
           {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EFECE6] dark:border-white/10 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#d8d8d8] dark:border-[#262626] pb-5">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1A14] dark:text-[#F4F0E8]">
+              <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">
+                Coordinator Workspace
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 Patient Case CRM
               </h1>
-              <p className="text-xs text-[#6E675F] dark:text-[#A69E94] mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Real-time incoming medical inquiries from international patients.
               </p>
             </div>
@@ -76,7 +79,7 @@ export default async function AdminLeadsPage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/medical-inquiry"
-                className="h-10 px-5 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white text-xs font-bold flex items-center gap-2 shadow-coral transition-all"
+                className="h-10 px-4 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium flex items-center gap-2 transition-colors shadow-sm"
               >
                 <Plus className="h-4 w-4" />
                 <span>Create Patient Inquiry</span>

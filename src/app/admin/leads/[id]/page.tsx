@@ -53,7 +53,7 @@ export default async function LeadDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] dark:bg-[#12100E] text-[#1E1A14] dark:text-[#F4F0E8]">
+    <div className="min-h-screen bg-background text-foreground">
       <AdminNavbar
         adminEmail={session.email}
         adminName={session.name}

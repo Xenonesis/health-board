@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { Heart, RefreshCw } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { RefreshCw, ArrowRight, AlertTriangle } from 'lucide-react'
+import Link from 'next/link'
 
 export default function Error({
   error,
@@ -16,31 +16,40 @@ export default function Error({
   }, [error])
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-sky-50/50 to-white dark:from-slate-950 dark:to-slate-900 px-4">
-      <div className="max-w-md mx-auto text-center">
-        <div className="h-24 w-24 rounded-2xl bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center mx-auto mb-6 shadow-lg">
-          <Heart className="h-12 w-12 text-white fill-white" />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4">
+      <div className="max-w-md mx-auto text-center space-y-6">
+        <div className="h-16 w-16 rounded-[4px] bg-[#ee1d36]/10 border border-[#ee1d36]/30 text-[#ee1d36] flex items-center justify-center mx-auto">
+          <AlertTriangle className="h-8 w-8" />
         </div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Something Went Wrong</h1>
-        <p className="text-slate-600 dark:text-slate-300 mb-8 text-balance">
-          We encountered an unexpected error. Our team has been notified.
-          Please try again or contact our support team.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button
+
+        <div className="space-y-2">
+          <div className="font-mono text-xs uppercase tracking-widest text-[#ee1d36]">
+            Application Notice
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+            Something Went Wrong
+          </h1>
+          <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+            We encountered an unexpected error. Our medical coordinator desk has been alerted.
+          </p>
+        </div>
+
+        <div className="pt-2 flex items-center justify-center gap-3">
+          <button
+            type="button"
             onClick={reset}
-            className="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium transition-colors shadow-sm cursor-pointer"
           >
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Try Again
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => window.location.href = '/'}
-            className="border-slate-200 dark:border-slate-700"
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Try Again</span>
+          </button>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors"
           >
-            Back to Home
-          </Button>
+            <span>Back to Home</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </div>
