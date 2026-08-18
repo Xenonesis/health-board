@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Calculator } from 'lucide-react'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { CalculatorForm } from '@/components/lyfboat/calculator-form'
@@ -23,48 +23,91 @@ export function CostCalculator() {
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR')
   const { openModal } = useQuoteStore()
 
+  const calculateWithParams = useCallback(
+    async (procId: string, dest: string, room: string, comp: string, d: number, curr: 'INR' | 'USD') => {
+      if (!procId) return
+      setCalculating(true)
+      try {
+        const res = await fetch('/api/cost-calculator', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ procedureId: procId, destination: dest, roomType: room, companions: comp, days: d, currency: curr }),
+        })
+        const data = await res.json()
+        setResult(data)
+      } catch {
+        // ignore
+      } finally {
+        setCalculating(false)
+      }
+    },
+    []
+  )
+
   useEffect(() => {
     fetch('/api/procedures')
-      .then(r => r.json())
-      .then(data => {
+      .then((r) => r.json())
+      .then((data) => {
         const procs = (data.procedures || []).map((p: Procedure & { destinations: string }) => ({
           ...p,
-          destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations as string || '[]'),
+          destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse((p.destinations as string) || '[]'),
         }))
         procs.sort((a: Procedure, b: Procedure) => a.name.localeCompare(b.name))
         setProcedures(procs)
-        if (procs.length > 0) setSelectedProcedure(procs[0].id)
+        if (procs.length > 0) {
+          const firstProc = procs[0].id
+          setSelectedProcedure(firstProc)
+          calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, 'INR')
+        }
         setLoading(false)
       })
       .catch(() => setLoading(false))
-  }, [])
+  }, [calculateWithParams])
 
-  const calculate = async () => {
-    if (!selectedProcedure) return
-    setCalculating(true)
-    try {
-      const res = await fetch('/api/cost-calculator', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ procedureId: selectedProcedure, destination, roomType, companions, days, currency }),
-      })
-      const data = await res.json()
-      setResult(data)
-    } catch {
-      // ignore
-    } finally {
-      setCalculating(false)
-    }
+  const handleProcedureChange = (id: string) => {
+    setSelectedProcedure(id)
+    calculateWithParams(id, destination, roomType, companions, days, currency)
+  }
+
+  const handleDestinationChange = (dest: string) => {
+    setDestination(dest)
+    calculateWithParams(selectedProcedure, dest, roomType, companions, days, currency)
+  }
+
+  const handleRoomTypeChange = (room: string) => {
+    setRoomType(room)
+    calculateWithParams(selectedProcedure, destination, room, companions, days, currency)
+  }
+
+  const handleCompanionsChange = (comp: string) => {
+    setCompanions(comp)
+    calculateWithParams(selectedProcedure, destination, roomType, comp, days, currency)
+  }
+
+  const handleDaysChange = (d: number) => {
+    setDays(d)
+    calculateWithParams(selectedProcedure, destination, roomType, companions, d, currency)
+  }
+
+  const handleCurrencyChange = (curr: 'INR' | 'USD') => {
+    setCurrency(curr)
+    calculateWithParams(selectedProcedure, destination, roomType, companions, days, curr)
+  }
+
+  const calculate = () => {
+    calculateWithParams(selectedProcedure, destination, roomType, companions, days, currency)
   }
 
   const reset = () => {
-    setResult(null)
     if (procedures.length > 0) {
-      setSelectedProcedure(procedures[0].id)
+      const firstProc = procedures[0].id
+      setSelectedProcedure(firstProc)
       setDestination('India')
       setRoomType('Private Room')
       setCompanions('none')
       setDays(7)
+      setCurrency('INR')
+      calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, 'INR')
     }
   }
 
@@ -75,25 +118,25 @@ export function CostCalculator() {
       badgeIcon={<Calculator className="h-3.5 w-3.5" />}
       title="Estimate Your Treatment Cost"
       description="Get an instant estimate for your medical treatment abroad. Transparent pricing with no hidden fees."
-      variant="sky"
+      variant="paper"
       decorated
     >
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6 items-start">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-start">
         <CalculatorForm
           procedures={procedures}
           proceduresLoading={loading}
           selectedProcedure={selectedProcedure}
-          onProcedureChange={(v) => { setSelectedProcedure(v); setResult(null) }}
+          onProcedureChange={handleProcedureChange}
           destination={destination}
-          onDestinationChange={(v) => { setDestination(v); setResult(null) }}
+          onDestinationChange={handleDestinationChange}
           roomType={roomType}
-          onRoomTypeChange={(v) => { setRoomType(v); setResult(null) }}
+          onRoomTypeChange={handleRoomTypeChange}
           companions={companions}
-          onCompanionsChange={(v) => { setCompanions(v); setResult(null) }}
+          onCompanionsChange={handleCompanionsChange}
           days={days}
-          onDaysChange={(v) => { setDays(v); setResult(null) }}
+          onDaysChange={handleDaysChange}
           currency={currency}
-          onCurrencyChange={(v) => { setCurrency(v); setResult(null) }}
+          onCurrencyChange={handleCurrencyChange}
           calculating={calculating}
           result={result}
           onCalculate={calculate}

@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Medical Tourism in India - Find Top Hospitals & Compare Treatment Costs | Lyfboat",
+  title: "MediserveIndia | World-Class Medical Care in India — Patients, Not Paperwork",
   description:
-    "✯Compare top hospitals in India ✯Expert medical opinions ✯Price comparisons in ₹ ✯Teleconsultation ✯24/7 Patient assistance ✯NABH accredited hospitals",
+    "Compare accredited JCI & NABH tertiary hospitals in India, receive verified surgeon opinions within 24 hours, and get transparent price estimates with zero paperwork stress.",
   keywords: [
     "medical tourism India",
     "hospitals in India",
@@ -27,32 +27,30 @@ export const metadata: Metadata = {
     "best hospitals India",
     "treatment cost India",
     "compare hospital prices",
-    "second opinion",
-    "teleconsultation",
-    "bariatric surgery India",
-    "cardiology India",
-    "transplant India",
-    "oncology India",
-    "orthopedics India",
-    "भारत में चिकित्सा पर्यटन",
-    "भारत में अस्पताल",
+    "doctor second opinion",
+    "teleconsultation India",
+    "cardiac bypass surgery India",
+    "knee replacement India",
+    "liver transplant India",
+    "cancer treatment India",
+    "MediserveIndia",
   ],
-  authors: [{ name: "Lyfboat Technologies Pvt. Ltd." }],
+  authors: [{ name: "MediserveIndia Patient Concierge" }],
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Lyfboat - India's Most Trusted Medical Advisory Platform",
+    title: "MediserveIndia — Transparent Medical Tourism & Hospital Care",
     description:
-      "Compare top hospitals in India. Expert medical opinions, price comparisons in ₹, teleconsultation and 24/7 patient assistance.",
-    url: "https://www.lyfboat.com/",
-    siteName: "Lyfboat",
+      "Compare accredited JCI & NABH hospitals in India. Expert surgeon opinions, itemized pricing in ₹ / $, and 24/7 dedicated WhatsApp patient coordination.",
+    url: "https://www.mediserveindia.com/",
+    siteName: "MediserveIndia",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lyfboat - Medical Tourism in India",
-    description: "Find & compare verified, accredited hospitals in India. Treatment costs in ₹.",
+    title: "MediserveIndia — World-Class Healthcare in India",
+    description: "Find & compare accredited tertiary hospitals in India with direct surgeon opinions.",
   },
 };
 
@@ -66,10 +64,18 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-[#FBF9F5] dark:bg-[#12100E] text-[#1E1A14] dark:text-[#F4F0E8]`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -78,51 +84,6 @@ export default async function RootLayout({
           >
             {children}
             <Toaster />
-
-            {/* JSON-LD Structured Data */}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "MedicalBusiness",
-                  name: "Lyfboat",
-                  alternateName: "Lyfboat Technologies Pvt. Ltd.",
-                  url: "https://www.lyfboat.com/",
-                  logo: "https://www.lyfboat.com/logo.svg",
-                  description:
-                    "India's most trusted medical advisory and discount platform connecting patients with accredited hospitals worldwide.",
-                  areaServed: ["India", "Bangladesh", "Nigeria", "Kenya", "Ethiopia", "United States", "United Kingdom"],
-                  contactPoint: {
-                    "@type": "ContactPoint",
-                    telephone: "+91-9810147453",
-                    contactType: "patient support",
-                    availableLanguage: ["English", "Hindi"],
-                  },
-                  address: {
-                    "@type": "PostalAddress",
-                    addressLocality: "New Delhi",
-                    addressCountry: "India",
-                  },
-                  knowsAbout: [
-                    "Medical Tourism",
-                    "Hospital Comparison",
-                    "Treatment Cost Estimation",
-                    "Teleconsultation",
-                    "Knee Replacement",
-                    "Heart Surgery",
-                    "Cancer Treatment",
-                    "Organ Transplant",
-                  ],
-                  aggregateRating: {
-                    "@type": "AggregateRating",
-                    ratingValue: "4.9",
-                    bestRating: "5",
-                    ratingCount: "12000",
-                  },
-                }),
-              }}
-            />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

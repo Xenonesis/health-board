@@ -4,7 +4,6 @@ import { Hero } from '@/components/lyfboat/hero'
 import { PopularProcedures } from '@/components/lyfboat/popular-procedures'
 import { HowItWorks } from '@/components/lyfboat/how-it-works'
 import { FeaturedIn } from '@/components/lyfboat/featured-in'
-import { Testimonials } from '@/components/lyfboat/testimonials'
 import { FeaturedHospitals } from '@/components/lyfboat/featured-hospitals'
 import { Accreditations } from '@/components/lyfboat/accreditations'
 import { PopularDestinations } from '@/components/lyfboat/popular-destinations'
@@ -14,7 +13,7 @@ import { TopSpecialities } from '@/components/lyfboat/top-specialities'
 import { TeleconsultationCTA } from '@/components/lyfboat/teleconsultation-cta'
 import { CostCalculator } from '@/components/lyfboat/cost-calculator'
 import { CostComparisonChart } from '@/components/lyfboat/cost-comparison-chart'
-import { PatientReviews } from '@/components/lyfboat/patient-reviews'
+import { Testimonials } from '@/components/lyfboat/testimonials'
 import { FAQSection } from '@/components/lyfboat/faq-section'
 import { Newsletter } from '@/components/lyfboat/newsletter'
 import { Footer } from '@/components/lyfboat/footer'
@@ -39,7 +38,6 @@ export default function Home() {
         <CostCalculator />
         <CostComparisonChart />
         <Testimonials />
-        <PatientReviews />
         <Accreditations />
         <PopularDestinations />
         <TeleconsultationCTA />
