@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Phone, Mail, ShieldCheck, Check, ChevronDown, Globe, Sparkles } from 'lucide-react'
+import { Phone, Mail, ShieldCheck, Check, ChevronDown, Globe } from 'lucide-react'
 
 export function TopBar() {
   const [currency, setCurrency] = useState<'USD' | 'INR' | 'EUR' | 'GBP' | 'AED'>('USD')
@@ -25,20 +25,18 @@ export function TopBar() {
   ] as const
 
   return (
-    <div className="hidden md:block bg-secondary/80 text-foreground text-xs border-b border-border/70 backdrop-blur-sm transition-colors relative z-40">
-      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between h-9">
+    <div className="hidden md:block bg-background text-foreground text-xs border-b border-border transition-colors relative z-40">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-10">
         {/* Left: Direct Hotline & Coordinator Channel */}
-        <div className="flex items-center gap-4 lg:gap-5 text-[11px]">
+        <div className="flex items-center gap-5 text-xs">
           <a
             href="tel:+919810147453"
             aria-label="Direct Patient Care Desk Hotline"
-            className="flex items-center gap-1.5 hover:text-primary transition-colors font-medium group"
+            className="flex items-center gap-1.5 text-[#363636] hover:text-[#080808] dark:text-[#d4d4d4] dark:hover:text-white transition-colors font-medium group"
           >
-            <div className="h-4.5 w-4.5 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-              <Phone className="h-2.5 w-2.5 text-primary shrink-0" aria-hidden="true" />
-            </div>
-            <span className="font-mono tabular-nums font-semibold tracking-tight text-foreground group-hover:text-primary">+91 981 014 7453</span>
-            <span className="text-[10px] text-muted-foreground hidden sm:inline">(24/7 International Desk)</span>
+            <Phone className="h-3.5 w-3.5 text-[#080808] dark:text-white shrink-0" aria-hidden="true" />
+            <span className="font-mono tabular-nums font-medium tracking-tight">+91 981 014 7453</span>
+            <span className="text-xs text-[#898989] hidden sm:inline">(24/7 International Care Desk)</span>
           </a>
 
           <span className="text-border">|</span>
@@ -46,30 +44,30 @@ export function TopBar() {
           <a
             href="mailto:care@mediserveindia.com"
             aria-label="Email Medical Records"
-            className="flex items-center gap-1.5 hover:text-primary text-muted-foreground transition-colors group"
+            className="flex items-center gap-1.5 text-[#5a5a5a] hover:text-[#080808] dark:text-[#a3a3a3] dark:hover:text-white transition-colors"
           >
-            <Mail className="h-3 w-3 text-primary shrink-0" aria-hidden="true" />
-            <span className="group-hover:text-foreground">care@mediserveindia.com</span>
+            <Mail className="h-3.5 w-3.5 text-[#080808] dark:text-white shrink-0" aria-hidden="true" />
+            <span>care@mediserveindia.com</span>
           </a>
         </div>
 
-        {/* Center: Live Review Status Pill */}
-        <div className="hidden xl:flex items-center gap-2 px-3 py-0.5 rounded-full bg-card/90 border border-border/80 shadow-subtle text-[11px]">
+        {/* Center: Live Review Status */}
+        <div className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-[4px] border border-border text-xs text-[#5a5a5a] dark:text-[#a3a3a3]">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d722] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d722]" />
           </span>
-          <span className="text-muted-foreground">Doctor Review Panel:</span>
-          <span className="font-bold text-foreground">Active Now</span>
+          <span>Doctor Review Panel:</span>
+          <span className="font-medium text-[#080808] dark:text-white">Active</span>
           <span className="text-border">•</span>
-          <span className="font-mono font-medium text-emerald-700 dark:text-emerald-400">&lt; 24h Clinical SLA</span>
+          <span className="font-mono text-xs font-medium text-[#080808] dark:text-white">&lt; 24h Turnaround SLA</span>
         </div>
 
         {/* Right: Accreditation & Multilingual Currency Selectors */}
-        <div className="flex items-center gap-3 lg:gap-4">
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-card/90 border border-border/80 text-[11px] font-medium shadow-subtle text-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-            <span>NABH &amp; JCI Certified Network</span>
+        <div className="flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border text-xs font-medium text-[#080808] dark:text-white">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#080808] dark:text-white shrink-0" aria-hidden="true" />
+            <span>NABH &amp; JCI Hospital Network</span>
           </div>
 
           {/* Language Selector */}
@@ -80,17 +78,17 @@ export function TopBar() {
                 setLangOpen(!langOpen)
                 setCurrencyOpen(false)
               }}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-card border border-transparent hover:border-border transition-colors text-[11px] font-semibold text-foreground"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-medium text-foreground cursor-pointer"
               aria-expanded={langOpen}
             >
-              <Globe className="h-3 w-3 text-muted-foreground" />
+              <Globe className="h-3.5 w-3.5 text-muted-foreground" />
               <span>{lang}</span>
               <ChevronDown className="h-3 w-3 text-muted-foreground" />
             </button>
 
             {langOpen && (
               <div
-                className="absolute right-0 top-full mt-1 w-44 rounded-xl bg-card border border-border shadow-warm-card py-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                className="absolute right-0 top-full mt-1 w-48 rounded-[4px] bg-card border border-border shadow-layered py-1 z-50 animate-in fade-in duration-150"
                 onMouseLeave={() => setLangOpen(false)}
               >
                 {languages.map((l) => (
@@ -101,15 +99,15 @@ export function TopBar() {
                       setLang(l.code)
                       setLangOpen(false)
                     }}
-                    className="w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-secondary transition-colors"
+                    className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
                       <span>{l.flag}</span>
-                      <span className={lang === l.code ? 'font-bold text-primary' : 'text-foreground'}>
+                      <span className={lang === l.code ? 'font-semibold text-foreground' : 'text-muted-foreground'}>
                         {l.label}
                       </span>
                     </span>
-                    {lang === l.code && <Check className="h-3.5 w-3.5 text-primary" />}
+                    {lang === l.code && <Check className="h-3.5 w-3.5 text-foreground" />}
                   </button>
                 ))}
               </div>
@@ -126,7 +124,7 @@ export function TopBar() {
                 setCurrencyOpen(!currencyOpen)
                 setLangOpen(false)
               }}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-card border border-transparent hover:border-border transition-colors text-[11px] font-mono font-bold text-foreground"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-mono font-medium text-foreground cursor-pointer"
               aria-expanded={currencyOpen}
             >
               <span>{currency}</span>
@@ -135,7 +133,7 @@ export function TopBar() {
 
             {currencyOpen && (
               <div
-                className="absolute right-0 top-full mt-1 w-36 rounded-xl bg-card border border-border shadow-warm-card py-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                className="absolute right-0 top-full mt-1 w-40 rounded-[4px] bg-card border border-border shadow-layered py-1 z-50 animate-in fade-in duration-150"
                 onMouseLeave={() => setCurrencyOpen(false)}
               >
                 {currencies.map((c) => (
@@ -146,12 +144,12 @@ export function TopBar() {
                       setCurrency(c.code)
                       setCurrencyOpen(false)
                     }}
-                    className="w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-secondary transition-colors"
+                    className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer font-mono"
                   >
-                    <span className={currency === c.code ? 'font-bold text-primary' : 'text-foreground'}>
+                    <span className={currency === c.code ? 'font-bold text-foreground' : 'text-muted-foreground'}>
                       {c.label}
                     </span>
-                    {currency === c.code && <Check className="h-3.5 w-3.5 text-primary" />}
+                    {currency === c.code && <Check className="h-3.5 w-3.5 text-foreground" />}
                   </button>
                 ))}
               </div>

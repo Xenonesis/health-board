@@ -56,13 +56,15 @@ export function Testimonials() {
   }
 
   return (
-    <div id="testimonials" className="border-t border-border/40">
+    <div id="testimonials">
       <Testimonial2
         items={items}
         badge={
-          <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span>VERIFIED PATIENT STORIES</span>
+          <div className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-foreground" />
+            <span className="eyebrow-uppercase text-[#5a5a5a] dark:text-[#a3a3a3]">
+              VERIFIED PATIENT STORIES
+            </span>
           </div>
         }
         title="Real Stories From Our Patients"

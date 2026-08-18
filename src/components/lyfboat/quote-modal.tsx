@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { X, Heart } from 'lucide-react'
+import { X, ShieldCheck } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { useQuoteStore } from '@/lib/quote-store'
 import { QuoteForm } from '@/components/lyfboat/quote-form'
@@ -48,26 +48,28 @@ export function QuoteModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border dark:border-slate-700">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-[8px] bg-card border border-border p-6 shadow-modal">
         <DialogHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center">
-                <Heart className="h-5 w-5 text-white fill-white" />
+              <div className="h-9 w-9 rounded-[4px] bg-primary text-primary-foreground flex items-center justify-center">
+                <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <DialogTitle className="text-lg font-bold text-slate-900 dark:text-white">Get a Free Quote</DialogTitle>
-                <DialogDescription className="text-xs">
-                  Receive expert opinion within 24 hours — it&apos;s free! Indian patients: EMI options available.
+                <DialogTitle className="text-base font-semibold text-foreground">
+                  Get a Free Hospital Quote
+                </DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground">
+                  Verified doctor opinions and transparent estimates in &lt; 24 hours.
                 </DialogDescription>
               </div>
             </div>
             <button
               onClick={closeModal}
-              className="p-1 rounded-md text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              aria-label="Close"
+              className="p-1 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              aria-label="Close modal"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </DialogHeader>

@@ -10,13 +10,13 @@ export function TrustSidebar() {
   return (
     <aside aria-label="Patient Assistance and Trust Guarantee" className="space-y-4">
       {/* 1. Direct WhatsApp Help Desk */}
-      <div className="p-6 rounded-3xl border border-border bg-card shadow-warm-card space-y-4">
+      <div className="p-6 rounded-[8px] border border-border bg-card shadow-none space-y-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-accent text-primary flex items-center justify-center shrink-0 shadow-subtle">
+          <div className="h-9 w-9 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center shrink-0">
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-foreground">
+            <h2 className="text-sm font-semibold text-foreground">
               Need Instant Guidance?
             </h2>
             <p className="text-[11px] text-muted-foreground">
@@ -33,7 +33,7 @@ export function TrustSidebar() {
           href={whatsappSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full h-11 px-4 rounded-full bg-emerald-700 hover:bg-emerald-800 active:translate-y-[1px] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-sage"
+          className="w-full h-11 px-4 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Chat on WhatsApp (+91 981 014 7453)</span>
@@ -41,10 +41,10 @@ export function TrustSidebar() {
       </div>
 
       {/* 2. Privacy & Security Assurance */}
-      <div className="p-6 rounded-3xl border border-border bg-card shadow-warm-card space-y-4">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+      <div className="p-6 rounded-[8px] border border-border bg-card shadow-none space-y-4">
+        <div className="flex items-center gap-2 text-foreground">
           <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider">
+          <h2 className="eyebrow-uppercase-sm text-foreground">
             Confidential Health Data
           </h2>
         </div>
@@ -55,20 +55,20 @@ export function TrustSidebar() {
 
         <div className="pt-3 border-t border-border grid grid-cols-2 gap-3 text-[11px] text-foreground font-medium font-mono">
           <div className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <Clock className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
             <span>&lt; 24h Review</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Award className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-            <span>100% Free Service</span>
+            <Award className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+            <span>Zero Agency Fee</span>
           </div>
         </div>
       </div>
 
       {/* 3. Steps Guidance */}
-      <div className="p-5 rounded-2xl bg-secondary border border-border text-xs text-muted-foreground space-y-2.5">
-        <div className="font-bold text-foreground flex items-center gap-1.5">
-          <PhoneCall className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+      <div className="p-5 rounded-[8px] bg-muted/50 border border-border text-xs text-muted-foreground space-y-2.5">
+        <div className="font-semibold text-foreground flex items-center gap-1.5">
+          <PhoneCall className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
           <span>What Happens After Submission?</span>
         </div>
         <ol className="list-decimal list-inside space-y-1.5 text-[11px] leading-relaxed">

@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Star, ShieldCheck, Quote } from "lucide-react"
+import { X, Star, Quote } from "lucide-react"
 
 export interface Testimonial {
   id: string
@@ -91,42 +91,6 @@ export const defaultTestimonials: Testimonial[] = [
     image: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&h=400&fit=crop&crop=face",
     quote: "The hematology team was world-class. From initial second opinion to post-transplant follow-ups, every detail was handled with deep care.",
   },
-  {
-    id: "7",
-    name: "Harpreet Singh Dhillon",
-    role: "Chandigarh",
-    country: "India",
-    flag: "🇮🇳",
-    treatment: "Total Hip Replacement",
-    hospital: "Fortis Memorial Research Institute",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&h=400&fit=crop&crop=face",
-    quote: "Saved weeks of waiting and got operated by top orthopedicians. Walking comfortably now without any pain.",
-  },
-  {
-    id: "8",
-    name: "Meera Nambiar",
-    role: "Kochi",
-    country: "India",
-    flag: "🇮🇳",
-    treatment: "Precision Oncology & Radiotherapy",
-    hospital: "Tata Memorial Network",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=400&h=400&fit=crop&crop=face",
-    quote: "Having transparent price estimates and verified surgeon second opinions gave our family immense confidence.",
-  },
-  {
-    id: "9",
-    name: "Sanjay Kulkarni",
-    role: "Mumbai",
-    country: "India",
-    flag: "🇮🇳",
-    treatment: "Complex Neuro-Vascular Surgery",
-    hospital: "Artemis Hospital",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop&crop=face",
-    quote: "The care desk coordination was seamless. Dr. Vaishya and the neurosurgical ICU team provided unmatched attention.",
-  },
 ]
 
 export interface TestimonialSectionProps {
@@ -141,14 +105,13 @@ export function Testimonial2({
   items = defaultTestimonials,
   title = "Real Stories From Our Patients",
   badge,
-  description = "Hear from patients who found quality care and affordable treatment through Lyfboat.",
+  description = "Hear from patients who found quality care and affordable treatment through MediserveIndia.",
   className = "",
 }: TestimonialSectionProps) {
   const [selected, setSelected] = useState<Testimonial | null>(null)
 
   const activeItems = items && items.length > 0 ? items : defaultTestimonials
 
-  // Split testimonials into 3 rows for visual variance
   const rowSize = Math.max(1, Math.ceil(activeItems.length / 3))
   const row1 = activeItems.slice(0, rowSize)
   const row2 = activeItems.slice(rowSize, rowSize * 2)
@@ -156,45 +119,42 @@ export function Testimonial2({
 
   return (
     <section
-      className={`relative w-full py-20 overflow-hidden bg-background text-foreground transition-colors ${className}`}
+      className={`relative w-full py-20 lg:py-28 overflow-hidden bg-background text-foreground border-b border-border transition-colors ${className}`}
       aria-label="Testimonials"
     >
-      <div className="max-w-7xl mx-auto px-4 text-center mb-12 space-y-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 space-y-3">
         {badge && (
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-foreground border border-border text-xs font-semibold shadow-subtle mb-2">
+          <div className="inline-flex items-center gap-1.5 mb-2">
             {badge}
           </div>
         )}
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight font-display text-foreground">
+        <h2 className="font-display-lg text-foreground text-balance">
           {title}
         </h2>
         {description && (
-          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed text-balance">
             {description}
           </p>
         )}
       </div>
 
-      {/* Main Container acting as the viewport for background and fades */}
+      {/* Main Container acting as the viewport */}
       <div className="relative w-full">
-        {/* Shaded Background */}
-        <div className="absolute inset-0 z-0 opacity-10 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] border-y border-border pointer-events-none" />
-
         {/* Fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
 
         {/* Content Rows */}
-        <div className="relative z-10 flex flex-col gap-6 sm:gap-8 py-8 sm:py-12 items-center justify-center overflow-hidden">
+        <div className="relative z-10 flex flex-col gap-5 py-6 items-center justify-center overflow-hidden">
           {[row1, row2, row3].filter((r) => r.length > 0).map((row, rowIndex) => (
             <motion.div
               key={rowIndex}
-              className="flex items-center gap-4 sm:gap-6 min-w-max"
+              className="flex items-center gap-4 min-w-max"
               animate={{
                 x: rowIndex % 2 === 0 ? ["0%", "-25%"] : ["-25%", "0%"],
               }}
               transition={{
-                duration: 45,
+                duration: 50,
                 repeat: Infinity,
                 ease: "linear",
               }}
@@ -211,43 +171,36 @@ export function Testimonial2({
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Modal Dialog (8px geometry, Level 4 shadow) */}
       <AnimatePresence>
         {selected && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
-              className="absolute inset-0 bg-background/80 backdrop-blur-md"
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             />
 
-            {/* Modal Card */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{
-                opacity: 0,
-                scale: 0.95,
-                y: 10,
-                transition: { duration: 0.15 },
-              }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative w-full max-w-lg bg-card text-card-foreground p-8 md:p-10 rounded-3xl border-2 border-primary/30 shadow-2xl z-50"
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.15 }}
+              className="relative w-full max-w-lg bg-card text-card-foreground p-8 rounded-[8px] border border-border shadow-modal z-50"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground rounded-full hover:bg-secondary transition-colors"
+                className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground rounded-[4px] hover:bg-accent transition-colors cursor-pointer"
                 aria-label="Close testimonial"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
-              <div className="flex flex-col items-center text-center space-y-6">
-                <Quote className="w-10 h-10 text-primary/20" />
+              <div className="flex flex-col items-center text-center space-y-5">
+                <Quote className="w-8 h-8 text-muted-foreground/30" />
 
                 {selected.rating && (
                   <div className="flex items-center gap-1">
@@ -257,12 +210,12 @@ export function Testimonial2({
                   </div>
                 )}
 
-                <p className="text-lg md:text-xl font-medium leading-relaxed text-foreground">
+                <p className="text-base font-normal leading-relaxed text-foreground">
                   &ldquo;{selected.quote}&rdquo;
                 </p>
 
                 <div className="flex items-center gap-4 pt-4 border-t border-border w-full justify-center">
-                  <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-primary/40 shadow-sm shrink-0">
+                  <div className="relative w-12 h-12 rounded-[4px] overflow-hidden border border-border shrink-0">
                     <Image
                       src={selected.image}
                       alt={selected.name}
@@ -271,7 +224,7 @@ export function Testimonial2({
                     />
                   </div>
                   <div className="text-left">
-                    <h4 className="font-bold text-base text-foreground font-display flex items-center gap-1.5">
+                    <h4 className="font-semibold text-sm text-foreground flex items-center gap-1.5">
                       <span>{selected.name}</span>
                       {selected.flag && <span>{selected.flag}</span>}
                     </h4>
@@ -279,7 +232,7 @@ export function Testimonial2({
                       {selected.role || selected.country}
                     </p>
                     {(selected.treatment || selected.hospital) && (
-                      <p className="text-[11px] font-mono text-primary font-semibold mt-0.5">
+                      <p className="text-[11px] font-mono text-foreground font-medium mt-0.5">
                         {selected.treatment} {selected.hospital ? `· ${selected.hospital}` : ""}
                       </p>
                     )}
@@ -302,23 +255,21 @@ function Capsule({
   onClick: () => void
 }) {
   return (
-    <motion.div
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.96 }}
+    <div
       onClick={onClick}
-      className="group flex items-center gap-3.5 p-2 pr-7 rounded-full bg-card hover:bg-secondary/70 border border-border hover:border-primary hover:border-dashed cursor-pointer transition-all shadow-subtle hover:shadow-warm-card"
+      className="group flex items-center gap-3.5 p-3 pr-6 rounded-[8px] bg-card hover:bg-accent border border-border cursor-pointer transition-colors shadow-none"
     >
-      <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-border group-hover:border-primary transition-colors shrink-0">
+      <div className="relative w-10 h-10 rounded-[4px] overflow-hidden border border-border shrink-0">
         <Image
           src={testimonial.image}
           alt={testimonial.name}
           fill
           className="object-cover object-top"
-          sizes="56px"
+          sizes="40px"
         />
       </div>
       <div className="flex flex-col items-start leading-tight">
-        <span className="text-xs sm:text-sm font-bold text-foreground font-display flex items-center gap-1">
+        <span className="text-xs font-semibold text-foreground flex items-center gap-1">
           <span>{testimonial.name}</span>
           {testimonial.flag && <span className="text-xs">{testimonial.flag}</span>}
         </span>
@@ -326,7 +277,7 @@ function Capsule({
           {testimonial.role || testimonial.treatment || testimonial.country}
         </span>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

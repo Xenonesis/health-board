@@ -42,32 +42,32 @@ export function FAQSection() {
       badgeIcon={<HelpCircle className="h-3.5 w-3.5" />}
       title="Frequently Asked Questions"
       description="Clear, honest answers about hospital selection, doctor credentials, medical visas, and cost transparency in India."
-      variant="linen"
+      variant="white"
     >
       <div className="max-w-4xl mx-auto">
         {/* Search */}
         <div className="relative mb-6">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A69E94]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search questions about travel, visas, hospital costs…"
-            className="pl-11 h-12 rounded-full border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] focus-visible:ring-2 focus-visible:ring-[#E85D42] text-xs font-medium text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94]"
+            className="pl-10 h-11 rounded-[4px] border-border bg-background focus-visible:ring-1 focus-visible:ring-foreground text-xs font-normal text-foreground placeholder:text-muted-foreground"
           />
         </div>
 
-        {/* Category pills */}
+        {/* Category tabs (4px geometry) */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           {categories.map(cat => (
             <button
               key={cat}
               onClick={() => { setActiveCategory(cat); setOpenItem(undefined) }}
               className={cn(
-                'flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all border',
+                'flex items-center gap-1.5 px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer',
                 activeCategory === cat
-                  ? 'bg-[#E85D42] text-white border-transparent shadow-coral'
-                  : 'bg-[#FAF8F4] dark:bg-white/5 border-[#EFECE6] dark:border-white/10 text-[#6E675F] dark:text-[#A69E94] hover:bg-[#F2EFE9]'
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
               )}
             >
               {categoryIcons[cat]}
@@ -83,11 +83,11 @@ export function FAQSection() {
               <div key={category}>
                 {activeCategory === 'All' && (
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="h-7 w-7 rounded-xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42]">
+                    <div className="h-6 w-6 rounded-[2px] bg-muted flex items-center justify-center text-foreground">
                       {categoryIcons[category] || <HelpCircle className="h-3.5 w-3.5" />}
                     </div>
-                    <h3 className="font-bold text-xs font-mono uppercase tracking-wider text-[#1E1A14] dark:text-[#F4F0E8]">{category}</h3>
-                    <div className="flex-1 h-px bg-[#EFECE6] dark:bg-white/10" />
+                    <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">{category}</h3>
+                    <div className="flex-1 h-px bg-border" />
                   </div>
                 )}
                 <Accordion
@@ -95,14 +95,14 @@ export function FAQSection() {
                   collapsible
                   value={openItem}
                   onValueChange={setOpenItem}
-                  className="bg-white dark:bg-[#1F1B16] rounded-3xl border border-[#EFECE6] dark:border-white/10 shadow-warm-card overflow-hidden divide-y divide-[#EFECE6] dark:divide-white/5"
+                  className="bg-card rounded-[8px] border border-border overflow-hidden divide-y divide-border"
                 >
                   {items.map((faq) => (
                     <AccordionItem key={faq.id} value={faq.id} className="border-0">
-                      <AccordionTrigger className="px-6 py-4.5 hover:no-underline hover:bg-[#FAF8F4] dark:hover:bg-white/5 transition-colors text-sm font-bold text-[#1E1A14] dark:text-[#F4F0E8] data-[state=open]:text-[#E85D42]">
+                      <AccordionTrigger className="px-6 py-4.5 hover:no-underline hover:bg-accent transition-colors text-sm font-semibold text-foreground">
                         <span className="text-left">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="px-6 pb-5 text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] leading-relaxed">
+                      <AccordionContent className="px-6 pb-5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -113,28 +113,28 @@ export function FAQSection() {
           </div>
         ) : (
           <div className="text-center py-16">
-            <div className="h-16 w-16 rounded-2xl bg-[#FFF5F2] flex items-center justify-center mx-auto mb-4 text-[#E85D42]">
-              <Search className="h-8 w-8" />
+            <div className="h-12 w-12 rounded-[4px] bg-background border border-border flex items-center justify-center mx-auto mb-4 text-foreground">
+              <Search className="h-6 w-6" />
             </div>
-            <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-1">No matching questions</h3>
-            <p className="text-xs text-[#6E675F] dark:text-[#A69E94]">Try searching another keyword or contact us on WhatsApp.</p>
+            <h3 className="font-semibold text-foreground mb-1 text-base">No matching questions</h3>
+            <p className="text-xs text-muted-foreground">Try searching another keyword or contact us on WhatsApp.</p>
           </div>
         )}
 
-        {/* Contact CTA */}
-        <div className="mt-12 text-center p-8 rounded-3xl bg-[#FAF8F4] dark:bg-[#1F1B16] border border-[#EFECE6] dark:border-white/10 shadow-warm-card">
-          <div className="h-12 w-12 rounded-2xl bg-[#2D5A43]/10 text-[#2D5A43] dark:text-[#366A50] flex items-center justify-center mx-auto mb-3.5 shadow-subtle">
-            <MessageCircle className="h-6 w-6" />
+        {/* Contact CTA (8px container, 4px button) */}
+        <div className="mt-12 text-center p-8 rounded-[8px] bg-card border border-border">
+          <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center mx-auto mb-3.5">
+            <MessageCircle className="h-5 w-5" />
           </div>
-          <h3 className="font-bold text-base text-[#1E1A14] dark:text-[#F4F0E8] mb-1">Still have questions?</h3>
-          <p className="text-xs text-[#6E675F] dark:text-[#A69E94] mb-5 max-w-md mx-auto">
+          <h3 className="font-semibold text-base text-foreground mb-1">Still have questions?</h3>
+          <p className="text-xs text-muted-foreground mb-5 max-w-md mx-auto">
             Our medical coordination desk answers case queries and provides doctor evaluations 24/7.
           </p>
           <a
             href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20have%20questions%20about%20treatment%20in%20India."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2D5A43] hover:bg-[#234734] active:scale-[0.98] text-white font-semibold text-xs shadow-sage transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors cursor-pointer"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Chat With a Medical Coordinator</span>

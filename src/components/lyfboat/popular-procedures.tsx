@@ -49,16 +49,16 @@ export function PopularProcedures() {
       action={
         <Link
           href="/medical-inquiry"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-border font-medium text-xs transition-colors cursor-pointer"
         >
           <span>Request Custom Surgery Quote</span>
-          <ArrowRight className="h-3.5 w-3.5 text-primary" />
+          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       }
       variant="white"
     >
-      {/* Speciality Category Tabs */}
-      <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-border">
+      {/* Speciality Category Tabs (4px geometry) */}
+      <div className="flex flex-wrap gap-2 mb-10 pb-4 border-b border-border">
         {categories.map((cat) => {
           const Icon = cat.icon
           const isActive = activeCategory === cat.id
@@ -67,10 +67,10 @@ export function PopularProcedures() {
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
               className={cn(
-                'flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-colors border',
+                'flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-medium tracking-wide transition-colors border cursor-pointer',
                 isActive
-                  ? 'bg-primary text-primary-foreground border-primary shadow-coral'
-                  : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-secondary'
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-background text-muted-foreground hover:text-foreground border-border hover:bg-accent'
               )}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -80,7 +80,7 @@ export function PopularProcedures() {
         })}
       </div>
 
-      {/* Procedures Specimen Matrix */}
+      {/* Procedures Specimen Matrix (8px cards, hairline borders, Level 2 shadow on hover) */}
       {loading ? (
         <SkeletonCard count={6} variant="list-item" gridCols="grid-cols-3" />
       ) : (
@@ -88,46 +88,46 @@ export function PopularProcedures() {
           {procedures.map((proc) => {
             const Icon = iconMap[proc.icon] || Heart
             return (
-              <Card
+              <div
                 key={proc.id}
-                className="group relative p-6 bg-card rounded-2xl border border-border shadow-warm-card hover:shadow-warm-hover hover:border-primary/40 transition-[box-shadow,border-color] duration-200 overflow-hidden flex flex-col justify-between"
+                className="group relative p-8 bg-card rounded-[8px] border border-border hover:shadow-layered transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="h-11 w-11 rounded-xl bg-accent text-primary flex items-center justify-center shadow-subtle group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <div className="flex items-start justify-between mb-5">
+                    <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-semibold border border-emerald-200 dark:border-emerald-800/40">
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-muted text-foreground font-mono text-[10px] font-medium border border-border">
                       <ShieldCheck className="h-3 w-3" />
                       <span>NABH Verified</span>
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground mb-2 group-hover:text-primary transition-colors font-display">
+                  <h3 className="text-base font-semibold text-foreground mb-2">
                     {proc.name}
                   </h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2 mb-5 leading-relaxed">
+                  <p className="text-xs text-muted-foreground line-clamp-2 mb-6 leading-relaxed">
                     {proc.description}
                   </p>
 
                   {/* Spec Sheet Table */}
-                  <div className="space-y-2 mb-6 p-3.5 rounded-xl bg-secondary/60 border border-border text-xs">
+                  <div className="space-y-2 mb-6 p-4 rounded-[4px] bg-muted/50 border border-border text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
-                        <IndianRupee className="h-3.5 w-3.5 text-primary" /> Starting Estimate
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                        <IndianRupee className="h-3.5 w-3.5 text-foreground" /> Starting Estimate
                       </span>
-                      <span className="font-mono font-bold text-foreground">
+                      <span className="font-mono font-semibold text-foreground">
                         {formatPrice(proc.startingPrice, 'INR')}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
-                        <Clock className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" /> Hospital Stay
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                        <Clock className="h-3.5 w-3.5 text-muted-foreground" /> Hospital Stay
                       </span>
                       <span className="font-medium text-foreground">{proc.duration}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
                         <MapPin className="h-3.5 w-3.5 text-muted-foreground" /> Top Hubs
                       </span>
                       <span className="font-medium text-foreground truncate max-w-[150px]">
@@ -137,23 +137,23 @@ export function PopularProcedures() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-border/80">
+                <div className="flex items-center gap-2 pt-3 border-t border-border">
                   <Link
                     href="/medical-inquiry"
-                    className="flex-1 h-10 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 shadow-coral transition-colors active:translate-y-[1px]"
+                    className="flex-1 h-10 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Get Free Opinion</span>
                   </Link>
                   <button
                     onClick={() => openModal(proc.name)}
-                    className="h-10 px-3.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border text-xs font-semibold transition-colors flex items-center gap-1"
+                    className="h-10 px-3.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-border text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
                     title="Quick Price Breakdown"
                   >
                     <span>Details</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3 w-3" />
                   </button>
                 </div>
-              </Card>
+              </div>
             )
           })}
         </div>

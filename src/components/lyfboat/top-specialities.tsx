@@ -101,18 +101,18 @@ export function TopSpecialities() {
       badgeIcon={<Stethoscope className="h-3.5 w-3.5" />}
       title="Internationally Trained Medical Faculty"
       description="Connect directly with board-certified surgeons and department chairs from India's foremost teaching hospitals."
-      variant="paper"
+      variant="white"
     >
-      {/* Speciality tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
+      {/* Speciality tabs (4px buttons) */}
+      <div className="flex flex-wrap justify-center gap-2 mb-10 pb-2">
         {specialityTabs.map((s) => (
           <button
             key={s}
             onClick={() => handleSpecialityChange(s)}
-            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+            className={`px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer ${
               activeSpeciality === s
-                ? 'bg-[#E85D42] text-white border-transparent shadow-coral'
-                : 'bg-[#FAF8F4] dark:bg-white/5 text-[#6E675F] dark:text-[#A69E94] border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9]'
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-background text-muted-foreground border-border hover:text-foreground hover:bg-accent'
             }`}
           >
             {s}
@@ -120,123 +120,125 @@ export function TopSpecialities() {
         ))}
       </div>
 
-      {/* Doctors grid */}
+      {/* Doctors grid (8px cards) */}
       {loading ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {Array.from({ length: 4 }).map((_, i) => (
-            <Card key={i} className="p-6 rounded-3xl animate-pulse bg-white dark:bg-[#1F1B16] border-[#EFECE6]">
-              <div className="h-20 w-20 rounded-full bg-[#FAF8F4] dark:bg-white/10 mx-auto mb-4" />
-              <div className="h-4 w-2/3 bg-[#FAF8F4] dark:bg-white/10 rounded-full mx-auto mb-2" />
-              <div className="h-3 w-1/2 bg-[#FAF8F4] dark:bg-white/10 rounded-full mx-auto" />
-            </Card>
+            <div key={i} className="p-6 rounded-[8px] animate-pulse bg-card border border-border">
+              <div className="h-20 w-20 rounded-[4px] bg-muted mx-auto mb-4" />
+              <div className="h-4 w-2/3 bg-muted rounded-[2px] mx-auto mb-2" />
+              <div className="h-3 w-1/2 bg-muted rounded-[2px] mx-auto" />
+            </div>
           ))}
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {doctors.slice(0, 4).map((doc) => (
-            <Card
+            <div
               key={doc.id}
-              className="p-6 text-center rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card hover:shadow-coral/10 transition-all duration-300 group"
+              className="p-6 text-center rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between group"
             >
-              <div className="relative w-20 h-20 mx-auto mb-4">
-                <img
-                  src={doc.image}
-                  alt={doc.name}
-                  className="w-full h-full rounded-full object-cover ring-4 ring-[#FAF8F4] dark:ring-white/10 group-hover:ring-[#FFF5F2] transition-all"
-                />
-                <div className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-[#2D5A43] text-white border-2 border-white dark:border-[#1F1B16] flex items-center justify-center shadow-sage">
-                  <Award className="h-3.5 w-3.5" />
+              <div>
+                <div className="relative w-20 h-20 mx-auto mb-4">
+                  <img
+                    src={doc.image}
+                    alt={doc.name}
+                    className="w-full h-full rounded-[4px] object-cover border border-border"
+                  />
+                  <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[2px] bg-[#080808] text-white flex items-center justify-center">
+                    <Award className="h-3.5 w-3.5" />
+                  </div>
                 </div>
-              </div>
-              <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] text-sm">
-                {doc.name}
-              </h3>
-              <div className="text-xs text-[#E85D42] dark:text-[#EB5A3C] font-semibold mt-0.5">{doc.speciality}</div>
-              <div className="text-xs text-[#6E675F] dark:text-[#A69E94] mt-1 line-clamp-1">{doc.hospital}</div>
+                <h3 className="font-semibold text-foreground text-sm">
+                  {doc.name}
+                </h3>
+                <div className="text-xs text-[#5a5a5a] dark:text-[#a3a3a3] font-medium mt-0.5">{doc.speciality}</div>
+                <div className="text-xs text-muted-foreground mt-1 line-clamp-1">{doc.hospital}</div>
 
-              <div className="flex items-center justify-center gap-3 mt-4 pt-3 border-t border-[#EFECE6] dark:border-white/10 text-xs font-mono">
-                <div className="flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-[#E85D42] text-[#E85D42]" />
-                  <span className="font-bold text-[#1E1A14] dark:text-[#F4F0E8]">{doc.rating}</span>
+                <div className="flex items-center justify-center gap-3 mt-4 pt-3 border-t border-border text-xs font-mono">
+                  <div className="flex items-center gap-1">
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                    <span className="font-medium text-foreground">{doc.rating}</span>
+                  </div>
+                  <div className="text-muted-foreground">·</div>
+                  <div className="text-muted-foreground">{doc.experience}+ yrs</div>
+                  <div className="text-muted-foreground">·</div>
+                  <div className="text-muted-foreground">{doc.reviews} cases</div>
                 </div>
-                <div className="text-[#A69E94]">·</div>
-                <div className="text-[#6E675F] dark:text-[#A69E94]">{doc.experience}+ yrs</div>
-                <div className="text-[#A69E94]">·</div>
-                <div className="text-[#6E675F] dark:text-[#A69E94]">{doc.reviews} cases</div>
               </div>
 
               <Link
                 href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}`}
-                className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-full border border-[#EFECE6] dark:border-white/10 bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#E85D42] hover:text-white hover:border-[#E85D42] text-[#1E1A14] dark:text-[#F4F0E8] text-xs font-semibold transition-colors shadow-subtle"
+                className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-[4px] border border-border bg-background hover:bg-accent text-foreground text-xs font-medium transition-colors cursor-pointer"
               >
                 Request Doctor Review
               </Link>
-            </Card>
+            </div>
           ))}
         </div>
       )}
 
-      {/* Top Treatments + Best Hospitals tabs (Dynamic from Database) */}
+      {/* Top Treatments + Best Hospitals tabs */}
       <div className="mt-16">
         <Tabs defaultValue="treatments" className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 p-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 border border-[#EFECE6] dark:border-white/10">
-            <TabsTrigger value="treatments" className="rounded-full text-xs font-bold data-[state=active]:bg-white dark:data-[state=active]:bg-[#1F1B16] data-[state=active]:text-[#E85D42] data-[state=active]:shadow-subtle">
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 p-1 rounded-[4px] bg-muted border border-border">
+            <TabsTrigger value="treatments" className="rounded-[2px] text-xs font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-none">
               Popular Treatments
             </TabsTrigger>
-            <TabsTrigger value="hospitals" className="rounded-full text-xs font-bold data-[state=active]:bg-white dark:data-[state=active]:bg-[#1F1B16] data-[state=active]:text-[#E85D42] data-[state=active]:shadow-subtle">
+            <TabsTrigger value="hospitals" className="rounded-[2px] text-xs font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-none">
               Top Speciality Centers
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="treatments">
-            <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
+            <div className="p-6 lg:p-8 rounded-[8px] border border-border bg-card">
               <div className="grid sm:grid-cols-2 gap-3">
                 {procedures.map((t) => (
                   <Link
                     key={t.id}
                     href={`/medical-inquiry?treatment=${encodeURIComponent(t.name)}`}
-                    className="group flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
+                    className="group flex items-center justify-between p-3.5 rounded-[4px] bg-muted/40 hover:bg-accent transition-colors border border-border"
                   >
-                    <span className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold">
+                    <span className="text-xs sm:text-sm text-foreground font-medium">
                       {t.name}
                     </span>
                     <span className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#2D5A43] dark:text-[#366A50]">
+                      <span className="text-xs font-mono font-medium text-foreground">
                         {formatPrice(t.startingPrice, 'INR')}
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </Link>
                 ))}
               </div>
-            </Card>
+            </div>
           </TabsContent>
 
           <TabsContent value="hospitals">
-            <Card className="p-6 lg:p-8 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
+            <div className="p-6 lg:p-8 rounded-[8px] border border-border bg-card">
               <div className="grid sm:grid-cols-2 gap-3">
                 {hospitals.map((h) => (
                   <Link
                     key={h.id}
                     href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}
-                    className="group flex items-center gap-3 p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 hover:bg-[#FFF5F2] transition-colors border border-transparent hover:border-[#E85D42]/30"
+                    className="group flex items-center gap-3 p-3.5 rounded-[4px] bg-muted/40 hover:bg-accent transition-colors border border-border"
                   >
-                    <div className="h-9 w-9 rounded-xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42] shadow-subtle shrink-0">
+                    <div className="h-8 w-8 rounded-[4px] bg-background border border-border flex items-center justify-center text-foreground shrink-0">
                       <Building2 className="h-4 w-4" />
                     </div>
                     <div className="flex-1 truncate">
-                      <div className="text-xs sm:text-sm text-[#1E1A14] dark:text-[#F4F0E8] group-hover:text-[#E85D42] font-semibold truncate">
+                      <div className="text-xs sm:text-sm text-foreground font-medium truncate">
                         {h.name}
                       </div>
-                      <div className="text-[11px] text-[#6E675F] dark:text-[#A69E94] truncate">
+                      <div className="text-[11px] text-muted-foreground truncate">
                         {h.location}
                       </div>
                     </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#A69E94] group-hover:text-[#E85D42] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 ))}
               </div>
-            </Card>
+            </div>
           </TabsContent>
         </Tabs>
       </div>

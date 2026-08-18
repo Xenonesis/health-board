@@ -117,9 +117,8 @@ export function CostCalculator() {
       badge="COST CALCULATOR"
       badgeIcon={<Calculator className="h-3.5 w-3.5" />}
       title="Estimate Your Treatment Cost"
-      description="Get an instant estimate for your medical treatment abroad. Transparent pricing with no hidden fees."
-      variant="paper"
-      decorated
+      description="Get an instant estimate for your medical treatment in India. Transparent pricing with zero hidden markups."
+      variant="white"
     >
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-start">
         <CalculatorForm

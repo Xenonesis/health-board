@@ -19,11 +19,11 @@ interface CostResultPanelProps {
 export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPanelProps) {
   if (!result) {
     return (
-      <Card className="p-8 lg:p-12 rounded-3xl border-2 border-dashed border-border bg-card text-center h-full flex flex-col items-center justify-center min-h-[420px]">
-        <div className="h-16 w-16 rounded-2xl bg-accent text-primary flex items-center justify-center mb-4 shadow-subtle">
-          <Calculator className="h-8 w-8" />
+      <div className="p-8 lg:p-12 rounded-[8px] border border-dashed border-border bg-card text-center h-full flex flex-col items-center justify-center min-h-[420px]">
+        <div className="h-12 w-12 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center mb-4">
+          <Calculator className="h-6 w-6" />
         </div>
-        <h3 className="font-bold text-foreground text-lg mb-2 font-display">
+        <h3 className="font-semibold text-foreground text-base mb-2">
           Ready to Calculate Cost
         </h3>
         <p className="text-xs text-muted-foreground max-w-xs leading-relaxed">
@@ -31,13 +31,13 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
         </p>
         <div className="flex items-center gap-4 mt-6 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
-            <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+            <ShieldCheck className="h-4 w-4 text-foreground" />
             Zero Agent Markup
           </span>
           <span>•</span>
           <span>NABH Benchmarks</span>
         </div>
-      </Card>
+      </div>
     )
   }
 
@@ -62,80 +62,80 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
 
   return (
     <div className="lg:sticky lg:top-24">
-      <Card className="overflow-hidden rounded-3xl border border-border bg-card shadow-warm-card animate-in fade-in duration-200">
-        {/* Header Block */}
-        <div className="bg-[#1E1A14] p-6 sm:p-7 text-white">
+      <div className="overflow-hidden rounded-[8px] border border-border bg-card shadow-layered animate-in fade-in duration-200">
+        {/* Header Block (Polarity-flipped near-black) */}
+        <div className="bg-[#080808] p-6 sm:p-8 text-white">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <Badge className="bg-white/10 text-white font-mono text-[11px] border border-white/20">
-              {result.destination || 'India'} · Estimated Total
-            </Badge>
-            <span className="text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <div className="px-2.5 py-1 rounded-[2px] bg-white/10 text-white font-mono text-[11px] border border-white/20">
+              {result.destination || 'India'} · Indicative Total
+            </div>
+            <span className="text-[11px] font-mono text-white/90 font-medium flex items-center gap-1">
               <TrendingDown className="h-3.5 w-3.5" />
               Save up to 80% vs US/UK
             </span>
           </div>
 
-          <div className="text-3xl sm:text-4xl font-bold font-mono text-white mb-1">
+          <div className="text-3xl sm:text-4xl font-semibold font-mono text-white mb-1">
             {formatPrice(result.total, currency)}
           </div>
-          <p className="text-xs text-[#A8A095]">
+          <p className="text-xs text-[#a3a3a3]">
             Indicative package for {procDisplayName} ({result.days || 7} days)
           </p>
         </div>
 
         {/* Itemized Breakdown Table */}
-        <div className="p-6 sm:p-7 space-y-3.5">
-          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1">
+        <div className="p-6 sm:p-8 space-y-4">
+          <div className="eyebrow-uppercase-sm text-muted-foreground mb-1">
             Itemized Clinical Breakdown
-          </h4>
+          </div>
 
-          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+          <div className="flex items-center justify-between text-xs py-2.5 border-b border-border">
             <span className="text-muted-foreground flex items-center gap-2">
-              <Heart className="h-4 w-4 text-primary shrink-0" />
+              <Heart className="h-4 w-4 text-foreground shrink-0" />
               Surgery, Surgeon &amp; OT Fees
             </span>
-            <span className="font-mono font-bold text-foreground">
+            <span className="font-mono font-semibold text-foreground">
               {formatPrice(procedureCost, currency)}
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+          <div className="flex items-center justify-between text-xs py-2.5 border-b border-border">
             <span className="text-muted-foreground flex items-center gap-2">
-              <BedDouble className="h-4 w-4 text-primary shrink-0" />
+              <BedDouble className="h-4 w-4 text-foreground shrink-0" />
               Hospital Stay ({result.roomType || 'Private Room'})
             </span>
-            <span className="font-mono font-bold text-foreground">
+            <span className="font-mono font-semibold text-foreground">
               {formatPrice(roomCost, currency)}
             </span>
           </div>
 
           {companionCost > 0 && (
-            <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+            <div className="flex items-center justify-between text-xs py-2.5 border-b border-border">
               <span className="text-muted-foreground flex items-center gap-2">
-                <Users className="h-4 w-4 text-primary shrink-0" />
+                <Users className="h-4 w-4 text-foreground shrink-0" />
                 Attendant / Companion Stay
               </span>
-              <span className="font-mono font-bold text-foreground">
+              <span className="font-mono font-semibold text-foreground">
                 {formatPrice(companionCost, currency)}
               </span>
             </div>
           )}
 
-          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+          <div className="flex items-center justify-between text-xs py-2.5 border-b border-border">
             <span className="text-muted-foreground flex items-center gap-2">
-              <Truck className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-              Airport Transfer &amp; Coordination
+              <Truck className="h-4 w-4 text-foreground shrink-0" />
+              Airport Transfer &amp; Care Coordination
             </span>
-            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="font-mono font-medium text-foreground">
               FREE (Included)
             </span>
           </div>
 
-          {/* Action CTAs */}
+          {/* Action CTAs (4px geometry) */}
           <div className="pt-4 space-y-2.5">
             <Link
               href="/medical-inquiry"
-              className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-2 shadow-coral transition-colors active:translate-y-[1px]"
+              className="w-full h-11 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <FileText className="h-4 w-4" />
               <span>Lock In Quote with Medical Records</span>
@@ -144,13 +144,13 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
 
             <button
               onClick={() => onOpenQuote(procDisplayName)}
-              className="w-full h-10 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full h-10 rounded-[4px] bg-background hover:bg-accent text-foreground border border-border font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <span>Quick WhatsApp Quote</span>
+              <span>Quick WhatsApp Consultation</span>
             </button>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   )
 }

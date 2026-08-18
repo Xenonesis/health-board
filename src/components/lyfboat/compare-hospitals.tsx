@@ -52,10 +52,10 @@ export function CompareButton({ hospital }: { hospital: Hospital }) {
       variant={selected ? 'default' : 'outline'}
       size="sm"
       className={cn(
-        'transition-all',
+        'h-10 px-3.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
         selected
-          ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-500'
-          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-600'
+          ? 'bg-primary text-primary-foreground border-primary'
+          : 'border-border bg-background hover:bg-accent text-foreground'
       )}
     >
       {selected ? (
@@ -85,67 +85,67 @@ export function CompareBar() {
 
   return (
     <>
-      {/* Floating bottom bar */}
-      <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl animate-in slide-in-from-bottom-4 duration-300">
-        <Card className="border-sky-200 dark:border-sky-900 shadow-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
-          <div className="p-3 lg:p-4 flex items-center gap-3">
-            <div className="flex items-center gap-2 flex-1 overflow-x-auto scrollbar-medical">
-              {selected.map((h) => (
-                <div key={h.id} className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-lg pl-1 pr-2 py-1 shrink-0">
-                  <img src={h.image} alt={h.name} className="h-7 w-7 rounded object-cover" />
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-200 max-w-[100px] truncate">{h.name}</span>
-                  <button
-                    onClick={() => remove(h.id)}
-                    className="h-5 w-5 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
-              ))}
-              {Array.from({ length: 3 - selected.length }).map((_, i) => (
-                <div key={i} className="flex items-center gap-1 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 shrink-0 text-xs text-slate-400">
-                  <Plus className="h-3 w-3" />
-                  Add
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <Button variant="ghost" size="sm" onClick={clear} className="text-slate-500 hover:text-red-500">
-                <Trash2 className="h-4 w-4" />
-              </Button>
-              <Button
-                onClick={openPanel}
-                size="sm"
-                className="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold"
-                disabled={selected.length < 2}
-              >
-                <GitCompareArrows className="mr-1.5 h-4 w-4" />
-                Compare ({selected.length})
-              </Button>
-            </div>
+      {/* Floating bottom bar (8px container, hairline border, Level 3 shadow) */}
+      <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl animate-in slide-in-from-bottom-4 duration-200">
+        <div className="rounded-[8px] border border-border shadow-modal bg-card/95 backdrop-blur-md p-3 lg:p-4 flex items-center gap-3">
+          <div className="flex items-center gap-2 flex-1 overflow-x-auto scrollbar-medical">
+            {selected.map((h) => (
+              <div key={h.id} className="flex items-center gap-2 bg-muted rounded-[4px] border border-border pl-1.5 pr-2 py-1 shrink-0">
+                <img src={h.image} alt={h.name} className="h-6 w-6 rounded-[2px] object-cover" />
+                <span className="text-xs font-medium text-foreground max-w-[110px] truncate">{h.name}</span>
+                <button
+                  onClick={() => remove(h.id)}
+                  className="h-4 w-4 rounded-[2px] bg-background hover:bg-destructive hover:text-destructive-foreground flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label={`Remove ${h.name}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+            {Array.from({ length: 3 - selected.length }).map((_, i) => (
+              <div key={i} className="flex items-center gap-1 border border-dashed border-border rounded-[4px] px-3 py-1.5 shrink-0 text-xs text-muted-foreground">
+                <Plus className="h-3 w-3" />
+                Add to compare
+              </div>
+            ))}
           </div>
-        </Card>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="ghost" size="sm" onClick={clear} className="text-muted-foreground hover:text-foreground h-9 px-2 rounded-[4px] cursor-pointer">
+              <Trash2 className="h-4 w-4" />
+            </Button>
+            <Button
+              onClick={openPanel}
+              size="sm"
+              className="h-9 px-4 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs cursor-pointer"
+              disabled={selected.length < 2}
+            >
+              <GitCompareArrows className="mr-1.5 h-3.5 w-3.5" />
+              Compare ({selected.length})
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Comparison Sheet */}
       <Sheet open={sheetOpen} onOpenChange={(open) => { if (!open) closePanel() }}>
-        <SheetContent side="bottom" className="h-[90vh] max-w-full overflow-y-auto p-0">
-          <SheetHeader className="px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800 sticky top-0 bg-white dark:bg-slate-950 z-10">
+        <SheetContent side="bottom" className="h-[90vh] max-w-full overflow-y-auto p-0 rounded-t-[8px] bg-card border-t border-border">
+          <SheetHeader className="px-6 pt-6 pb-4 border-b border-border sticky top-0 bg-card z-10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center">
-                  <GitCompareArrows className="h-5 w-5 text-white" />
+                <div className="h-9 w-9 rounded-[4px] bg-primary text-primary-foreground flex items-center justify-center">
+                  <GitCompareArrows className="h-5 w-5" />
                 </div>
                 <div>
-                  <SheetTitle className="text-lg font-bold text-slate-900 dark:text-white">
-                    Hospital Comparison
+                  <SheetTitle className="text-base font-semibold text-foreground">
+                    Hospital Comparison Matrix
                   </SheetTitle>
-                  <SheetDescription className="text-xs">
-                    Compare {selected.length} hospital{selected.length !== 1 ? 's' : ''} side by side
+                  <SheetDescription className="text-xs text-muted-foreground">
+                    Side-by-side clinical evaluation for {selected.length} hospital{selected.length !== 1 ? 's' : ''}
                   </SheetDescription>
                 </div>
               </div>
-              <Button variant="ghost" size="sm" onClick={clear} className="text-slate-500">
+              <Button variant="outline" size="sm" onClick={clear} className="rounded-[4px] border-border text-xs cursor-pointer">
                 Clear All
               </Button>
             </div>

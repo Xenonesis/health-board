@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function MedicalInquiryPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F5] dark:bg-[#12100E] transition-colors">
+    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
       <TopBar />
       <Header />
 

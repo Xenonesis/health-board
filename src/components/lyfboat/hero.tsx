@@ -87,12 +87,7 @@ export function Hero() {
           text: "NABH & JCI Hospital Network",
           highlight: "Zero Patient Advisory Fees",
         }}
-        title={
-          <>
-            World-class medical care in India,{' '}
-            <span className="text-primary underline decoration-primary/30 underline-offset-8">transparent</span> and simplified.
-          </>
-        }
+        title="World-class medical care in India, transparent and simplified."
         subtitle="Compare accredited JCI & NABH tertiary hospitals, receive verified surgeon opinions within 24 hours, and get transparent price estimates with zero paperwork stress."
         primaryAction={{
           label: "Get Free Doctor Opinion",
@@ -109,7 +104,7 @@ export function Hero() {
             }
           },
         }}
-        disclaimer="*Free advisory service · Direct hospital billing with zero markup"
+        disclaimer="*Free patient advisory service · Direct hospital billing with zero markup"
         socialProof={{
           avatars: [
             "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
@@ -117,13 +112,13 @@ export function Hero() {
             "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
             "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face",
           ],
-          text: "Join 12,500+ international patients guided across 45+ countries",
+          text: "Guiding 12,500+ international patients across 45+ countries",
         }}
         programs={programs}
       />
 
       {/* Trust & SLA Verification Stats Strip */}
-      <div className="container mx-auto px-4 sm:px-6 py-8 border-t border-border/60">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-border">
         <HeroStats />
       </div>
     </div>

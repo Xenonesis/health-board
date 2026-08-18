@@ -12,8 +12,6 @@ import {
   User,
   Activity,
   Paperclip,
-  CheckCircle2,
-  ShieldCheck,
 } from 'lucide-react'
 
 interface Step4ReviewProps {
@@ -42,7 +40,7 @@ export function Step4Review({
     <div className="space-y-6">
       {/* Header */}
       <div className="border-b border-border pb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight font-display">
+        <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
           Review Your Medical Inquiry
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
@@ -51,17 +49,17 @@ export function Step4Review({
       </div>
 
       <div className="space-y-4">
-        {/* Card 1: Personal & Contact Details */}
-        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+        {/* Card 1: Personal & Contact Details (8px geometry) */}
+        <div className="p-5 rounded-[8px] bg-card border border-border space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+            <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
               <User className="h-4 w-4" />
-              <span className="font-mono uppercase tracking-wider">Patient &amp; Contact</span>
+              <span className="eyebrow-uppercase-sm text-foreground">Patient &amp; Contact</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(1)}
-              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
+              className="text-xs text-foreground hover:underline flex items-center gap-1 font-medium cursor-pointer"
             >
               <Edit2 className="h-3 w-3" />
               <span>Edit</span>
@@ -103,16 +101,16 @@ export function Step4Review({
         </div>
 
         {/* Card 2: Medical Details */}
-        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+        <div className="p-5 rounded-[8px] bg-card border border-border space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+            <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
               <Activity className="h-4 w-4" />
-              <span className="font-mono uppercase tracking-wider">Medical Requirements</span>
+              <span className="eyebrow-uppercase-sm text-foreground">Medical Requirements</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(2)}
-              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
+              className="text-xs text-foreground hover:underline flex items-center gap-1 font-medium cursor-pointer"
             >
               <Edit2 className="h-3 w-3" />
               <span>Edit</span>
@@ -131,7 +129,7 @@ export function Step4Review({
 
             <div>
               <span className="text-muted-foreground block text-[11px]">Diagnosis &amp; Symptoms:</span>
-              <p className="text-foreground leading-relaxed whitespace-pre-wrap bg-secondary/50 p-3 rounded-xl border border-border mt-1">
+              <p className="text-foreground leading-relaxed whitespace-pre-wrap bg-muted/50 p-3 rounded-[4px] border border-border mt-1 text-xs">
                 {formData.diagnosis || '—'}
               </p>
             </div>
@@ -161,16 +159,16 @@ export function Step4Review({
         </div>
 
         {/* Card 3: Uploaded Reports */}
-        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+        <div className="p-5 rounded-[8px] bg-card border border-border space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+            <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
               <Paperclip className="h-4 w-4" />
-              <span className="font-mono uppercase tracking-wider">Attached Medical Reports</span>
+              <span className="eyebrow-uppercase-sm text-foreground">Attached Medical Reports</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(3)}
-              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
+              className="text-xs text-foreground hover:underline flex items-center gap-1 font-medium cursor-pointer"
             >
               <Edit2 className="h-3 w-3" />
               <span>Edit</span>
@@ -189,12 +187,12 @@ export function Step4Review({
                   return (
                     <div
                       key={report.id}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-secondary border border-border text-xs"
+                      className="flex items-center gap-2.5 p-2.5 rounded-[4px] bg-muted/40 border border-border text-xs"
                     >
                       {isImage ? (
-                        <FileImage className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                        <FileImage className="h-4 w-4 text-foreground shrink-0" />
                       ) : (
-                        <FileText className="h-4 w-4 text-primary shrink-0" />
+                        <FileText className="h-4 w-4 text-foreground shrink-0" />
                       )}
                       <span className="truncate font-medium text-foreground">{report.fileName}</span>
                     </div>
@@ -206,17 +204,17 @@ export function Step4Review({
         </div>
 
         {/* Consent Checkbox */}
-        <div className="p-5 rounded-2xl bg-secondary border border-border space-y-3">
+        <div className="p-5 rounded-[8px] bg-muted/40 border border-border space-y-3">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
               type="checkbox"
               id="consentConfirmed"
               checked={formData.consentConfirmed}
               onChange={(e) => onUpdate({ consentConfirmed: e.target.checked })}
-              className="h-4 w-4 mt-0.5 rounded border-input text-primary focus:ring-primary cursor-pointer shrink-0"
+              className="h-4 w-4 mt-0.5 rounded-[2px] border-border text-foreground focus:ring-1 focus:ring-foreground cursor-pointer shrink-0"
             />
             <span className="text-xs text-foreground leading-relaxed">
-              I consent to MediserveIndia securely storing my diagnostic records and sharing them with accredited partner hospital review panels for medical evaluation and quote preparation. <span className="text-primary">*</span>
+              I consent to MediserveIndia securely storing my diagnostic records and sharing them with accredited partner hospital review panels for medical evaluation and quote preparation. <span className="text-foreground">*</span>
             </span>
           </label>
           {consentError && (
@@ -233,7 +231,7 @@ export function Step4Review({
           type="button"
           onClick={onBack}
           disabled={isSubmitting}
-          className="h-12 px-6 rounded-full border border-border hover:bg-secondary text-foreground font-semibold text-xs transition-colors flex items-center gap-2 disabled:opacity-50"
+          className="h-11 px-5 rounded-[4px] border border-border hover:bg-accent text-foreground font-medium text-xs transition-colors flex items-center gap-2 disabled:opacity-50 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -243,7 +241,7 @@ export function Step4Review({
           type="button"
           onClick={onSubmit}
           disabled={isSubmitting}
-          className="w-full sm:w-auto min-w-[220px] h-13 px-8 rounded-full bg-primary hover:bg-primary/90 active:translate-y-[1px] text-primary-foreground font-bold text-xs shadow-coral transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+          className="w-full sm:w-auto min-w-[220px] h-11 px-7 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting ? (
             <div className="flex items-center gap-2">

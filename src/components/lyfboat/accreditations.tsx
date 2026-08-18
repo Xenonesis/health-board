@@ -8,59 +8,49 @@ const accreditations = [
     name: 'JCI',
     fullName: 'Joint Commission International',
     description: 'Gold standard global hospital quality benchmark.',
-    color: 'text-[#E85D42]',
-    bg: 'bg-[#FFF5F2] dark:bg-white/5',
   },
   {
     name: 'NABH',
     fullName: 'National Accreditation Board for Hospitals',
     description: 'India’s rigorous statutory quality accreditation.',
-    color: 'text-[#2D5A43]',
-    bg: 'bg-[#2D5A43]/10',
   },
   {
     name: 'ISQua',
     fullName: 'International Society for Quality in Healthcare',
     description: 'Global standard authority on clinical safety.',
-    color: 'text-[#6366F1]',
-    bg: 'bg-indigo-50 dark:bg-indigo-950/30',
   },
   {
     name: 'MSQH',
     fullName: 'The Malaysian Society for Quality in Health',
     description: 'Stringent health and safety accreditation.',
-    color: 'text-[#E85D42]',
-    bg: 'bg-[#FFF5F2] dark:bg-white/5',
   },
   {
     name: 'NABL',
     fullName: 'National Accreditation Board for Testing & Laboratories',
     description: 'Clinical laboratory and diagnostic accuracy.',
-    color: 'text-[#D97706]',
-    bg: 'bg-amber-50 dark:bg-amber-950/30',
   },
   {
     name: 'MTQUA',
     fullName: 'Medical Travel Quality Alliance',
     description: 'Certified excellence in medical travel coordination.',
-    color: 'text-[#2D5A43]',
-    bg: 'bg-[#2D5A43]/10',
   },
 ]
 
 export function Accreditations() {
   return (
-    <section className="py-16 lg:py-20 bg-[#FBF9F5] dark:bg-[#12100E] border-y border-[#EFECE6] dark:border-white/10">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[#2D5A43] dark:text-[#366A50] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-subtle border border-[#EFECE6] dark:border-white/10">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            STRICT ACCREDITATION
+    <section className="py-20 lg:py-28 bg-background border-b border-border">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-1.5 mb-3.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-foreground" />
+            <span className="eyebrow-uppercase text-[#5a5a5a] dark:text-[#a3a3a3]">
+              STRICT ACCREDITATION
+            </span>
           </div>
-          <h2 className="text-2xl lg:text-3xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 text-balance tracking-tight">
+          <h2 className="font-display-lg text-foreground mb-3 text-balance">
             Accredited Hospital Network
           </h2>
-          <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] text-balance leading-relaxed">
+          <p className="text-base text-muted-foreground text-balance leading-relaxed">
             MediserveIndia verifies hospital partners for statutory NABH and JCI accreditations, strict infection control, and modern diagnostic technology.
           </p>
         </div>
@@ -69,33 +59,35 @@ export function Accreditations() {
           {accreditations.map((acc) => (
             <div
               key={acc.name}
-              className="bg-white dark:bg-[#1F1B16] rounded-3xl p-5 text-center border border-[#EFECE6] dark:border-white/10 shadow-subtle hover:shadow-warm-card transition-all"
+              className="bg-card rounded-[8px] p-6 text-center border border-border hover:shadow-layered transition-all flex flex-col justify-between"
             >
-              <div className={`mx-auto mb-3.5 h-12 w-12 rounded-2xl ${acc.bg} flex items-center justify-center`}>
-                <Award className={`h-6 w-6 ${acc.color}`} />
-              </div>
-              <div className={`text-base font-mono font-bold ${acc.color}`}>{acc.name}</div>
-              <div className="text-[10px] text-[#6E675F] dark:text-[#A69E94] mt-1 leading-tight line-clamp-2">
-                {acc.fullName}
+              <div>
+                <div className="mx-auto mb-4 h-10 w-10 rounded-[4px] bg-background border border-border flex items-center justify-center text-foreground">
+                  <Award className="h-5 w-5" />
+                </div>
+                <div className="text-base font-mono font-semibold text-foreground">{acc.name}</div>
+                <div className="text-[11px] text-muted-foreground mt-1.5 leading-snug">
+                  {acc.fullName}
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Trust banner */}
-        <div className="mt-10 bg-white dark:bg-[#1F1B16] rounded-3xl p-6 lg:p-8 border border-[#EFECE6] dark:border-white/10 shadow-warm-card flex flex-col lg:flex-row items-center justify-between gap-6">
+        {/* Trust banner (8px geometry, 4px button) */}
+        <div className="mt-12 bg-card rounded-[8px] p-6 lg:p-8 border border-border flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center shrink-0 text-[#E85D42]">
-              <Globe2 className="h-6 w-6" />
+            <div className="h-10 w-10 rounded-[4px] bg-background border border-border flex items-center justify-center shrink-0 text-foreground">
+              <Globe2 className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] text-base">150+ Verified Multi-Speciality Centers</h3>
-              <p className="text-xs text-[#6E675F] dark:text-[#A69E94]">Every medical center in our database is certified with transparent physician profiles.</p>
+              <h3 className="font-semibold text-foreground text-base">150+ Verified Multi-Speciality Centers</h3>
+              <p className="text-xs text-muted-foreground">Every medical center in our database is certified with transparent physician profiles.</p>
             </div>
           </div>
           <Link
             href="/medical-inquiry"
-            className="h-11 px-6 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs shadow-coral transition-all whitespace-nowrap flex items-center gap-1.5"
+            className="h-11 px-6 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
           >
             <span>Submit Case Inquiry</span>
             <span>→</span>

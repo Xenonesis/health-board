@@ -22,11 +22,11 @@ interface Procedure {
 const DESTINATIONS = ['India', 'Turkey', 'Thailand', 'UAE', 'Spain']
 
 const destinationColors: Record<string, string> = {
-  India: '#E85D42', // Terracotta Coral (Hero)
-  Turkey: '#2D5A43', // Botanical Sage
-  Thailand: '#D97706', // Warm Amber
-  UAE: '#6366F1', // Indigo Slate
-  Spain: '#8B5CF6', // Heather Purple
+  India: '#080808', // Primary Ink / Best Value
+  Turkey: '#3b89ff', // Accent Blue
+  Thailand: '#ff6b00', // Accent Orange
+  UAE: '#7a3dff', // Accent Purple
+  Spain: '#ed52cb', // Accent Pink
 }
 
 const destinationMultipliers: Record<string, number> = {
@@ -40,11 +40,11 @@ const destinationMultipliers: Record<string, number> = {
 const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white dark:bg-[#1F1B16] border border-[#EFECE6] dark:border-white/10 rounded-2xl shadow-warm-card p-3 font-mono">
-        <p className="font-bold text-xs text-[#1E1A14] dark:text-[#F4F0E8] mb-1">{label}</p>
+      <div className="bg-card border border-border rounded-[4px] shadow-layered p-3 font-mono text-xs">
+        <p className="font-semibold text-foreground mb-1">{label}</p>
         {payload.map((entry, idx: number) => (
           <p key={idx} className="text-xs" style={{ color: entry.color }}>
-            <span className="font-semibold">{entry.name}:</span> {formatPrice(entry.value)}
+            <span className="font-medium">{entry.name}:</span> {formatPrice(entry.value)}
           </p>
         ))}
       </div>
@@ -57,7 +57,6 @@ export function CostComparisonChart() {
   const [procedures, setProcedures] = useState<Procedure[]>([])
   const [selectedProcedure, setSelectedProcedure] = useState<string>('')
   const [loading, setLoading] = useState(true)
-  const [activeBar, setActiveBar] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/procedures')
@@ -93,7 +92,7 @@ export function CostComparisonChart() {
         name: dest,
         cost: estimatedCost,
         savings: Math.abs(savings),
-        fill: destinationColors[dest] || '#E85D42',
+        fill: destinationColors[dest] || '#080808',
         isBestValue: multiplier === Math.min(...procDestinations.map(d => destinationMultipliers[d] || 1.0)),
       }
     }).sort((a, b) => a.cost - b.cost)
@@ -102,39 +101,41 @@ export function CostComparisonChart() {
   const bestValue = chartData.find(d => d.isBestValue)
 
   return (
-    <section id="cost-comparison" className="py-20 lg:py-28 bg-[#FBF9F5] dark:bg-[#12100E] relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="cost-comparison" className="py-20 lg:py-28 bg-background border-b border-border relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[#2D5A43] dark:text-[#366A50] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-subtle border border-[#EFECE6] dark:border-white/10">
-            <BarChart3 className="h-3.5 w-3.5" />
-            GLOBAL PRICING BENCHMARK
+          <div className="inline-flex items-center gap-1.5 mb-3.5">
+            <BarChart3 className="h-3.5 w-3.5 text-foreground" />
+            <span className="eyebrow-uppercase text-[#5a5a5a] dark:text-[#a3a3a3]">
+              GLOBAL PRICING BENCHMARK
+            </span>
           </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-3 text-balance tracking-tight">
+          <h2 className="font-display-lg text-foreground mb-3 text-balance">
             Compare Treatment Costs Globally
           </h2>
-          <p className="text-sm sm:text-base text-[#6E675F] dark:text-[#A69E94] text-balance leading-relaxed">
+          <p className="text-base text-muted-foreground text-balance leading-relaxed">
             Direct price analysis across major accredited medical destinations. Transparent savings of 60%–80% in India without compromising JCI safety standards.
           </p>
         </div>
 
         <div className="max-w-5xl mx-auto">
-          <Card className="p-6 sm:p-10 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card">
+          <div className="p-8 sm:p-10 rounded-[8px] border border-border bg-card shadow-none">
             {/* Procedure selector */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42] shadow-subtle">
+                <div className="h-10 w-10 rounded-[4px] bg-background border border-border flex items-center justify-center text-foreground">
                   <TrendingDown className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8]">Global Price Benchmark</h3>
-                  <p className="text-xs text-[#6E675F] dark:text-[#A69E94]">Select a procedure to compare real estimates</p>
+                  <h3 className="font-semibold text-foreground text-base">Global Price Benchmark</h3>
+                  <p className="text-xs text-muted-foreground">Select a procedure to compare real estimates</p>
                 </div>
               </div>
               <select
                 value={selectedProcedure}
                 onChange={e => setSelectedProcedure(e.target.value)}
-                className="w-full sm:w-80 h-12 px-4 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-[#FAF8F4] dark:bg-black/20 text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8] focus:outline-none focus:ring-2 focus:ring-[#E85D42] transition-all"
+                className="w-full sm:w-80 h-11 px-3.5 rounded-[4px] border border-border bg-background text-xs font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-colors cursor-pointer"
               >
                 {loading && <option>Loading procedures…</option>}
                 {!loading && procedures.map(p => (
@@ -147,46 +148,35 @@ export function CostComparisonChart() {
             {chartData.length > 0 ? (
               <div className="grid lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">
-                  <div className="h-[360px]">
+                  <div className="h-[340px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={chartData}
-                        margin={{ top: 20, right: 10, left: 10, bottom: 10 }}
-                        barCategoryGap="25%"
-                      >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#EFECE6" className="dark:opacity-10" vertical={false} />
+                      <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d8d8d8" opacity={0.6} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fontSize: 12, fontWeight: 600, fill: '#1E1A14' }}
-                          axisLine={false}
+                          tick={{ fill: '#5a5a5a', fontSize: 12, fontFamily: 'var(--font-mono)' }}
+                          axisLine={{ stroke: '#d8d8d8' }}
                           tickLine={false}
                         />
                         <YAxis
-                          tickFormatter={(v) => formatPriceShort(v, 'INR')}
-                          tick={{ fontSize: 11, fill: '#6E675F' }}
+                          tickFormatter={(v) => formatPriceShort(v)}
+                          tick={{ fill: '#5a5a5a', fontSize: 11, fontFamily: 'var(--font-mono)' }}
                           axisLine={false}
                           tickLine={false}
                         />
-                        <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(232, 93, 66, 0.05)' }} />
-                        <Bar
-                          dataKey="cost"
-                          radius={[12, 12, 0, 0]}
-                          onMouseEnter={(data) => setActiveBar(data.name ?? null)}
-                          onMouseLeave={() => setActiveBar(null)}
-                        >
-                          {chartData.map((entry, idx) => (
+                        <Tooltip content={<CustomTooltip />} />
+                        <Bar dataKey="cost" name="Estimated Cost" radius={[4, 4, 0, 0]}>
+                          {chartData.map((entry, index) => (
                             <Cell
-                              key={idx}
+                              key={`cell-${index}`}
                               fill={entry.fill}
-                              opacity={activeBar && activeBar !== entry.name ? 0.5 : 1}
                             />
                           ))}
                           <LabelList
                             dataKey="cost"
                             position="top"
-                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                            formatter={(v: any) => v != null ? formatPrice(Number(v)) : ''}
-                            style={{ fontSize: '11px', fontWeight: 700, fill: '#1E1A14', fontFamily: 'monospace' }}
+                            formatter={(v: number) => formatPriceShort(v)}
+                            style={{ fill: '#5a5a5a', fontSize: '11px', fontFamily: 'var(--font-mono)', fontWeight: 500 }}
                           />
                         </Bar>
                       </BarChart>
@@ -194,62 +184,38 @@ export function CostComparisonChart() {
                   </div>
                 </div>
 
-                {/* Side panel - savings info */}
-                <div className="space-y-4">
-                  {bestValue && (
-                    <Card className="p-5 rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-[#2D5A43] text-white shadow-sage">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="h-10 w-10 rounded-2xl bg-white/10 flex items-center justify-center">
-                          <IndianRupee className="h-5 w-5 text-white" />
-                        </div>
-                        <div>
-                          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-white/80">Best Global Value</div>
-                          <div className="text-xl font-bold">{bestValue.name}</div>
-                        </div>
+                {/* Best value highlight card (8px geometry) */}
+                <div className="flex flex-col justify-between p-6 rounded-[8px] bg-muted/60 border border-border">
+                  <div>
+                    <div className="eyebrow-uppercase-sm text-muted-foreground mb-1">
+                      Value Leader Analysis
+                    </div>
+                    <div className="text-xl font-semibold text-foreground mb-2">
+                      {bestValue?.name || 'India'}
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                      Offers the highest quality-to-cost ratio for tertiary surgeries with JCI accredited clinical teams.
+                    </p>
+                    <div className="p-4 rounded-[4px] bg-background border border-border text-xs space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">Average Savings:</span>
+                        <span className="font-mono font-semibold text-foreground">{bestValue?.savings}%</span>
                       </div>
-                      <p className="text-xs text-white/90 font-mono mt-2">
-                        Starting estimate: <strong className="text-white text-sm">{formatPrice(bestValue.cost)}</strong>
-                      </p>
-                    </Card>
-                  )}
-
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-mono font-bold uppercase text-[#6E675F] dark:text-[#A69E94] tracking-wider px-1">
-                      Destinations Overview
-                    </h4>
-                    {chartData.map((d) => (
-                      <div
-                        key={d.name}
-                        className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] transition-colors cursor-default"
-                        onMouseEnter={() => setActiveBar(d.name)}
-                        onMouseLeave={() => setActiveBar(null)}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <div className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: d.fill }} />
-                          <span className="text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]">{d.name}</span>
-                        </div>
-                        <span className="text-xs font-bold font-mono text-[#1E1A14] dark:text-[#F4F0E8]">{formatPrice(d.cost)}</span>
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">Hospital Accreditation:</span>
+                        <span className="font-medium text-foreground">JCI &amp; NABH</span>
                       </div>
-                    ))}
+                    </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10">
-                    <div className="flex items-start gap-2.5">
-                      <Info className="h-4 w-4 text-[#E85D42] shrink-0 mt-0.5" />
-                      <p className="text-xs text-[#6E675F] dark:text-[#A69E94] leading-relaxed">
-                        Prices encompass hospital stay, surgery, surgeon fees, and standard diagnostics.
-                      </p>
-                    </div>
+                  <div className="mt-6 pt-4 border-t border-border flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Info className="h-3.5 w-3.5 shrink-0" />
+                    <span>Prices reflect direct hospital baseline averages.</span>
                   </div>
                 </div>
               </div>
-            ) : (
-              <div className="text-center py-16">
-                <BarChart3 className="h-12 w-12 text-[#A69E94] mx-auto mb-3" />
-                <p className="text-xs text-[#6E675F] dark:text-[#A69E94]">Select a procedure to view cost comparison</p>
-              </div>
-            )}
-          </Card>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

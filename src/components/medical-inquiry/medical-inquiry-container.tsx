@@ -262,18 +262,20 @@ export function MedicalInquiryContainer() {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       {/* Page Title & Trust Header */}
       {!submittedReference && (
-        <div className="mb-8 sm:mb-12 text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary border border-border text-primary font-mono text-[11px] font-bold uppercase tracking-wider shadow-subtle">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Patients, not Paperwork</span>
+        <div className="mb-10 sm:mb-14 text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 mb-2">
+            <ShieldCheck className="h-3.5 w-3.5 text-foreground" />
+            <span className="eyebrow-uppercase text-[#5a5a5a] dark:text-[#a3a3a3]">
+              PATIENTS, NOT PAPERWORK
+            </span>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight text-balance font-display">
+          <h1 className="font-display-xl text-foreground text-balance">
             Get Medical Assistance in India
           </h1>
-          <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto text-balance">
+          <p className="text-base text-muted-foreground leading-relaxed max-w-xl mx-auto text-balance">
             Share your medical history and diagnostic reports securely. Our medical board obtains direct surgeon opinions and transparent hospital quotes for you.
           </p>
         </div>
@@ -308,10 +310,10 @@ export function MedicalInquiryContainer() {
             <div
               role="alert"
               aria-live="polite"
-              className="p-4 rounded-2xl border border-destructive/20 bg-destructive/10 text-xs sm:text-sm text-destructive flex items-start justify-between gap-3 shadow-subtle"
+              className="p-4 rounded-[4px] border border-destructive/20 bg-destructive/10 text-xs sm:text-sm text-destructive flex items-start justify-between gap-3"
             >
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed font-medium">{serverError}</p>
               </div>
               <button
@@ -325,8 +327,8 @@ export function MedicalInquiryContainer() {
             </div>
           )}
 
-          {/* Form Card Container */}
-          <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-warm-card">
+          {/* Form Card Container (8px geometry, hairline border) */}
+          <div className="rounded-[8px] border border-border bg-card p-6 sm:p-10 shadow-none">
             {submittedReference ? (
               <StepSuccess
                 referenceNumber={submittedReference}
