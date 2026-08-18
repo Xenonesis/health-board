@@ -1,92 +1,108 @@
 'use client'
 
-import { Search, Clock, Compass, ShieldCheck, Headphones, Gift, Globe2, Building2 } from 'lucide-react'
+import { ShieldCheck, Clock, Compass, HeartHandshake, CheckCircle2, MessageSquare, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
-import { AnimatedCounter } from '@/components/lyfboat/animated-counter'
-
-const reasons = [
-  {
-    icon: Search,
-    title: 'Curated Hospital Selection',
-    description: 'Direct access to NABH & JCI accredited hospitals in India with transparent price lists, specialist profiles, and verified clinical histories.',
-    isPrimary: true,
-  },
-  {
-    icon: Clock,
-    title: 'Rapid 24-Hour Review',
-    description: 'Senior medical coordinators and doctor panels evaluate your diagnosis and return doctor opinions within hours.',
-    isPrimary: false,
-  },
-  {
-    icon: Compass,
-    title: 'Full Travel & Visa Support',
-    description: 'We issue official medical visa invitation letters, arrange airport pickup, and coordinate translator support at the hospital.',
-    isPrimary: false,
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Strict Quality Accreditation',
-    description: 'We partner exclusively with top-tier healthcare institutions meeting stringent global clinical safety benchmarks.',
-    isPrimary: false,
-  },
-  {
-    icon: Headphones,
-    title: 'Dedicated WhatsApp Care Desk',
-    description: 'Direct human guidance at every step. Message your personal case manager anytime before, during, and after your trip.',
-    isPrimary: false,
-  },
-  {
-    icon: Gift,
-    title: '100% Free Advisory for Patients',
-    description: 'Zero hidden fees. Patients never pay for inquiry submission, cost comparisons, doctor second opinions, or travel coordination.',
-    isPrimary: true,
-  },
-]
 
 export function WhyUseLyfboat() {
   return (
     <SectionWrapper
       id="about"
-      badge="PATIENTS, NOT PAPERWORK"
-      badgeIcon={<Globe2 className="h-3.5 w-3.5" />}
-      title="Why Choose MediserveIndia"
-      description="We simplify cross-border healthcare so you can focus on healing. Humanized guidance with no intermediaries."
+      align="left"
+      badge="CLINICAL STANDARDS & PATIENT GUARANTEE"
+      badgeIcon={<ShieldCheck className="h-3.5 w-3.5" />}
+      title="Why International Patients Trust MediserveIndia"
+      description="We bridge international patients directly with accredited Indian tertiary hospitals — eliminating confusing paperwork, inflated prices, and administrative barriers."
       variant="paper"
     >
-      {/* Reasons grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {reasons.map((reason) => (
-          <div
-            key={reason.title}
-            className="bg-white dark:bg-[#1F1B16] rounded-3xl p-7 border border-[#EFECE6] dark:border-white/10 hover:shadow-warm-card transition-all duration-300 group"
-          >
-            <div className={`h-12 w-12 rounded-2xl ${reason.isPrimary ? 'bg-[#FFF5F2] text-[#E85D42]' : 'bg-[#2D5A43]/10 text-[#2D5A43] dark:text-[#366A50]'} flex items-center justify-center mb-5 shadow-subtle group-hover:scale-105 transition-transform`}>
-              <reason.icon className="h-6 w-6" strokeWidth={2} />
+      {/* Asymmetric Clinical Bento Matrix */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Large Feature 1 (7 cols): JCI & NABH Accreditation Standards */}
+        <div className="lg:col-span-7 bg-card rounded-3xl p-8 border border-border shadow-warm-card flex flex-col justify-between space-y-6">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200 dark:border-emerald-800/40">
+              <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+              <span>Strict Accreditation Standard</span>
             </div>
-            <h3 className="font-bold text-base text-[#1E1A14] dark:text-[#F4F0E8] mb-2">{reason.title}</h3>
-            <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] leading-relaxed">{reason.description}</p>
-          </div>
-        ))}
-      </div>
 
-      {/* Bottom stats banner */}
-      <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          { end: 150, suffix: '+', label: 'Accredited Hospitals', icon: Building2 },
-          { end: 50, suffix: 'K+', label: 'Patients Assisted', icon: Globe2 },
-          { end: 85, suffix: '+', label: 'Countries Supported', icon: Compass },
-          { end: 99, suffix: '%', label: 'Satisfaction Score', icon: Headphones },
-        ].map((stat) => (
-          <div key={stat.label} className="bg-white dark:bg-[#1F1B16] rounded-3xl p-6 text-center border border-[#EFECE6] dark:border-white/10 shadow-subtle hover:shadow-warm-card transition-all">
-            <div className="h-11 w-11 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-[#E85D42]">
-              <stat.icon className="h-5 w-5" />
-            </div>
-            <div className="text-2xl lg:text-3xl font-bold font-mono text-[#1E1A14] dark:text-[#F4F0E8]">
-              <AnimatedCounter end={stat.end} suffix={stat.suffix} />
-            </div>
-            <div className="text-xs text-[#6E675F] dark:text-[#A69E94] mt-1 font-medium">{stat.label}</div>
+            <h3 className="text-xl sm:text-2xl font-bold text-foreground font-display">
+              Exclusive Network of JCI &amp; NABH Accredited Hospitals
+            </h3>
+
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+              We do not list unverified clinics. Every partner hospital in New Delhi, Mumbai, Chennai, and Bengaluru meets stringent international clinical safety, infection control, and surgical outcome standards.
+            </p>
           </div>
-        ))}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-border">
+            <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <span>NABH Tertiary Hospital Verification</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <span>Direct Surgeon Panel Evaluation</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <span>Transparent Itemized Billing</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <span>Multilingual On-Ground Coordinators</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Medium Feature 2 (5 cols): 24-Hour Review Turnaround */}
+        <div className="lg:col-span-5 bg-card rounded-3xl p-8 border border-border shadow-warm-card flex flex-col justify-between space-y-6">
+          <div className="space-y-4">
+            <div className="h-12 w-12 rounded-2xl bg-accent text-primary flex items-center justify-center shadow-subtle">
+              <Clock className="h-6 w-6" />
+            </div>
+
+            <h3 className="text-xl font-bold text-foreground font-display">
+              Guaranteed &lt; 24h Doctor Panel Review
+            </h3>
+
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              When facing critical diagnoses, delays are unacceptable. Senior specialist panels review your scans and deliver formal treatment plans with price estimates in hours.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-secondary border border-border">
+            <div className="text-xs font-mono font-bold text-primary mb-1">FREE FOR PATIENTS</div>
+            <div className="text-xs text-muted-foreground">
+              Zero charges for report triage, hospital quotes, or doctor second opinions.
+            </div>
+          </div>
+        </div>
+
+        {/* Feature 3 (6 cols): Travel & Visa Assistance */}
+        <div className="lg:col-span-6 bg-card rounded-3xl p-7 border border-border shadow-warm-card space-y-4">
+          <div className="h-11 w-11 rounded-xl bg-secondary text-primary flex items-center justify-center">
+            <Compass className="h-5 w-5" />
+          </div>
+          <h3 className="text-lg font-bold text-foreground font-display">
+            Medical Visa &amp; Logistics Protocol
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            We issue official hospital visa invitation letters for patients and attendants, arrange complimentary airport pickups in private ambulances or cars, and manage local accommodation.
+          </p>
+        </div>
+
+        {/* Feature 4 (6 cols): Direct WhatsApp Concierge */}
+        <div className="lg:col-span-6 bg-card rounded-3xl p-7 border border-border shadow-warm-card space-y-4">
+          <div className="h-11 w-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center">
+            <MessageSquare className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
+          </div>
+          <h3 className="text-lg font-bold text-foreground font-display">
+            Dedicated 24/7 Human Case Manager
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            No automated bots. You are paired with a dedicated medical coordinator who stays with you via WhatsApp from your first inquiry through post-discharge recovery.
+          </p>
+        </div>
       </div>
     </SectionWrapper>
   )

@@ -2,8 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, Star, MapPin, Clock, IndianRupee } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, MapPin, Clock, IndianRupee, ShieldCheck } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { SkeletonCard } from '@/components/lyfboat/skeleton-card'
@@ -13,12 +12,12 @@ import { cn, formatPrice } from '@/lib/utils'
 import type { Procedure } from '@/lib/types'
 
 const categories = [
-  { id: 'Cardiology', label: 'Cardiology', icon: Heart },
-  { id: 'Orthopedics', label: 'Orthopedics', icon: Bone },
-  { id: 'Oncology', label: 'Oncology', icon: Activity },
-  { id: 'Transplants', label: 'Transplants', icon: Dna },
-  { id: 'Neurology', label: 'Neurology', icon: Brain },
-  { id: 'Bariatric Surgery', label: 'Bariatric', icon: Circle },
+  { id: 'Cardiology', label: 'Cardiology & Heart', icon: Heart },
+  { id: 'Orthopedics', label: 'Orthopedics & Joint', icon: Bone },
+  { id: 'Oncology', label: 'Oncology & Cancer', icon: Activity },
+  { id: 'Transplants', label: 'Organ Transplants', icon: Dna },
+  { id: 'Neurology', label: 'Neurology & Spine', icon: Brain },
+  { id: 'Bariatric Surgery', label: 'Bariatric & GI', icon: Circle },
 ] as const
 
 const iconMap: Record<string, typeof Heart> = {
@@ -42,32 +41,46 @@ export function PopularProcedures() {
   return (
     <SectionWrapper
       id="procedures"
-      badge="CLINICAL EXCELLENCE"
+      align="split"
+      badge="CLINICAL PROCEDURE DIRECTORY"
       badgeIcon={<Heart className="h-3.5 w-3.5" />}
-      title="Explore Specialized Medical Treatments"
-      description="Compare accredited Indian tertiary-care hospitals, NABH/JCI certified doctors, and transparent procedure prices."
+      title="Specialized Medical Treatments in India"
+      description="Compare accredited Indian tertiary hospitals, verified surgeon specialties, and transparent procedure price bands in ₹ and $."
+      action={
+        <Link
+          href="/medical-inquiry"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs transition-colors"
+        >
+          <span>Request Custom Surgery Quote</span>
+          <ArrowRight className="h-3.5 w-3.5 text-primary" />
+        </Link>
+      }
       variant="white"
     >
-      {/* Category tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-12">
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id)}
-            className={cn(
-              'flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all',
-              activeCategory === cat.id
-                ? 'bg-[#E85D42] text-white shadow-coral scale-[1.02]'
-                : 'bg-[#F2EFE9] dark:bg-white/5 text-[#6E675F] dark:text-[#A69E94] hover:bg-[#EDE9E1] hover:text-[#1E1A14]'
-            )}
-          >
-            <cat.icon className="h-3.5 w-3.5" />
-            {cat.label}
-          </button>
-        ))}
+      {/* Speciality Category Tabs */}
+      <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-border">
+        {categories.map((cat) => {
+          const Icon = cat.icon
+          const isActive = activeCategory === cat.id
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={cn(
+                'flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-colors border',
+                isActive
+                  ? 'bg-primary text-primary-foreground border-primary shadow-coral'
+                  : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-secondary'
+              )}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span>{cat.label}</span>
+            </button>
+          )
+        })}
       </div>
 
-      {/* Procedures grid */}
+      {/* Procedures Specimen Matrix */}
       {loading ? (
         <SkeletonCard count={6} variant="list-item" gridCols="grid-cols-3" />
       ) : (
@@ -77,82 +90,74 @@ export function PopularProcedures() {
             return (
               <Card
                 key={proc.id}
-                className="group relative p-6 bg-white dark:bg-[#1F1B16] rounded-3xl border border-[#EFECE6] dark:border-white/10 shadow-warm-card hover:shadow-warm-hover hover:border-[#E85D42]/30 transition-all duration-300 overflow-hidden"
+                className="group relative p-6 bg-card rounded-2xl border border-border shadow-warm-card hover:shadow-warm-hover hover:border-primary/40 transition-[box-shadow,border-color] duration-200 overflow-hidden flex flex-col justify-between"
               >
-                <div className="relative">
+                <div>
                   <div className="flex items-start justify-between mb-4">
-                    <div className="h-12 w-12 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center text-[#E85D42] group-hover:bg-[#E85D42] group-hover:text-white transition-all shadow-subtle">
-                      <Icon className="h-5 w-5 transition-colors" />
+                    <div className="h-11 w-11 rounded-xl bg-accent text-primary flex items-center justify-center shadow-subtle group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-amber-700 dark:text-amber-400 font-mono text-[11px] font-semibold">
-                      <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-                      <span>4.9</span>
+                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-semibold border border-emerald-200 dark:border-emerald-800/40">
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>NABH Verified</span>
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 group-hover:text-[#E85D42] transition-colors">
+                  <h3 className="text-base font-bold text-foreground mb-2 group-hover:text-primary transition-colors font-display">
                     {proc.name}
                   </h3>
-                  <p className="text-xs text-[#6E675F] dark:text-[#A69E94] line-clamp-2 mb-5 min-h-[2rem] leading-relaxed">
+                  <p className="text-xs text-muted-foreground line-clamp-2 mb-5 leading-relaxed">
                     {proc.description}
                   </p>
 
-                  <div className="space-y-2.5 mb-6 p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-black/20 text-xs">
+                  {/* Spec Sheet Table */}
+                  <div className="space-y-2 mb-6 p-3.5 rounded-xl bg-secondary/60 border border-border text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#6E675F] dark:text-[#A69E94] flex items-center gap-1 text-[11px]">
-                        <IndianRupee className="h-3 w-3 text-[#E85D42]" /> Indicative Cost
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+                        <IndianRupee className="h-3.5 w-3.5 text-primary" /> Starting Estimate
                       </span>
-                      <span className="font-mono font-bold text-[#1E1A14] dark:text-[#F4F0E8]">
+                      <span className="font-mono font-bold text-foreground">
                         {formatPrice(proc.startingPrice, 'INR')}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[#6E675F] dark:text-[#A69E94] flex items-center gap-1 text-[11px]">
-                        <Clock className="h-3 w-3 text-[#2D5A43]" /> Duration
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+                        <Clock className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" /> Hospital Stay
                       </span>
-                      <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">{proc.duration}</span>
+                      <span className="font-medium text-foreground">{proc.duration}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[#6E675F] dark:text-[#A69E94] flex items-center gap-1 text-[11px]">
-                        <MapPin className="h-3 w-3 text-[#6E675F]" /> Locations
+                      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+                        <MapPin className="h-3.5 w-3.5 text-muted-foreground" /> Top Hubs
                       </span>
-                      <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8] truncate max-w-[140px]">
+                      <span className="font-medium text-foreground truncate max-w-[150px]">
                         {proc.destinations.join(', ')}
                       </span>
                     </div>
                   </div>
+                </div>
 
-                  <div className="flex gap-2">
-                    <Link
-                      href="/medical-inquiry"
-                      className="flex-1 h-10 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-coral transition-all"
-                    >
-                      <span>Inquire Treatment</span>
-                    </Link>
-                    <button
-                      onClick={() => openModal(proc.name)}
-                      className="h-10 px-3.5 rounded-full bg-[#F2EFE9] dark:bg-white/10 hover:bg-[#EDE9E1] text-[#1E1A14] dark:text-[#F4F0E8] border border-[#EFECE6] dark:border-white/10 transition-colors"
-                      title="Quick Quote"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
+                <div className="flex items-center gap-2 pt-2 border-t border-border/80">
+                  <Link
+                    href="/medical-inquiry"
+                    className="flex-1 h-10 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 shadow-coral transition-colors active:translate-y-[1px]"
+                  >
+                    <span>Get Free Opinion</span>
+                  </Link>
+                  <button
+                    onClick={() => openModal(proc.name)}
+                    className="h-10 px-3.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border text-xs font-semibold transition-colors flex items-center gap-1"
+                    title="Quick Price Breakdown"
+                  >
+                    <span>Details</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </Card>
             )
           })}
         </div>
       )}
-
-      <div className="text-center mt-12">
-        <Link
-          href="/medical-inquiry"
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F2EFE9] dark:bg-white/10 hover:bg-[#EDE9E1] text-[#1E1A14] dark:text-[#F4F0E8] border border-[#EFECE6] dark:border-white/10 font-semibold text-xs transition-all"
-        >
-          <span>Need custom surgery planning? Get Doctor Opinion</span>
-          <ArrowRight className="h-4 w-4 text-[#E85D42]" />
-        </Link>
-      </div>
     </SectionWrapper>
   )
 }

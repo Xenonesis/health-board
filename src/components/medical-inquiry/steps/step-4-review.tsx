@@ -13,6 +13,7 @@ import {
   Activity,
   Paperclip,
   CheckCircle2,
+  ShieldCheck,
 } from 'lucide-react'
 
 interface Step4ReviewProps {
@@ -40,209 +41,186 @@ export function Step4Review({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-[#EFECE6] dark:border-white/10 pb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight">
+      <div className="border-b border-border pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight font-display">
           Review Your Medical Inquiry
         </h2>
-        <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mt-1 leading-relaxed">
-          Confirm your details below. You can return to edit any section before final submission.
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
+          Please verify your case information before submitting to our hospital doctor panel.
         </p>
       </div>
 
       <div className="space-y-4">
-        {/* Section 1: Patient Details */}
-        <div className="rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] overflow-hidden shadow-subtle">
-          <div className="p-4 bg-[#FAF8F4] dark:bg-white/5 border-b border-[#EFECE6] dark:border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-xs text-[#1E1A14] dark:text-[#F4F0E8]">
-              <User className="h-4 w-4 text-[#E85D42]" aria-hidden="true" />
-              <span>Patient Details</span>
+        {/* Card 1: Personal & Contact Details */}
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+              <User className="h-4 w-4" />
+              <span className="font-mono uppercase tracking-wider">Patient &amp; Contact</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(1)}
-              className="text-xs text-[#E85D42] hover:underline font-semibold flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-white/10 border border-[#EFECE6] dark:border-white/10"
+              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
             >
-              <Edit2 className="h-3 w-3" aria-hidden="true" />
+              <Edit2 className="h-3 w-3" />
               <span>Edit</span>
             </button>
           </div>
 
-          <div className="p-5 grid gap-4 sm:grid-cols-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1 border-t border-border">
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Full Name</span>
-              <span className="font-bold text-[#1E1A14] dark:text-[#F4F0E8]">{formData.patientName}</span>
+              <span className="text-muted-foreground block text-[11px]">Full Name:</span>
+              <span className="font-semibold text-foreground">{formData.patientName || '—'}</span>
             </div>
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Email Address</span>
-              <span className="font-semibold text-[#1E1A14] dark:text-[#F4F0E8]">{formData.email}</span>
+              <span className="text-muted-foreground block text-[11px]">Email Address:</span>
+              <span className="font-semibold text-foreground break-all">{formData.email || '—'}</span>
             </div>
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Phone Number</span>
-              <span className="font-mono text-[#1E1A14] dark:text-[#F4F0E8]">{fullPhoneDisplay}</span>
+              <span className="text-muted-foreground block text-[11px]">Phone Number:</span>
+              <span className="font-mono font-semibold text-foreground">{fullPhoneDisplay}</span>
             </div>
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">WhatsApp Number</span>
-              <span className="font-mono text-[#1E1A14] dark:text-[#F4F0E8]">{fullWhatsAppDisplay}</span>
+              <span className="text-muted-foreground block text-[11px]">WhatsApp:</span>
+              <span className="font-mono font-semibold text-foreground">{fullWhatsAppDisplay}</span>
             </div>
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Country of Residence</span>
-              <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">{formData.country}</span>
-              {formData.city && <span className="text-[#6E675F] ml-1">({formData.city})</span>}
-            </div>
-            <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Age / Gender</span>
-              <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">
-                {formData.age} years • {formData.gender}
+              <span className="text-muted-foreground block text-[11px]">Residence Country &amp; City:</span>
+              <span className="font-semibold text-foreground">
+                {formData.country} {formData.city ? `(${formData.city})` : ''}
               </span>
             </div>
+            {(formData.age || formData.gender) && (
+              <div>
+                <span className="text-muted-foreground block text-[11px]">Age &amp; Gender:</span>
+                <span className="font-semibold text-foreground">
+                  {formData.age ? `${formData.age} yrs` : ''} {formData.gender ? `· ${formData.gender}` : ''}
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Section 2: Medical Information */}
-        <div className="rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] overflow-hidden shadow-subtle">
-          <div className="p-4 bg-[#FAF8F4] dark:bg-white/5 border-b border-[#EFECE6] dark:border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-xs text-[#1E1A14] dark:text-[#F4F0E8]">
-              <Activity className="h-4 w-4 text-[#E85D42]" aria-hidden="true" />
-              <span>Medical Information</span>
+        {/* Card 2: Medical Details */}
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+              <Activity className="h-4 w-4" />
+              <span className="font-mono uppercase tracking-wider">Medical Requirements</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(2)}
-              className="text-xs text-[#E85D42] hover:underline font-semibold flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-white/10 border border-[#EFECE6] dark:border-white/10"
+              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
             >
-              <Edit2 className="h-3 w-3" aria-hidden="true" />
+              <Edit2 className="h-3 w-3" />
               <span>Edit</span>
             </button>
           </div>
 
-          <div className="p-5 space-y-4 text-xs">
+          <div className="space-y-3 text-xs pt-1 border-t border-border">
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Treatment Required</span>
-              <span className="font-bold text-[#E85D42] text-sm">
-                {formData.treatmentName}
+              <span className="text-muted-foreground block text-[11px]">Treatment / Speciality:</span>
+              <span className="font-semibold text-foreground text-sm">
+                {formData.treatmentName === 'Other / Not Sure' && formData.treatmentOther
+                  ? formData.treatmentOther
+                  : formData.treatmentName || '—'}
               </span>
-              {formData.treatmentOther && (
-                <p className="mt-1 text-[#6E675F] dark:text-[#A69E94] italic">
-                  Note: {formData.treatmentOther}
-                </p>
-              )}
             </div>
 
             <div>
-              <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Diagnosis &amp; Condition</span>
-              <p className="text-[#1E1A14] dark:text-[#F4F0E8] leading-relaxed bg-[#FAF8F4] dark:bg-white/5 p-3.5 rounded-2xl border border-[#EFECE6] dark:border-white/10 whitespace-pre-wrap">
-                {formData.diagnosis}
+              <span className="text-muted-foreground block text-[11px]">Diagnosis &amp; Symptoms:</span>
+              <p className="text-foreground leading-relaxed whitespace-pre-wrap bg-secondary/50 p-3 rounded-xl border border-border mt-1">
+                {formData.diagnosis || '—'}
               </p>
             </div>
 
-            {(formData.medicalHistory || formData.currentCondition) && (
-              <div className="grid gap-3 sm:grid-cols-2 pt-2 border-t border-[#EFECE6] dark:border-white/10">
-                {formData.medicalHistory && (
-                  <div>
-                    <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Medical History</span>
-                    <p className="text-[#1E1A14] dark:text-[#F4F0E8]">{formData.medicalHistory}</p>
-                  </div>
-                )}
-                {formData.currentCondition && (
-                  <div>
-                    <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Current Condition</span>
-                    <p className="text-[#1E1A14] dark:text-[#F4F0E8]">{formData.currentCondition}</p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-[#EFECE6] dark:border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Preferred Hospital</span>
-                <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">
-                  {formData.preferredHospitalName || 'No preference'}
+                <span className="text-muted-foreground block text-[11px]">Hospital Preference:</span>
+                <span className="font-semibold text-foreground">
+                  {formData.preferredHospitalName || 'No Preference'}
                 </span>
               </div>
               <div>
-                <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Preferred City</span>
-                <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">
-                  {formData.preferredCity || 'No Preference'}
-                </span>
-              </div>
-              <div>
-                <span className="text-[#6E675F] dark:text-[#A69E94] block text-[11px]">Travel Timeline</span>
-                <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8]">
-                  {formData.travelTimeline || 'Just exploring options'}
+                <span className="text-muted-foreground block text-[11px]">Travel Timeline &amp; City:</span>
+                <span className="font-semibold text-foreground">
+                  {formData.travelTimeline || 'Not sure'} · {formData.preferredCity || 'No Preference'}
                 </span>
               </div>
             </div>
+
+            {formData.additionalNotes && (
+              <div>
+                <span className="text-muted-foreground block text-[11px]">Additional Notes:</span>
+                <p className="text-muted-foreground italic mt-0.5">{formData.additionalNotes}</p>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Section 3: Medical Reports */}
-        <div className="rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] overflow-hidden shadow-subtle">
-          <div className="p-4 bg-[#FAF8F4] dark:bg-white/5 border-b border-[#EFECE6] dark:border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-xs text-[#1E1A14] dark:text-[#F4F0E8]">
-              <Paperclip className="h-4 w-4 text-[#E85D42]" aria-hidden="true" />
-              <span>Medical Reports ({formData.reports.length})</span>
+        {/* Card 3: Uploaded Reports */}
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-subtle space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-primary font-bold text-xs">
+              <Paperclip className="h-4 w-4" />
+              <span className="font-mono uppercase tracking-wider">Attached Medical Reports</span>
             </div>
             <button
               type="button"
               onClick={() => onGoToStep(3)}
-              className="text-xs text-[#E85D42] hover:underline font-semibold flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-white/10 border border-[#EFECE6] dark:border-white/10"
+              className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold"
             >
-              <Edit2 className="h-3 w-3" aria-hidden="true" />
+              <Edit2 className="h-3 w-3" />
               <span>Edit</span>
             </button>
           </div>
 
-          <div className="p-5 text-xs">
+          <div className="pt-1 border-t border-border">
             {formData.reports.length === 0 ? (
-              <p className="text-[#6E675F] dark:text-[#A69E94] italic">
-                No documents uploaded yet. You can share your diagnostic scans directly via WhatsApp.
+              <p className="text-xs text-muted-foreground py-2">
+                No reports uploaded. You can share reports directly with your coordinator over WhatsApp.
               </p>
             ) : (
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {formData.reports.map((report) => (
-                  <div
-                    key={report.id}
-                    className="p-3 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-[#FAF8F4] dark:bg-white/5 flex items-center gap-2.5"
-                  >
-                    {report.fileType.includes('pdf') ? (
-                      <FileText className="h-4 w-4 text-[#E85D42] shrink-0" />
-                    ) : (
-                      <FileImage className="h-4 w-4 text-[#2D5A43] shrink-0" />
-                    )}
-                    <span className="font-medium text-[#1E1A14] dark:text-[#F4F0E8] truncate flex-1">
-                      {report.fileName}
-                    </span>
-                    <CheckCircle2 className="h-4 w-4 text-[#2D5A43] shrink-0" />
-                  </div>
-                ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                {formData.reports.map((report) => {
+                  const isImage = report.fileType.startsWith('image/')
+                  return (
+                    <div
+                      key={report.id}
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-secondary border border-border text-xs"
+                    >
+                      {isImage ? (
+                        <FileImage className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                      ) : (
+                        <FileText className="h-4 w-4 text-primary shrink-0" />
+                      )}
+                      <span className="truncate font-medium text-foreground">{report.fileName}</span>
+                    </div>
+                  )
+                })}
               </div>
             )}
           </div>
         </div>
 
-        {/* Section 4: Consent & Terms Checkbox */}
-        <div className="p-5 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] space-y-3 shadow-subtle">
+        {/* Consent Checkbox */}
+        <div className="p-5 rounded-2xl bg-secondary border border-border space-y-3">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
               type="checkbox"
               id="consentConfirmed"
               checked={formData.consentConfirmed}
               onChange={(e) => onUpdate({ consentConfirmed: e.target.checked })}
-              className="mt-0.5 h-4 w-4 rounded border-[#E4DFD7] text-[#E85D42] focus:ring-[#E85D42] cursor-pointer shrink-0"
+              className="h-4 w-4 mt-0.5 rounded border-input text-primary focus:ring-primary cursor-pointer shrink-0"
             />
-            <span className="text-xs text-[#1E1A14] dark:text-[#F4F0E8] leading-relaxed">
-              I confirm that the information provided is accurate and consent to MediserveIndia using this information to obtain specialist medical opinions and cost comparisons.
+            <span className="text-xs text-foreground leading-relaxed">
+              I consent to MediserveIndia securely storing my diagnostic records and sharing them with accredited partner hospital review panels for medical evaluation and quote preparation. <span className="text-primary">*</span>
             </span>
           </label>
-
-          <p className="text-[11px] text-[#6E675F] dark:text-[#A69E94] pl-7 leading-relaxed">
-            By submitting, you agree to our{' '}
-            <span className="underline cursor-pointer hover:text-[#1E1A14]">HIPAA Privacy Policy</span> and{' '}
-            <span className="underline cursor-pointer hover:text-[#1E1A14]">Terms of Service</span>.
-          </p>
-
           {consentError && (
-            <p role="alert" className="text-xs text-red-600 font-medium pl-7">
+            <p role="alert" className="text-xs text-destructive font-medium pl-7">
               {consentError}
             </p>
           )}
@@ -250,12 +228,12 @@ export function Step4Review({
       </div>
 
       {/* Navigation & Submit CTA */}
-      <div className="pt-4 border-t border-[#EFECE6] dark:border-white/10 flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-border flex items-center justify-between gap-3">
         <button
           type="button"
-          disabled={isSubmitting}
           onClick={onBack}
-          className="h-12 px-6 rounded-full border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] text-[#1E1A14] dark:text-[#F4F0E8] font-semibold text-xs transition-colors flex items-center gap-2 disabled:opacity-50"
+          disabled={isSubmitting}
+          className="h-12 px-6 rounded-full border border-border hover:bg-secondary text-foreground font-semibold text-xs transition-colors flex items-center gap-2 disabled:opacity-50"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -263,20 +241,20 @@ export function Step4Review({
 
         <button
           type="button"
-          disabled={isSubmitting}
           onClick={onSubmit}
-          className="w-full sm:w-auto min-w-[220px] h-12 px-8 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-bold text-xs shadow-coral transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto min-w-[220px] h-13 px-8 rounded-full bg-primary hover:bg-primary/90 active:translate-y-[1px] text-primary-foreground font-bold text-xs shadow-coral transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {isSubmitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Submitting Inquiry…</span>
-            </>
+            <div className="flex items-center gap-2">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Submitting Medical Case...</span>
+            </div>
           ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Submit Medical Inquiry</span>
-            </>
+            <div className="flex items-center gap-2">
+              <Send className="h-4 w-4" />
+              <span>Submit Inquiry &amp; Get Doctor Opinion</span>
+            </div>
           )}
         </button>
       </div>

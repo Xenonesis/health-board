@@ -13,9 +13,9 @@ export interface StepItem {
 }
 
 export const STEPS: StepItem[] = [
-  { id: 1, key: 'personal', title: 'Personal Details', shortTitle: 'Personal', icon: User },
-  { id: 2, key: 'medical', title: 'Medical Information', shortTitle: 'Medical', icon: Activity },
-  { id: 3, key: 'reports', title: 'Medical Reports', shortTitle: 'Reports', icon: FileText },
+  { id: 1, key: 'personal', title: 'Personal & Contact', shortTitle: 'Personal', icon: User },
+  { id: 2, key: 'medical', title: 'Medical Diagnosis', shortTitle: 'Medical', icon: Activity },
+  { id: 3, key: 'reports', title: 'Medical Scans & Reports', shortTitle: 'Reports', icon: FileText },
   { id: 4, key: 'review', title: 'Review & Submit', shortTitle: 'Review', icon: CheckSquare },
 ]
 
@@ -31,87 +31,72 @@ export function InquiryProgress({
   highestCompletedStep = 1,
 }: InquiryProgressProps) {
   const activeStepItem = STEPS.find((s) => s.id === currentStep) || STEPS[0]
+  const progressPercent = ((currentStep - 1) / (STEPS.length - 1)) * 100
 
   return (
     <div className="w-full mb-8 sm:mb-10">
       {/* Mobile Compact Progress Bar (< 640px) */}
-      <div className="sm:hidden space-y-2.5 bg-white dark:bg-[#1F1B16] p-3.5 rounded-2xl border border-[#EFECE6] dark:border-white/10 shadow-subtle">
+      <div className="sm:hidden space-y-2.5 bg-card p-3.5 rounded-2xl border border-border shadow-subtle">
         <div className="flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 font-bold text-[#1E1A14] dark:text-[#F4F0E8]">
-            <span className="h-6 w-6 rounded-full bg-[#E85D42] text-white flex items-center justify-center text-[11px] font-bold font-mono">
-              0{currentStep}
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-secondary text-primary border border-border">
+              STEP {currentStep}/4
             </span>
-            <span>{activeStepItem.title}</span>
+            <span className="font-bold text-foreground">{activeStepItem.title}</span>
           </div>
-          <span className="text-[#6E675F] dark:text-[#A69E94] font-mono text-[11px] tabular-nums">
-            Step {currentStep} of {STEPS.length}
+          <span className="font-mono text-[11px] font-semibold text-muted-foreground">
+            {Math.round(progressPercent)}%
           </span>
         </div>
-        <div className="h-2 w-full rounded-full bg-[#F2EFE9] dark:bg-black/30 overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-secondary overflow-hidden">
           <div
-            className="h-full bg-[#E85D42] rounded-full transition-all duration-300 ease-out"
-            style={{ width: `${Math.max(15, (currentStep / STEPS.length) * 100)}%` }}
+            className="h-full bg-primary transition-all duration-300 ease-out rounded-full"
+            style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Desktop & Tablet Stepper (>= 640px) */}
       <nav aria-label="Inquiry Progress" className="hidden sm:block">
-        <ol className="grid grid-cols-4 items-center gap-3 sm:gap-4 relative">
+        <ol className="grid grid-cols-4 gap-3">
           {STEPS.map((step) => {
-            const isCompleted = currentStep > step.id
-            const isCurrent = currentStep === step.id
-            const isClickable = onStepClick && step.id <= Math.max(highestCompletedStep, currentStep)
+            const isCompleted = step.id < currentStep
+            const isCurrent = step.id === currentStep
+            const isAccessible = step.id <= Math.max(currentStep, highestCompletedStep)
             const StepIcon = step.icon
 
             return (
-              <li key={step.id} className="relative">
+              <li key={step.id}>
                 <button
                   type="button"
-                  disabled={!isClickable}
-                  onClick={() => isClickable && onStepClick && onStepClick(step.id)}
-                  aria-current={isCurrent ? 'step' : undefined}
+                  disabled={!isAccessible || !onStepClick}
+                  onClick={() => isAccessible && onStepClick?.(step.id)}
                   className={cn(
-                    'group w-full flex flex-col items-center gap-2.5 p-3 rounded-2xl text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
-                    isClickable ? 'cursor-pointer' : 'cursor-default',
-                    isCurrent && 'bg-[#FFF5F2] dark:bg-white/5 shadow-subtle'
+                    'w-full text-left p-3.5 rounded-2xl border transition-colors flex items-center gap-3',
+                    isCurrent && 'bg-card border-primary ring-1 ring-primary shadow-subtle',
+                    isCompleted && 'bg-card border-border hover:bg-secondary cursor-pointer',
+                    !isCurrent && !isCompleted && 'bg-secondary/40 border-border opacity-70 cursor-not-allowed'
                   )}
+                  aria-current={isCurrent ? 'step' : undefined}
                 >
-                  {/* Step Badge */}
                   <div
                     className={cn(
-                      'relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl text-xs font-semibold font-mono transition-all',
-                      isCompleted
-                        ? 'bg-[#2D5A43] text-white shadow-sage'
-                        : isCurrent
-                        ? 'bg-[#E85D42] text-white shadow-coral ring-4 ring-[#E85D42]/20'
-                        : 'bg-[#F2EFE9] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 text-[#6E675F] dark:text-[#A69E94]'
+                      'h-8 w-8 rounded-xl flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-colors',
+                      isCurrent && 'bg-primary text-primary-foreground shadow-coral',
+                      isCompleted && 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800',
+                      !isCurrent && !isCompleted && 'bg-secondary text-muted-foreground'
                     )}
                   >
-                    {isCompleted ? (
-                      <Check className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
-                    ) : (
-                      <StepIcon className="h-5 w-5" aria-hidden="true" />
-                    )}
+                    {isCompleted ? <Check className="h-4 w-4 stroke-[3]" /> : step.id}
                   </div>
 
-                  {/* Step Label */}
-                  <div className="flex flex-col">
-                    <span
-                      className={cn(
-                        'text-xs font-bold transition-colors',
-                        isCurrent
-                          ? 'text-[#E85D42] dark:text-[#F87154]'
-                          : isCompleted
-                          ? 'text-[#1E1A14] dark:text-[#F4F0E8]'
-                          : 'text-[#6E675F] dark:text-[#A69E94]'
-                      )}
-                    >
-                      {step.title}
-                    </span>
-                    <span className="text-[10px] text-[#6E675F] dark:text-[#A69E94] uppercase tracking-wider font-mono">
-                      0{step.id} · {step.shortTitle}
-                    </span>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+                      Step 0{step.id}
+                    </div>
+                    <div className="text-xs font-bold text-foreground truncate">
+                      {step.shortTitle}
+                    </div>
                   </div>
                 </button>
               </li>

@@ -1,34 +1,37 @@
 'use client'
 
-import { Search, FileText, CheckCircle2, Plane, Home, ArrowRight, Sparkles } from 'lucide-react'
+import { FileUp, Stethoscope, PlaneTakeoff, HeartHandshake, ArrowRight, ShieldCheck, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 
-const steps = [
+const careSteps = [
   {
-    icon: Search,
-    title: 'Find & Compare Hospitals',
-    description: 'Explore verified hospital profiles, surgeon qualifications, and transparent pricing in ₹.',
+    step: '01',
+    icon: FileUp,
+    title: 'Secure Report Intake',
+    description: 'Submit your scans and diagnosis through our encrypted intake portal. Zero patient fees.',
+    turnaround: 'Immediate intake',
   },
   {
-    icon: FileText,
-    title: 'Get Free Doctor Opinion',
-    description: 'Submit your reports through our intake desk to receive direct specialist recommendations.',
+    step: '02',
+    icon: Stethoscope,
+    title: 'Doctor Panel Review',
+    description: 'Specialists at 2–3 accredited Indian hospitals evaluate your case and provide itemized cost quotes.',
+    turnaround: '< 24 hours SLA',
   },
   {
-    icon: CheckCircle2,
-    title: 'Select Your Care Plan',
-    description: 'Finalize the right hospital with tailored cost estimates and zero agent markups.',
+    step: '03',
+    icon: PlaneTakeoff,
+    title: 'Medical Visa & Logistics',
+    description: 'Receive official medical visa invitation letters, free airport pickup, and dedicated hotel liaison.',
+    turnaround: 'Full coordination',
   },
   {
-    icon: Plane,
-    title: 'Hassle-free Logistics',
-    description: 'Our care coordinators assist with medical visas, complimentary airport transfers, and local stay.',
-  },
-  {
-    icon: Home,
-    title: 'Treatment & Recovery',
-    description: 'Receive top-quality medical care in India with dedicated patient concierge throughout your stay.',
+    step: '04',
+    icon: HeartHandshake,
+    title: 'Bedside Care & Recovery',
+    description: 'Personal patient coordinator by your side in India, followed by remote teleconsultations at home.',
+    turnaround: 'End-to-end care',
   },
 ]
 
@@ -36,77 +39,84 @@ export function HowItWorks() {
   return (
     <SectionWrapper
       id="how-it-works"
-      badge="SIMPLE 5-STEP JOURNEY"
-      badgeIcon={<ArrowRight className="h-3.5 w-3.5" />}
-      title="Patients, Not Paperwork"
-      description="We remove the confusion and administrative burden so you can focus entirely on healing."
+      badge="THE CARE CONCIERGE PROTOCOL"
+      badgeIcon={<ShieldCheck className="h-3.5 w-3.5" />}
+      title="How MediserveIndia Coordinates Your Care"
+      description="We eliminate the bureaucratic stress and language barriers so you and your family can focus entirely on healing."
       variant="slate"
     >
       <div className="relative">
-        {/* Connecting line */}
-        <div className="hidden lg:block absolute top-12 left-0 right-0 h-0.5 bg-[#EFECE6] dark:bg-white/10" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 relative">
-          {steps.map((step, idx) => (
-            <div key={step.title} className="relative group">
-              {/* Step number */}
-              <div className="absolute -top-3 -right-2 z-10 h-8 w-8 rounded-full bg-[#1E1A14] dark:bg-[#F4F0E8] text-white dark:text-[#1E1A14] font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-[#1F1B16] shadow-subtle">
-                0{idx + 1}
-              </div>
-
-              <div className="bg-white dark:bg-[#1F1B16] rounded-3xl p-6 border border-[#EFECE6] dark:border-white/10 shadow-warm-card hover:shadow-warm-hover hover:-translate-y-1 transition-all duration-300 h-full flex flex-col items-center text-center">
-                <div className="h-14 w-14 rounded-2xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center mb-4 group-hover:bg-[#E85D42] text-[#E85D42] group-hover:text-white transition-all shadow-subtle">
-                  <step.icon className="h-6 w-6" />
+        {/* Step Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {careSteps.map((item) => (
+            <div
+              key={item.step}
+              className="bg-card rounded-2xl p-6 border border-border shadow-warm-card hover:shadow-warm-hover transition-[box-shadow,border-color] duration-200 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-secondary text-primary border border-border">
+                    STEP {item.step}
+                  </span>
+                  <span className="text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                    {item.turnaround}
+                  </span>
                 </div>
-                <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] mb-2 text-sm leading-snug">
-                  {step.title}
+
+                <div className="h-12 w-12 rounded-xl bg-accent text-primary flex items-center justify-center mb-4 shadow-subtle">
+                  <item.icon className="h-6 w-6" />
+                </div>
+
+                <h3 className="font-bold text-foreground mb-2 text-base font-display">
+                  {item.title}
                 </h3>
-                <p className="text-xs text-[#6E675F] dark:text-[#A69E94] leading-relaxed">
-                  {step.description}
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {item.description}
                 </p>
               </div>
 
-              {idx < steps.length - 1 && (
-                <div className="hidden lg:flex absolute top-12 -right-3 z-10 h-6 w-6 items-center justify-center bg-white dark:bg-[#1F1B16] rounded-full border border-[#EFECE6] dark:border-white/10 shadow-subtle">
-                  <ArrowRight className="h-3 w-3 text-[#E85D42]" />
-                </div>
-              )}
+              <div className="mt-6 pt-4 border-t border-border flex items-center gap-1.5 text-[11px] text-primary font-semibold">
+                <span>Direct Hospital Invoices</span>
+                <ArrowRight className="h-3 w-3" />
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* CTA banner */}
-      <div className="mt-14 bg-[#1E1A14] dark:bg-[#171512] rounded-3xl p-8 lg:p-12 text-white text-center shadow-warm-card border border-white/10 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#E85D42]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white font-mono text-[11px] uppercase tracking-wider mb-4">
-            <Sparkles className="h-3 w-3 text-[#FEF08A]" />
-            <span>Direct Hospital Opinions</span>
+      {/* Reassurance Dispatch Banner */}
+      <div className="mt-12 bg-card rounded-3xl p-8 lg:p-10 border border-border shadow-warm-card flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="space-y-2 text-center lg:text-left max-w-xl">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-bold uppercase tracking-wider border border-emerald-200 dark:border-emerald-800/40">
+            <ShieldCheck className="h-3 w-3" />
+            <span>Guaranteed Patient Data Privacy</span>
           </div>
-          <h3 className="text-2xl lg:text-3xl font-bold tracking-tight mb-3">
-            Begin your medical journey with peace of mind.
+          <h3 className="text-xl sm:text-2xl font-bold text-foreground font-display">
+            Have a complicated diagnosis or urgent inquiry?
           </h3>
-          <p className="text-[#A69E94] mb-8 text-sm leading-relaxed">
-            Submit your case securely. Our medical coordinators evaluate your diagnosis with top accredited hospital specialists within 24 hours.
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            Our medical director desk is available 24/7. Upload documents or speak directly with an international patient coordinator.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/medical-inquiry"
-              className="inline-flex items-center gap-2 bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold px-7 py-3.5 rounded-full text-xs shadow-coral transition-all"
-            >
-              <span>Submit Medical Inquiry</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href="https://wa.me/919810147453"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#2D5A43] hover:bg-[#234734] text-white font-semibold px-6 py-3.5 rounded-full text-xs transition-all"
-            >
-              <span>WhatsApp Coordinator</span>
-            </a>
-          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
+          <a
+            href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20have%20an%20urgent%20case%20to%20review."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto h-11 px-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+          >
+            <MessageSquare className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+            <span>WhatsApp Coordinator</span>
+          </a>
+
+          <Link
+            href="/medical-inquiry"
+            className="w-full sm:w-auto h-11 px-7 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs shadow-coral flex items-center justify-center gap-2 transition-colors active:translate-y-[1px]"
+          >
+            <span>Start Free Case Review</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </SectionWrapper>

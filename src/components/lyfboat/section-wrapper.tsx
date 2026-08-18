@@ -7,27 +7,30 @@ interface SectionWrapperProps {
   badgeIcon?: ReactNode
   title: string
   description?: string
+  action?: ReactNode
+  align?: 'center' | 'left' | 'split'
   children: ReactNode
   className?: string
-  /** Show decorative background blobs */
+  /** Show subtle ambient warmth */
   decorated?: boolean
-  /** Gradient background variant (default uses warm canvas) */
+  /** Gradient background variant */
   variant?: 'white' | 'sky' | 'dark' | 'slate' | 'slate-reverse' | 'slate-solid' | 'paper' | 'linen'
 }
 
 const variantStyles: Record<string, string> = {
-  white: 'bg-[#FFFFFF] dark:bg-[#1F1B16]',
-  sky: 'bg-[#FBF9F5] dark:bg-[#171512]',
-  dark: 'bg-[#1E1A14] text-[#F4F0E8]',
-  slate: 'bg-[#F2EFE9] dark:bg-[#1A1815]',
-  'slate-reverse': 'bg-[#FAF8F4] dark:bg-[#1F1B16]',
-  'slate-solid': 'bg-[#F2EFE9] dark:bg-[#171512]',
-  paper: 'bg-[#FBF9F5] dark:bg-[#12100E]',
-  linen: 'bg-[#FAF8F4] dark:bg-[#1A1815]',
+  white: 'bg-card text-card-foreground',
+  sky: 'bg-[#FBF9F5] dark:bg-[#141210] text-foreground',
+  dark: 'bg-[#1E1A14] text-[#F5F2EB]',
+  slate: 'bg-secondary/60 text-foreground',
+  'slate-reverse': 'bg-[#FBF9F5] dark:bg-[#141210] text-foreground',
+  'slate-solid': 'bg-secondary text-foreground',
+  paper: 'bg-background text-foreground',
+  linen: 'bg-secondary/40 text-foreground',
 }
 
 /**
- * Standard section layout wrapper with Letters.app warm paper sanctuary aesthetics.
+ * Editorial section layout wrapper with MediserveIndia warm paper sanctuary aesthetics.
+ * Supports center, left-aligned, and split section headers for asymmetric rhythm.
  */
 export function SectionWrapper({
   id,
@@ -35,6 +38,8 @@ export function SectionWrapper({
   badgeIcon,
   title,
   description,
+  action,
+  align = 'center',
   children,
   className,
   variant = 'white',
@@ -44,36 +49,49 @@ export function SectionWrapper({
     <section
       id={id}
       className={cn(
-        'py-16 lg:py-24 relative overflow-hidden border-b border-[#EFECE6] dark:border-white/10',
+        'py-16 lg:py-24 relative overflow-hidden border-b border-border',
         variantStyles[variant] || variantStyles.white,
         className
       )}
     >
-      {/* Subtle organic warm blur */}
+      {/* Subtle organic warmth */}
       {decorated && (
         <>
-          <div className="absolute top-0 left-0 w-80 h-80 bg-[#FEF08A]/15 dark:bg-[#E85D42]/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#FFF5F2] dark:bg-white/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FEF08A]/10 dark:bg-[#E05338]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FFF4F0]/60 dark:bg-white/5 rounded-full blur-3xl pointer-events-none" />
         </>
       )}
 
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        {/* Header variants */}
         {(badge || title) && (
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            {badge && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 text-[#E85D42] dark:text-[#EB5A3C] border border-[#EFECE6] dark:border-white/10 font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-subtle">
-                {badgeIcon}
-                {badge}
-              </div>
+          <div
+            className={cn(
+              'mb-12 lg:mb-16',
+              align === 'center' && 'text-center max-w-2xl mx-auto',
+              align === 'left' && 'text-left max-w-3xl',
+              align === 'split' && 'flex flex-col md:flex-row md:items-end justify-between gap-6'
             )}
-            <h2 className="text-2xl lg:text-4xl font-bold tracking-tight text-[#1E1A14] dark:text-[#F4F0E8] mb-3.5 text-balance">
-              {title}
-            </h2>
-            {description && (
-              <p className="text-[#6E675F] dark:text-[#A69E94] text-sm sm:text-base leading-relaxed text-balance">
-                {description}
-              </p>
+          >
+            <div className={cn(align === 'split' ? 'max-w-2xl' : '')}>
+              {badge && (
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-primary border border-border font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-subtle">
+                  {badgeIcon}
+                  <span>{badge}</span>
+                </div>
+              )}
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-3 text-balance">
+                {title}
+              </h2>
+              {description && (
+                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed text-balance">
+                  {description}
+                </p>
+              )}
+            </div>
+
+            {align === 'split' && action && (
+              <div className="shrink-0 flex items-center">{action}</div>
             )}
           </div>
         )}

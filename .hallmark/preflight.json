@@ -1,0 +1,9 @@
+{
+  "scan_date": "2026-08-18",
+  "framework": "Next.js 16 (App Router)",
+  "font_stack": "Geist Sans + Geist Mono (next/font), Outfit (Display candidate)",
+  "palette": "OKLCH Warm Linen Canvas (#FBF9F5) + Terracotta Coral (#E05338) + Botanical Sage (#2D5A43)",
+  "motion_stance": "motion-on (framer-motion 12.42, spring physics: stiffness 140, damping 20)",
+  "spacing_scale": "4-pt scale (--space-3xs to --space-5xl)",
+  "ui_library": "shadcn/ui + Radix UI + Tailwind CSS v4"
+}

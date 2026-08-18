@@ -15,7 +15,7 @@ import { Step3Reports } from './steps/step-3-reports'
 import { Step4Review } from './steps/step-4-review'
 import { StepSuccess } from './step-success'
 import { DEFAULT_COUNTRY } from '@/lib/country-data'
-import { AlertCircle, X } from 'lucide-react'
+import { AlertCircle, X, ShieldCheck } from 'lucide-react'
 
 const DRAFT_STORAGE_KEY = 'msi_inquiry_draft_v1'
 
@@ -41,7 +41,7 @@ const INITIAL_FORM_DATA: InquiryFormData = {
   medicalHistory: '',
   currentCondition: '',
   preferredHospitalId: '',
-  preferredHospitalName: 'No preference',
+  preferredHospitalName: 'No Preference',
   preferredCity: 'No Preference',
   travelTimeline: 'Just exploring options',
   additionalNotes: '',
@@ -72,12 +72,11 @@ export function MedicalInquiryContainer() {
         setFormData((prev) => ({
           ...prev,
           ...parsed,
-          // Always keep consent unchecked on reload
           consentConfirmed: false,
         }))
       }
-    } catch (err) {
-      console.warn('Draft load warning:', err)
+    } catch {
+      // ignore
     }
   }, [])
 
@@ -87,12 +86,11 @@ export function MedicalInquiryContainer() {
       try {
         const draftToSave = {
           ...formData,
-          // Exclude consent
           consentConfirmed: false,
         }
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftToSave))
-      } catch (err) {
-        console.warn('Draft save warning:', err)
+      } catch {
+        // ignore
       }
     }
   }, [formData, submittedReference])
@@ -100,7 +98,6 @@ export function MedicalInquiryContainer() {
   // Update form fields helper
   const handleUpdate = (fields: Partial<InquiryFormData>) => {
     setFormData((prev) => ({ ...prev, ...fields }))
-    // Clear specific field errors
     if (Object.keys(errors).length > 0) {
       const updatedErrors = { ...errors }
       Object.keys(fields).forEach((key) => {
@@ -141,7 +138,6 @@ export function MedicalInquiryContainer() {
         }
       })
       setErrors(fieldErrors)
-      // Focus first error field if available
       const firstField = result.error.issues[0]?.path[0]
       if (firstField && typeof document !== 'undefined') {
         const el = document.getElementById(firstField as string)
@@ -210,7 +206,6 @@ export function MedicalInquiryContainer() {
     setServerError(null)
     setConsentError(undefined)
 
-    // Validate consent
     const consentResult = step4ConsentSchema.safeParse({
       consentConfirmed: formData.consentConfirmed,
     })
@@ -237,21 +232,20 @@ export function MedicalInquiryContainer() {
         throw new Error(data.error || 'Failed to submit medical inquiry.')
       }
 
-      // Success! Clear local draft
       try {
         localStorage.removeItem(DRAFT_STORAGE_KEY)
-      } catch (e) {
+      } catch {
         // ignore
       }
 
       setSubmittedReference(data.referenceNumber)
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    } catch (err: any) {
-      console.error('Submission error:', err)
-      setServerError(
-        err.message ||
-          "We couldn't submit your inquiry. Your information has been preserved. Please try again."
-      )
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "We couldn't submit your inquiry. Your information has been preserved. Please try again."
+      setServerError(message)
     } finally {
       setIsSubmitting(false)
     }
@@ -272,14 +266,15 @@ export function MedicalInquiryContainer() {
       {/* Page Title & Trust Header */}
       {!submittedReference && (
         <div className="mb-8 sm:mb-12 text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EFE9] dark:bg-white/10 border border-[#EFECE6] dark:border-white/10 text-[#E85D42] dark:text-[#EB5A3C] font-mono text-[11px] font-bold uppercase tracking-wider shadow-subtle">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary border border-border text-primary font-mono text-[11px] font-bold uppercase tracking-wider shadow-subtle">
+            <ShieldCheck className="h-3.5 w-3.5" />
             <span>Patients, not Paperwork</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight text-balance">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight text-balance font-display">
             Get Medical Assistance in India
           </h1>
-          <p className="text-xs sm:text-base text-[#6E675F] dark:text-[#A69E94] leading-relaxed max-w-xl mx-auto text-balance">
-            Share your medical history and diagnostic reports securely. Our medical team obtains direct doctor opinions and transparent hospital quotes for you.
+          <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto text-balance">
+            Share your medical history and diagnostic reports securely. Our medical board obtains direct surgeon opinions and transparent hospital quotes for you.
           </p>
         </div>
       )}
@@ -313,16 +308,16 @@ export function MedicalInquiryContainer() {
             <div
               role="alert"
               aria-live="polite"
-              className="p-4 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-xs sm:text-sm text-red-700 dark:text-red-300 flex items-start justify-between gap-3 shadow-subtle"
+              className="p-4 rounded-2xl border border-destructive/20 bg-destructive/10 text-xs sm:text-sm text-destructive flex items-start justify-between gap-3 shadow-subtle"
             >
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="leading-relaxed">{serverError}</p>
+                <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="leading-relaxed font-medium">{serverError}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setServerError(null)}
-                className="text-red-500 hover:text-red-700"
+                className="text-destructive hover:opacity-80"
                 aria-label="Dismiss error"
               >
                 <X className="h-4 w-4" />
@@ -331,7 +326,7 @@ export function MedicalInquiryContainer() {
           )}
 
           {/* Form Card Container */}
-          <div className="rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#1F1B16] p-6 sm:p-10 shadow-warm-card">
+          <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-warm-card">
             {submittedReference ? (
               <StepSuccess
                 referenceNumber={submittedReference}

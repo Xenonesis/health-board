@@ -2,8 +2,9 @@
 
 import {
   Heart, BedDouble, Users, Truck, TrendingDown,
-  Info, Calculator, ArrowRight, Tag,
+  Info, Calculator, ArrowRight, ShieldCheck, FileText
 } from 'lucide-react'
+import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -19,20 +20,23 @@ interface CostResultPanelProps {
 export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPanelProps) {
   if (!result) {
     return (
-      <Card className="p-8 lg:p-12 rounded-3xl border-2 border-dashed border-[#D8D2C7] dark:border-white/10 bg-[#FAF8F4] dark:bg-black/20 text-center h-full flex flex-col items-center justify-center min-h-[420px]">
-        <div className="h-20 w-20 rounded-3xl bg-[#FFF5F2] dark:bg-white/10 flex items-center justify-center mb-4 shadow-subtle">
-          <Calculator className="h-9 w-9 text-[#E85D42]" />
+      <Card className="p-8 lg:p-12 rounded-3xl border-2 border-dashed border-border bg-card text-center h-full flex flex-col items-center justify-center min-h-[420px]">
+        <div className="h-16 w-16 rounded-2xl bg-accent text-primary flex items-center justify-center mb-4 shadow-subtle">
+          <Calculator className="h-8 w-8" />
         </div>
-        <h3 className="font-bold text-[#1E1A14] dark:text-[#F4F0E8] text-lg mb-2">
+        <h3 className="font-bold text-foreground text-lg mb-2 font-display">
           Ready to Calculate Cost
         </h3>
-        <p className="text-xs text-[#6E675F] dark:text-[#A69E94] max-w-xs leading-relaxed">
-          Select treatment parameters on the left and click <strong>Calculate Estimated Cost</strong> for a complete hospital and stay estimate.
+        <p className="text-xs text-muted-foreground max-w-xs leading-relaxed">
+          Select treatment parameters on the left and click <strong>Calculate Itemized Cost</strong> for a complete hospital and stay estimate.
         </p>
-        <div className="flex items-center gap-4 mt-6 text-xs text-[#6E675F] dark:text-[#A69E94]">
-          <span className="flex items-center gap-1"><Heart className="h-3.5 w-3.5 text-[#E85D42]" /> Medical</span>
-          <span className="flex items-center gap-1"><BedDouble className="h-3.5 w-3.5 text-[#E85D42]" /> Stay</span>
-          <span className="flex items-center gap-1"><Tag className="h-3.5 w-3.5 text-[#2D5A43]" /> Discount</span>
+        <div className="flex items-center gap-4 mt-6 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+            Zero Agent Markup
+          </span>
+          <span>•</span>
+          <span>NABH Benchmarks</span>
         </div>
       </Card>
     )
@@ -40,75 +44,93 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
 
   return (
     <div className="lg:sticky lg:top-24">
-      <Card className="overflow-hidden rounded-3xl border border-[#EFECE6] dark:border-white/10 bg-white dark:bg-[#1F1B16] shadow-warm-card animate-in fade-in slide-in-from-right-4 duration-500">
-        {/* Header */}
-        <div className="bg-[#1E1A14] dark:bg-black p-6 sm:p-7 text-white">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono font-semibold text-[#A69E94] uppercase tracking-wider">
-              ESTIMATED TOTAL EXPENSE
-            </span>
-            <Badge className="bg-white/10 text-[#F4F0E8] border border-white/20 font-mono text-xs">
-              {result.currency}
+      <Card className="overflow-hidden rounded-3xl border border-border bg-card shadow-warm-card animate-in fade-in duration-200">
+        {/* Header Block */}
+        <div className="bg-[#1E1A14] p-6 sm:p-7 text-white">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <Badge className="bg-white/10 text-white font-mono text-[11px] border border-white/20">
+              {result.destination} · Estimated Total
             </Badge>
+            <span className="text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+              <TrendingDown className="h-3.5 w-3.5" />
+              Save up to 80% vs US/UK
+            </span>
           </div>
-          <div className="text-4xl lg:text-5xl font-bold font-mono tracking-tight text-[#FAF8F4]">
+
+          <div className="text-3xl sm:text-4xl font-bold font-mono text-white mb-1">
             {formatPrice(result.total, currency)}
           </div>
-          <div className="text-xs text-[#A69E94] mt-1.5 font-medium">
-            {result.procedure} in {result.destination}
-          </div>
+          <p className="text-xs text-[#A8A095]">
+            Indicative package for {result.procedureName} ({result.days} days)
+          </p>
         </div>
 
-        {/* Breakdown */}
+        {/* Itemized Breakdown Table */}
         <div className="p-6 sm:p-7 space-y-3.5">
-          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6E675F] dark:text-[#A69E94] mb-3">
-            Itemized Cost Breakdown
+          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1">
+            Itemized Clinical Breakdown
           </h4>
-          {[
-            { label: 'Medical Treatment', value: result.breakdown.medical, icon: Heart, color: 'text-[#E85D42]' },
-            { label: `Accommodation (${result.days} nights)`, value: result.breakdown.accommodation, icon: BedDouble, color: 'text-[#1E1A14] dark:text-[#F4F0E8]' },
-            { label: `Companions (${result.companions})`, value: result.breakdown.companions, icon: Users, color: 'text-[#6E675F]' },
-            { label: 'Airport & Local Logistics', value: result.breakdown.logistics, icon: Truck, color: 'text-[#2D5A43]' },
-            { label: 'MediserveIndia Advisory Discount (5%)', value: -result.breakdown.discount, icon: TrendingDown, color: 'text-[#2D5A43]', isDiscount: true },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center justify-between py-2 border-b border-[#EFECE6] dark:border-white/5 last:border-0">
-              <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-xl bg-[#FAF8F4] dark:bg-white/5 flex items-center justify-center">
-                  <item.icon className={cn('h-4 w-4', item.color)} />
-                </div>
-                <span className="text-xs text-[#1E1A14] dark:text-[#F4F0E8] font-medium">{item.label}</span>
-              </div>
-              <span className={cn(
-                'text-xs font-bold font-mono',
-                (item as typeof item & { isDiscount?: boolean }).isDiscount ? 'text-[#2D5A43] dark:text-[#366A50]' : 'text-[#1E1A14] dark:text-[#F4F0E8]'
-              )}>
-                {(item as typeof item & { isDiscount?: boolean }).isDiscount ? '-' : ''}{formatPrice(item.value, currency)}
-              </span>
-            </div>
-          ))}
 
-          {/* Total */}
-          <div className="flex items-center justify-between pt-3 mt-2 border-t border-[#EFECE6] dark:border-white/10">
-            <span className="font-bold text-sm text-[#1E1A14] dark:text-[#F4F0E8]">Grand Total</span>
-            <span className="text-2xl font-bold font-mono text-[#E85D42] dark:text-[#EB5A3C]">
-              {formatPrice(result.total, currency)}
+          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+            <span className="text-muted-foreground flex items-center gap-2">
+              <Heart className="h-4 w-4 text-primary shrink-0" />
+              Surgery, Surgeon &amp; OT Fees
+            </span>
+            <span className="font-mono font-bold text-foreground">
+              {formatPrice(result.breakdown.procedure, currency)}
             </span>
           </div>
 
-          {/* Note */}
-          <div className="flex gap-2.5 p-3.5 rounded-2xl bg-[#FAF8F4] dark:bg-white/5 border border-[#EFECE6] dark:border-white/10 mt-4">
-            <Info className="h-4 w-4 text-[#E85D42] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#6E675F] dark:text-[#A69E94] leading-relaxed">{result.note}</p>
+          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+            <span className="text-muted-foreground flex items-center gap-2">
+              <BedDouble className="h-4 w-4 text-primary shrink-0" />
+              Hospital Stay ({result.roomType})
+            </span>
+            <span className="font-mono font-bold text-foreground">
+              {formatPrice(result.breakdown.room, currency)}
+            </span>
           </div>
 
-          {/* CTA */}
-          <Button
-            onClick={() => onOpenQuote(result.procedure)}
-            className="w-full h-12 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-bold text-xs shadow-coral mt-3"
-          >
-            Request Official Hospital Quote
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          {result.breakdown.companions > 0 && (
+            <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+              <span className="text-muted-foreground flex items-center gap-2">
+                <Users className="h-4 w-4 text-primary shrink-0" />
+                Attendant / Companion Stay
+              </span>
+              <span className="font-mono font-bold text-foreground">
+                {formatPrice(result.breakdown.companions, currency)}
+              </span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between text-xs py-2 border-b border-border">
+            <span className="text-muted-foreground flex items-center gap-2">
+              <Truck className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              Airport Transfer &amp; Coordination
+            </span>
+            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+              FREE (Included)
+            </span>
+          </div>
+
+          {/* Action CTAs */}
+          <div className="pt-4 space-y-2.5">
+            <Link
+              href="/medical-inquiry"
+              className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-2 shadow-coral transition-colors active:translate-y-[1px]"
+            >
+              <FileText className="h-4 w-4" />
+              <span>Lock In Quote with Medical Records</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+
+            <button
+              onClick={() => onOpenQuote(result.procedureName)}
+              className="w-full h-10 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>Quick WhatsApp Quote</span>
+            </button>
+          </div>
         </div>
       </Card>
     </div>

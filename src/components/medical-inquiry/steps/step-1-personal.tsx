@@ -6,7 +6,7 @@ import { CountrySelect } from '../form-fields/country-select'
 import { PhoneInput } from '../form-fields/phone-input'
 import { CountryInfo } from '@/lib/country-data'
 import { cn } from '@/lib/utils'
-import { User, Mail, MapPin, Calendar, Check } from 'lucide-react'
+import { User, Mail, MapPin, Calendar, Check, ArrowRight } from 'lucide-react'
 
 const GENDER_OPTIONS = ['Male', 'Female', 'Other', 'Prefer not to say']
 
@@ -35,8 +35,8 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
     if (checked) {
       onUpdate({
         sameAsPhone: true,
-        whatsappDialCode: formData.countryDialCode,
         whatsapp: formData.phone,
+        whatsappDialCode: formData.countryDialCode,
       })
     } else {
       onUpdate({ sameAsPhone: false })
@@ -62,11 +62,11 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-[#EFECE6] dark:border-white/10 pb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight">
+      <div className="border-b border-border pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight font-display">
           Tell Us About Yourself
         </h2>
-        <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mt-1 leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
           Provide your basic contact information so our medical team can coordinate your case directly.
         </p>
       </div>
@@ -77,9 +77,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
         <div className="space-y-1.5">
           <label
             htmlFor="patientName"
-            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+            className="block text-xs font-semibold text-foreground"
           >
-            Full Name <span className="text-[#E85D42]">*</span>
+            Full Name <span className="text-primary">*</span>
           </label>
           <div className="relative">
             <input
@@ -90,19 +90,19 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               autoComplete="name"
               value={formData.patientName}
               onChange={(e) => onUpdate({ patientName: e.target.value })}
-              placeholder="Enter patient's full name…"
+              placeholder="Enter patient's full name..."
               className={cn(
-                'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-[#FFFFFF] dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2',
+                'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
                 errors.patientName
-                  ? 'border-red-500 focus-visible:ring-red-500'
-                  : 'border-[#E4DFD7] dark:border-white/10 hover:border-[#D8D2C7]'
+                  ? 'border-destructive focus-visible:ring-destructive'
+                  : 'border-input hover:border-muted-foreground'
               )}
             />
-            <User className="absolute left-3.5 top-3.5 h-4 w-4 text-[#A69E94] pointer-events-none" aria-hidden="true" />
+            <User className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
           </div>
           {errors.patientName && (
-            <p role="alert" className="text-xs text-red-600 font-medium">
+            <p role="alert" className="text-xs text-destructive font-medium">
               {errors.patientName}
             </p>
           )}
@@ -112,9 +112,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
         <div className="space-y-1.5">
           <label
             htmlFor="email"
-            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+            className="block text-xs font-semibold text-foreground"
           >
-            Email Address <span className="text-[#E85D42]">*</span>
+            Email Address <span className="text-primary">*</span>
           </label>
           <div className="relative">
             <input
@@ -129,17 +129,17 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               onChange={(e) => onUpdate({ email: e.target.value })}
               placeholder="patient@example.com"
               className={cn(
-                'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-[#FFFFFF] dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2',
+                'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
                 errors.email
-                  ? 'border-red-500 focus-visible:ring-red-500'
-                  : 'border-[#E4DFD7] dark:border-white/10 hover:border-[#D8D2C7]'
+                  ? 'border-destructive focus-visible:ring-destructive'
+                  : 'border-input hover:border-muted-foreground'
               )}
             />
-            <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#A69E94] pointer-events-none" aria-hidden="true" />
+            <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
           </div>
           {errors.email && (
-            <p role="alert" className="text-xs text-red-600 font-medium">
+            <p role="alert" className="text-xs text-destructive font-medium">
               {errors.email}
             </p>
           )}
@@ -151,9 +151,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
           <div className="space-y-1.5">
             <label
               htmlFor="phone"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              className="block text-xs font-semibold text-foreground"
             >
-              Phone Number <span className="text-[#E85D42]">*</span>
+              Phone Number <span className="text-primary">*</span>
             </label>
             <PhoneInput
               id="phone"
@@ -165,7 +165,7 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               error={errors.phone}
             />
             {errors.phone && (
-              <p role="alert" className="text-xs text-red-600 font-medium">
+              <p role="alert" className="text-xs text-destructive font-medium">
                 {errors.phone}
               </p>
             )}
@@ -176,9 +176,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
             <div className="flex items-center justify-between">
               <label
                 htmlFor="whatsapp"
-                className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+                className="block text-xs font-semibold text-foreground"
               >
-                WhatsApp Number <span className="text-[#E85D42]">*</span>
+                WhatsApp Number <span className="text-primary">*</span>
               </label>
             </div>
             <PhoneInput
@@ -192,7 +192,7 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               error={errors.whatsapp}
             />
             {errors.whatsapp && (
-              <p role="alert" className="text-xs text-red-600 font-medium">
+              <p role="alert" className="text-xs text-destructive font-medium">
                 {errors.whatsapp}
               </p>
             )}
@@ -201,13 +201,13 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
 
         {/* "Same as phone" checkbox */}
         <div className="flex items-center gap-2 pt-1 pb-1">
-          <label className="flex items-center gap-2.5 cursor-pointer text-xs text-[#1E1A14] dark:text-[#F4F0E8] select-none">
+          <label className="flex items-center gap-2.5 cursor-pointer text-xs text-foreground select-none">
             <input
               type="checkbox"
               id="sameAsPhone"
               checked={formData.sameAsPhone}
               onChange={(e) => handleSameAsPhoneToggle(e.target.checked)}
-              className="h-4 w-4 rounded border-[#E4DFD7] text-[#E85D42] focus:ring-[#E85D42] cursor-pointer"
+              className="h-4 w-4 rounded border-input text-primary focus:ring-primary cursor-pointer"
             />
             <span className="font-medium">
               My WhatsApp number is the same as my phone number
@@ -221,9 +221,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
           <div className="space-y-1.5">
             <label
               htmlFor="country"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              className="block text-xs font-semibold text-foreground"
             >
-              Country of Residence <span className="text-[#E85D42]">*</span>
+              Country of Residence <span className="text-primary">*</span>
             </label>
             <CountrySelect
               id="country"
@@ -232,7 +232,7 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               error={errors.country}
             />
             {errors.country && (
-              <p role="alert" className="text-xs text-red-600 font-medium">
+              <p role="alert" className="text-xs text-destructive font-medium">
                 {errors.country}
               </p>
             )}
@@ -242,9 +242,9 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
           <div className="space-y-1.5">
             <label
               htmlFor="city"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              className="block text-xs font-semibold text-foreground"
             >
-              City <span className="text-[#A69E94] font-normal">(Optional)</span>
+              City / State
             </label>
             <div className="relative">
               <input
@@ -254,10 +254,10 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
                 autoComplete="address-level2"
                 value={formData.city}
                 onChange={(e) => onUpdate({ city: e.target.value })}
-                placeholder="e.g. Dubai, Dhaka, Nairobi…"
-                className="w-full h-12 px-3.5 pl-11 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
+                placeholder="e.g. Dubai, Nairobi, London..."
+                className="w-full h-12 px-3.5 pl-11 rounded-2xl border border-input bg-card text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-colors"
               />
-              <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-[#A69E94] pointer-events-none" aria-hidden="true" />
+              <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -268,38 +268,32 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
           <div className="space-y-1.5">
             <label
               htmlFor="age"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              className="block text-xs font-semibold text-foreground"
             >
-              Patient Age <span className="text-[#E85D42]">*</span>
+              Patient Age
             </label>
             <div className="relative">
               <input
                 id="age"
                 name="age"
                 type="number"
-                min={0}
-                max={120}
-                required
-                inputMode="numeric"
-                value={formData.age === '' ? '' : formData.age}
-                onChange={(e) =>
-                  onUpdate({
-                    age: e.target.value === '' ? '' : parseInt(e.target.value, 10),
-                  })
-                }
+                min="0"
+                max="120"
+                value={formData.age}
+                onChange={(e) => onUpdate({ age: e.target.value })}
                 placeholder="e.g. 45"
                 className={cn(
-                  'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-[#FFFFFF] dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] font-mono transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2',
+                  'w-full h-12 px-3.5 pl-11 rounded-2xl border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
                   errors.age
-                    ? 'border-red-500 focus-visible:ring-red-500'
-                    : 'border-[#E4DFD7] dark:border-white/10 hover:border-[#D8D2C7]'
+                    ? 'border-destructive focus-visible:ring-destructive'
+                    : 'border-input hover:border-muted-foreground'
                 )}
               />
-              <Calendar className="absolute left-3.5 top-3.5 h-4 w-4 text-[#A69E94] pointer-events-none" aria-hidden="true" />
+              <Calendar className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
             </div>
             {errors.age && (
-              <p role="alert" className="text-xs text-red-600 font-medium">
+              <p role="alert" className="text-xs text-destructive font-medium">
                 {errors.age}
               </p>
             )}
@@ -308,56 +302,42 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
           {/* Gender */}
           <div className="space-y-1.5">
             <label
-              id="gender-label"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              htmlFor="gender"
+              className="block text-xs font-semibold text-foreground"
             >
-              Gender <span className="text-[#E85D42]">*</span>
+              Gender
             </label>
-            <div
-              role="radiogroup"
-              aria-labelledby="gender-label"
-              className="grid grid-cols-2 gap-2"
-            >
-              {GENDER_OPTIONS.map((g) => {
-                const isSelected = formData.gender === g
-                return (
-                  <button
-                    key={g}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => onUpdate({ gender: g })}
-                    className={cn(
-                      'h-12 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-between transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
-                      isSelected
-                        ? 'border-[#E85D42] bg-[#FFF5F2] dark:bg-white/10 text-[#E85D42] dark:text-[#F87154] ring-1 ring-[#E85D42]'
-                        : 'border-[#E4DFD7] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#1F1B16] text-[#1E1A14] dark:text-[#F4F0E8] hover:bg-[#F2EFE9]'
-                    )}
-                  >
-                    <span>{g}</span>
-                    {isSelected && <Check className="h-4 w-4 text-[#E85D42] shrink-0" />}
-                  </button>
-                )
-              })}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              {GENDER_OPTIONS.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => onUpdate({ gender: g })}
+                  className={cn(
+                    'h-12 px-2 rounded-2xl text-xs font-semibold border transition-colors flex items-center justify-center gap-1',
+                    formData.gender === g
+                      ? 'bg-accent border-primary text-primary shadow-subtle ring-1 ring-primary'
+                      : 'bg-card border-input text-muted-foreground hover:text-foreground hover:bg-secondary'
+                  )}
+                >
+                  {formData.gender === g && <Check className="h-3.5 w-3.5" />}
+                  <span className="truncate">{g}</span>
+                </button>
+              ))}
             </div>
-            {errors.gender && (
-              <p role="alert" className="text-xs text-red-600 font-medium">
-                {errors.gender}
-              </p>
-            )}
           </div>
         </div>
       </div>
 
-      {/* Navigation Button */}
-      <div className="pt-4 border-t border-[#EFECE6] dark:border-white/10 flex justify-end">
+      {/* Navigation CTA */}
+      <div className="pt-4 border-t border-border flex justify-end">
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs shadow-coral transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-primary hover:bg-primary/90 active:translate-y-[1px] text-primary-foreground font-semibold text-xs shadow-coral transition-colors flex items-center justify-center gap-2"
         >
-          <span>Continue to Medical Info</span>
-          <span aria-hidden="true">→</span>
+          <span>Next: Medical Information</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </div>

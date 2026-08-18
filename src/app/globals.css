@@ -1,13 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../../tokens.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -16,6 +19,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -32,6 +36,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
@@ -40,8 +45,9 @@
 }
 
 :root {
-  --radius: 1.25rem;
-  /* Letters.app Theme: Warm Paper Sanctuary & Editorial Precision */
+  --radius: 1rem;
+
+  /* Theme mappings aligned with tokens.css */
   --background: #FBF9F5;
   --foreground: #1E1A14;
   --card: #FFFFFF;
@@ -50,175 +56,233 @@
   --popover-foreground: #1E1A14;
   
   /* Primary: Terracotta Coral */
-  --primary: #E85D42;
+  --primary: #E05338;
   --primary-foreground: #FFFFFF;
   
-  /* Secondary: Warm Oatmeal */
-  --secondary: #F2EFE9;
+  /* Secondary: Warm Oatmeal Linen */
+  --secondary: #F4F0E8;
   --secondary-foreground: #1E1A14;
   
   /* Muted: Soft Taupe/Stone */
-  --muted: #F2EFE9;
-  --muted-foreground: #6E675F;
+  --muted: #F4F0E8;
+  --muted-foreground: #665F55;
   
   /* Accent: Coral Soft Blush */
-  --accent: #FFF5F2;
-  --accent-foreground: #E85D42;
+  --accent: #FFF4F0;
+  --accent-foreground: #E05338;
   
-  --destructive: #DC2626;
-  --border: #EFECE6;
+  --destructive: #D92D20;
+  --border: #EAE5DB;
   --input: #E4DFD7;
-  --ring: #E85D42;
+  --ring: #E05338;
   
-  /* Custom brand tokens */
+  /* Custom clinical brand tokens */
   --sage: #2D5A43;
   --sage-foreground: #FFFFFF;
   --highlight: #FEF08A;
   
   --sidebar: #F7F5F0;
   --sidebar-foreground: #1E1A14;
-  --sidebar-primary: #E85D42;
+  --sidebar-primary: #E05338;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #FFF5F2;
-  --sidebar-accent-foreground: #E85D42;
-  --sidebar-border: #EFECE6;
-  --sidebar-ring: #E85D42;
+  --sidebar-accent: #FFF4F0;
+  --sidebar-accent-foreground: #E05338;
+  --sidebar-border: #EAE5DB;
+  --sidebar-ring: #E05338;
 }
 
 .dark {
-  --background: #171512;
-  --foreground: #F4F0E8;
-  --card: #1F1B16;
-  --card-foreground: #F4F0E8;
-  --popover: #1F1B16;
-  --popover-foreground: #F4F0E8;
+  --background: #141210;
+  --foreground: #F5F2EB;
+  --card: #1D1915;
+  --card-foreground: #F5F2EB;
+  --popover: #1D1915;
+  --popover-foreground: #F5F2EB;
   
-  --primary: #EB5A3C;
+  --primary: #EB644B;
   --primary-foreground: #FFFFFF;
   
-  --secondary: #28231D;
-  --secondary-foreground: #F4F0E8;
+  --secondary: #26211C;
+  --secondary-foreground: #F5F2EB;
   
-  --muted: #28231D;
-  --muted-foreground: #A69E94;
+  --muted: #26211C;
+  --muted-foreground: #A8A095;
   
-  --accent: rgba(235, 90, 60, 0.15);
+  --accent: rgba(235, 100, 75, 0.15);
   --accent-foreground: #F87154;
   
-  --destructive: #EF4444;
-  --border: rgba(244, 240, 232, 0.1);
-  --input: rgba(244, 240, 232, 0.14);
-  --ring: #EB5A3C;
+  --destructive: #F04438;
+  --border: #2E2721;
+  --input: rgba(245, 242, 235, 0.14);
+  --ring: #EB644B;
   
-  --sage: #366A50;
+  --sage: #3E7559;
   --sage-foreground: #FFFFFF;
-  --highlight: rgba(254, 240, 138, 0.3);
+  --highlight: rgba(254, 240, 138, 0.25);
   
-  --sidebar: #1F1B16;
-  --sidebar-foreground: #F4F0E8;
-  --sidebar-primary: #EB5A3C;
+  --sidebar: #1D1915;
+  --sidebar-foreground: #F5F2EB;
+  --sidebar-primary: #EB644B;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: rgba(235, 90, 60, 0.15);
+  --sidebar-accent: rgba(235, 100, 75, 0.15);
   --sidebar-accent-foreground: #F87154;
-  --sidebar-border: rgba(244, 240, 232, 0.1);
-  --sidebar-ring: #EB5A3C;
+  --sidebar-border: #2E2721;
+  --sidebar-ring: #EB644B;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+    box-sizing: border-box;
   }
+  
+  html,
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
+    max-width: 100vw;
     background-color: var(--background);
     color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
   html {
     scroll-behavior: smooth;
   }
+
+  /* Strict Typography Purity: Headings are 100% Roman (no italic display headers) */
+  h1, h2, h3, h4, h5, h6 {
+    font-style: normal;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  /* Instant keyboard focus rings without delay */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
-/* Custom utility classes for Letters.app aesthetic */
+/* Custom utility classes for MediserveIndia Editorial Architecture */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
   .bg-canvas-warm {
-    background-color: #FBF9F5;
-  }
-  .bg-paper {
-    background-color: #FFFFFF;
-  }
-  .bg-oatmeal {
-    background-color: #F2EFE9;
-  }
-  .text-espresso {
-    color: #1E1A14;
-  }
-  .text-taupe {
-    color: #6E675F;
-  }
-  .text-coral {
-    color: #E85D42;
-  }
-  .bg-coral {
-    background-color: #E85D42;
-  }
-  .border-whisper {
-    border-color: #EFECE6;
+    background-color: var(--color-canvas, #FBF9F5);
   }
   
-  /* Letters.app Warm Glowing Card Shadow */
+  .bg-paper {
+    background-color: var(--color-paper, #FFFFFF);
+  }
+  
+  .bg-oatmeal {
+    background-color: var(--color-paper-muted, #F4F0E8);
+  }
+  
+  .text-espresso {
+    color: var(--color-ink, #1E1A14);
+  }
+  
+  .text-taupe {
+    color: var(--color-ink-muted, #665F55);
+  }
+  
+  .text-coral {
+    color: var(--color-primary, #E05338);
+  }
+  
+  .bg-coral {
+    background-color: var(--color-primary, #E05338);
+  }
+  
+  .border-whisper {
+    border-color: var(--color-border, #EAE5DB);
+  }
+  
+  /* Tactile Warm Glowing Card Shadow */
   .shadow-warm-card {
-    box-shadow: 0 20px 48px -12px rgba(30, 26, 20, 0.06), 0 2px 10px rgba(30, 26, 20, 0.03);
+    box-shadow: 0 12px 28px -6px rgba(30, 26, 20, 0.05), 0 2px 8px rgba(30, 26, 20, 0.02);
   }
+  
   .shadow-warm-hover {
-    box-shadow: 0 28px 60px -14px rgba(30, 26, 20, 0.1), 0 4px 16px rgba(30, 26, 20, 0.04);
+    box-shadow: 0 20px 40px -10px rgba(30, 26, 20, 0.08), 0 4px 12px rgba(30, 26, 20, 0.03);
   }
+  
   .shadow-coral {
-    box-shadow: 0 10px 24px -6px rgba(232, 93, 66, 0.3);
+    box-shadow: 0 10px 24px -4px rgba(224, 83, 56, 0.28);
   }
+  
   .shadow-sage {
-    box-shadow: 0 10px 24px -6px rgba(45, 90, 67, 0.3);
+    box-shadow: 0 10px 24px -4px rgba(45, 90, 67, 0.28);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px rgba(30, 26, 20, 0.03), 0 1px 2px rgba(30, 26, 20, 0.02);
   }
   
   /* Editorial Highlighter Marker */
   .highlight-marker {
     background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(253, 224, 71, 0.7) 90%);
     border-radius: 4px;
-    padding: 0.1em 0.3em;
+    padding: 0.1em 0.35em;
     color: #1E1A14;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   
   .dark .highlight-marker {
     background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.3) 2.4%, rgba(253, 224, 71, 0.25) 90%);
-    color: #F4F0E8;
+    color: #F5F2EB;
   }
 
-  /* Warm Hero Gradient Background */
+  /* Tactile Underline Accent */
+  .drawn-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .drawn-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 9999px;
+    opacity: 0.85;
+  }
+
+  /* Warm Hero Gradient Background without neon blobs */
   .bg-warm-hero {
-    background: radial-gradient(ellipse at 50% 0%, rgba(254, 240, 138, 0.22) 0%, rgba(251, 249, 245, 0) 65%), #FBF9F5;
+    background: radial-gradient(ellipse at 50% 0%, rgba(254, 240, 138, 0.18) 0%, rgba(251, 249, 245, 0) 65%), #FBF9F5;
   }
   
   .dark .bg-warm-hero {
-    background: radial-gradient(ellipse at 50% 0%, rgba(235, 90, 60, 0.12) 0%, rgba(23, 21, 18, 0) 65%), #171512;
+    background: radial-gradient(ellipse at 50% 0%, rgba(235, 100, 75, 0.10) 0%, rgba(20, 18, 16, 0) 65%), #141210;
   }
   
-  /* Custom scrollbar */
+  /* Custom tactile scrollbar */
   .scrollbar-medical::-webkit-scrollbar {
     height: 6px;
     width: 6px;
   }
   .scrollbar-medical::-webkit-scrollbar-track {
-    background: #F2EFE9;
+    background: var(--secondary);
     border-radius: 4px;
   }
   .scrollbar-medical::-webkit-scrollbar-thumb {
-    background: #D8D2C7;
+    background: var(--input);
     border-radius: 4px;
   }
   .scrollbar-medical::-webkit-scrollbar-thumb:hover {
-    background: #E85D42;
+    background: var(--primary);
   }
 }

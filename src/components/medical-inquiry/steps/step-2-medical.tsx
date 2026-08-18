@@ -5,7 +5,7 @@ import { InquiryFormData } from '@/lib/types'
 import { TreatmentSelect } from '../form-fields/treatment-select'
 import { HospitalSelect } from '../form-fields/hospital-select'
 import { cn } from '@/lib/utils'
-import { ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, HelpCircle, Activity, Building2, MapPin, CalendarClock, MessageSquare } from 'lucide-react'
 
 const CITY_OPTIONS = [
   'No Preference',
@@ -48,261 +48,206 @@ export function Step2Medical({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-[#EFECE6] dark:border-white/10 pb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#1E1A14] dark:text-[#F4F0E8] tracking-tight">
-          Tell Us About Your Medical Needs
+      <div className="border-b border-border pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight font-display">
+          Medical Requirement &amp; Treatment
         </h2>
-        <p className="text-xs sm:text-sm text-[#6E675F] dark:text-[#A69E94] mt-1 leading-relaxed">
-          Provide your current diagnosis or symptoms. You can upload diagnostic reports in the next step.
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
+          Tell our specialist review panel what treatment or procedure you are seeking in India.
         </p>
       </div>
 
+      {/* Form Fields */}
       <div className="space-y-5">
         {/* Treatment Select */}
         <div className="space-y-1.5">
           <label
-            htmlFor="treatment-select"
-            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+            htmlFor="treatmentSelect"
+            className="block text-xs font-semibold text-foreground"
           >
-            Treatment Required <span className="text-[#E85D42]">*</span>
+            Required Treatment / Speciality <span className="text-primary">*</span>
           </label>
           <TreatmentSelect
-            id="treatment-select"
-            value={formData.treatmentName}
             treatmentId={formData.treatmentId}
-            onChange={(name, id) =>
-              onUpdate({ treatmentName: name, treatmentId: id || '' })
+            treatmentName={formData.treatmentName}
+            onSelect={(treatmentId, treatmentName) =>
+              onUpdate({ treatmentId, treatmentName })
             }
-            error={errors.treatmentName}
+            error={errors.treatmentId || errors.treatmentName}
           />
-          {errors.treatmentName && (
-            <p role="alert" className="text-xs text-red-600 font-medium">
-              {errors.treatmentName}
+          {(errors.treatmentId || errors.treatmentName) && (
+            <p role="alert" className="text-xs text-destructive font-medium">
+              {errors.treatmentId || errors.treatmentName}
             </p>
-          )}
-
-          {/* Conditional "Other / Not Sure" Text Input */}
-          {isOtherTreatment && (
-            <div className="mt-3 p-4 rounded-2xl border border-[#EFECE6] dark:border-white/10 bg-[#FFF5F2] dark:bg-white/5 space-y-1.5 animate-fadeIn">
-              <label
-                htmlFor="treatmentOther"
-                className="block text-xs font-semibold text-[#E85D42] dark:text-[#F87154]"
-              >
-                Describe Needed Treatment / Medical Issue <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="treatmentOther"
-                type="text"
-                value={formData.treatmentOther}
-                onChange={(e) => onUpdate({ treatmentOther: e.target.value })}
-                placeholder="e.g. Seeking second opinion for rare cardiac arrhythmia…"
-                className={cn(
-                  'w-full h-11 px-3.5 rounded-xl border bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
-                  errors.treatmentOther
-                    ? 'border-red-500 focus-visible:ring-red-500'
-                    : 'border-[#E4DFD7] dark:border-white/10'
-                )}
-              />
-              {errors.treatmentOther && (
-                <p role="alert" className="text-xs text-red-600 font-medium">
-                  {errors.treatmentOther}
-                </p>
-              )}
-            </div>
           )}
         </div>
 
-        {/* Diagnosis / Medical Condition Textarea */}
+        {/* If 'Other / Not Sure' selected, show custom input */}
+        {isOtherTreatment && (
+          <div className="space-y-1.5 animate-in fade-in duration-200">
+            <label
+              htmlFor="treatmentOther"
+              className="block text-xs font-semibold text-foreground"
+            >
+              Please Specify Your Medical Condition / Surgery <span className="text-primary">*</span>
+            </label>
+            <input
+              id="treatmentOther"
+              type="text"
+              required
+              value={formData.treatmentOther || ''}
+              onChange={(e) => onUpdate({ treatmentOther: e.target.value })}
+              placeholder="e.g. Rare cardiac anomaly, Gamma Knife Radiosurgery..."
+              className={cn(
+                'w-full h-12 px-3.5 rounded-2xl border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
+                errors.treatmentOther
+                  ? 'border-destructive focus-visible:ring-destructive'
+                  : 'border-input hover:border-muted-foreground'
+              )}
+            />
+            {errors.treatmentOther && (
+              <p role="alert" className="text-xs text-destructive font-medium">
+                {errors.treatmentOther}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Diagnosis & Current Symptoms */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label
               htmlFor="diagnosis"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+              className="block text-xs font-semibold text-foreground"
             >
-              Diagnosis / Medical Condition <span className="text-[#E85D42]">*</span>
+              Current Diagnosis &amp; Symptoms <span className="text-primary">*</span>
             </label>
-            <span className="text-[11px] text-[#A69E94] font-mono tabular-nums">
-              {formData.diagnosis.length} / 2000
+            <span className="text-[11px] text-muted-foreground font-mono">
+              Min 10 characters
             </span>
           </div>
           <textarea
             id="diagnosis"
-            rows={3}
-            maxLength={2000}
+            rows={4}
+            required
             value={formData.diagnosis}
             onChange={(e) => onUpdate({ diagnosis: e.target.value })}
-            placeholder="Please briefly describe the patient's diagnosis or medical condition…"
+            placeholder="Briefly describe your diagnosis, current symptoms, prior surgeries, and doctor recommendations..."
             className={cn(
-              'w-full p-4 rounded-2xl border bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors resize-y',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42] focus-visible:ring-offset-2',
+              'w-full p-3.5 rounded-2xl border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-colors resize-none',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
               errors.diagnosis
-                ? 'border-red-500 focus-visible:ring-red-500'
-                : 'border-[#E4DFD7] dark:border-white/10 hover:border-[#D8D2C7]'
+                ? 'border-destructive focus-visible:ring-destructive'
+                : 'border-input hover:border-muted-foreground'
             )}
           />
-          <p className="text-[11px] text-[#6E675F] dark:text-[#A69E94] flex items-center gap-1.5">
-            <HelpCircle className="h-3.5 w-3.5 text-[#E85D42]" aria-hidden="true" />
-            If you do not know the exact medical term, describe symptoms or recent observations.
-          </p>
           {errors.diagnosis && (
-            <p role="alert" className="text-xs text-red-600 font-medium">
+            <p role="alert" className="text-xs text-destructive font-medium">
               {errors.diagnosis}
             </p>
           )}
         </div>
 
-        {/* Medical History & Current Condition Grid */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Medical History */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="medicalHistory"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
-            >
-              Medical History <span className="text-[#A69E94] font-normal">(Optional)</span>
-            </label>
-            <textarea
-              id="medicalHistory"
-              rows={2}
-              maxLength={2000}
-              value={formData.medicalHistory}
-              onChange={(e) => onUpdate({ medicalHistory: e.target.value })}
-              placeholder="Previous surgeries, ongoing medications…"
-              className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
-            />
-          </div>
-
-          {/* Current Condition */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="currentCondition"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
-            >
-              Current Condition <span className="text-[#A69E94] font-normal">(Optional)</span>
-            </label>
-            <textarea
-              id="currentCondition"
-              rows={2}
-              maxLength={2000}
-              value={formData.currentCondition}
-              onChange={(e) => onUpdate({ currentCondition: e.target.value })}
-              placeholder="Mobility, pain levels, test findings…"
-              className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
-            />
-          </div>
-        </div>
-
-        {/* Preferred Hospital & Preferred City Grid */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Preferred Hospital */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="hospital-select"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
-            >
-              Preferred Hospital in India <span className="text-[#A69E94] font-normal">(Optional)</span>
-            </label>
-            <HospitalSelect
-              id="hospital-select"
-              value={formData.preferredHospitalName}
-              hospitalId={formData.preferredHospitalId}
-              onChange={(name, id) =>
-                onUpdate({
-                  preferredHospitalName: name,
-                  preferredHospitalId: id || '',
-                })
-              }
-            />
-            <p className="text-[11px] text-[#6E675F] dark:text-[#A69E94]">
-              Default is &quot;No preference&quot; to receive multi-hospital quotes.
-            </p>
-          </div>
-
-          {/* Preferred City */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="preferredCity"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
-            >
-              Preferred City in India <span className="text-[#A69E94] font-normal">(Optional)</span>
-            </label>
-            <select
-              id="preferredCity"
-              value={formData.preferredCity}
-              onChange={(e) => onUpdate({ preferredCity: e.target.value })}
-              className="w-full h-12 px-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
-            >
-              {CITY_OPTIONS.map((city) => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Expected Travel Timeline */}
-        <div className="space-y-2">
+        {/* Hospital Preference */}
+        <div className="space-y-1.5">
           <label
-            htmlFor="travelTimeline"
-            className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
+            htmlFor="hospitalSelect"
+            className="block text-xs font-semibold text-foreground"
           >
-            Expected Travel Timeline <span className="text-[#A69E94] font-normal">(Optional)</span>
+            Preferred Hospital (Optional)
+          </label>
+          <HospitalSelect
+            hospitalId={formData.preferredHospitalId}
+            hospitalName={formData.preferredHospitalName}
+            onSelect={(preferredHospitalId, preferredHospitalName) =>
+              onUpdate({ preferredHospitalId, preferredHospitalName })
+            }
+          />
+          <p className="text-[11px] text-muted-foreground">
+            Leave as &ldquo;No Preference&rdquo; if you would like our medical board to recommend the best matching specialists.
+          </p>
+        </div>
+
+        {/* Preferred City */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="preferredCity"
+            className="block text-xs font-semibold text-foreground"
+          >
+            Preferred City in India
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {TIMELINE_OPTIONS.map((timeline) => {
-              const isSelected = formData.travelTimeline === timeline
-              return (
-                <button
-                  key={timeline}
-                  type="button"
-                  onClick={() => onUpdate({ travelTimeline: timeline })}
-                  className={cn(
-                    'h-11 px-3 rounded-2xl border text-xs font-semibold transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]',
-                    isSelected
-                      ? 'border-[#E85D42] bg-[#FFF5F2] dark:bg-white/10 text-[#E85D42] dark:text-[#F87154] ring-1 ring-[#E85D42]'
-                      : 'border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-[#1E1A14] dark:text-[#F4F0E8] hover:bg-[#F2EFE9]'
-                  )}
-                >
-                  {timeline}
-                </button>
-              )
-            })}
+            {CITY_OPTIONS.map((city) => (
+              <button
+                key={city}
+                type="button"
+                onClick={() => onUpdate({ preferredCity: city })}
+                className={cn(
+                  'px-3 py-2 rounded-2xl text-xs font-semibold border transition-colors text-center truncate',
+                  formData.preferredCity === city
+                    ? 'bg-accent border-primary text-primary shadow-subtle ring-1 ring-primary'
+                    : 'bg-card border-input text-muted-foreground hover:text-foreground hover:bg-secondary'
+                )}
+              >
+                {city}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Travel Timeline */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="travelTimeline"
+            className="block text-xs font-semibold text-foreground"
+          >
+            Expected Travel Timeline
+          </label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {TIMELINE_OPTIONS.map((time) => (
+              <button
+                key={time}
+                type="button"
+                onClick={() => onUpdate({ travelTimeline: time })}
+                className={cn(
+                  'px-3 py-2 rounded-2xl text-xs font-semibold border transition-colors text-center truncate',
+                  formData.travelTimeline === time
+                    ? 'bg-accent border-primary text-primary shadow-subtle ring-1 ring-primary'
+                    : 'bg-card border-input text-muted-foreground hover:text-foreground hover:bg-secondary'
+                )}
+              >
+                {time}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Additional Notes */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="additionalNotes"
-              className="block text-xs font-semibold text-[#1E1A14] dark:text-[#F4F0E8]"
-            >
-              Additional Notes / Requests <span className="text-[#A69E94] font-normal">(Optional)</span>
-            </label>
-            <span className="text-[11px] text-[#A69E94] font-mono tabular-nums">
-              {formData.additionalNotes.length} / 1000
-            </span>
-          </div>
+          <label
+            htmlFor="additionalNotes"
+            className="block text-xs font-semibold text-foreground"
+          >
+            Additional Questions or Travel Logistics Notes (Optional)
+          </label>
           <textarea
             id="additionalNotes"
             rows={2}
-            maxLength={1000}
-            value={formData.additionalNotes}
+            value={formData.additionalNotes || ''}
             onChange={(e) => onUpdate({ additionalNotes: e.target.value })}
-            placeholder="Special dietary requirements, translator needs, or wheelchair support…"
-            className="w-full p-3.5 rounded-2xl border border-[#E4DFD7] dark:border-white/10 bg-white dark:bg-[#1F1B16] text-sm text-[#1E1A14] dark:text-[#F4F0E8] placeholder:text-[#A69E94] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D42]"
+            placeholder="e.g. Need wheelchair assistance, visa letter for 2 attendants, Arabic translator..."
+            className="w-full p-3 rounded-2xl border border-input bg-card text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-colors resize-none"
           />
         </div>
       </div>
 
       {/* Navigation Buttons */}
-      <div className="pt-4 border-t border-[#EFECE6] dark:border-white/10 flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-border flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="h-12 px-6 rounded-full border border-[#EFECE6] dark:border-white/10 hover:bg-[#F2EFE9] text-[#1E1A14] dark:text-[#F4F0E8] font-semibold text-xs transition-colors flex items-center gap-2"
+          className="h-12 px-6 rounded-full border border-border hover:bg-secondary text-foreground font-semibold text-xs transition-colors flex items-center gap-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -311,9 +256,9 @@ export function Step2Medical({
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-[#E85D42] hover:bg-[#DE5238] active:scale-[0.98] text-white font-semibold text-xs shadow-coral transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto min-w-[180px] h-12 px-7 rounded-full bg-primary hover:bg-primary/90 active:translate-y-[1px] text-primary-foreground font-semibold text-xs shadow-coral transition-colors flex items-center justify-center gap-2"
         >
-          <span>Continue to Reports</span>
+          <span>Next: Medical Reports</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
