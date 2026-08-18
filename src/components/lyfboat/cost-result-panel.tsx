@@ -2,13 +2,12 @@
 
 import {
   Heart, BedDouble, Users, Truck, TrendingDown,
-  Info, Calculator, ArrowRight, ShieldCheck, FileText
+  Calculator, ArrowRight, ShieldCheck, FileText
 } from 'lucide-react'
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { cn, formatPrice } from '@/lib/utils'
+import { formatPrice } from '@/lib/utils'
 import type { CostResult } from '@/lib/types'
 
 interface CostResultPanelProps {
@@ -42,6 +41,25 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
     )
   }
 
+  const procedureCost =
+    (result.breakdown as any)?.procedure ??
+    (result.breakdown as any)?.medical ??
+    0
+
+  const roomCost =
+    (result.breakdown as any)?.room ??
+    (result.breakdown as any)?.accommodation ??
+    0
+
+  const companionCost =
+    (result.breakdown as any)?.companions ??
+    0
+
+  const procDisplayName =
+    result.procedureName ||
+    (result as any).procedure ||
+    'Medical Treatment'
+
   return (
     <div className="lg:sticky lg:top-24">
       <Card className="overflow-hidden rounded-3xl border border-border bg-card shadow-warm-card animate-in fade-in duration-200">
@@ -49,7 +67,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
         <div className="bg-[#1E1A14] p-6 sm:p-7 text-white">
           <div className="flex items-center justify-between gap-2 mb-3">
             <Badge className="bg-white/10 text-white font-mono text-[11px] border border-white/20">
-              {result.destination} · Estimated Total
+              {result.destination || 'India'} · Estimated Total
             </Badge>
             <span className="text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
               <TrendingDown className="h-3.5 w-3.5" />
@@ -61,7 +79,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
             {formatPrice(result.total, currency)}
           </div>
           <p className="text-xs text-[#A8A095]">
-            Indicative package for {result.procedureName} ({result.days} days)
+            Indicative package for {procDisplayName} ({result.days || 7} days)
           </p>
         </div>
 
@@ -77,28 +95,28 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
               Surgery, Surgeon &amp; OT Fees
             </span>
             <span className="font-mono font-bold text-foreground">
-              {formatPrice(result.breakdown.procedure, currency)}
+              {formatPrice(procedureCost, currency)}
             </span>
           </div>
 
           <div className="flex items-center justify-between text-xs py-2 border-b border-border">
             <span className="text-muted-foreground flex items-center gap-2">
               <BedDouble className="h-4 w-4 text-primary shrink-0" />
-              Hospital Stay ({result.roomType})
+              Hospital Stay ({result.roomType || 'Private Room'})
             </span>
             <span className="font-mono font-bold text-foreground">
-              {formatPrice(result.breakdown.room, currency)}
+              {formatPrice(roomCost, currency)}
             </span>
           </div>
 
-          {result.breakdown.companions > 0 && (
+          {companionCost > 0 && (
             <div className="flex items-center justify-between text-xs py-2 border-b border-border">
               <span className="text-muted-foreground flex items-center gap-2">
                 <Users className="h-4 w-4 text-primary shrink-0" />
                 Attendant / Companion Stay
               </span>
               <span className="font-mono font-bold text-foreground">
-                {formatPrice(result.breakdown.companions, currency)}
+                {formatPrice(companionCost, currency)}
               </span>
             </div>
           )}
@@ -125,7 +143,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
             </Link>
 
             <button
-              onClick={() => onOpenQuote(result.procedureName)}
+              onClick={() => onOpenQuote(procDisplayName)}
               className="w-full h-10 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>Quick WhatsApp Quote</span>

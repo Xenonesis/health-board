@@ -66,7 +66,9 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       breakdown: {
+        procedure: medicalCost,
         medical: medicalCost,
+        room: accommodationCost,
         accommodation: accommodationCost,
         companions: companionCost,
         logistics: logisticsCost,
@@ -75,6 +77,7 @@ export async function GET(request: Request) {
       total: grandTotal,
       currency,
       procedure: procedure.name,
+      procedureName: procedure.name,
       destination,
       roomType,
       days,
@@ -125,7 +128,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       breakdown: {
+        procedure: medicalCost,
         medical: medicalCost,
+        room: accommodationCost,
         accommodation: accommodationCost,
         companions: companionCost,
         logistics: logisticsCost,
@@ -134,6 +139,7 @@ export async function POST(request: Request) {
       total,
       currency,
       procedure: procedure.name,
+      procedureName: procedure.name,
       destination,
       roomType,
       days,
