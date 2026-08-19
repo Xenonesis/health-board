@@ -1,13 +1,18 @@
-import { supabase, getSupabaseServerClient } from './supabase';
-import Database from 'better-sqlite3';
+import { supabase } from './supabase';
 import path from 'path';
 
-// Local SQLite fallback in case Supabase table is empty or offline
-let sqliteInstance: Database.Database | null = null;
-function getSqliteDb(): Database.Database {
+// Local SQLite fallback in case Supabase table is empty or offline (lazy loaded)
+let sqliteInstance: any = null;
+function getSqliteDb(): any {
   if (!sqliteInstance) {
-    const dbPath = path.resolve(process.cwd(), 'db/custom.db');
-    sqliteInstance = new Database(dbPath);
+    try {
+      const Database = require('better-sqlite3');
+      const dbPath = path.resolve(process.cwd(), 'db/custom.db');
+      sqliteInstance = new Database(dbPath);
+    } catch (err) {
+      console.warn('SQLite fallback unavailable in this runtime:', err);
+      return null;
+    }
   }
   return sqliteInstance;
 }
@@ -45,6 +50,7 @@ export const db = {
       // SQLite Fallback
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         let sql = 'SELECT * FROM Hospital';
         const params: any[] = [];
         const conditions: string[] = [];
@@ -53,7 +59,6 @@ export const db = {
         }
         if (args?.where?.country && args?.where?.country !== 'All') {
           conditions.push('country = ?');
-          params.push(args.where.country);
         }
         if (conditions.length > 0) {
           sql += ' WHERE ' + conditions.join(' AND ');
@@ -80,6 +85,7 @@ export const db = {
       } catch {}
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         return rawDb.prepare('SELECT * FROM Hospital WHERE id = ?').get(args.where.id);
       } catch {
         return null;
@@ -106,6 +112,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         let sql = 'SELECT * FROM Doctor';
         const params: any[] = [];
         if (args?.where?.speciality && args?.where?.speciality !== 'All') {
@@ -143,6 +150,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         let sql = 'SELECT * FROM Procedure';
         const params: any[] = [];
         if (args?.where?.category && args?.where?.category !== 'All') {
@@ -166,6 +174,7 @@ export const db = {
       } catch {}
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         return rawDb.prepare('SELECT * FROM Procedure WHERE id = ?').get(args.where.id);
       } catch {
         return null;
@@ -186,6 +195,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         return rawDb.prepare('SELECT * FROM Destination ORDER BY hospitals DESC').all();
       } catch {
         return [];
@@ -206,6 +216,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         let sql = 'SELECT * FROM Article ORDER BY publishedAt DESC';
         if (args?.take) sql += ` LIMIT ${args.take}`;
         return rawDb.prepare(sql).all();
@@ -228,6 +239,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         return rawDb.prepare('SELECT * FROM Testimonial ORDER BY createdAt DESC').all();
       } catch {
         return [];
@@ -245,6 +257,7 @@ export const db = {
       } catch {}
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         return rawDb.prepare('SELECT * FROM PatientReview ORDER BY createdAt DESC').all();
       } catch {
         return [];
@@ -262,10 +275,12 @@ export const db = {
       } catch {}
       try {
         const rawDb = getSqliteDb();
-        rawDb.prepare(`
-          INSERT INTO QuoteRequest (id, name, email, phone, country, procedure, message, status, createdAt, updatedAt)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-        `).run(record.id, record.name, record.email, record.phone, record.country, record.procedure, record.message, record.status || 'new');
+        if (rawDb) {
+          rawDb.prepare(`
+            INSERT INTO QuoteRequest (id, name, email, phone, country, procedure, message, status, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+          `).run(record.id, record.name, record.email, record.phone, record.country, record.procedure, record.message, record.status || 'new');
+        }
       } catch {}
       return record;
     },
@@ -309,44 +324,46 @@ export const db = {
       // SQLite Fallback
       try {
         const rawDb = getSqliteDb();
-        rawDb.prepare(`
-          INSERT INTO MedicalInquiry (
-            id, referenceNumber, patientName, email, phone, whatsapp, country, city,
-            age, gender, treatmentId, treatmentName, treatmentOther, diagnosis,
-            medicalHistory, currentCondition, preferredHospitalId, preferredHospitalName,
-            preferredCity, travelTimeline, additionalNotes, status, createdAt, updatedAt
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-        `).run(
-          record.id,
-          record.referenceNumber,
-          record.patientName,
-          record.email,
-          record.phone,
-          record.whatsapp,
-          record.country,
-          record.city || null,
-          record.age,
-          record.gender,
-          record.treatmentId || null,
-          record.treatmentName,
-          record.treatmentOther || null,
-          record.diagnosis,
-          record.medicalHistory || null,
-          record.currentCondition || null,
-          record.preferredHospitalId || null,
-          record.preferredHospitalName || null,
-          record.preferredCity || null,
-          record.travelTimeline || null,
-          record.additionalNotes || null,
-          record.status || 'New'
-        );
-
-        for (const r of reports) {
-          const repId = 'rep-' + Math.random().toString(36).substr(2, 9);
+        if (rawDb) {
           rawDb.prepare(`
-            INSERT INTO MedicalReport (id, inquiryId, fileName, storagePath, fileType, fileSize, createdAt)
-            VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-          `).run(repId, record.id, r.fileName, r.storagePath, r.fileType, r.fileSize);
+            INSERT INTO MedicalInquiry (
+              id, referenceNumber, patientName, email, phone, whatsapp, country, city,
+              age, gender, treatmentId, treatmentName, treatmentOther, diagnosis,
+              medicalHistory, currentCondition, preferredHospitalId, preferredHospitalName,
+              preferredCity, travelTimeline, additionalNotes, status, createdAt, updatedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+          `).run(
+            record.id,
+            record.referenceNumber,
+            record.patientName,
+            record.email,
+            record.phone,
+            record.whatsapp,
+            record.country,
+            record.city || null,
+            record.age,
+            record.gender,
+            record.treatmentId || null,
+            record.treatmentName,
+            record.treatmentOther || null,
+            record.diagnosis,
+            record.medicalHistory || null,
+            record.currentCondition || null,
+            record.preferredHospitalId || null,
+            record.preferredHospitalName || null,
+            record.preferredCity || null,
+            record.travelTimeline || null,
+            record.additionalNotes || null,
+            record.status || 'New'
+          );
+
+          for (const r of reports) {
+            const repId = 'rep-' + Math.random().toString(36).substr(2, 9);
+            rawDb.prepare(`
+              INSERT INTO MedicalReport (id, inquiryId, fileName, storagePath, fileType, fileSize, createdAt)
+              VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+            `).run(repId, record.id, r.fileName, r.storagePath, r.fileType, r.fileSize);
+          }
         }
       } catch (err) {
         console.error('Failed to create inquiry in local database:', err);
@@ -374,6 +391,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         let targetId = args.where.id || args.where.referenceNumber;
         if (!targetId && args.where.OR) {
           targetId = args.where.OR[0]?.id || args.where.OR[1]?.referenceNumber;
@@ -398,6 +416,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         let inq: any = null;
         if (args.where.id) {
           inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(args.where.id);
@@ -426,6 +445,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return [];
         let sql = 'SELECT * FROM MedicalInquiry';
         const params: any[] = [];
         if (args?.where?.status) {
@@ -457,6 +477,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return 0;
         let sql = 'SELECT COUNT(*) as count FROM MedicalInquiry';
         if (args?.where?.status) {
           const res: any = rawDb.prepare(sql + ' WHERE status = ?').get(args.where.status);
@@ -480,6 +501,7 @@ export const db = {
 
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         const fields = Object.keys(args.data).map((k) => `${k} = ?`).join(', ');
         const values = Object.values(args.data);
         rawDb.prepare(`UPDATE MedicalInquiry SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
@@ -498,6 +520,7 @@ export const db = {
       } catch {}
       try {
         const rawDb = getSqliteDb();
+        if (!rawDb) return null;
         return rawDb.prepare('SELECT * FROM MedicalReport WHERE id = ?').get(args.where.id);
       } catch {
         return null;

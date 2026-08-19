@@ -3,10 +3,12 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
-const ROOT = import.meta.dirname
+const ROOT = import.meta.dirname;
+const isVercel = Boolean(process.env.VERCEL || process.env.NEXT_PUBLIC_VERCEL_ENV);
 
 const nextConfig: NextConfig = {
-	output: "standalone",
+	// Only use standalone for local Docker/Node builds; on Vercel use native serverless output
+	...(isVercel ? {} : { output: "standalone" }),
 	reactStrictMode: true,
 	typescript: {
 		ignoreBuildErrors: true,
