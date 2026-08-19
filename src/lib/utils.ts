@@ -7,28 +7,43 @@ export function cn(...inputs: ClassValue[]) {
 
 export type CurrencyCode = 'INR' | 'USD'
 
+export const USD_TO_INR_RATE = 83
+
 export const CURRENCIES: Record<CurrencyCode, { symbol: string; locale: string; rate: number }> = {
-  INR: { symbol: '₹', locale: 'en-IN', rate: 83 },
   USD: { symbol: '$', locale: 'en-US', rate: 1 },
+  INR: { symbol: '₹', locale: 'en-IN', rate: 83 },
 }
 
-/** Format price safely: ₹1,50,000 or $150,000 */
-export function formatPrice(amount?: number | null, currency: CurrencyCode = 'INR'): string {
-  const cfg = CURRENCIES[currency] || CURRENCIES.INR
-  const num = typeof amount === 'number' && !isNaN(amount) ? amount : (Number(amount) || 0)
-  return cfg.symbol + num.toLocaleString(cfg.locale || 'en-IN')
-}
-
-/** Compact format: ₹1.5L or $150k */
-export function formatPriceShort(amount?: number | null, currency: CurrencyCode = 'INR'): string {
-  const num = typeof amount === 'number' && !isNaN(amount) ? amount : (Number(amount) || 0)
-  if (currency === 'INR') {
-    if (num >= 10000000) return `₹${(num / 10000000).toFixed(1)}Cr`
-    if (num >= 100000) return `₹${(num / 100000).toFixed(1)}L`
-    if (num >= 1000) return `₹${(num / 1000).toFixed(0)}k`
-    return `₹${num}`
+/** Convert INR base amount to target currency amount */
+export function convertToCurrency(amountInInr: number | null | undefined, targetCurrency: CurrencyCode = 'USD'): number {
+  const num = typeof amountInInr === 'number' && !isNaN(amountInInr) ? amountInInr : (Number(amountInInr) || 0)
+  if (targetCurrency === 'USD') {
+    return Math.round(num / USD_TO_INR_RATE)
   }
-  if (num >= 1000000) return `$${(num / 1000000).toFixed(1)}M`
-  if (num >= 1000) return `$${(num / 1000).toFixed(0)}k`
-  return `$${num}`
+  return num
+}
+
+/** Format price safely with proper currency conversion: ₹3,50,000 or $4,216 */
+export function formatPrice(amountInInr?: number | null, currency: CurrencyCode = 'INR'): string {
+  const num = typeof amountInInr === 'number' && !isNaN(amountInInr) ? amountInInr : (Number(amountInInr) || 0)
+  if (currency === 'USD') {
+    const usdAmount = Math.round(num / USD_TO_INR_RATE)
+    return `$${usdAmount.toLocaleString('en-US')}`
+  }
+  return `₹${num.toLocaleString('en-IN')}`
+}
+
+/** Compact format: ₹3.5L or $4.2k */
+export function formatPriceShort(amountInInr?: number | null, currency: CurrencyCode = 'INR'): string {
+  const num = typeof amountInInr === 'number' && !isNaN(amountInInr) ? amountInInr : (Number(amountInInr) || 0)
+  if (currency === 'USD') {
+    const usd = Math.round(num / USD_TO_INR_RATE)
+    if (usd >= 1000000) return `$${(usd / 1000000).toFixed(1)}M`
+    if (usd >= 1000) return `$${(usd / 1000).toFixed(1)}k`
+    return `$${usd}`
+  }
+  if (num >= 10000000) return `₹${(num / 10000000).toFixed(1)}Cr`
+  if (num >= 100000) return `₹${(num / 100000).toFixed(1)}L`
+  if (num >= 1000) return `₹${(num / 1000).toFixed(0)}k`
+  return `₹${num}`
 }

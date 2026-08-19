@@ -6,6 +6,7 @@ import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { CalculatorForm } from '@/components/lyfboat/calculator-form'
 import { CostResultPanel } from '@/components/lyfboat/cost-result-panel'
 import { useQuoteStore } from '@/lib/quote-store'
+import { useCurrencyStore } from '@/lib/currency-store'
 import type { Procedure, CostResult } from '@/lib/types'
 
 export function CostCalculator() {
@@ -20,7 +21,7 @@ export function CostCalculator() {
   const [days, setDays] = useState(7)
 
   const [result, setResult] = useState<CostResult | null>(null)
-  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR')
+  const { currency, setCurrency } = useCurrencyStore()
   const { openModal } = useQuoteStore()
 
   const calculateWithParams = useCallback(
@@ -57,12 +58,19 @@ export function CostCalculator() {
         if (procs.length > 0) {
           const firstProc = procs[0].id
           setSelectedProcedure(firstProc)
-          calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, 'INR')
+          calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, currency)
         }
         setLoading(false)
       })
       .catch(() => setLoading(false))
-  }, [calculateWithParams])
+  }, [calculateWithParams, currency])
+
+  // Recalculate whenever currency changes globally
+  useEffect(() => {
+    if (selectedProcedure) {
+      calculateWithParams(selectedProcedure, destination, roomType, companions, days, currency)
+    }
+  }, [currency, selectedProcedure, destination, roomType, companions, days, calculateWithParams])
 
   const handleProcedureChange = (id: string) => {
     setSelectedProcedure(id)
@@ -106,8 +114,7 @@ export function CostCalculator() {
       setRoomType('Private Room')
       setCompanions('none')
       setDays(7)
-      setCurrency('INR')
-      calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, 'INR')
+      calculateWithParams(firstProc, 'India', 'Private Room', 'none', 7, currency)
     }
   }
 
@@ -117,7 +124,7 @@ export function CostCalculator() {
       badge="COST CALCULATOR"
       badgeIcon={<Calculator className="h-3.5 w-3.5" />}
       title="Estimate Your Treatment Cost"
-      description="Get an instant estimate for your medical treatment in India. Transparent pricing with zero hidden markups."
+      description={`Get an instant estimate for your medical treatment in India in ${currency === 'USD' ? 'USD ($)' : 'INR (₹)'}. Transparent pricing with zero hidden markups.`}
       variant="white"
     >
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-start">

@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, MapPin, Clock, IndianRupee, ShieldCheck } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import { Heart, Brain, Bone, Dna, Activity, Circle, ArrowRight, MapPin, Clock, IndianRupee, DollarSign, ShieldCheck } from 'lucide-react'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { SkeletonCard } from '@/components/lyfboat/skeleton-card'
 import { useApi } from '@/lib/hooks/use-api'
 import { useQuoteStore } from '@/lib/quote-store'
+import { useCurrencyStore } from '@/lib/currency-store'
 import { cn, formatPrice } from '@/lib/utils'
 import type { Procedure } from '@/lib/types'
 
@@ -31,6 +31,7 @@ const iconMap: Record<string, typeof Heart> = {
 
 export function PopularProcedures() {
   const [activeCategory, setActiveCategory] = useState<string>('Cardiology')
+  const { currency } = useCurrencyStore()
   const { data, loading } = useApi<{ procedures: Procedure[] }>(
     `/api/procedures?category=${encodeURIComponent(activeCategory)}`,
     [activeCategory]
@@ -45,7 +46,7 @@ export function PopularProcedures() {
       badge="CLINICAL PROCEDURE DIRECTORY"
       badgeIcon={<Heart className="h-3.5 w-3.5" />}
       title="Specialized Medical Treatments in India"
-      description="Compare accredited Indian tertiary hospitals, verified surgeon specialties, and transparent procedure price bands in ₹ and $."
+      description={`Compare accredited Indian tertiary hospitals, verified surgeon specialties, and transparent procedure price bands in ${currency === 'USD' ? 'USD ($)' : 'INR (₹)'}.`}
       action={
         <Link
           href="/medical-inquiry"
@@ -114,10 +115,15 @@ export function PopularProcedures() {
                   <div className="space-y-2 mb-6 p-4 rounded-[4px] bg-muted/50 border border-border text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                        <IndianRupee className="h-3.5 w-3.5 text-foreground" /> Starting Estimate
+                        {currency === 'USD' ? (
+                          <DollarSign className="h-3.5 w-3.5 text-foreground" />
+                        ) : (
+                          <IndianRupee className="h-3.5 w-3.5 text-foreground" />
+                        )}
+                        <span>Starting Estimate</span>
                       </span>
                       <span className="font-mono font-semibold text-foreground">
-                        {formatPrice(proc.startingPrice, 'INR')}
+                        {formatPrice(proc.startingPrice, currency)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">

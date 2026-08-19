@@ -1,13 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Phone, Mail, ShieldCheck, Check, ChevronDown, Globe } from 'lucide-react'
+import { useCurrencyStore } from '@/lib/currency-store'
 
 export function TopBar() {
-  const [currency, setCurrency] = useState<'USD' | 'INR' | 'EUR' | 'GBP' | 'AED'>('USD')
+  const { currency, setCurrency } = useCurrencyStore()
   const [lang, setLang] = useState<'EN' | 'AR' | 'FR' | 'RU'>('EN')
   const [langOpen, setLangOpen] = useState(false)
   const [currencyOpen, setCurrencyOpen] = useState(false)
+
+  const langRef = useRef<HTMLDivElement>(null)
+  const currencyRef = useRef<HTMLDivElement>(null)
 
   const languages = [
     { code: 'EN', label: 'English', flag: '🇬🇧' },
@@ -19,13 +23,36 @@ export function TopBar() {
   const currencies = [
     { code: 'USD', symbol: '$', label: 'USD ($)' },
     { code: 'INR', symbol: '₹', label: 'INR (₹)' },
-    { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-    { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-    { code: 'AED', symbol: 'AED', label: 'AED (د.إ)' },
   ] as const
 
+  // Handle outside click to close dropdowns reliably
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(event.target as Node)) {
+        setLangOpen(false)
+      }
+      if (currencyRef.current && !currencyRef.current.contains(event.target as Node)) {
+        setCurrencyOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLangOpen(false)
+        setCurrencyOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
   return (
-    <div className="hidden md:block bg-background text-foreground text-xs border-b border-border transition-colors relative z-40">
+    <div className="hidden md:block bg-background text-foreground text-xs border-b border-border transition-colors relative z-[60]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-10">
         {/* Left: Direct Hotline & Coordinator Channel */}
         <div className="flex items-center gap-5 text-xs">
@@ -71,14 +98,14 @@ export function TopBar() {
           </div>
 
           {/* Language Selector */}
-          <div className="relative">
+          <div className="relative" ref={langRef}>
             <button
               type="button"
               onClick={() => {
-                setLangOpen(!langOpen)
+                setLangOpen((prev) => !prev)
                 setCurrencyOpen(false)
               }}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-medium text-foreground cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-medium text-foreground cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               aria-expanded={langOpen}
             >
               <Globe className="h-3.5 w-3.5 text-muted-foreground" />
@@ -87,44 +114,43 @@ export function TopBar() {
             </button>
 
             {langOpen && (
-              <div
-                className="absolute right-0 top-full mt-1 w-48 rounded-[4px] bg-card border border-border shadow-layered py-1 z-50 animate-in fade-in duration-150"
-                onMouseLeave={() => setLangOpen(false)}
-              >
-                {languages.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    onClick={() => {
-                      setLang(l.code)
-                      setLangOpen(false)
-                    }}
-                    className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{l.flag}</span>
-                      <span className={lang === l.code ? 'font-semibold text-foreground' : 'text-muted-foreground'}>
-                        {l.label}
+              <div className="absolute right-0 top-full pt-1.5 z-[70]">
+                <div className="w-48 rounded-[4px] bg-card border border-border shadow-layered py-1 animate-in fade-in zoom-in-95 duration-100">
+                  {languages.map((l) => (
+                    <button
+                      key={l.code}
+                      type="button"
+                      onClick={() => {
+                        setLang(l.code)
+                        setLangOpen(false)
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>{l.flag}</span>
+                        <span className={lang === l.code ? 'font-semibold text-foreground' : 'text-muted-foreground'}>
+                          {l.label}
+                        </span>
                       </span>
-                    </span>
-                    {lang === l.code && <Check className="h-3.5 w-3.5 text-foreground" />}
-                  </button>
-                ))}
+                      {lang === l.code && <Check className="h-3.5 w-3.5 text-foreground" />}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
           <span className="text-border">|</span>
 
-          {/* Currency Selector */}
-          <div className="relative">
+          {/* Currency Selector (USD & INR supported with global state sync) */}
+          <div className="relative" ref={currencyRef}>
             <button
               type="button"
               onClick={() => {
-                setCurrencyOpen(!currencyOpen)
+                setCurrencyOpen((prev) => !prev)
                 setLangOpen(false)
               }}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-mono font-medium text-foreground cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-accent transition-colors text-xs font-mono font-medium text-foreground cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               aria-expanded={currencyOpen}
             >
               <span>{currency}</span>
@@ -132,26 +158,25 @@ export function TopBar() {
             </button>
 
             {currencyOpen && (
-              <div
-                className="absolute right-0 top-full mt-1 w-40 rounded-[4px] bg-card border border-border shadow-layered py-1 z-50 animate-in fade-in duration-150"
-                onMouseLeave={() => setCurrencyOpen(false)}
-              >
-                {currencies.map((c) => (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => {
-                      setCurrency(c.code)
-                      setCurrencyOpen(false)
-                    }}
-                    className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer font-mono"
-                  >
-                    <span className={currency === c.code ? 'font-bold text-foreground' : 'text-muted-foreground'}>
-                      {c.label}
-                    </span>
-                    {currency === c.code && <Check className="h-3.5 w-3.5 text-foreground" />}
-                  </button>
-                ))}
+              <div className="absolute right-0 top-full pt-1.5 z-[70]">
+                <div className="w-36 rounded-[4px] bg-card border border-border shadow-modal py-1 animate-in fade-in zoom-in-95 duration-100">
+                  {currencies.map((c) => (
+                    <button
+                      key={c.code}
+                      type="button"
+                      onClick={() => {
+                        setCurrency(c.code)
+                        setCurrencyOpen(false)
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-accent transition-colors cursor-pointer font-mono"
+                    >
+                      <span className={currency === c.code ? 'font-bold text-foreground' : 'text-muted-foreground'}>
+                        {c.label}
+                      </span>
+                      {currency === c.code && <Check className="h-3.5 w-3.5 text-foreground" />}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>

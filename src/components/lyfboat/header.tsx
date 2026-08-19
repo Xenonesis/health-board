@@ -24,6 +24,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
 import {
   treatmentCategories,
@@ -40,6 +41,7 @@ export function Header() {
   const [mobileSearch, setMobileSearch] = useState('')
   const navRef = useRef<HTMLElement>(null)
   const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const { currency } = useCurrencyStore()
 
   useEffect(() => {
     setMounted(true)
@@ -415,7 +417,7 @@ export function Header() {
                               {cat.title}
                             </h4>
                             <span className="font-mono text-[10px] text-muted-foreground">
-                              From {cat.startingPrice} ({cat.startingPriceUsd})
+                              From {currency === 'USD' ? `${cat.startingPriceUsd} (${cat.startingPrice})` : `${cat.startingPrice} (${cat.startingPriceUsd})`}
                             </span>
                           </div>
                         </div>
@@ -680,7 +682,7 @@ export function Header() {
                           <div className="flex items-center justify-between">
                             <div className="text-xs font-semibold text-foreground">{cat.title}</div>
                             <span className="font-mono text-[9px] text-muted-foreground">
-                              {cat.startingPrice}
+                              {currency === 'USD' ? cat.startingPriceUsd : cat.startingPrice}
                             </span>
                           </div>
 

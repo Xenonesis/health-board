@@ -6,6 +6,7 @@ import { Stethoscope, ArrowRight, Star, Award, Building2, ShieldCheck } from 'lu
 import { Card } from '@/components/ui/card'
 import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useCurrencyStore } from '@/lib/currency-store'
 import { formatPrice } from '@/lib/utils'
 
 interface Doctor {
@@ -48,6 +49,7 @@ export function TopSpecialities() {
   const [procedures, setProcedures] = useState<ProcedureItem[]>([])
   const [hospitals, setHospitals] = useState<HospitalItem[]>([])
   const [loading, setLoading] = useState(true)
+  const { currency } = useCurrencyStore()
 
   // Fetch doctors for selected speciality
   useEffect(() => {
@@ -204,7 +206,7 @@ export function TopSpecialities() {
                     </span>
                     <span className="flex items-center gap-2">
                       <span className="text-xs font-mono font-medium text-foreground">
-                        {formatPrice(t.startingPrice, 'INR')}
+                        {formatPrice(t.startingPrice, currency)}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
                     </span>
