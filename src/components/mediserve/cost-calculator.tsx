@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { Calculator } from 'lucide-react'
-import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
-import { CalculatorForm } from '@/components/lyfboat/calculator-form'
-import { CostResultPanel } from '@/components/lyfboat/cost-result-panel'
+import { SectionWrapper } from '@/components/mediserve/section-wrapper'
+import { CalculatorForm } from '@/components/mediserve/calculator-form'
+import { CostResultPanel } from '@/components/mediserve/cost-result-panel'
 import { useQuoteStore } from '@/lib/quote-store'
 import { useCurrencyStore } from '@/lib/currency-store'
 import type { Procedure, CostResult } from '@/lib/types'

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import { PulseFitHero } from '@/components/ui/pulse-fit-hero'
 import { useQuoteStore } from '@/lib/quote-store'
-import { HeroStats } from '@/components/lyfboat/hero-stats'
+import { HeroStats } from '@/components/mediserve/hero-stats'
 import { useRouter } from 'next/navigation'
 import { formatPrice } from '@/lib/utils'
 

@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@/components/ui/sheet'
-import { ComparisonTable } from '@/components/lyfboat/comparison-table'
+import { ComparisonTable } from '@/components/mediserve/comparison-table'
 import { useCompareStore } from '@/lib/compare-store'
 import { cn } from '@/lib/utils'
 

@@ -4,9 +4,9 @@ import { useState, useMemo } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Search, HelpCircle, MessageCircle, ChevronRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
+import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 import { cn } from '@/lib/utils'
-import { faqs, categories, categoryIcons, type FAQ } from '@/components/lyfboat/data/faqs'
+import { faqs, categories, categoryIcons, type FAQ } from '@/components/mediserve/data/faqs'
 
 export function FAQSection() {
   const [searchQuery, setSearchQuery] = useState('')

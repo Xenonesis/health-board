@@ -10,7 +10,7 @@ import {
   MessageSquare,
   Lock,
 } from 'lucide-react'
-import { footerColumns, accreditedBadges } from '@/components/lyfboat/data/footer-links'
+import { footerColumns, accreditedBadges } from '@/components/mediserve/data/footer-links'
 
 export function Footer() {
   return (

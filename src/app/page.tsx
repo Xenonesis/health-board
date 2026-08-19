@@ -1,26 +1,26 @@
-import { TopBar } from '@/components/lyfboat/top-bar'
-import { Header } from '@/components/lyfboat/header'
-import { Hero } from '@/components/lyfboat/hero'
-import { PopularProcedures } from '@/components/lyfboat/popular-procedures'
-import { HowItWorks } from '@/components/lyfboat/how-it-works'
-import { FeaturedIn } from '@/components/lyfboat/featured-in'
-import { FeaturedHospitals } from '@/components/lyfboat/featured-hospitals'
-import { Accreditations } from '@/components/lyfboat/accreditations'
-import { PopularDestinations } from '@/components/lyfboat/popular-destinations'
-import { WhyUseLyfboat } from '@/components/lyfboat/why-use-lyfboat'
-import { RecentArticles } from '@/components/lyfboat/recent-articles'
-import { TopSpecialities } from '@/components/lyfboat/top-specialities'
-import { TeleconsultationCTA } from '@/components/lyfboat/teleconsultation-cta'
-import { CostCalculator } from '@/components/lyfboat/cost-calculator'
-import { CostComparisonChart } from '@/components/lyfboat/cost-comparison-chart'
-import { Testimonials } from '@/components/lyfboat/testimonials'
-import { FAQSection } from '@/components/lyfboat/faq-section'
-import { Newsletter } from '@/components/lyfboat/newsletter'
-import { Footer } from '@/components/lyfboat/footer'
-import { StickyContact } from '@/components/lyfboat/sticky-contact'
-import { QuoteModal } from '@/components/lyfboat/quote-modal'
-import { CompareBar } from '@/components/lyfboat/compare-hospitals'
-import { ScrollProgress } from '@/components/lyfboat/scroll-progress'
+import { TopBar } from '@/components/mediserve/top-bar'
+import { Header } from '@/components/mediserve/header'
+import { Hero } from '@/components/mediserve/hero'
+import { PopularProcedures } from '@/components/mediserve/popular-procedures'
+import { HowItWorks } from '@/components/mediserve/how-it-works'
+import { FeaturedIn } from '@/components/mediserve/featured-in'
+import { FeaturedHospitals } from '@/components/mediserve/featured-hospitals'
+import { Accreditations } from '@/components/mediserve/accreditations'
+import { PopularDestinations } from '@/components/mediserve/popular-destinations'
+import { WhyUseMediserve } from '@/components/mediserve/why-use-mediserve'
+import { RecentArticles } from '@/components/mediserve/recent-articles'
+import { TopSpecialities } from '@/components/mediserve/top-specialities'
+import { TeleconsultationCTA } from '@/components/mediserve/teleconsultation-cta'
+import { CostCalculator } from '@/components/mediserve/cost-calculator'
+import { CostComparisonChart } from '@/components/mediserve/cost-comparison-chart'
+import { Testimonials } from '@/components/mediserve/testimonials'
+import { FAQSection } from '@/components/mediserve/faq-section'
+import { Newsletter } from '@/components/mediserve/newsletter'
+import { Footer } from '@/components/mediserve/footer'
+import { StickyContact } from '@/components/mediserve/sticky-contact'
+import { QuoteModal } from '@/components/mediserve/quote-modal'
+import { CompareBar } from '@/components/mediserve/compare-hospitals'
+import { ScrollProgress } from '@/components/mediserve/scroll-progress'
 
 export default function Home() {
   return (
@@ -41,7 +41,7 @@ export default function Home() {
         <Accreditations />
         <PopularDestinations />
         <TeleconsultationCTA />
-        <WhyUseLyfboat />
+        <WhyUseMediserve />
         <TopSpecialities />
         <FAQSection />
         <RecentArticles />

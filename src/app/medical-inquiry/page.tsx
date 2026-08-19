@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { TopBar } from '@/components/lyfboat/top-bar'
-import { Header } from '@/components/lyfboat/header'
-import { Footer } from '@/components/lyfboat/footer'
-import { StickyContact } from '@/components/lyfboat/sticky-contact'
+import { TopBar } from '@/components/mediserve/top-bar'
+import { Header } from '@/components/mediserve/header'
+import { Footer } from '@/components/mediserve/footer'
+import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { MedicalInquiryContainer } from '@/components/medical-inquiry/medical-inquiry-container'
 
 export const metadata: Metadata = {

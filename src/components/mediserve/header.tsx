@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils'
 import {
   treatmentCategories,
   hospitalHighlights,
-} from '@/components/lyfboat/data/navigation'
+} from '@/components/mediserve/data/navigation'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)

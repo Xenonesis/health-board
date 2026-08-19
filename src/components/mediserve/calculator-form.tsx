@@ -8,7 +8,7 @@ import {
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { cn, formatPrice } from '@/lib/utils'
-import { destinations, roomTypes, companionOptions } from '@/components/lyfboat/data/calculator-form'
+import { destinations, roomTypes, companionOptions } from '@/components/mediserve/data/calculator-form'
 import type { Procedure, CostResult } from '@/lib/types'
 
 interface CalculatorFormProps {

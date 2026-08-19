@@ -5,10 +5,10 @@ import Link from 'next/link'
 import { Building2, Star, MapPin, BadgeCheck, ChevronLeft, ChevronRight, ArrowRight, GitCompareArrows } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { SkeletonCard } from '@/components/lyfboat/skeleton-card'
+import { SkeletonCard } from '@/components/mediserve/skeleton-card'
 import { useApi } from '@/lib/hooks/use-api'
 import { useQuoteStore } from '@/lib/quote-store'
-import { CompareButton } from '@/components/lyfboat/compare-hospitals'
+import { CompareButton } from '@/components/mediserve/compare-hospitals'
 
 interface Hospital {
   id: string

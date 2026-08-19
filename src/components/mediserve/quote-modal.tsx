@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react'
 import { X, ShieldCheck } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { useQuoteStore } from '@/lib/quote-store'
-import { QuoteForm } from '@/components/lyfboat/quote-form'
-import { QuoteSuccess } from '@/components/lyfboat/quote-success'
+import { QuoteForm } from '@/components/mediserve/quote-form'
+import { QuoteSuccess } from '@/components/mediserve/quote-success'
 
 export function QuoteModal() {
   const { isOpen, prefillProcedure, closeModal } = useQuoteStore()

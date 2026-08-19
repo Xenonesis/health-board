@@ -2,7 +2,7 @@
 
 import { FileUp, Stethoscope, PlaneTakeoff, HeartHandshake, ArrowRight, ShieldCheck, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
-import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
+import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 
 const careSteps = [
   {

@@ -2,9 +2,9 @@
 
 import { ShieldCheck, Clock, Compass, HeartHandshake, CheckCircle2, MessageSquare, ArrowRight, Activity, Award } from 'lucide-react'
 import Link from 'next/link'
-import { SectionWrapper } from '@/components/lyfboat/section-wrapper'
+import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 
-export function WhyUseLyfboat() {
+export function WhyUseMediserve() {
   return (
     <SectionWrapper
       id="about"
