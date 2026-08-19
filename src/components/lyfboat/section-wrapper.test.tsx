@@ -32,14 +32,14 @@ describe('SectionWrapper', () => {
     expect(screen.getByTestId('child')).toBeInTheDocument()
   })
 
-  it('applies the correct background class for sky variant', () => {
+  it('applies the correct background class for linen variant', () => {
     const { container } = render(
-      <SectionWrapper title="Title" variant="sky">
+      <SectionWrapper title="Title" variant="linen">
         <div>Content</div>
       </SectionWrapper>,
     )
     const section = container.querySelector('section')
-    expect(section?.className).toContain('bg-[#FBF9F5]')
+    expect(section?.className).toContain('bg-background')
   })
 
   it('assigns the id prop', () => {
