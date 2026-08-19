@@ -26,8 +26,12 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
       <ScrollProgress />
-      <TopBar />
-      <Header />
+      
+      {/* Permanent Fixed Sticky Navigation — Never hides or shifts on scroll */}
+      <div className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-xl shadow-layered">
+        <TopBar />
+        <Header />
+      </div>
 
       <main className="flex-1">
         <Hero />

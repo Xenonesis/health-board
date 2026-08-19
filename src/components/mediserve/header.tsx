@@ -117,7 +117,7 @@ export function Header() {
       e.preventDefault()
       const element = document.getElementById(id)
       if (element) {
-        const headerOffset = 76
+        const headerOffset = 115
         const elementPosition = element.getBoundingClientRect().top
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset
         window.scrollTo({
@@ -157,10 +157,7 @@ export function Header() {
       {/* Main Canonical Sticky Navbar */}
       <header
         ref={navRef}
-        className={cn(
-          'sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-[#d8d8d8] dark:border-[#262626] transition-shadow duration-200',
-          scrolled ? 'shadow-layered' : 'shadow-none'
-        )}
+        className="w-full bg-background/95 backdrop-blur-xl border-b border-[#d8d8d8] dark:border-[#262626]"
       >
         <div className="container mx-auto px-4 sm:px-6 relative">
           <div className="flex items-center justify-between h-16 lg:h-18">
@@ -281,38 +278,38 @@ export function Header() {
 
             {/* 3. Action Buttons Suite (Desktop: xl:flex) */}
             <div className="hidden xl:flex items-center gap-2.5 shrink-0">
-              {/* WhatsApp Concierge Button */}
+              {/* Branded Emerald WhatsApp Concierge Button */}
               <a
                 href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-3.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                title="Direct WhatsApp Coordinator Channel"
+                className="h-10 px-3.5 rounded-[4px] bg-emerald-500/10 dark:bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-500/40 text-xs font-medium flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs group"
+                title="Direct 24/7 WhatsApp Medical Coordinator Channel"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d722] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d722]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <MessageSquare className="h-3.5 w-3.5 text-foreground shrink-0" />
-                <span className="whitespace-nowrap">WhatsApp Desk</span>
+                <MessageSquare className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300 shrink-0 group-hover:scale-105 transition-transform" />
+                <span className="whitespace-nowrap font-medium">WhatsApp Desk</span>
               </a>
 
               {/* Primary Action CTA */}
               <Link
                 href="/medical-inquiry"
-                className="h-10 px-5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] font-medium text-xs flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                className="h-10 px-5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] font-medium text-xs flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs group"
               >
-                <span className="whitespace-nowrap">Get Free Doctor Opinion</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                <span className="whitespace-nowrap font-medium">Get Free Doctor Opinion</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </Link>
 
               {/* Theme Toggle */}
               <ThemeToggle />
 
-              {/* Staff Portal */}
+              {/* Staff Portal with unified 4px radius */}
               <Link
                 href="/admin/leads"
-                className="h-10 px-3 rounded-full bg-secondary/80 hover:bg-secondary text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="h-10 px-3 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 title="Hospital Staff Medical Portal"
               >
                 <User className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
@@ -349,7 +346,7 @@ export function Header() {
             </div>
           </div>
 
-          {/* Desktop Mega Menus (Anchored cleanly to Container, perfectly centered & never cut off) */}
+          {/* Desktop Mega Menus */}
           {activeMenu === 'treatments' && (
             <div
               className="absolute left-0 right-0 top-full pt-2 mx-auto max-w-[960px] animate-in fade-in zoom-in-95 duration-150 z-50"
@@ -390,7 +387,7 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* 6 Specialties Grid — Fully visible, zero horizontal/vertical cutoff */}
+                {/* 6 Specialties Grid */}
                 <div className="grid grid-cols-3 gap-3.5">
                   {filteredCategories.map((cat) => {
                     const Icon = cat.icon
@@ -612,19 +609,19 @@ export function Header() {
                   href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-[8px] bg-card border border-[#d8d8d8] dark:border-[#262626] flex flex-col justify-between text-left space-y-2 hover:bg-accent transition-colors"
+                  className="p-3 rounded-[8px] bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 dark:border-emerald-500/40 flex flex-col justify-between text-left space-y-2 hover:bg-emerald-500/20 transition-colors"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-7 w-7 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center">
+                    <div className="h-7 w-7 rounded-[4px] bg-emerald-600 text-white flex items-center justify-center">
                       <MessageSquare className="h-3.5 w-3.5" />
                     </div>
-                    <span className="flex h-2 w-2 rounded-full bg-[#00d722]" />
+                    <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground leading-tight">
+                    <div className="text-xs font-semibold text-emerald-900 dark:text-emerald-200 leading-tight">
                       WhatsApp Desk
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-mono">
+                    <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">
                       &lt; 5 min SLA
                     </div>
                   </div>
