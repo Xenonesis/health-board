@@ -150,6 +150,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   /* Strict Typography Purity: Headings ceiling at weight 600 */

@@ -45,22 +45,28 @@ export function Header() {
     setMounted(true)
   }, [])
 
-  // Track scroll position for sticky styling
+  // Track scroll position for sticky styling without changing layout padding
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => {
+      const isPastThreshold = window.scrollY > 12
+      setScrolled((prev) => (prev !== isPastThreshold ? isPastThreshold : prev))
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll only when mobile menu is open, always clean up on unmount
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden'
+      document.body.style.touchAction = 'none'
     } else {
       document.body.style.overflow = ''
+      document.body.style.touchAction = ''
     }
     return () => {
       document.body.style.overflow = ''
+      document.body.style.touchAction = ''
     }
   }, [mobileOpen])
 
@@ -75,7 +81,7 @@ export function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // Close mobile menu on Escape key
+  // Close menus on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -100,56 +106,68 @@ export function Header() {
     }, 220)
   }
 
-  // Filtered procedures for mega search
+  // Smooth scroll handler that prevents page freeze and accounts for sticky navbar offset
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setActiveMenu(null)
+    setMobileOpen(false)
+
+    if (window.location.pathname === '/') {
+      e.preventDefault()
+      const element = document.getElementById(id)
+      if (element) {
+        const headerOffset = 76
+        const elementPosition = element.getBoundingClientRect().top
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        })
+        window.history.pushState(null, '', `#${id}`)
+      }
+    }
+  }
+
+  // Filter clinical categories based on live search
   const filteredCategories = useMemo(() => {
     if (!megaSearch.trim()) return treatmentCategories
-    const q = megaSearch.toLowerCase()
+    const query = megaSearch.toLowerCase()
     return treatmentCategories
       .map((cat) => {
-        const matchesCategory = cat.title.toLowerCase().includes(q)
-        const matchingLinks = cat.links.filter((l) => l.name.toLowerCase().includes(q))
+        const matchingLinks = cat.links.filter(
+          (link) =>
+            link.name.toLowerCase().includes(query) ||
+            link.tag?.toLowerCase().includes(query)
+        )
+        const matchesCategory = cat.title.toLowerCase().includes(query)
         if (matchesCategory || matchingLinks.length > 0) {
           return {
             ...cat,
-            links: matchesCategory ? cat.links : matchingLinks,
+            links: matchingLinks.length > 0 ? matchingLinks : cat.links,
           }
         }
         return null
       })
-      .filter(Boolean) as typeof treatmentCategories
+      .filter((cat): cat is (typeof treatmentCategories)[0] => cat !== null)
   }, [megaSearch])
-
-  // Filtered items for mobile search
-  const mobileFilteredProcedures = useMemo(() => {
-    if (!mobileSearch.trim()) return []
-    const q = mobileSearch.toLowerCase()
-    const results: { category: string; name: string }[] = []
-    treatmentCategories.forEach((cat) => {
-      cat.links.forEach((l) => {
-        if (l.name.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)) {
-          results.push({ category: cat.title, name: l.name })
-        }
-      })
-    })
-    return results.slice(0, 8)
-  }, [mobileSearch])
 
   return (
     <>
+      {/* Main Canonical Sticky Navbar */}
       <header
         ref={navRef}
         className={cn(
-          'sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-[#d8d8d8] dark:border-[#262626] transition-all duration-300',
-          scrolled ? 'shadow-layered py-0.5' : 'py-1'
+          'sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-[#d8d8d8] dark:border-[#262626] transition-shadow duration-200',
+          scrolled ? 'shadow-layered' : 'shadow-none'
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 relative">
           <div className="flex items-center justify-between h-16 lg:h-18">
-            {/* 1. Brand Wordmark */}
+            {/* 1. MediserveIndia Brand Wordmark */}
             <Link
               href="/"
               className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[4px]"
               aria-label="MediserveIndia Home"
+              onClick={() => setActiveMenu(null)}
             >
               <div className="relative flex items-center justify-center h-10 w-10 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-bold text-lg">
                 <span>M</span>
@@ -178,7 +196,7 @@ export function Header() {
               >
                 <button
                   type="button"
-                  onClick={() => setActiveMenu(activeMenu === 'treatments' ? null : 'treatments')}
+                  onClick={() => setActiveMenu((prev) => (prev === 'treatments' ? null : 'treatments'))}
                   className={cn(
                     'flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] text-xs font-medium tracking-wide transition-colors cursor-pointer border',
                     activeMenu === 'treatments'
@@ -205,7 +223,7 @@ export function Header() {
               >
                 <button
                   type="button"
-                  onClick={() => setActiveMenu(activeMenu === 'hospitals' ? null : 'hospitals')}
+                  onClick={() => setActiveMenu((prev) => (prev === 'hospitals' ? null : 'hospitals'))}
                   className={cn(
                     'flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] text-xs font-medium tracking-wide transition-colors cursor-pointer border',
                     activeMenu === 'hospitals'
@@ -225,34 +243,38 @@ export function Header() {
                 </button>
               </div>
 
-              {/* Direct Links */}
-              <Link
+              {/* Direct Links with safe smooth scrolling */}
+              <a
                 href="/#cost-calculator"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                onClick={(e) => scrollToSection(e, 'cost-calculator')}
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 Cost Calculator
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href="/#how-it-works"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                onClick={(e) => scrollToSection(e, 'how-it-works')}
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 Care Protocol
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href="/#testimonials"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                onClick={(e) => scrollToSection(e, 'testimonials')}
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 Patient Stories
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href="/#faq"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                onClick={(e) => scrollToSection(e, 'faq')}
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 FAQ
-              </Link>
+              </a>
             </nav>
 
             {/* 3. Action Buttons Suite (Desktop: xl:flex) */}
@@ -311,7 +333,7 @@ export function Header() {
               <button
                 type="button"
                 className={cn(
-                  'h-9 w-9 rounded-[4px] flex items-center justify-center text-foreground transition-colors border',
+                  'h-9 w-9 rounded-[4px] flex items-center justify-center text-foreground transition-colors border cursor-pointer',
                   mobileOpen
                     ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white'
                     : 'bg-background hover:bg-accent border-[#d8d8d8] dark:border-[#262626]'
@@ -358,7 +380,7 @@ export function Header() {
                       <button
                         type="button"
                         onClick={() => setMegaSearch('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -402,10 +424,10 @@ export function Header() {
                         <ul className="space-y-1 pt-1.5 border-t border-[#ececec] dark:border-[#262626]">
                           {cat.links.map((link) => (
                             <li key={link.name}>
-                              <Link
+                              <a
                                 href="/#procedures"
-                                onClick={() => setActiveMenu(null)}
-                                className="flex items-center justify-between py-0.5 text-xs text-[#5a5a5a] dark:text-[#a3a3a3] hover:text-[#080808] dark:hover:text-white transition-colors group/item"
+                                onClick={(e) => scrollToSection(e, 'procedures')}
+                                className="flex items-center justify-between py-0.5 text-xs text-[#5a5a5a] dark:text-[#a3a3a3] hover:text-[#080808] dark:hover:text-white transition-colors group/item cursor-pointer"
                               >
                                 <span className="truncate group-hover/item:underline underline-offset-2">
                                   {link.name}
@@ -415,7 +437,7 @@ export function Header() {
                                     {link.tag}
                                   </span>
                                 )}
-                              </Link>
+                              </a>
                             </li>
                           ))}
                         </ul>
@@ -431,17 +453,17 @@ export function Header() {
                     <span>Seeking custom surgeon second opinions or unlisted procedures?</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Link
+                    <a
                       href="/#procedures"
-                      onClick={() => setActiveMenu(null)}
-                      className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      onClick={(e) => scrollToSection(e, 'procedures')}
+                      className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                     >
                       View All Procedures →
-                    </Link>
+                    </a>
                     <Link
                       href="/medical-inquiry"
                       onClick={() => setActiveMenu(null)}
-                      className="px-4 py-2 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-2 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
                     >
                       <span>Submit Medical Case</span>
                       <ArrowRight className="h-3 w-3" />
@@ -505,14 +527,14 @@ export function Header() {
                     <Clock className="h-3.5 w-3.5 text-[#080808] dark:text-white" />
                     <span>All partner facilities offer priority airport transfers &amp; international suites.</span>
                   </div>
-                  <Link
+                  <a
                     href="/#hospitals"
-                    onClick={() => setActiveMenu(null)}
-                    className="text-xs font-medium text-foreground hover:underline flex items-center gap-1"
+                    onClick={(e) => scrollToSection(e, 'hospitals')}
+                    className="text-xs font-medium text-foreground hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>Compare All Hospital Quotes</span>
                     <ArrowRight className="h-3 w-3" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -574,7 +596,7 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setMobileSearch('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -665,13 +687,13 @@ export function Header() {
                           <ul className="grid grid-cols-1 gap-1 pl-2">
                             {cat.links.map((link) => (
                               <li key={link.name}>
-                                <Link
+                                <a
                                   href="/#procedures"
-                                  onClick={() => setMobileOpen(false)}
-                                  className="text-xs text-muted-foreground hover:text-foreground py-1 flex items-center justify-between"
+                                  onClick={(e) => scrollToSection(e, 'procedures')}
+                                  className="text-xs text-muted-foreground hover:text-foreground py-1 flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{link.name}</span>
-                                </Link>
+                                </a>
                               </li>
                             ))}
                           </ul>
@@ -722,66 +744,66 @@ export function Header() {
                         </div>
                       </div>
                     ))}
-                    <Link
+                    <a
                       href="/#hospitals"
-                      onClick={() => setMobileOpen(false)}
-                      className="block text-center text-xs font-medium text-foreground hover:underline pt-1"
+                      onClick={(e) => scrollToSection(e, 'hospitals')}
+                      className="block text-center text-xs font-medium text-foreground hover:underline pt-1 cursor-pointer"
                     >
                       View All 50+ Partner Hospitals →
-                    </Link>
+                    </a>
                   </div>
                 )}
               </div>
 
               {/* Quick Links Menu List */}
               <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] overflow-hidden bg-card divide-y divide-[#d8d8d8] dark:divide-[#262626]">
-                <Link
+                <a
                   href="/#cost-calculator"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                  onClick={(e) => scrollToSection(e, 'cost-calculator')}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <Calculator className="h-4 w-4 text-foreground" />
                     <span>Cost Calculator &amp; Quotations</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
+                </a>
 
-                <Link
+                <a
                   href="/#how-it-works"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                  onClick={(e) => scrollToSection(e, 'how-it-works')}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <Compass className="h-4 w-4 text-foreground" />
                     <span>Care Protocol &amp; Visa Assistance</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
+                </a>
 
-                <Link
+                <a
                   href="/#testimonials"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                  onClick={(e) => scrollToSection(e, 'testimonials')}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <Heart className="h-4 w-4 text-foreground" />
                     <span>Verified Patient Stories &amp; Reviews</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
+                </a>
 
-                <Link
+                <a
                   href="/#faq"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors"
+                  onClick={(e) => scrollToSection(e, 'faq')}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <FileText className="h-4 w-4 text-foreground" />
                     <span>FAQ &amp; Clinical Disclaimers</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -790,7 +812,7 @@ export function Header() {
               <Link
                 href="/medical-inquiry"
                 onClick={() => setMobileOpen(false)}
-                className="w-full h-11 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full h-11 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Get Free Doctor Opinion &amp; Quote</span>
                 <ArrowRight className="h-4 w-4" />
