@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     // parse JSON fields
     const result = procedures.map(p => ({
       ...p,
-      destinations: JSON.parse(p.destinations || '[]'),
+      destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations || '[]'),
     }))
 
     return NextResponse.json({ procedures: result })

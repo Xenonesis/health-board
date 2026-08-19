@@ -33,6 +33,19 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  // 1.1 Patient Portal Route Protection
+  const isPortalRoute = pathname.startsWith('/portal')
+  const isPortalPublic = pathname === '/portal/login' || pathname === '/portal/signup' || pathname === '/portal/status'
+
+  if (isPortalRoute && !isPortalPublic) {
+    const patientSession = request.cookies.get('mediserve_patient_session')?.value
+    if (!patientSession) {
+      const redirectUrl = new URL('/portal/login', request.url)
+      redirectUrl.searchParams.set('redirect', pathname + search)
+      return NextResponse.redirect(redirectUrl)
+    }
+  }
+
   // 2. Security Headers & Proxy behavior
   const response = NextResponse.next()
   const headers = response.headers

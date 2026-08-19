@@ -50,8 +50,8 @@ export async function GET(request: Request) {
     ])
 
     return NextResponse.json({
-      procedures: procedures.map(p => ({ ...p, destinations: JSON.parse(p.destinations || '[]') })),
-      hospitals: hospitals.map(h => ({ ...h, specialities: JSON.parse(h.specialities || '[]') })),
+      procedures: procedures.map(p => ({ ...p, destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations || '[]') })),
+      hospitals: hospitals.map(h => ({ ...h, specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(h.specialities || '[]') })),
       doctors,
     })
   } catch (error) {

@@ -32,7 +32,7 @@ export async function GET(request: Request) {
 
     const result = hospitals.map(h => ({
       ...h,
-      specialities: JSON.parse(h.specialities || '[]'),
+      specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(h.specialities || '[]'),
     }))
 
     return NextResponse.json({ hospitals: result })

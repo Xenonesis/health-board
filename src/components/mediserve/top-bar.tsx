@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Phone, Mail, ShieldCheck } from 'lucide-react'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
@@ -48,9 +49,20 @@ export function TopBar() {
 
         {/* Right: Accreditation & 1-Click Segmented Currency Pill Switch */}
         <div className="flex items-center gap-3.5">
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border text-xs font-medium text-[#080808] dark:text-white">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#080808] dark:text-white shrink-0" aria-hidden="true" />
-            <span>NABH &amp; JCI Hospital Network</span>
+          <div className="hidden lg:flex items-center gap-3 text-xs">
+            <Link
+              href="/portal/status"
+              className="text-muted-foreground hover:text-foreground font-medium transition-colors"
+            >
+              Track Case
+            </Link>
+            <span className="text-border">•</span>
+            <Link
+              href="/portal/login"
+              className="text-foreground hover:underline font-semibold transition-colors flex items-center gap-1"
+            >
+              <span>Patient Portal</span>
+            </Link>
           </div>
 
           <span className="hidden lg:inline text-border">|</span>
