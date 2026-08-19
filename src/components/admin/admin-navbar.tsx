@@ -11,6 +11,7 @@ import {
   Stethoscope,
   Activity,
   FileText,
+  Settings,
   LogOut,
   ExternalLink,
   Plus,
