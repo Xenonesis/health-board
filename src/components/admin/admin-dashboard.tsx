@@ -96,7 +96,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
   const [recentLeads, setRecentLeads] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [analyticsView, setAnalyticsView] = useState<'volume' | 'conversion'>('volume')
-  const { currency } = useCurrencyStore()
+  const { currency, setCurrency, toggleCurrency } = useCurrencyStore()
 
   const fetchStats = async () => {
     setLoading(true)
@@ -191,24 +191,59 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
             <span className="text-[11px] font-mono font-medium text-muted-foreground uppercase">
               Pipeline Quotations
             </span>
-            <div className="h-8 w-8 rounded-[4px] bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 flex items-center justify-center">
-              {currency === 'USD' ? (
-                <DollarSign className="h-4 w-4" />
-              ) : (
-                <IndianRupee className="h-4 w-4" />
-              )}
+            {/* 1-Click Toggle Pill on Card */}
+            <div className="flex items-center p-0.5 rounded-[4px] bg-muted border border-border">
+              <button
+                type="button"
+                onClick={() => setCurrency('USD')}
+                className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[9px] font-medium transition-all cursor-pointer ${
+                  currency === 'USD'
+                    ? 'bg-foreground text-background font-bold shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title="Switch to USD"
+              >
+                $
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency('INR')}
+                className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[9px] font-medium transition-all cursor-pointer ${
+                  currency === 'INR'
+                    ? 'bg-foreground text-background font-bold shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title="Switch to INR"
+              >
+                ₹
+              </button>
             </div>
           </div>
           <div className="mt-4">
-            <div className="text-2xl font-semibold font-mono text-foreground">
-              {loading
-                ? '...'
-                : currency === 'USD'
-                ? `$${((stats?.estimatedValueUSD || 0) / 1000).toFixed(1)}k`
-                : `₹${((stats?.estimatedValueINR || 0) / 100000).toFixed(1)}L`}
+            <div
+              onClick={toggleCurrency}
+              className="text-2xl font-semibold font-mono text-foreground cursor-pointer hover:opacity-80 transition-opacity flex items-center gap-1.5"
+              title="Click to toggle between INR and USD"
+            >
+              <span>
+                {loading
+                  ? '...'
+                  : currency === 'USD'
+                  ? `$${((stats?.estimatedValueUSD || 0) / 1000).toFixed(1)}k`
+                  : `₹${((stats?.estimatedValueINR || 0) / 100000).toFixed(1)}L`}
+              </span>
+              <span className="text-[10px] font-sans font-medium px-1.5 py-0.5 rounded-[2px] bg-muted text-muted-foreground border border-border">
+                {currency}
+              </span>
             </div>
-            <div className="text-[11px] text-muted-foreground mt-1">
-              {stats?.quoted ?? 0} Hospital Quotes Delivered
+            <div className="text-[11px] text-muted-foreground mt-1 flex items-center justify-between">
+              <span>{stats?.quoted ?? 0} Quotes Delivered</span>
+              <button
+                onClick={toggleCurrency}
+                className="text-[10px] text-foreground hover:underline font-mono cursor-pointer"
+              >
+                {currency === 'USD' ? 'Switch to ₹ INR' : 'Switch to $ USD'}
+              </button>
             </div>
           </div>
         </div>

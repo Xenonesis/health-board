@@ -17,6 +17,8 @@ import {
   Plus,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { useCurrencyStore } from '@/lib/currency-store'
+import { cn } from '@/lib/utils'
 
 interface AdminNavbarProps {
   adminEmail?: string
@@ -43,6 +45,8 @@ export function AdminNavbar({
   const router = useRouter()
   const pathname = usePathname()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
+
+  const { currency, setCurrency } = useCurrencyStore()
 
   const handleLogout = async () => {
     setIsLoggingOut(true)
@@ -118,6 +122,38 @@ export function AdminNavbar({
             <span>Live Website</span>
             <ExternalLink className="h-3 w-3 opacity-60" />
           </Link>
+
+          {/* 1-Click Segmented Currency Pill (USD / INR) */}
+          <div className="flex items-center p-0.5 rounded-[4px] bg-muted border border-border" role="group" aria-label="Currency selection">
+            <button
+              type="button"
+              onClick={() => setCurrency('USD')}
+              className={cn(
+                'px-2 py-1 rounded-[2px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
+                currency === 'USD'
+                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              aria-pressed={currency === 'USD'}
+              title="Display in US Dollars ($)"
+            >
+              $ USD
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency('INR')}
+              className={cn(
+                'px-2 py-1 rounded-[2px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
+                currency === 'INR'
+                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              aria-pressed={currency === 'INR'}
+              title="Display in Indian Rupees (₹)"
+            >
+              ₹ INR
+            </button>
+          </div>
 
           <ThemeToggle />
 
