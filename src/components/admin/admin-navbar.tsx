@@ -31,6 +31,7 @@ const navLinks = [
   { href: '/admin/doctors', label: 'Doctors', icon: Stethoscope },
   { href: '/admin/treatments', label: 'Treatments', icon: Activity },
   { href: '/admin/cms', label: 'CMS', icon: FileText },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 
 export function AdminNavbar({
