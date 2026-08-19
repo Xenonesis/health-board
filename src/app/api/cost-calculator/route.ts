@@ -59,9 +59,9 @@ export async function GET(request: Request) {
     const accommodationCost = Math.round(days * accommodationRate)
     const companionCost = companion.cost
     const logisticsCost = Math.round(days * logisticsRate)
-    const lyfboatDiscount = Math.round(medicalCost * 0.05) // 5% discount
+    const mediserveDiscount = Math.round(medicalCost * 0.05) // 5% discount
 
-    const total = medicalCost + accommodationCost + companionCost + logisticsCost - lyfboatDiscount
+    const total = medicalCost + accommodationCost + companionCost + logisticsCost - mediserveDiscount
     const grandTotal = Math.max(total, 0)
 
     return NextResponse.json({
@@ -72,7 +72,7 @@ export async function GET(request: Request) {
         accommodation: accommodationCost,
         companions: companionCost,
         logistics: logisticsCost,
-        discount: lyfboatDiscount,
+        discount: mediserveDiscount,
       },
       total: grandTotal,
       currency,
@@ -122,9 +122,9 @@ export async function POST(request: Request) {
     const accommodationCost = Math.round(days * accommodationRate)
     const companionCost = companion.cost
     const logisticsCost = Math.round(days * logisticsRate)
-    const lyfboatDiscount = Math.round(medicalCost * 0.05)
+    const mediserveDiscount = Math.round(medicalCost * 0.05)
 
-    const total = Math.max(medicalCost + accommodationCost + companionCost + logisticsCost - lyfboatDiscount, 0)
+    const total = Math.max(medicalCost + accommodationCost + companionCost + logisticsCost - mediserveDiscount, 0)
 
     return NextResponse.json({
       breakdown: {
@@ -134,7 +134,7 @@ export async function POST(request: Request) {
         accommodation: accommodationCost,
         companions: companionCost,
         logistics: logisticsCost,
-        discount: lyfboatDiscount,
+        discount: mediserveDiscount,
       },
       total,
       currency,

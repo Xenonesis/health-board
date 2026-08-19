@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const BASE_URL = 'https://www.lyfboat.com'
+const BASE_URL = 'https://www.mediserveindia.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static pages

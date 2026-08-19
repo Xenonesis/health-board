@@ -5,7 +5,7 @@ export const footerColumns = [
       "Our Story",
       "Careers",
       "Press & Media",
-      "Contact Lyfboat",
+      "Contact MediserveIndia",
       "How it Works",
       "Find a Hospital",
       "Find a Doctor",
