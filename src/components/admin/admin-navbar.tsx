@@ -4,16 +4,34 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import {
+  LayoutDashboard,
+  Inbox,
+  Users,
+  Building2,
+  Stethoscope,
+  Activity,
+  FileText,
   LogOut,
-  Plus,
   ExternalLink,
+  Plus,
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 interface AdminNavbarProps {
   adminEmail?: string
   adminName?: string
   adminRole?: string
 }
+
+const navLinks = [
+  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+  { href: '/admin/leads', label: 'Leads', icon: Inbox },
+  { href: '/admin/patients', label: 'Patients', icon: Users },
+  { href: '/admin/hospitals', label: 'Hospitals', icon: Building2 },
+  { href: '/admin/doctors', label: 'Doctors', icon: Stethoscope },
+  { href: '/admin/treatments', label: 'Treatments', icon: Activity },
+  { href: '/admin/cms', label: 'CMS', icon: FileText },
+]
 
 export function AdminNavbar({
   adminEmail = 'admin@mediserveindia.com',
@@ -36,81 +54,79 @@ export function AdminNavbar({
     }
   }
 
+  const isLinkActive = (href: string, exact = false) => {
+    if (exact) return pathname === href
+    return pathname === href || pathname.startsWith(href + '/')
+  }
+
   return (
-    <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-30 px-4 sm:px-8 py-3 transition-colors">
+    <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-2.5 transition-colors">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* Left: Brand Identity */}
+        {/* Left: Brand Identity & Module Nav */}
         <div className="flex items-center gap-6">
           <Link
-            href="/admin/leads"
-            className="flex items-center gap-2.5 group focus-visible:outline-none"
+            href="/admin"
+            className="flex items-center gap-2.5 group focus-visible:outline-none shrink-0"
           >
-            <div className="h-9 w-9 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-bold text-sm">
+            <div className="h-8 w-8 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-bold text-xs">
               M
             </div>
             <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-base tracking-tight text-foreground">
+              <div className="flex items-center gap-1.5">
+                <span className="font-semibold text-sm tracking-tight text-foreground">
                   Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">CRM</span>
                 </span>
-                <span className="text-[9px] font-medium px-1.5 py-0.5 rounded-[2px] bg-[#00d722]/15 text-emerald-800 dark:text-[#00d722] border border-[#00d722]/30 font-mono">
-                  STAFF ACTIVE
+                <span className="text-[8px] font-medium px-1 py-0.2 rounded-[2px] bg-[#00d722]/15 text-emerald-800 dark:text-[#00d722] border border-[#00d722]/30 font-mono">
+                  ACTIVE
                 </span>
-              </div>
-              <div className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
-                International Patient Desk
               </div>
             </div>
           </Link>
 
-          {/* Quick Nav Links */}
-          <nav className="hidden md:flex items-center gap-1.5 pl-4 border-l border-[#d8d8d8] dark:border-[#262626] text-xs">
-            <Link
-              href="/admin/leads"
-              className={`px-3 py-1.5 rounded-[4px] font-medium transition-colors border ${
-                pathname.startsWith('/admin/leads')
-                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-accent border-transparent'
-              }`}
-            >
-              Patient Inquiries
-            </Link>
-            <Link
-              href="/"
-              target="_blank"
-              className="px-3 py-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent transition-colors flex items-center gap-1 font-medium"
-            >
-              <span>Live Portal</span>
-              <ExternalLink className="h-3 w-3 opacity-60" />
-            </Link>
+          {/* Core Modules Navigation Bar */}
+          <nav className="hidden md:flex items-center gap-1 pl-3 border-l border-[#d8d8d8] dark:border-[#262626] text-xs">
+            {navLinks.map((link) => {
+              const Icon = link.icon
+              const active = isLinkActive(link.href, link.exact)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3 py-1.5 rounded-[4px] font-medium transition-all flex items-center gap-1.5 border ${
+                    active
+                      ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white shadow-xs font-semibold'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-accent border-transparent'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{link.label}</span>
+                </Link>
+              )
+            })}
           </nav>
         </div>
 
-        {/* Right: User Profile & Actions */}
-        <div className="flex items-center gap-3">
-          {/* Create Inquiry Button */}
+        {/* Right: Quick Links, Theme Toggle & User Actions */}
+        <div className="flex items-center gap-2.5">
           <Link
-            href="/medical-inquiry"
-            className="hidden sm:flex h-9 px-3.5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium items-center gap-1.5 transition-colors shadow-sm"
+            href="/"
+            target="_blank"
+            className="hidden sm:flex h-8 px-2.5 rounded-[4px] border border-border bg-background hover:bg-accent text-xs text-muted-foreground hover:text-foreground items-center gap-1 transition-colors"
           >
-            <Plus className="h-3.5 w-3.5" />
-            <span>New Case</span>
+            <span>Live Website</span>
+            <ExternalLink className="h-3 w-3 opacity-60" />
           </Link>
 
-          {/* Logged-in Admin Card */}
-          <div className="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] bg-muted border border-[#d8d8d8] dark:border-[#262626] text-xs">
-            <div className="h-6 w-6 rounded-[2px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-semibold font-mono text-[10px]">
+          <ThemeToggle />
+
+          {/* Logged-in Admin Badge */}
+          <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-muted border border-[#d8d8d8] dark:border-[#262626] text-xs">
+            <div className="h-5 w-5 rounded-[2px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-semibold font-mono text-[9px]">
               AD
             </div>
-            <div className="leading-none text-left">
-              <div className="font-semibold text-foreground text-[11px] truncate max-w-[150px]">
-                {adminEmail}
-              </div>
-              <div className="text-[9px] text-muted-foreground font-mono mt-0.5 flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00d722]" />
-                <span>{adminRole}</span>
-              </div>
-            </div>
+            <span className="font-semibold text-foreground text-[11px] truncate max-w-[120px]">
+              {adminEmail}
+            </span>
           </div>
 
           {/* Logout Button */}
@@ -118,7 +134,7 @@ export function AdminNavbar({
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="h-9 px-3 rounded-[4px] bg-background hover:bg-accent text-muted-foreground hover:text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
+            className="h-8 px-2.5 rounded-[4px] bg-background hover:bg-accent text-muted-foreground hover:text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
             title="Log out of Admin CRM"
           >
             {isLoggingOut ? (
@@ -129,6 +145,28 @@ export function AdminNavbar({
             <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
+      </div>
+
+      {/* Mobile Sub-Navigation Bar */}
+      <div className="md:hidden flex items-center gap-1 overflow-x-auto pt-2 pb-1 border-t border-border mt-2 -mx-4 px-4 text-xs">
+        {navLinks.map((link) => {
+          const Icon = link.icon
+          const active = isLinkActive(link.href, link.exact)
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`px-2.5 py-1 rounded-[4px] font-medium whitespace-nowrap flex items-center gap-1 shrink-0 border ${
+                active
+                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white'
+                  : 'text-muted-foreground hover:text-foreground bg-muted border-border'
+              }`}
+            >
+              <Icon className="h-3 w-3" />
+              <span>{link.label}</span>
+            </Link>
+          )
+        })}
       </div>
     </header>
   )

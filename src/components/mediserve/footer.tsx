@@ -99,7 +99,7 @@ export function Footer() {
                 <MapPin className="h-4 w-4 text-[#a3a3a3] mt-0.5 shrink-0" />
                 <span className="text-xs">
                   Mediserve India Health Concierge<br />
-                  Barakhamba Road, Connaught Place, New Delhi, India
+                  Sector 44, Institutional Area, Gurgaon, Delhi NCR, India
                 </span>
               </div>
             </div>
@@ -112,14 +112,14 @@ export function Footer() {
                 {col.title}
               </div>
               <ul className="space-y-2.5">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#procedures"
+                {col.items.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
                       className="text-xs text-[#a3a3a3] hover:text-white transition-colors"
                     >
-                      {link}
-                    </a>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -158,11 +158,27 @@ export function Footer() {
             © 2026 MediserveIndia Technologies Pvt. Ltd. · Patients, not Paperwork.
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-xs">
-            <a href="#" className="hover:text-white transition-colors">Patient Rights Charter</a>
-            <span>·</span>
-            <a href="#" className="hover:text-white transition-colors">HIPAA Data Protection</a>
-            <span>·</span>
-            <a href="#" className="hover:text-white transition-colors">Terms of Facilitation</a>
+            <Link href="/about" className="hover:text-white transition-colors">
+              About Us
+            </Link>
+            <Link href="/contact" className="hover:text-white transition-colors">
+              Contact
+            </Link>
+            <Link href="/treatments" className="hover:text-white transition-colors">
+              Treatments
+            </Link>
+            <Link href="/hospitals" className="hover:text-white transition-colors">
+              Hospitals
+            </Link>
+            <Link href="/doctors" className="hover:text-white transition-colors">
+              Doctors
+            </Link>
+            <Link href="/blog" className="hover:text-white transition-colors">
+              Blog
+            </Link>
+            <Link href="/admin" className="hover:text-white transition-colors text-muted-foreground font-mono">
+              Admin Portal
+            </Link>
           </div>
         </div>
       </div>

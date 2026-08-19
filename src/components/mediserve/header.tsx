@@ -242,37 +242,41 @@ export function Header() {
                 </button>
               </div>
 
-              {/* Direct Links with safe smooth scrolling */}
+              {/* Direct Links to Dedicated Pages */}
+              <Link
+                href="/doctors"
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+              >
+                Doctors
+              </Link>
+
+              <Link
+                href="/about"
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+              >
+                About Us
+              </Link>
+
+              <Link
+                href="/blog"
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+              >
+                Blog
+              </Link>
+
+              <Link
+                href="/contact"
+                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+              >
+                Contact
+              </Link>
+
               <a
                 href="/#cost-calculator"
                 onClick={(e) => scrollToSection(e, 'cost-calculator')}
                 className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 Cost Calculator
-              </a>
-
-              <a
-                href="/#how-it-works"
-                onClick={(e) => scrollToSection(e, 'how-it-works')}
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
-              >
-                Care Protocol
-              </a>
-
-              <a
-                href="/#testimonials"
-                onClick={(e) => scrollToSection(e, 'testimonials')}
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
-              >
-                Patient Stories
-              </a>
-
-              <a
-                href="/#faq"
-                onClick={(e) => scrollToSection(e, 'faq')}
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
-              >
-                FAQ
               </a>
             </nav>
 
@@ -452,13 +456,13 @@ export function Header() {
                     <span>Seeking custom surgeon second opinions or unlisted procedures?</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <a
-                      href="/#procedures"
-                      onClick={(e) => scrollToSection(e, 'procedures')}
-                      className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    <Link
+                      href="/treatments"
+                      onClick={() => setActiveMenu(null)}
+                      className="text-xs font-semibold text-foreground hover:underline transition-colors cursor-pointer"
                     >
-                      View All Procedures →
-                    </a>
+                      View All 150+ Treatments →
+                    </Link>
                     <Link
                       href="/medical-inquiry"
                       onClick={() => setActiveMenu(null)}
@@ -526,14 +530,14 @@ export function Header() {
                     <Clock className="h-3.5 w-3.5 text-[#080808] dark:text-white" />
                     <span>All partner facilities offer priority airport transfers &amp; international suites.</span>
                   </div>
-                  <a
-                    href="/#hospitals"
-                    onClick={(e) => scrollToSection(e, 'hospitals')}
-                    className="text-xs font-medium text-foreground hover:underline flex items-center gap-1 cursor-pointer"
+                  <Link
+                    href="/hospitals"
+                    onClick={() => setActiveMenu(null)}
+                    className="text-xs font-semibold text-foreground hover:underline flex items-center gap-1 cursor-pointer"
                   >
-                    <span>Compare All Hospital Quotes</span>
+                    <span>Explore All 50+ Accredited Hospitals</span>
                     <ArrowRight className="h-3 w-3" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -754,8 +758,56 @@ export function Header() {
                 )}
               </div>
 
-              {/* Quick Links Menu List */}
+              {/* Quick Links Menu List to Dedicated Routes */}
               <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] overflow-hidden bg-card divide-y divide-[#d8d8d8] dark:divide-[#262626]">
+                <Link
+                  href="/doctors"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Stethoscope className="h-4 w-4 text-foreground" />
+                    <span>Specialist Doctor Faculty</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  href="/about"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <ShieldCheck className="h-4 w-4 text-foreground" />
+                    <span>About Mediserve &amp; Quality Standards</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  href="/blog"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <FileText className="h-4 w-4 text-foreground" />
+                    <span>Medical Tourism Guides &amp; Blog</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Phone className="h-4 w-4 text-foreground" />
+                    <span>24/7 Contact &amp; Care Desk</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                </Link>
+
                 <a
                   href="/#cost-calculator"
                   onClick={(e) => scrollToSection(e, 'cost-calculator')}
@@ -763,43 +815,7 @@ export function Header() {
                 >
                   <div className="flex items-center gap-2.5">
                     <Calculator className="h-4 w-4 text-foreground" />
-                    <span>Cost Calculator &amp; Quotations</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </a>
-
-                <a
-                  href="/#how-it-works"
-                  onClick={(e) => scrollToSection(e, 'how-it-works')}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Compass className="h-4 w-4 text-foreground" />
-                    <span>Care Protocol &amp; Visa Assistance</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </a>
-
-                <a
-                  href="/#testimonials"
-                  onClick={(e) => scrollToSection(e, 'testimonials')}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Heart className="h-4 w-4 text-foreground" />
-                    <span>Verified Patient Stories &amp; Reviews</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                </a>
-
-                <a
-                  href="/#faq"
-                  onClick={(e) => scrollToSection(e, 'faq')}
-                  className="flex items-center justify-between p-3.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <FileText className="h-4 w-4 text-foreground" />
-                    <span>FAQ &amp; Clinical Disclaimers</span>
+                    <span>Cost Calculator &amp; Comparison</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
                 </a>
