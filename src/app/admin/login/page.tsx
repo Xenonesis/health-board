@@ -21,7 +21,7 @@ import {
 export default function AdminLoginPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const redirectParam = searchParams.get('redirect') || '/admin/leads'
+  const redirectParam = searchParams.get('redirect') || '/admin'
 
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')

@@ -15,20 +15,11 @@ export async function middleware(request: NextRequest) {
     const sessionCookie = request.cookies.get(ADMIN_COOKIE_NAME)?.value
     const session = await verifyAdminSessionToken(sessionCookie)
 
-    // Root /admin access
-    if (pathname === '/admin' || pathname === '/admin/') {
-      if (session) {
-        return NextResponse.redirect(new URL('/admin/leads', request.url))
-      } else {
-        return NextResponse.redirect(new URL('/admin/login', request.url))
-      }
-    }
-
     // Unauthenticated user trying to access protected admin page
     if (!isLoginPage && !session) {
       const redirectUrl = new URL('/admin/login', request.url)
       const target = pathname + search
-      if (target !== '/admin/leads') {
+      if (target !== '/admin') {
         redirectUrl.searchParams.set('redirect', target)
       }
       return NextResponse.redirect(redirectUrl)
@@ -37,7 +28,7 @@ export async function middleware(request: NextRequest) {
     // Authenticated user trying to access /admin/login
     if (isLoginPage && session) {
       const redirectParam = request.nextUrl.searchParams.get('redirect')
-      const dest = redirectParam && redirectParam.startsWith('/admin') ? redirectParam : '/admin/leads'
+      const dest = redirectParam && redirectParam.startsWith('/admin') ? redirectParam : '/admin'
       return NextResponse.redirect(new URL(dest, request.url))
     }
   }
