@@ -68,13 +68,44 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [passwordMsg, setPasswordMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
-  const handleSave = () => {
+  React.useEffect(() => {
+    fetch('/api/admin/settings')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.settings) {
+          if (data.settings.generalSettings) setGeneralSettings(data.settings.generalSettings)
+          if (data.settings.currencySettings) setCurrencySettings(data.settings.currencySettings)
+          if (data.settings.notificationSettings) setNotificationSettings(data.settings.notificationSettings)
+          if (data.settings.securitySettings) setSecuritySettings(data.settings.securitySettings)
+        }
+      })
+      .catch((err) => console.warn('Failed to load settings:', err))
+  }, [])
+
+  const handleSave = async () => {
     setSaving(true)
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          settings: {
+            generalSettings,
+            currencySettings,
+            notificationSettings,
+            securitySettings,
+          },
+        }),
+      })
+      if (res.ok) {
+        setSavedSuccess(true)
+        setTimeout(() => setSavedSuccess(false), 3000)
+      }
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+    } finally {
       setSaving(false)
-      setSavedSuccess(true)
-      setTimeout(() => setSavedSuccess(false), 3000)
-    }, 600)
+    }
   }
 
   const handlePasswordChange = (e: React.FormEvent) => {

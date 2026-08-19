@@ -684,6 +684,22 @@ export const db = {
       } catch {}
       return record;
     },
+    findMany: async (args?: { orderBy?: any; take?: number }) => {
+      try {
+        let query = supabase.from('QuoteRequest').select('*');
+        if (args?.take) query = query.limit(args.take);
+        const { data, error } = await query;
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (!rawDb) return [];
+        const limitStr = args?.take ? `LIMIT ${args.take}` : '';
+        return rawDb.prepare(`SELECT * FROM QuoteRequest ORDER BY createdAt DESC ${limitStr}`).all();
+      } catch {
+        return [];
+      }
+    },
   },
 
   medicalInquiry: {
@@ -924,6 +940,42 @@ export const db = {
         return rawDb.prepare('SELECT * FROM MedicalReport WHERE id = ?').get(args.where.id);
       } catch {
         return null;
+      }
+    },
+    findFirst: async (args: { where: any }) => {
+      try {
+        let query = supabase.from('MedicalReport').select('*');
+        if (args.where?.id) query = query.eq('id', args.where.id);
+        const { data, error } = await query.maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (!rawDb) return null;
+        if (args.where?.id) {
+          return rawDb.prepare('SELECT * FROM MedicalReport WHERE id = ?').get(args.where.id);
+        }
+        return rawDb.prepare('SELECT * FROM MedicalReport LIMIT 1').get();
+      } catch {
+        return null;
+      }
+    },
+    findMany: async (args?: { where?: any }) => {
+      try {
+        let query = supabase.from('MedicalReport').select('*');
+        if (args?.where?.inquiryId) query = query.eq('inquiryId', args.where.inquiryId);
+        const { data, error } = await query;
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (!rawDb) return [];
+        if (args?.where?.inquiryId) {
+          return rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(args.where.inquiryId);
+        }
+        return rawDb.prepare('SELECT * FROM MedicalReport').all();
+      } catch {
+        return [];
       }
     },
   },

@@ -16,10 +16,22 @@ export function Newsletter() {
       return
     }
     setStatus('loading')
-    await new Promise((r) => setTimeout(r, 1000))
-    setStatus('success')
-    setEmail('')
-    setTimeout(() => setStatus('idle'), 4000)
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      if (res.ok) {
+        setStatus('success')
+        setEmail('')
+        setTimeout(() => setStatus('idle'), 4000)
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
