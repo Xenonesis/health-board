@@ -1,4 +1,4 @@
-# Lyfboat — Medical Tourism Advisory Platform
+# MediserveIndia — Medical Tourism Advisory Platform
 
 > **A Next.js-powered medical tourism platform** that helps patients find, compare, and connect with accredited hospitals and doctors in India and worldwide. Built with a focus on transparency, accessibility, and patient-centric design — supporting both English and Hindi.
 
@@ -26,7 +26,7 @@
 
 ## Overview
 
-Lyfboat is a medical advisory and discount platform operating primarily in the medical tourism space. The platform serves two primary user groups:
+MediserveIndia is a medical advisory and discount platform operating primarily in the medical tourism space. The platform serves two primary user groups:
 
 1. **International patients** seeking affordable, high-quality medical treatment abroad (primarily in India)
 2. **Indian patients** looking for accessible healthcare options with EMI facilities
@@ -129,7 +129,7 @@ The platform functions as an intermediary — connecting patients with verified,
 │  │         React Server / Client Components        │     │
 │  │  ┌─────────┐ ┌──────────┐ ┌────────────────┐   │     │
 │  │  │ Sections│ │ UI (shadn│ │ Shared Hooks    │   │     │
-│  │  │ (lyfboat)│ │  /radix) │ │ (useApi, etc.)  │   │     │
+│  │  │ (mediserve)│ │  /radix) │ │ (useApi, etc.)  │   │     │
 │  │  └─────────┘ └──────────┘ └ │
 │  └────────────────────────────────────────────────┘     │
 └──────────────────────────┬──────────────────────────────┘
@@ -235,7 +235,7 @@ No external services are required for local development — the entire applicati
 ## Project Structure
 
 ```
-lyfboat/
+mediserve/
 ├── db/                          # SQLite database files
 │   └── custom.db
 ├── download/                    # Generated/build artifacts directory
@@ -273,7 +273,7 @@ lyfboat/
 │   │       ├── search/route.ts
 │   │       └── testimonials/route.ts
 │   ├── components/
-│   │   ├── lyfboat/             # Domain-specific section components
+│   │   ├── mediserve/             # Domain-specific section components
 │   │   │   ├── section-wrapper.tsx   # Shared section boilerplate
 │   │   │   ├── skeleton-card.tsx     # Reusable loading skeletons
 │   │   │   ├── header.tsx            # Responsive nav with mega-menu
@@ -297,7 +297,7 @@ lyfboat/
 │   │   │   ├── accreditations.tsx    # Accreditation badges grid
 │   │   │   ├── popular-destinations.tsx # Destination cards
 │   │   │   ├── teleconsultation-cta.tsx  # Telemedicine CTA section
-│   │   │   ├── why-use-lyfboat.tsx   # Value proposition grid
+│   │   │   ├── why-use-mediserve.tsx   # Value proposition grid
 │   │   │   ├── top-specialities.tsx  # Doctors + treatments tabbed section
 │   │   │   ├── faq-section.tsx       # Searchable FAQ accordion
 │   │   │   ├── recent-articles.tsx   # Blog article grid
@@ -759,7 +759,7 @@ NEXT_PUBLIC_APP_URL="https://your-domain.com"
 - **TypeScript strict mode** is enabled — avoid `any` types
 - **Functional components** with hooks — no class components
 - **Named exports** — prefer `export function ComponentName` over default exports
-- **Co-located sub-components** — extracted pieces live in separate files within `src/components/lyfboat/`
+- **Co-located sub-components** — extracted pieces live in separate files within `src/components/mediserve/`
 - **CSS** uses Tailwind utility classes — custom CSS only in `globals.css` for animations and medical theme
 
 ### Pull Request Process
@@ -772,7 +772,7 @@ NEXT_PUBLIC_APP_URL="https://your-domain.com"
 
 ### Adding a New Section
 
-1. Create a new component file in `src/components/lyfboat/`
+1. Create a new component file in `src/components/mediserve/`
 2. Use `SectionWrapper` for consistent layout
 3. Use `useApi<T>` for data fetching
 4. Use `SkeletonCard` for loading states
@@ -789,7 +789,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ---
 
 <p align="center">
-  Built with ❤️ for patients worldwide | Lyfboat Technologies Pvt. Ltd.
+  Built with ❤️ for patients worldwide | MediserveIndia Technologies Pvt. Ltd.
   <br>
   New Delhi, India
 </p>
