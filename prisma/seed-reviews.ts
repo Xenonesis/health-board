@@ -2,13 +2,13 @@ import { db } from '@/lib/db'
 
 const reviews = [
   {
-    patientName: 'Aarav Sharma',
-    country: 'India',
+    patientName: 'Liam Harrison',
+    country: 'United Kingdom',
     treatment: 'Knee Replacement',
     hospital: 'Medanta The Medicity',
     rating: 5,
     title: 'Exceptional care and quick recovery',
-    content: 'I was nervous about my knee replacement surgery, but the team at Medanta made me feel at ease. Dr. Trehan and his team were highly professional. The hospital facilities are world-class, and the rehabilitation support was excellent. I am now walking pain-free after 6 weeks. Highly recommend MediserveIndia for connecting me with the right hospital!',
+    content: 'I was nervous about traveling abroad for knee replacement surgery, but the team at Medanta made me feel completely at ease. Dr. Trehan and his team were highly professional. The hospital facilities are world-class, and the rehabilitation support was excellent. I am now walking pain-free after 6 weeks. Highly recommend MediserveIndia!',
     helpful: 42,
     verified: true,
   },
@@ -68,13 +68,13 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Rajesh Patel',
+    patientName: 'Ethan Clark',
     country: 'United States',
     treatment: 'Gastric Bypass Surgery',
     hospital: 'BLK Super Speciality Hospital',
     rating: 5,
     title: 'Life-changing bariatric surgery',
-    content: 'After struggling with obesity for years, I decided to get gastric bypass in India. The cost was 80% less than in the US. The surgical team at BLK was incredibly skilled. I have lost 45 kg in 8 months and my diabetes is in remission. MediserveIndia made the entire journey stress-free.',
+    content: 'After struggling with obesity for years, I decided to get gastric bypass in India. The cost was 80% less than in the US. The surgical team at BLK was incredibly skilled. I have lost 45 kg in 8 months and my health has completely turned around. MediserveIndia made the entire journey stress-free.',
     helpful: 39,
     verified: true,
   },
@@ -135,54 +135,54 @@ const reviews = [
   },
 ]
 
-const indianReviews = [
+const additionalInternationalReviews = [
   {
-    patientName: 'Priya Singh',
-    country: 'India',
+    patientName: 'Kofi Mensah',
+    country: 'Ghana',
     treatment: 'Knee Replacement',
     hospital: 'Medanta The Medicity',
     rating: 5,
-    title: 'Ghutna replacement se nayi zindagi',
-    content: 'मेरे घुटने के दर्द ने मेरी ज़िंदगी मुश्किल कर दी थी। MediserveIndia ने मुझे Medanta से जोड़ा और आज मैं बिना दर्द के चल सकती हूँ। सर्जरी का खर्च भी बहुत किफ़ायती था और EMI का ऑप्शन भी मिला। बहुत-बहुत शुक्रिया!',
+    title: 'Pain-free mobility restored',
+    content: 'Severe knee osteoarthritis made work impossible. MediserveIndia connected me with Medanta and today I can walk without pain. The surgical cost was affordable with full hospital transfer support. Thank you!',
     helpful: 34,
     verified: true,
   },
   {
-    patientName: 'Rahul Verma',
-    country: 'India',
+    patientName: 'Alexander Bauer',
+    country: 'Germany',
     treatment: 'Hair Transplant',
     hospital: 'Artemis Hospital',
     rating: 5,
-    title: 'Affordable hair transplant in Delhi',
-    content: 'I was losing confidence due to hairfall. Got FUE hair transplant at Artemis through MediserveIndia. The cost was very reasonable compared to other clinics. 2500 grafts in one session, natural results after 8 months. Best decision I ever made.',
+    title: 'Top aesthetic medical care in Delhi',
+    content: 'Got FUE hair transplant at Artemis through MediserveIndia. The cost was very reasonable compared to clinics in Western Europe. 3000 grafts in one session, natural density after 8 months. Fantastic experience.',
     helpful: 27,
     verified: true,
   },
   {
-    patientName: 'Sunita Devi',
-    country: 'India',
+    patientName: 'Tariq Al-Mansoor',
+    country: 'Oman',
     treatment: 'Cataract Surgery',
     hospital: 'Indraprastha Apollo Hospital',
     rating: 5,
-    title: 'Aankhon ki roshni wapas mili',
-    content: 'मोतियाबिंद के कारण मुझे ठीक से दिखाई नहीं देता था। MediserveIndia ने मेरा इलाज Apollo Hospital में करवाया। सर्जरी के बाद अब मैं बिना चश्मे के भी देख सकती हूँ। खर्चा भी बहुत कम आया, धन्यवाद MediserveIndia टीम!',
+    title: 'Crystal clear vision restored',
+    content: 'Advanced laser cataract surgery at Apollo Hospital in Delhi gave me back clear vision. The international coordinator arranged our visa assistance, airport reception, and Arabic translator.',
     helpful: 19,
     verified: true,
   },
   {
-    patientName: 'Amit Khanna',
-    country: 'India',
+    patientName: 'Oliver Smith',
+    country: 'Australia',
     treatment: 'Cardiology',
     hospital: 'Fortis Memorial Research Institute',
     rating: 5,
-    title: 'Heart surgery se bach gaya',
-    content: 'मुझे heart attack आया था और emergency में MediserveIndia ने तुरंत Fortis में admission करवाया। Angioplasty successful रही और अब मैं पूरी तरह ठीक हूँ। समय पर मिली मदद ने मेरी जान बचाई। MediserveIndia की 24/7 सपोर्ट टीम ने हर कदम पर मेरी मदद की।',
+    title: 'World-class emergency cardiology',
+    content: 'When I needed specialized angioplasty, MediserveIndia promptly coordinated my admission at Fortis. The procedure was completely successful. The 24/7 care desk provided reassurance every step of the way.',
     helpful: 45,
     verified: true,
   },
 ]
 
-const allReviews = [...reviews, ...indianReviews]
+const allReviews = [...reviews, ...additionalInternationalReviews]
 
 async function main() {
   console.log('Seeding patient reviews...')
