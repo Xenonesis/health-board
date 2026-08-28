@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   Building2,
 } from 'lucide-react'
+import { BrandLogo } from '@/components/ui/brand-logo'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -92,9 +93,7 @@ export default function AdminLoginPage() {
           href="/"
           className="flex items-center gap-2.5 group focus-visible:outline-none"
         >
-          <div className="h-9 w-9 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-bold text-sm">
-            M
-          </div>
+          <BrandLogo size="sm" alt="MediserveIndia Admin Logo" />
           <div className="leading-tight">
             <div className="font-semibold text-base tracking-tight text-foreground">
               Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">India</span>

@@ -11,7 +11,7 @@ import {
   Lock,
 } from 'lucide-react'
 import { footerColumns, accreditedBadges } from '@/components/mediserve/data/footer-links'
-
+import { BrandLogo } from '@/components/ui/brand-logo'
 export function Footer() {
   return (
     <footer className="bg-[#080808] text-[#a3a3a3] pt-16 lg:pt-20 pb-12 mt-auto border-t border-white/10">
@@ -61,9 +61,7 @@ export function Footer() {
           {/* Brand & Clinical Hotline */}
           <div className="col-span-2 lg:col-span-2 space-y-5">
             <Link href="/" className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-[4px] bg-white text-[#080808] flex items-center justify-center font-bold text-lg">
-                <span>M</span>
-              </div>
+              <BrandLogo size="md" alt="MediserveIndia Footer Brand Logo" />
               <div className="leading-tight">
                 <span className="text-xl font-semibold tracking-tight text-white">
                   Mediserve<span className="text-[#a3a3a3]">India</span>

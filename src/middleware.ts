@@ -84,6 +84,6 @@ export const config = {
      * - images/ (public images)
      * - robots.txt, sitemap.xml
      */
-    '/((?!_next/static|_next/image|favicon.ico|logo.svg|robots.txt|images/).*)',
+    '/((?!_next/static|_next/image|favicon|apple-touch-icon|android-chrome|site\\.webmanifest|logo\\.svg|robots\\.txt|images/).*)',
   ],
 }

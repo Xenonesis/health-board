@@ -17,6 +17,7 @@ import {
   Plus,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { BrandLogo } from '@/components/ui/brand-logo'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
 
@@ -74,9 +75,7 @@ export function AdminNavbar({
             href="/admin"
             className="flex items-center gap-2.5 group focus-visible:outline-none shrink-0"
           >
-            <div className="h-8 w-8 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-bold text-xs">
-              M
-            </div>
+            <BrandLogo size="sm" alt="MediserveCRM Logo" />
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
                 <span className="font-semibold text-sm tracking-tight text-foreground">

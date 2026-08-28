@@ -24,6 +24,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { BrandLogo } from '@/components/ui/brand-logo'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
 import {
@@ -168,9 +169,7 @@ export function Header() {
               aria-label="MediserveIndia Home"
               onClick={() => setActiveMenu(null)}
             >
-              <div className="relative flex items-center justify-center h-10 w-10 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-bold text-lg">
-                <span>M</span>
-              </div>
+              <BrandLogo size="md" priority alt="MediserveIndia Brand Logo" />
 
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
