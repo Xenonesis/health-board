@@ -68,10 +68,10 @@ export function Step2Medical({
             Required Treatment / Speciality <span className="text-foreground">*</span>
           </label>
           <TreatmentSelect
+            value={formData.treatmentName}
             treatmentId={formData.treatmentId}
-            treatmentName={formData.treatmentName}
-            onSelect={(treatmentId, treatmentName) =>
-              onUpdate({ treatmentId, treatmentName })
+            onChange={(treatmentName, treatmentId) =>
+              onUpdate({ treatmentName, treatmentId: treatmentId || '' })
             }
             error={errors.treatmentId || errors.treatmentName}
           />
@@ -158,10 +158,10 @@ export function Step2Medical({
             Preferred Hospital (Optional)
           </label>
           <HospitalSelect
+            value={formData.preferredHospitalName}
             hospitalId={formData.preferredHospitalId}
-            hospitalName={formData.preferredHospitalName}
-            onSelect={(preferredHospitalId, preferredHospitalName) =>
-              onUpdate({ preferredHospitalId, preferredHospitalName })
+            onChange={(preferredHospitalName, preferredHospitalId) =>
+              onUpdate({ preferredHospitalName, preferredHospitalId: preferredHospitalId || '' })
             }
           />
           <p className="text-[11px] text-muted-foreground">

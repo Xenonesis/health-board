@@ -55,11 +55,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
     (result.breakdown as any)?.companions ??
     0
 
-  const procDisplayName =
-    result.procedureName ||
-    (result as any).procedure ||
-    'Medical Treatment'
-
+  const procDisplayName = result.procedure || 'Medical Treatment'
   return (
     <div className="lg:sticky lg:top-24">
       <div className="overflow-hidden rounded-[8px] border border-border bg-card shadow-layered animate-in fade-in duration-200">

@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { useSearchParams } from 'next/navigation'
 import { InquiryFormData } from '@/lib/types'
 import {
   step1PersonalSchema,
@@ -15,8 +16,7 @@ import { Step3Reports } from './steps/step-3-reports'
 import { Step4Review } from './steps/step-4-review'
 import { StepSuccess } from './step-success'
 import { DEFAULT_COUNTRY } from '@/lib/country-data'
-import { AlertCircle, X, ShieldCheck } from 'lucide-react'
-
+import { AlertCircle, X, ShieldCheck, Stethoscope } from 'lucide-react'
 const DRAFT_STORAGE_KEY = 'msi_inquiry_draft_v1'
 
 const INITIAL_FORM_DATA: InquiryFormData = {
@@ -54,6 +54,12 @@ const INITIAL_FORM_DATA: InquiryFormData = {
 }
 
 export function MedicalInquiryContainer() {
+  const searchParams = useSearchParams()
+  const requestedDoctor = searchParams ? searchParams.get('doctor') : null
+  const requestedSpeciality = searchParams ? searchParams.get('speciality') : null
+  const requestedHospital = searchParams ? searchParams.get('hospital') : null
+  const requestedTreatment = searchParams ? searchParams.get('treatment') : null
+
   const [currentStep, setCurrentStep] = React.useState<number>(1)
   const [highestStep, setHighestStep] = React.useState<number>(1)
   const [formData, setFormData] = React.useState<InquiryFormData>(INITIAL_FORM_DATA)
@@ -63,23 +69,37 @@ export function MedicalInquiryContainer() {
   const [serverError, setServerError] = React.useState<string | null>(null)
   const [submittedReference, setSubmittedReference] = React.useState<string | null>(null)
 
-  // 1. Load saved non-sensitive draft on mount
+  // 1. Load saved non-sensitive draft or URL query overrides on mount
   React.useEffect(() => {
     try {
       const saved = localStorage.getItem(DRAFT_STORAGE_KEY)
+      let initialData = { ...INITIAL_FORM_DATA }
       if (saved) {
         const parsed = JSON.parse(saved)
-        setFormData((prev) => ({
-          ...prev,
-          ...parsed,
-          consentConfirmed: false,
-        }))
+        initialData = { ...initialData, ...parsed }
       }
+
+      // Pre-populate URL query parameters if present
+      if (requestedDoctor || requestedSpeciality || requestedHospital || requestedTreatment) {
+        if (requestedSpeciality || requestedTreatment) {
+          initialData.treatmentName = requestedSpeciality || requestedTreatment || initialData.treatmentName
+        }
+        if (requestedHospital) {
+          initialData.preferredHospitalName = requestedHospital
+        }
+        if (requestedDoctor && !initialData.additionalNotes) {
+          initialData.additionalNotes = `Requesting direct case review from ${requestedDoctor} (${requestedSpeciality || 'Specialist'})`
+        }
+      }
+
+      setFormData({
+        ...initialData,
+        consentConfirmed: false,
+      })
     } catch {
       // ignore
     }
-  }, [])
-
+  }, [requestedDoctor, requestedSpeciality, requestedHospital, requestedTreatment])
   // 2. Persist draft changes
   React.useEffect(() => {
     if (!submittedReference) {
@@ -303,6 +323,32 @@ export function MedicalInquiryContainer() {
                 }
               }}
             />
+          )}
+          {/* Requested Doctor Consultation Banner */}
+          {requestedDoctor && !submittedReference && (
+            <div className="p-4 rounded-[6px] border border-primary/30 bg-primary/5 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-[4px] bg-primary text-primary-foreground flex items-center justify-center shrink-0 shadow-xs">
+                  <Stethoscope className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">
+                    Direct Case Review Requested
+                  </div>
+                  <div className="text-sm font-bold text-foreground">
+                    {requestedDoctor}
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {requestedSpeciality ? `${requestedSpeciality}` : 'Clinical Specialist'}{' '}
+                    {requestedHospital ? `· ${requestedHospital}` : ''}
+                  </div>
+                </div>
+              </div>
+              <div className="hidden sm:flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-500/10 px-2.5 py-1 rounded-[4px] border border-emerald-500/20">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Assigned Case Review</span>
+              </div>
+            </div>
           )}
 
           {/* Server Error Alert Banner */}

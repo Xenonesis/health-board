@@ -158,21 +158,23 @@ export default function DoctorsPage() {
                     className="p-6 rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between group text-center"
                   >
                     <div>
-                      {/* Photo & Badge */}
-                      <div className="relative w-24 h-24 mx-auto mb-4">
+                      {/* Photo & Badge (Clickable) */}
+                      <Link href={`/doctors/${doc.id}`} className="block relative w-24 h-24 mx-auto mb-4 group/img">
                         <img
                           src={doc.image}
                           alt={doc.name}
-                          className="w-full h-full rounded-[4px] object-cover border border-border"
+                          className="w-full h-full rounded-[4px] object-cover border border-border group-hover/img:border-primary transition-colors"
                         />
-                        <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[2px] bg-[#080808] text-white flex items-center justify-center shadow-xs">
+                        <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[2px] bg-primary text-primary-foreground flex items-center justify-center shadow-xs">
                           <Award className="h-3.5 w-3.5" />
                         </div>
-                      </div>
+                      </Link>
 
-                      <h3 className="font-semibold text-foreground text-sm">
-                        {doc.name}
-                      </h3>
+                      <Link href={`/doctors/${doc.id}`} className="block hover:text-primary transition-colors">
+                        <h3 className="font-semibold text-foreground text-sm">
+                          {doc.name}
+                        </h3>
+                      </Link>
                       <div className="text-xs text-foreground font-medium mt-0.5">
                         {doc.speciality}
                       </div>
@@ -198,10 +200,18 @@ export default function DoctorsPage() {
                       </div>
                     </div>
 
-                    <div className="pt-5 mt-4 border-t border-border">
+                    <div className="pt-4 mt-4 border-t border-border flex flex-col gap-2">
                       <Link
-                        href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}`}
-                        className="w-full h-9 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        href={`/doctors/${doc.id}`}
+                        className="w-full h-8 rounded-[4px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-1 border border-border transition-colors cursor-pointer"
+                      >
+                        <span>View Profile</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+
+                      <Link
+                        href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}&hospital=${encodeURIComponent(doc.hospital)}`}
+                        className="w-full h-8.5 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                       >
                         <span>Request Doctor Review</span>
                       </Link>

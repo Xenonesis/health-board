@@ -280,7 +280,11 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
                 min="0"
                 max="120"
                 value={formData.age}
-                onChange={(e) => onUpdate({ age: e.target.value })}
+                onChange={(e) =>
+                  onUpdate({
+                    age: e.target.value === '' ? '' : parseInt(e.target.value, 10),
+                  })
+                }
                 placeholder="e.g. 45"
                 className={cn(
                   'w-full h-11 px-3.5 pl-10 rounded-[4px] border bg-background text-xs text-foreground placeholder:text-muted-foreground transition-colors',

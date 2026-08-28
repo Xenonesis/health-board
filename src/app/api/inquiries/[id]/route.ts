@@ -54,9 +54,6 @@ export async function PATCH(request: Request, { params }: RouteParams) {
           nextFollowUpAt: nextFollowUpAt ? new Date(nextFollowUpAt) : null,
         }),
       },
-      include: {
-        reports: true,
-      },
     })
 
     return NextResponse.json({

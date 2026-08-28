@@ -94,11 +94,11 @@ export function FileDropzone({ reports, onChange, disabled = false }: FileDropzo
         const data = await res.json()
 
         const newReportItem: UploadedReportItem = {
-          id: data.fileId || tempId,
+          id: data.id || data.fileId || tempId,
           fileName: data.fileName || file.name,
           fileSize: data.fileSize || file.size,
           fileType: data.fileType || file.type,
-          fileUrl: data.fileUrl,
+          storagePath: data.storagePath || data.fileUrl || '',
           uploadedAt: new Date().toISOString(),
         }
 

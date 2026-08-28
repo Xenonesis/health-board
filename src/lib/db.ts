@@ -648,7 +648,7 @@ export const db = {
   },
 
   patientReview: {
-    findMany: async (args?: { orderBy?: any; take?: number }) => {
+    findMany: async (args?: { where?: any; orderBy?: any; take?: number }) => {
       try {
         let query = supabase.from('PatientReview').select('*').order('createdAt', { ascending: false });
         if (args?.take) query = query.limit(args.take);
@@ -662,6 +662,37 @@ export const db = {
       } catch {
         return [];
       }
+    },
+    create: async (args: { data: any }) => {
+      const id = 'pr-' + Math.random().toString(36).substr(2, 9);
+      const record = { id, ...args.data, createdAt: new Date().toISOString(), helpful: 0 };
+      try {
+        const { data, error } = await supabase.from('PatientReview').insert(record).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          rawDb.prepare(`
+            INSERT INTO PatientReview (id, patientName, country, hospital, doctor, treatment, rating, comment, verified, helpful, createdAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+          `).run(record.id, record.patientName, record.country, record.hospital, record.doctor || '', record.treatment, record.rating, record.comment, record.verified ? 1 : 0, record.helpful);
+        }
+      } catch {}
+      return record;
+    },
+    update: async (args: { where: { id: string }; data: any }) => {
+      try {
+        const { data, error } = await supabase.from('PatientReview').update(args.data).eq('id', args.where.id).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb && args.data.helpful !== undefined) {
+          rawDb.prepare('UPDATE PatientReview SET helpful = ? WHERE id = ?').run(args.data.helpful, args.where.id);
+        }
+      } catch {}
+      return { id: args.where.id, ...args.data };
     },
   },
 
@@ -788,17 +819,24 @@ export const db = {
       return { ...record, reports };
     },
 
-    findFirst: async (args: { where: { OR?: Array<{ id?: string; referenceNumber?: string }>; id?: string; referenceNumber?: string }; include?: any }) => {
+    findFirst: async (args: { where: { OR?: Array<{ id?: string; referenceNumber?: string; email?: string }>; id?: string; referenceNumber?: string; email?: string }; include?: any }) => {
       try {
         let query = supabase.from('MedicalInquiry').select('*, reports:MedicalReport(*)');
         if (args.where.id) {
           query = query.eq('id', args.where.id);
         } else if (args.where.referenceNumber) {
           query = query.eq('referenceNumber', args.where.referenceNumber);
+        } else if (args.where.email) {
+          query = query.eq('email', args.where.email);
         } else if (args.where.OR && args.where.OR.length > 0) {
-          const target = args.where.OR[0]?.id || args.where.OR[1]?.referenceNumber;
-          if (target) {
-            query = query.or(`id.eq.${target},referenceNumber.eq.${target}`);
+          const conditions = args.where.OR.map((item) => {
+            if (item.id) return `id.eq.${item.id}`;
+            if (item.referenceNumber) return `referenceNumber.eq.${item.referenceNumber}`;
+            if (item.email) return `email.eq.${item.email}`;
+            return '';
+          }).filter(Boolean).join(',');
+          if (conditions) {
+            query = query.or(conditions);
           }
         }
         const { data, error } = await query.maybeSingle();
@@ -808,11 +846,21 @@ export const db = {
       try {
         const rawDb = getSqliteDb();
         if (!rawDb) return null;
-        let targetId = args.where.id || args.where.referenceNumber;
-        if (!targetId && args.where.OR) {
-          targetId = args.where.OR[0]?.id || args.where.OR[1]?.referenceNumber;
+        let inq: any = null;
+        if (args.where.id) {
+          inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(args.where.id);
+        } else if (args.where.referenceNumber) {
+          inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE referenceNumber = ?').get(args.where.referenceNumber);
+        } else if (args.where.email) {
+          inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE email = ?').get(args.where.email);
+        } else if (args.where.OR && args.where.OR.length > 0) {
+          for (const item of args.where.OR) {
+            if (item.id) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(item.id);
+            else if (item.referenceNumber) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE referenceNumber = ?').get(item.referenceNumber);
+            else if (item.email) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE email = ?').get(item.email);
+            if (inq) break;
+          }
         }
-        const inq: any = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ? OR referenceNumber = ?').get(targetId, targetId);
         if (inq) {
           const reports = rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(inq.id);
           return { ...inq, reports };

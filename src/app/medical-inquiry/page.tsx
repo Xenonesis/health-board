@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { MedicalInquiryContainer } from '@/components/medical-inquiry/medical-inquiry-container'
-
+import { Loader2 } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'Get Medical Assistance in India | MediserveIndia Patient Intake',
   description:
@@ -33,7 +34,16 @@ export default function MedicalInquiryPage() {
       </div>
 
       <main className="flex-1">
-        <MedicalInquiryContainer />
+        <Suspense
+          fallback={
+            <div className="py-20 text-center flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+              <span>Loading medical inquiry portal...</span>
+            </div>
+          }
+        >
+          <MedicalInquiryContainer />
+        </Suspense>
       </main>
 
       <Footer />
