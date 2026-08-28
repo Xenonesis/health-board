@@ -180,20 +180,18 @@
     background-position: center;
     background-image: url("/anygradient-noise.svg"),
       linear-gradient(
-        0deg in srgb,
-        color(display-p3 0.94468 0.64203 0.23119) 0.00%,
-        color(display-p3 0.92935 0.60739 0.22382) 6.00%,
-        color(display-p3 0.88891 0.55681 0.21412) 12.00%,
-        color(display-p3 0.78397 0.45534 0.21203) 20.00%,
-        color(display-p3 0.60088 0.33145 0.27248) 30.00%,
-        color(display-p3 0.33297 0.24768 0.46505) 40.00%,
-        color(display-p3 0.19064 0.23419 0.62685) 50.00%,
-        color(display-p3 0.19258 0.24413 0.65505) 60.00%,
-        color(display-p3 0.18646 0.23575 0.64061) 70.00%,
-        color(display-p3 0.14593 0.20947 0.58786) 80.00%,
-        color(display-p3 0.10769 0.19108 0.54331) 88.00%,
-        color(display-p3 0.08717 0.18248 0.51673) 94.00%,
-        color(display-p3 0.06356 0.17589 0.47898) 100.00%
+        180deg in srgb,
+        #000000 0.00%,
+        #0a0207 10.00%,
+        #1d0213 22.00%,
+        #4c0429 36.00%,
+        #880a4a 50.00%,
+        #c01367 64.00%,
+        #e11d74 76.00%,
+        #f43f5e 84.00%,
+        #be185d 90.00%,
+        #4a0526 96.00%,
+        #000000 100.00%
       );
     background-size: 540px 540px, auto;
     background-repeat: repeat, no-repeat;

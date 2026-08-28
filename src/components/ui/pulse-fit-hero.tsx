@@ -80,7 +80,7 @@ export function PulseFitHero({
       style={{
         overflow: "hidden",
         backgroundPosition: "center",
-        backgroundImage: `url("/anygradient-noise.svg"), linear-gradient(0deg in srgb, color(display-p3 0.94468 0.64203 0.23119) 0.00%, color(display-p3 0.92935 0.60739 0.22382) 6.00%, color(display-p3 0.88891 0.55681 0.21412) 12.00%, color(display-p3 0.78397 0.45534 0.21203) 20.00%, color(display-p3 0.60088 0.33145 0.27248) 30.00%, color(display-p3 0.33297 0.24768 0.46505) 40.00%, color(display-p3 0.19064 0.23419 0.62685) 50.00%, color(display-p3 0.19258 0.24413 0.65505) 60.00%, color(display-p3 0.18646 0.23575 0.64061) 70.00%, color(display-p3 0.14593 0.20947 0.58786) 80.00%, color(display-p3 0.10769 0.19108 0.54331) 88.00%, color(display-p3 0.08717 0.18248 0.51673) 94.00%, color(display-p3 0.06356 0.17589 0.47898) 100.00%)`,
+        backgroundImage: `url("/anygradient-noise.svg"), linear-gradient(180deg in srgb, #000000 0.00%, #0a0207 10.00%, #1d0213 22.00%, #4c0429 36.00%, #880a4a 50.00%, #c01367 64.00%, #e11d74 76.00%, #f43f5e 84.00%, #be185d 90.00%, #4a0526 96.00%, #000000 100.00%)`,
         backgroundSize: "540px 540px, auto",
         backgroundRepeat: "repeat, no-repeat",
         backgroundBlendMode: "soft-light, normal",
@@ -136,15 +136,15 @@ export function PulseFitHero({
           <div className="flex flex-col items-center text-center max-w-4xl space-y-6">
             {/* Uppercase Eyebrow (DESIGN.md 15px, 500, 1.5px tracking) */}
             {pillBadge && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-black/25 backdrop-blur-md border border-white/20 shadow-sm">
-                {pillBadge.icon && <span className="text-white">{pillBadge.icon}</span>}
-                <span className="eyebrow-uppercase text-white/90 text-xs sm:text-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-black/60 backdrop-blur-md border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.15)]">
+                {pillBadge.icon && <span className="text-pink-400">{pillBadge.icon}</span>}
+                <span className="eyebrow-uppercase text-pink-100 text-xs sm:text-sm">
                   {pillBadge.text}
                 </span>
                 {pillBadge.highlight && (
                   <>
-                    <span className="text-white/40">•</span>
-                    <span className="eyebrow-uppercase text-white font-semibold text-xs sm:text-sm">
+                    <span className="text-pink-400/50">•</span>
+                    <span className="eyebrow-uppercase text-pink-300 font-semibold text-xs sm:text-sm">
                       {pillBadge.highlight}
                     </span>
                   </>
@@ -180,7 +180,7 @@ export function PulseFitHero({
                   <button
                     type="button"
                     onClick={secondaryAction.onClick}
-                    className="px-7 py-3.5 rounded-[4px] bg-black/20 hover:bg-black/35 backdrop-blur-md border border-white/30 text-white font-medium text-base transition-colors cursor-pointer"
+                    className="px-7 py-3.5 rounded-[4px] bg-black/50 hover:bg-black/70 backdrop-blur-md border border-pink-500/40 hover:border-pink-400 text-white font-medium text-base transition-colors cursor-pointer"
                   >
                     {secondaryAction.label}
                   </button>
@@ -221,8 +221,8 @@ export function PulseFitHero({
       {programs.length > 0 && (
         <div className="relative z-10 w-full overflow-hidden py-6 sm:py-10 border-t border-white/15 mt-6">
           {/* Gradient Edge Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-r from-black/40 to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-l from-black/40 to-transparent" />
+          <div className="absolute left-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-r from-black/80 to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-l from-black/80 to-transparent" />
 
           {/* Scrolling Ticker Container */}
           <motion.div
@@ -248,7 +248,7 @@ export function PulseFitHero({
               <div
                 key={index}
                 onClick={program.onClick}
-                className="flex-shrink-0 cursor-pointer relative overflow-hidden rounded-[8px] border border-white/20 bg-black/20 backdrop-blur-md shadow-none hover:shadow-layered transition-all group"
+                className="flex-shrink-0 cursor-pointer relative overflow-hidden rounded-[8px] border border-pink-500/20 hover:border-pink-500/60 bg-black/50 backdrop-blur-md shadow-none hover:shadow-[0_0_25px_rgba(236,72,153,0.25)] transition-all group"
                 style={{
                   width: "300px",
                   height: "380px",
@@ -266,7 +266,7 @@ export function PulseFitHero({
 
                 {/* Category Badge top left (4px rounded) */}
                 <div className="absolute top-4 left-4">
-                  <span className="inline-block px-2.5 py-1 rounded-[4px] bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-mono font-medium text-white uppercase tracking-wider">
+                  <span className="inline-block px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md border border-pink-500/30 text-[10px] font-mono font-medium text-pink-200 uppercase tracking-wider">
                     {program.category}
                   </span>
                 </div>
