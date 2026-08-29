@@ -102,6 +102,7 @@
     "vitest": "^4.1.10"
   },
   "overrides": {
-    "js-yaml": "4.3.1"
+    "js-yaml": "4.3.1",
+    "deepmerge-ts": "8.0.2"
   }
 }
