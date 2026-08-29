@@ -30,8 +30,8 @@ export function TeleconsultationCTA() {
                 { icon: Globe, label: 'Arabic, French & Russian translators' },
                 { icon: Video, label: 'HD specialist teleconsultations' },
               ].map((feat) => (
-                <div key={feat.label} className="flex items-center gap-3 text-xs text-white/90">
-                  <div className="h-8 w-8 rounded-[4px] bg-white/10 flex items-center justify-center shrink-0 text-white">
+                <div key={feat.label} className="group/feat flex items-center gap-3 text-xs text-white/90 p-2 rounded-[4px] -m-2 hover:bg-white/10 transition-colors cursor-default">
+                  <div className="h-8 w-8 rounded-[4px] bg-white/10 flex items-center justify-center shrink-0 text-white group-hover/feat:bg-white group-hover/feat:text-[#080808] group-hover/feat:scale-110 transition-all">
                     <feat.icon className="h-4 w-4" />
                   </div>
                   <span>{feat.label}</span>
@@ -42,16 +42,17 @@ export function TeleconsultationCTA() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/medical-inquiry"
-                className="inline-flex items-center gap-2 bg-white text-[#080808] hover:bg-[#eaeaea] font-medium px-7 py-3.5 rounded-[4px] text-xs transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 bg-white text-[#080808] hover:bg-white font-semibold px-8 py-3.5 rounded-[4px] text-xs transition-all duration-200 cursor-pointer shadow-layered hover:shadow-[0_12px_35px_rgba(255,255,255,0.35)] hover:-translate-y-1 hover:scale-[1.02] active:scale-95"
               >
                 <Video className="h-4 w-4" />
                 <span>Request Case Evaluation</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <a
                 href="https://wa.me/919810147453"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3.5 rounded-[4px] text-xs transition-colors border border-white/20 cursor-pointer"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-[4px] text-xs transition-all duration-200 border border-white/20 hover:border-white/40 cursor-pointer hover:-translate-y-1 hover:scale-[1.02] active:scale-95"
               >
                 <Phone className="h-4 w-4" />
                 <span>Chat on WhatsApp</span>

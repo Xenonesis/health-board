@@ -157,20 +157,20 @@ export function TopSpecialities() {
             {doctors.slice(0, 4).map((doc, index) => (
               <motion.div
                 key={doc.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="p-6 text-center rounded-[8px] border border-border bg-card hover:border-foreground/30 hover:shadow-layered hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                transition={{ duration: 0.3, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="p-6 text-center rounded-[8px] border border-border bg-card hover:border-primary/50 dark:hover:border-primary/40 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.14)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.6)] hover:-translate-y-2.5 transition-all duration-300 ease-out flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative w-20 h-20 mx-auto mb-4 overflow-hidden rounded-[4px] border border-border group-hover:border-foreground/40 transition-colors">
+                  <div className="relative w-20 h-20 mx-auto mb-4 overflow-hidden rounded-[6px] border border-border group-hover:border-primary/50 group-hover:shadow-md transition-all duration-300">
                     <img
                       src={doc.image}
                       alt={doc.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-115 transition-transform duration-500 ease-out"
                     />
-                    <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[2px] bg-[#080808] text-white flex items-center justify-center shadow-xs">
-                      <Award className="h-3.5 w-3.5 transition-transform group-hover:rotate-6" />
+                    <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[3px] bg-[#080808] text-white flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
+                      <Award className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
                     </div>
                   </div>
                   <h3 className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
@@ -193,7 +193,7 @@ export function TopSpecialities() {
 
                 <Link
                   href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}`}
-                  className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-[4px] border border-border bg-background group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary text-foreground text-xs font-medium transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
+                  className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-[4px] border border-border bg-background group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary group-hover:shadow-md text-foreground text-xs font-medium transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs"
                 >
                   Request Doctor Review
                 </Link>
@@ -222,16 +222,16 @@ export function TopSpecialities() {
                   <Link
                     key={t.id}
                     href={`/medical-inquiry?treatment=${encodeURIComponent(t.name)}`}
-                    className="group flex items-center justify-between p-3.5 rounded-[4px] bg-muted/40 hover:bg-accent transition-colors border border-border"
+                    className="group flex items-center justify-between p-3.5 rounded-[6px] bg-muted/30 hover:bg-card hover:border-primary/40 hover:shadow-layered hover:-translate-y-0.5 transition-all duration-200 border border-border"
                   >
-                    <span className="text-xs sm:text-sm text-foreground font-medium">
+                    <span className="text-xs sm:text-sm text-foreground font-medium group-hover:text-primary transition-colors">
                       {t.name}
                     </span>
                     <span className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-medium text-foreground">
+                      <span className="text-xs font-mono font-semibold text-foreground group-hover:text-primary transition-colors">
                         {formatPrice(t.startingPrice, currency)}
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-200" />
                     </span>
                   </Link>
                 ))}
@@ -246,20 +246,20 @@ export function TopSpecialities() {
                   <Link
                     key={h.id}
                     href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}
-                    className="group flex items-center gap-3 p-3.5 rounded-[4px] bg-muted/40 hover:bg-accent transition-colors border border-border"
+                    className="group flex items-center gap-3 p-3.5 rounded-[6px] bg-muted/30 hover:bg-card hover:border-primary/40 hover:shadow-layered hover:-translate-y-0.5 transition-all duration-200 border border-border"
                   >
-                    <div className="h-8 w-8 rounded-[4px] bg-background border border-border flex items-center justify-center text-foreground shrink-0">
-                      <Building2 className="h-4 w-4" />
+                    <div className="h-9 w-9 rounded-[4px] bg-background border border-border flex items-center justify-center text-foreground shrink-0 group-hover:border-primary/50 group-hover:scale-105 transition-all">
+                      <Building2 className="h-4 w-4 text-foreground group-hover:text-primary transition-colors" />
                     </div>
                     <div className="flex-1 truncate">
-                      <div className="text-xs sm:text-sm text-foreground font-medium truncate">
+                      <div className="text-xs sm:text-sm text-foreground font-medium truncate group-hover:text-primary transition-colors">
                         {h.name}
                       </div>
                       <div className="text-[11px] text-muted-foreground truncate">
                         {h.location}
                       </div>
                     </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-200" />
                   </Link>
                 ))}
               </div>

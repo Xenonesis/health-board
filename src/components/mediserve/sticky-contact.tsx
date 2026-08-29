@@ -24,7 +24,7 @@ export function StickyContact() {
           <Button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             size="icon"
-            className="h-10 w-10 rounded-full bg-card hover:bg-accent text-foreground shadow-layered border border-border transition-all cursor-pointer"
+            className="h-10 w-10 rounded-full bg-card hover:bg-accent text-foreground shadow-layered border border-border hover:border-foreground/50 hover:scale-115 active:scale-90 transition-all duration-200 cursor-pointer"
             aria-label="Scroll to top"
           >
             <ArrowUp className="h-4 w-4" />
@@ -36,7 +36,7 @@ export function StickyContact() {
           href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20a%20medical%20inquiry."
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative h-11 w-11 rounded-full bg-[#00d722] hover:bg-[#00be1e] text-[#080808] shadow-layered flex items-center justify-center transition-all cursor-pointer"
+          className="group relative h-11 w-11 rounded-full bg-[#00d722] hover:bg-[#00be1e] text-[#080808] shadow-layered flex items-center justify-center hover:scale-115 hover:shadow-[0_0_24px_rgba(0,215,34,0.6)] active:scale-90 transition-all duration-200 cursor-pointer"
           aria-label="WhatsApp Medical Desk"
         >
           <MessageCircle className="h-5 w-5" />
@@ -50,7 +50,7 @@ export function StickyContact() {
         {showCallBubble && (
           <a
             href="tel:+919810147453"
-            className="group relative h-11 w-11 rounded-full bg-primary hover:bg-[#222222] text-primary-foreground shadow-layered flex items-center justify-center transition-all cursor-pointer"
+            className="group relative h-11 w-11 rounded-full bg-primary hover:bg-[#222222] text-primary-foreground shadow-layered flex items-center justify-center hover:scale-115 hover:shadow-[0_0_20px_rgba(0,0,0,0.35)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.35)] active:scale-90 transition-all duration-200 cursor-pointer"
             aria-label="Call Hospital Coordinator"
           >
             <Phone className="h-4 w-4" />

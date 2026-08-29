@@ -106,14 +106,14 @@ export function FAQSection() {
                   collapsible
                   value={openItem}
                   onValueChange={setOpenItem}
-                  className="bg-card rounded-[8px] border border-border overflow-hidden divide-y divide-border"
+                  className="bg-card rounded-[8px] border border-border overflow-hidden divide-y divide-border shadow-layered"
                 >
                   {items.map((faq) => (
-                    <AccordionItem key={faq.id} value={faq.id} className="border-0">
-                      <AccordionTrigger className="px-6 py-4.5 hover:no-underline hover:bg-accent transition-colors text-sm font-semibold text-foreground">
-                        <span className="text-left">{faq.question}</span>
+                    <AccordionItem key={faq.id} value={faq.id} className="border-0 group/item">
+                      <AccordionTrigger className="px-6 py-4.5 hover:no-underline hover:bg-muted/60 transition-all duration-200 text-sm font-semibold text-foreground group-hover/item:text-primary">
+                        <span className="text-left leading-snug">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="px-6 pb-5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      <AccordionContent className="px-6 pb-5 pt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -133,23 +133,23 @@ export function FAQSection() {
         )}
 
         {/* Contact CTA (8px container, 4px button) */}
-        <div className="mt-12 text-center p-8 rounded-[8px] bg-card border border-border">
-          <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center mx-auto mb-3.5">
-            <MessageCircle className="h-5 w-5" />
+        <div className="mt-12 text-center p-8 rounded-[8px] bg-card border border-border shadow-layered hover:border-primary/40 transition-all duration-300">
+          <div className="h-11 w-11 rounded-[6px] bg-background border border-border text-foreground flex items-center justify-center mx-auto mb-3.5 shadow-2xs">
+            <MessageCircle className="h-5 w-5 text-foreground" />
           </div>
           <h3 className="font-semibold text-base text-foreground mb-1">Still have questions?</h3>
-          <p className="text-xs text-muted-foreground mb-5 max-w-md mx-auto">
+          <p className="text-xs text-muted-foreground mb-5 max-w-md mx-auto leading-relaxed">
             Our medical coordination desk answers case queries and provides doctor evaluations 24/7.
           </p>
           <a
             href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20have%20questions%20about%20treatment%20in%20India."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 px-7 py-3 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs transition-all duration-200 active:scale-95 cursor-pointer shadow-xs hover:shadow-md"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Chat With a Medical Coordinator</span>
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </div>
       </div>

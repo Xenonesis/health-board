@@ -52,10 +52,10 @@ export function CompareButton({ hospital }: { hospital: Hospital }) {
       variant={selected ? 'default' : 'outline'}
       size="sm"
       className={cn(
-        'h-10 px-3.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
+        'h-10 px-3.5 rounded-[4px] text-xs font-medium transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs hover:shadow-xs',
         selected
-          ? 'bg-primary text-primary-foreground border-primary'
-          : 'border-border bg-background hover:bg-accent text-foreground'
+          ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
+          : 'border-border bg-background hover:bg-accent hover:border-foreground/40 text-foreground'
       )}
     >
       {selected ? (

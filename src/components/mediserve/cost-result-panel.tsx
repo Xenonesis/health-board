@@ -131,16 +131,15 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
           <div className="pt-4 space-y-2.5">
             <Link
               href="/medical-inquiry"
-              className="w-full h-11 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="group w-full h-11 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs hover:shadow-md"
             >
               <FileText className="h-4 w-4" />
               <span>Lock In Quote with Medical Records</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
-
             <button
               onClick={() => onOpenQuote(procDisplayName)}
-              className="w-full h-10 rounded-[4px] bg-background hover:bg-accent text-foreground border border-border font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full h-10 rounded-[4px] bg-background hover:bg-accent hover:border-foreground/40 text-foreground border border-border font-medium text-xs flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs hover:shadow-xs"
             >
               <span>Quick WhatsApp Consultation</span>
             </button>

@@ -186,7 +186,7 @@ export function Header() {
             </Link>
 
             {/* 2. Desktop Navigation Nodes */}
-            <nav className="hidden xl:flex items-center gap-1.5" aria-label="Main Navigation">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Main Navigation">
               {/* Treatments Mega Trigger */}
               <div
                 onMouseEnter={() => handleMouseEnter('treatments')}
@@ -196,17 +196,17 @@ export function Header() {
                   type="button"
                   onClick={() => setActiveMenu((prev) => (prev === 'treatments' ? null : 'treatments'))}
                   className={cn(
-                    'flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] text-xs font-medium tracking-wide transition-colors cursor-pointer border',
+                    'flex items-center gap-1 px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium tracking-normal transition-colors cursor-pointer border whitespace-nowrap',
                     activeMenu === 'treatments'
-                      ? 'bg-accent text-foreground border-[#d8d8d8] dark:border-[#262626]'
-                      : 'text-[#363636] dark:text-[#d4d4d4] border-transparent hover:text-foreground hover:bg-accent'
+                      ? 'bg-accent text-foreground border-border'
+                      : 'text-muted-foreground border-transparent hover:text-foreground hover:bg-accent/60'
                   )}
                   aria-expanded={activeMenu === 'treatments'}
                 >
-                  <span>Treatments &amp; Surgeries</span>
+                  <span className="whitespace-nowrap">Treatments</span>
                   <ChevronDown
                     className={cn(
-                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200',
+                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 shrink-0',
                       activeMenu === 'treatments' && 'rotate-180 text-foreground'
                     )}
                     aria-hidden="true"
@@ -223,17 +223,17 @@ export function Header() {
                   type="button"
                   onClick={() => setActiveMenu((prev) => (prev === 'hospitals' ? null : 'hospitals'))}
                   className={cn(
-                    'flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] text-xs font-medium tracking-wide transition-colors cursor-pointer border',
+                    'flex items-center gap-1 px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium tracking-normal transition-colors cursor-pointer border whitespace-nowrap',
                     activeMenu === 'hospitals'
-                      ? 'bg-accent text-foreground border-[#d8d8d8] dark:border-[#262626]'
-                      : 'text-[#363636] dark:text-[#d4d4d4] border-transparent hover:text-foreground hover:bg-accent'
+                      ? 'bg-accent text-foreground border-border'
+                      : 'text-muted-foreground border-transparent hover:text-foreground hover:bg-accent/60'
                   )}
                   aria-expanded={activeMenu === 'hospitals'}
                 >
-                  <span>Accredited Hospitals</span>
+                  <span className="whitespace-nowrap">Hospitals</span>
                   <ChevronDown
                     className={cn(
-                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200',
+                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 shrink-0',
                       activeMenu === 'hospitals' && 'rotate-180 text-foreground'
                     )}
                     aria-hidden="true"
@@ -244,49 +244,49 @@ export function Header() {
               {/* Direct Links to Dedicated Pages */}
               <Link
                 href="/doctors"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
               >
                 Doctors
               </Link>
 
+              <a
+                href="/#cost-calculator"
+                onClick={(e) => scrollToSection(e, 'cost-calculator')}
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                Cost Calculator
+              </a>
+
               <Link
                 href="/about"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
               >
-                About Us
+                About
               </Link>
 
               <Link
                 href="/blog"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
               >
                 Blog
               </Link>
 
               <Link
                 href="/contact"
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
               >
                 Contact
               </Link>
-
-              <a
-                href="/#cost-calculator"
-                onClick={(e) => scrollToSection(e, 'cost-calculator')}
-                className="px-3 py-2 rounded-[4px] text-xs font-medium tracking-wide text-[#363636] dark:text-[#d4d4d4] hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
-              >
-                Cost Calculator
-              </a>
             </nav>
 
-            {/* 3. Action Buttons Suite (Desktop: xl:flex) */}
-            <div className="hidden xl:flex items-center gap-2.5 shrink-0">
+            {/* 3. Action Buttons Suite (Desktop: lg:flex) */}
+            <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
               {/* Branded Emerald WhatsApp Concierge Button */}
               <a
                 href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-3.5 rounded-[4px] bg-emerald-500/10 dark:bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-500/40 text-xs font-medium flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs group"
+                className="h-9 px-3 rounded-[4px] bg-emerald-500/10 dark:bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-2xs group"
                 title="Direct 24/7 WhatsApp Medical Coordinator Channel"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
@@ -300,31 +300,21 @@ export function Header() {
               {/* Primary Action CTA */}
               <Link
                 href="/medical-inquiry"
-                className="h-10 px-5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] font-medium text-xs flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs group"
+                className="h-9 px-4 rounded-[4px] bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs group"
               >
-                <span className="whitespace-nowrap font-medium">Get Free Doctor Opinion</span>
+                <span className="whitespace-nowrap">Get Free Doctor Opinion</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </Link>
 
               {/* Theme Toggle */}
               <ThemeToggle />
-
-              {/* Staff Portal with unified 4px radius */}
-              <Link
-                href="/admin/leads"
-                className="h-10 px-3 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                title="Hospital Staff Medical Portal"
-              >
-                <User className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                <span>Portal</span>
-              </Link>
             </div>
 
-            {/* 4. Mobile Controls (xl:hidden) */}
-            <div className="flex xl:hidden items-center gap-2">
+            {/* 4. Mobile Controls (lg:hidden) */}
+            <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
               <Link
                 href="/medical-inquiry"
-                className="h-9 px-3 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-medium text-xs flex items-center gap-1.5 whitespace-nowrap"
+                className="hidden sm:flex h-9 px-3 rounded-[4px] bg-foreground text-background font-medium text-xs items-center gap-1.5 whitespace-nowrap shadow-2xs"
               >
                 <span>Free Opinion</span>
               </Link>

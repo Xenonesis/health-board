@@ -57,20 +57,20 @@ export function FeaturedHospitals() {
           </div>
           <div className="flex gap-2">
             <Button
-              variant="outline"
-              size="icon-circle"
               onClick={() => scroll('left')}
-              className="rounded-full bg-background border border-border hover:bg-accent text-foreground cursor-pointer"
-              aria-label="Previous hospital"
+              variant="outline"
+              size="icon"
+              className="h-10 w-10 rounded-[4px] border-border hover:border-foreground/50 bg-background hover:bg-accent text-foreground transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer shadow-2xs"
+              aria-label="Previous hospitals"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <Button
-              variant="outline"
-              size="icon-circle"
               onClick={() => scroll('right')}
-              className="rounded-full bg-background border border-border hover:bg-accent text-foreground cursor-pointer"
-              aria-label="Next hospital"
+              variant="outline"
+              size="icon"
+              className="h-10 w-10 rounded-[4px] border-border hover:border-foreground/50 bg-background hover:bg-accent text-foreground transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer shadow-2xs"
+              aria-label="Next hospitals"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -88,34 +88,34 @@ export function FeaturedHospitals() {
             {hospitals.map((h) => (
               <div
                 key={h.id}
-                className="min-w-[310px] lg:min-w-[360px] snap-start bg-card rounded-[8px] overflow-hidden border border-border hover:border-foreground/30 hover:shadow-layered hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className="min-w-[310px] lg:min-w-[360px] snap-start bg-card rounded-[8px] overflow-hidden border border-border hover:border-primary/50 dark:hover:border-primary/40 hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.65)] hover:-translate-y-2.5 transition-all duration-300 ease-out flex flex-col justify-between group"
               >
                 {/* 16:9 Image */}
                 <div className="relative h-48 overflow-hidden bg-muted">
                   <img
                     src={h.image}
                     alt={h.name}
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-112 group-hover:brightness-105 transition-all duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                   {/* Accreditation badge */}
                   {h.accredited && (
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-white/95 text-[#080808] text-[11px] font-medium shadow-xs">
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-white/95 text-[#080808] text-[11px] font-medium shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all duration-200">
                       <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
                       JCI &amp; NABH
                     </div>
                   )}
 
                   {/* Rating */}
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-black/80 text-white text-xs font-mono font-medium shadow-xs">
+                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-black/80 text-white text-xs font-mono font-medium shadow-xs group-hover:scale-105 transition-transform duration-200">
                     <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     {h.rating}
                   </div>
 
                   {/* Name overlay */}
                   <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                    <h3 className="font-semibold text-lg leading-snug group-hover:text-white transition-colors">{h.name}</h3>
+                    <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition-colors">{h.name}</h3>
                     <div className="flex items-center gap-1.5 text-xs text-white/80 mt-1">
                       <MapPin className="h-3 w-3" />
                       <span>{h.location}</span>
@@ -166,10 +166,10 @@ export function FeaturedHospitals() {
                   <div className="flex gap-2 pt-2">
                     <Link
                       href="/medical-inquiry"
-                      className="flex-1 h-10 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer shadow-xs"
+                      className="flex-1 h-10 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs hover:shadow-md"
                     >
                       <span>Inquire Hospital</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                     <CompareButton hospital={h} />
                   </div>
@@ -178,7 +178,6 @@ export function FeaturedHospitals() {
             ))}
           </div>
         )}
-
         <div className="text-center mt-10 flex flex-col items-center gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <GitCompareArrows className="h-4 w-4 text-foreground" />

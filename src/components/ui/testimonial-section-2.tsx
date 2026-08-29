@@ -292,15 +292,15 @@ function Capsule({
   return (
     <div
       onClick={onClick}
-      className="group flex items-center gap-3.5 p-3 pr-6 rounded-[8px] bg-card hover:bg-accent hover:border-foreground/30 hover:shadow-layered hover:-translate-y-0.5 border border-border cursor-pointer transition-all duration-200 shadow-none active:scale-[0.97]"
+      className="group flex items-center gap-3.5 p-3.5 pr-6 rounded-[8px] bg-card hover:bg-card hover:border-primary/50 dark:hover:border-primary/40 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.65)] hover:-translate-y-1.5 hover:scale-105 border border-border cursor-pointer transition-all duration-300 ease-out shadow-none active:scale-95"
     >
-      <div className="relative w-10 h-10 rounded-[4px] overflow-hidden border border-border group-hover:border-foreground/40 shrink-0 transition-colors">
+      <div className="relative w-11 h-11 rounded-[6px] overflow-hidden border border-border group-hover:border-primary/50 shrink-0 transition-colors shadow-2xs">
         <Image
           src={testimonial.image}
           alt={testimonial.name}
           fill
-          className="object-cover object-top group-hover:scale-110 transition-transform duration-300"
-          sizes="40px"
+          className="object-cover object-top group-hover:scale-115 group-hover:brightness-105 transition-all duration-500 ease-out"
+          sizes="44px"
         />
       </div>
       <div className="flex flex-col items-start leading-tight">
