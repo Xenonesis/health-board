@@ -136,7 +136,7 @@ export function PulseFitHero({
           <div className="flex flex-col items-center text-center max-w-4xl space-y-6">
             {/* Uppercase Eyebrow (DESIGN.md 15px, 500, 1.5px tracking) */}
             {pillBadge && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-black/60 backdrop-blur-md border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.15)]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-black/60 backdrop-blur-md border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.15)] hover:border-pink-500/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.25)] transition-all duration-300">
                 {pillBadge.icon && <span className="text-pink-400">{pillBadge.icon}</span>}
                 <span className="eyebrow-uppercase text-pink-100 text-xs sm:text-sm">
                   {pillBadge.text}
@@ -169,10 +169,10 @@ export function PulseFitHero({
                   <button
                     type="button"
                     onClick={primaryAction.onClick}
-                    className="flex flex-row items-center justify-center gap-2 px-7 py-3.5 rounded-[4px] bg-white hover:bg-white/90 text-[#080808] font-medium text-base transition-colors cursor-pointer shadow-layered"
+                    className="group flex flex-row items-center justify-center gap-2 px-7 py-3.5 rounded-[4px] bg-white hover:bg-white/90 text-[#080808] font-medium text-base transition-all duration-200 cursor-pointer shadow-layered active:scale-[0.98] hover:shadow-xl"
                   >
                     <span>{primaryAction.label}</span>
-                    <ArrowRight className="w-4 h-4 ml-0.5" />
+                    <ArrowRight className="w-4 h-4 ml-0.5 transition-transform group-hover:translate-x-1" />
                   </button>
                 )}
 
@@ -180,7 +180,7 @@ export function PulseFitHero({
                   <button
                     type="button"
                     onClick={secondaryAction.onClick}
-                    className="px-7 py-3.5 rounded-[4px] bg-black/50 hover:bg-black/70 backdrop-blur-md border border-pink-500/40 hover:border-pink-400 text-white font-medium text-base transition-colors cursor-pointer"
+                    className="px-7 py-3.5 rounded-[4px] bg-black/50 hover:bg-black/70 backdrop-blur-md border border-pink-500/40 hover:border-pink-300 text-white font-medium text-base transition-all duration-200 cursor-pointer active:scale-[0.98]"
                   >
                     {secondaryAction.label}
                   </button>
@@ -248,7 +248,7 @@ export function PulseFitHero({
               <div
                 key={index}
                 onClick={program.onClick}
-                className="flex-shrink-0 cursor-pointer relative overflow-hidden rounded-[8px] border border-pink-500/20 hover:border-pink-500/60 bg-black/50 backdrop-blur-md shadow-none hover:shadow-[0_0_25px_rgba(236,72,153,0.25)] transition-all group"
+                className="flex-shrink-0 cursor-pointer relative overflow-hidden rounded-[8px] border border-pink-500/20 hover:border-pink-500/60 bg-black/50 backdrop-blur-md shadow-none hover:shadow-[0_0_25px_rgba(236,72,153,0.25)] hover:-translate-y-1.5 transition-all duration-300 group"
                 style={{
                   width: "300px",
                   height: "380px",

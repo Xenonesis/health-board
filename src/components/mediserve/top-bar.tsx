@@ -68,15 +68,15 @@ export function TopBar() {
           <span className="hidden lg:inline text-border">|</span>
 
           {/* 1-Click Segmented Currency Toggle (Zero-Dropdown Instant Switch) */}
-          <div className="flex items-center p-0.5 rounded-[4px] bg-muted border border-border" role="group" aria-label="Currency selection">
+          <div className="flex items-center p-0.5 rounded-[4px] bg-muted border border-border relative" role="group" aria-label="Currency selection">
             <button
               type="button"
               onClick={() => setCurrency('USD')}
               className={cn(
-                'px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-all cursor-pointer select-none',
+                'relative px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer select-none active:scale-95',
                 currency === 'USD'
                   ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
               )}
               aria-pressed={currency === 'USD'}
               title="Display all prices in US Dollars ($)"
@@ -87,10 +87,10 @@ export function TopBar() {
               type="button"
               onClick={() => setCurrency('INR')}
               className={cn(
-                'px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-all cursor-pointer select-none',
+                'relative px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer select-none active:scale-95',
                 currency === 'INR'
                   ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-background/50'
               )}
               aria-pressed={currency === 'INR'}
               title="Display all prices in Indian Rupees (₹)"

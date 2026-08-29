@@ -88,34 +88,34 @@ export function FeaturedHospitals() {
             {hospitals.map((h) => (
               <div
                 key={h.id}
-                className="min-w-[310px] lg:min-w-[360px] snap-start bg-card rounded-[8px] overflow-hidden border border-border hover:shadow-layered transition-all flex flex-col justify-between group"
+                className="min-w-[310px] lg:min-w-[360px] snap-start bg-card rounded-[8px] overflow-hidden border border-border hover:border-foreground/30 hover:shadow-layered hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 {/* 16:9 Image */}
                 <div className="relative h-48 overflow-hidden bg-muted">
                   <img
                     src={h.image}
                     alt={h.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                   {/* Accreditation badge */}
                   {h.accredited && (
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-white/95 text-[#080808] text-[11px] font-medium">
-                      <BadgeCheck className="h-3.5 w-3.5" />
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-white/95 text-[#080808] text-[11px] font-medium shadow-xs">
+                      <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
                       JCI &amp; NABH
                     </div>
                   )}
 
                   {/* Rating */}
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-black/80 text-white text-xs font-mono font-medium">
+                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-black/80 text-white text-xs font-mono font-medium shadow-xs">
                     <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     {h.rating}
                   </div>
 
                   {/* Name overlay */}
                   <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                    <h3 className="font-semibold text-lg leading-snug">{h.name}</h3>
+                    <h3 className="font-semibold text-lg leading-snug group-hover:text-white transition-colors">{h.name}</h3>
                     <div className="flex items-center gap-1.5 text-xs text-white/80 mt-1">
                       <MapPin className="h-3 w-3" />
                       <span>{h.location}</span>
@@ -135,7 +135,7 @@ export function FeaturedHospitals() {
                       {h.specialities.slice(0, 3).map((s) => (
                         <span
                           key={s}
-                          className="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-muted border border-border text-foreground font-medium"
+                          className="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-muted border border-border text-foreground font-medium group-hover:border-foreground/20 transition-colors"
                         >
                           {s}
                         </span>
@@ -166,10 +166,10 @@ export function FeaturedHospitals() {
                   <div className="flex gap-2 pt-2">
                     <Link
                       href="/medical-inquiry"
-                      className="flex-1 h-10 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="flex-1 h-10 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer shadow-xs"
                     >
                       <span>Inquire Hospital</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     <CompareButton hospital={h} />
                   </div>

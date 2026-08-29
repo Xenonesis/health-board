@@ -50,11 +50,14 @@ export function HowItWorks() {
         {careSteps.map((item) => (
           <div
             key={item.step}
-            className="bg-card rounded-[8px] p-8 border border-border hover:shadow-layered transition-all flex flex-col justify-between"
+            className="group relative bg-card rounded-[8px] p-8 border border-border hover:border-foreground/30 hover:shadow-layered hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
           >
+            {/* Subtle top hairline accent sweep on hover */}
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-foreground scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-medium px-2.5 py-1 rounded-[2px] bg-muted border border-border text-foreground">
+                <span className="font-mono text-xs font-medium px-2.5 py-1 rounded-[2px] bg-muted border border-border text-foreground group-hover:border-foreground/20 transition-colors">
                   STEP {item.step}
                 </span>
                 <span className="text-[11px] font-mono font-medium text-muted-foreground">
@@ -62,11 +65,11 @@ export function HowItWorks() {
                 </span>
               </div>
 
-              <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center mb-5">
-                <item.icon className="h-5 w-5" />
+              <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-foreground/40 transition-all shadow-2xs">
+                <item.icon className="h-5 w-5 transition-transform group-hover:rotate-3" />
               </div>
 
-              <h3 className="font-semibold text-foreground mb-2 text-base">
+              <h3 className="font-semibold text-foreground mb-2 text-base group-hover:text-primary transition-colors">
                 {item.title}
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -74,9 +77,9 @@ export function HowItWorks() {
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-border flex items-center gap-1.5 text-xs text-foreground font-medium">
+            <div className="mt-6 pt-4 border-t border-border flex items-center gap-1.5 text-xs text-foreground font-medium group-hover:text-primary transition-colors">
               <span>Direct Hospital Invoices</span>
-              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
         ))}

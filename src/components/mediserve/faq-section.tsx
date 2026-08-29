@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Search, HelpCircle, MessageCircle, ChevronRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -56,24 +57,34 @@ export function FAQSection() {
             className="pl-10 h-11 rounded-[4px] border-border bg-background focus-visible:ring-1 focus-visible:ring-foreground text-xs font-normal text-foreground placeholder:text-muted-foreground"
           />
         </div>
-
-        {/* Category tabs (4px geometry) */}
+        {/* Category tabs (4px geometry with spring layoutId) */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => { setActiveCategory(cat); setOpenItem(undefined) }}
-              className={cn(
-                'flex items-center gap-1.5 px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer',
-                activeCategory === cat
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
-              )}
-            >
-              {categoryIcons[cat]}
-              {cat}
-            </button>
-          ))}
+          {categories.map(cat => {
+            const isActive = activeCategory === cat
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => { setActiveCategory(cat); setOpenItem(undefined) }}
+                className={cn(
+                  'relative flex items-center gap-1.5 px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer select-none active:scale-[0.97]',
+                  isActive
+                    ? 'text-primary-foreground border-primary'
+                    : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent/60'
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="faqCategoryTab"
+                    className="absolute inset-0 bg-primary rounded-[3px] -z-10"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{categoryIcons[cat]}</span>
+                <span className="relative z-10">{cat}</span>
+              </button>
+            )
+          })}
         </div>
 
         {/* FAQ accordions grouped by category */}

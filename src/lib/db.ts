@@ -21,6 +21,10 @@ function getSqliteDb(): any {
  * Universal Database adapter using Supabase with automatic SQLite fallback
  */
 export const db = {
+  $disconnect: async () => {
+    try { sqliteInstance?.close(); } catch {}
+    sqliteInstance = null;
+  },
   hospital: {
     findMany: async (args?: { where?: any; orderBy?: any; take?: number; skip?: number }) => {
       try {
@@ -193,6 +197,11 @@ export const db = {
         }
       } catch {}
       return 0;
+    },
+    deleteMany: async () => {
+      try { await supabase.from('Hospital').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Hospital').run(); } catch {}
+      return { count: 0 };
     }
   },
 
@@ -330,6 +339,11 @@ export const db = {
         }
       } catch {}
       return 0;
+    },
+    deleteMany: async () => {
+      try { await supabase.from('Doctor').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Doctor').run(); } catch {}
+      return { count: 0 };
     }
   },
 
@@ -483,6 +497,11 @@ export const db = {
         }
       } catch {}
       return 0;
+    },
+    deleteMany: async () => {
+      try { await supabase.from('Procedure').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Procedure').run(); } catch {}
+      return { count: 0 };
     }
   },
 
@@ -602,6 +621,11 @@ export const db = {
         }
       } catch {}
       return 0;
+    },
+    deleteMany: async () => {
+      try { await supabase.from('Article').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Article').run(); } catch {}
+      return { count: 0 };
     }
   },
 
@@ -624,6 +648,57 @@ export const db = {
         return [];
       }
     },
+    deleteMany: async () => {
+      try { await supabase.from('Destination').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Destination').run(); } catch {}
+      return { count: 0 };
+    },
+    update: async (args: { where: { id: string }; data: any }) => {
+      const updateData: any = { ...args.data, updatedAt: new Date().toISOString() };
+      try {
+        const { data, error } = await supabase.from('Destination').update(updateData).eq('id', args.where.id).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
+          const values = Object.values(updateData);
+          rawDb.prepare(`UPDATE Destination SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
+          return rawDb.prepare('SELECT * FROM Destination WHERE id = ?').get(args.where.id);
+        }
+      } catch {}
+      return updateData;
+    },
+    create: async (args: { data: any }) => {
+      const id = args.data.id || 'des-' + Math.random().toString(36).substr(2, 9);
+      const record = {
+        id,
+        name: args.data.name,
+        country: args.data.country || 'India',
+        currency: args.data.currency || 'INR',
+        image: args.data.image || 'https://images.unsplash.com/photo-1521295121783-8a321d551ad9?w=800&auto=format&fit=crop&q=80',
+        description: args.data.description || '',
+        hospitals: Number(args.data.hospitals) || 0,
+        treatments: Number(args.data.treatments) || 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      try {
+        const { data, error } = await supabase.from('Destination').insert(record).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          rawDb.prepare(`
+            INSERT INTO Destination (id, name, country, currency, image, description, hospitals, treatments, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+          `).run(record.id, record.name, record.country, record.currency, record.image, record.description, record.hospitals, record.treatments);
+        }
+      } catch {}
+      return record;
+    }
   },
 
   testimonial: {
@@ -645,6 +720,58 @@ export const db = {
         return [];
       }
     },
+    deleteMany: async () => {
+      try { await supabase.from('Testimonial').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM Testimonial').run(); } catch {}
+      return { count: 0 };
+    },
+    create: async (args: { data: any }) => {
+      const id = args.data.id || 'tes-' + Math.random().toString(36).substr(2, 9);
+      const record = {
+        id,
+        patientName: args.data.patientName,
+        country: args.data.country,
+        flag: args.data.flag || '🌐',
+        treatment: args.data.treatment,
+        hospital: args.data.hospital,
+        image: args.data.image || 'https://images.unsplash.com/photo-1573497019940-1c10d5278f95?w=400&auto=format&fit=crop&q=80',
+        rating: Number(args.data.rating) || 5,
+        content: args.data.content || '',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      try {
+        const { data, error } = await supabase.from('Testimonial').insert(record).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          rawDb.prepare(`
+            INSERT INTO Testimonial (id, patientName, country, flag, treatment, hospital, image, rating, content, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+          `).run(record.id, record.patientName, record.country, record.flag, record.treatment, record.hospital, record.image, record.rating, record.content);
+        }
+      } catch {}
+      return record;
+    },
+    update: async (args: { where: { id: string }; data: any }) => {
+      const updateData: any = { ...args.data, updatedAt: new Date().toISOString() };
+      try {
+        const { data, error } = await supabase.from('Testimonial').update(updateData).eq('id', args.where.id).select().maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
+          const values = Object.values(updateData);
+          rawDb.prepare(`UPDATE Testimonial SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
+          return rawDb.prepare('SELECT * FROM Testimonial WHERE id = ?').get(args.where.id);
+        }
+      } catch {}
+      return updateData;
+    }
   },
 
   patientReview: {
@@ -694,6 +821,11 @@ export const db = {
       } catch {}
       return { id: args.where.id, ...args.data };
     },
+    deleteMany: async () => {
+      try { await supabase.from('PatientReview').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM PatientReview').run(); } catch {}
+      return { count: 0 };
+    }
   },
 
   quoteRequest: {
@@ -731,6 +863,11 @@ export const db = {
         return [];
       }
     },
+    deleteMany: async () => {
+      try { await supabase.from('QuoteRequest').delete(); } catch {}
+      try { getSqliteDb()?.prepare('DELETE FROM QuoteRequest').run(); } catch {}
+      return { count: 0 };
+    }
   },
 
   medicalInquiry: {
@@ -1025,6 +1162,6 @@ export const db = {
       } catch {
         return [];
       }
-    },
+    }
   },
 };

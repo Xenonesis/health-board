@@ -82,23 +82,25 @@ export function CalculatorForm({
           </span>
           <div className="flex gap-1.5">
             <button
+              type="button"
               onClick={() => onCurrencyChange('INR')}
               className={cn(
-                'px-3.5 py-1.5 rounded-[4px] text-xs font-medium font-mono transition-colors flex items-center gap-1 cursor-pointer',
+                'px-3.5 py-1.5 rounded-[4px] text-xs font-medium font-mono transition-all duration-200 flex items-center gap-1 cursor-pointer select-none active:scale-95',
                 currency === 'INR'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-background text-muted-foreground hover:text-foreground border border-border'
+                  ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
+                  : 'bg-background text-muted-foreground hover:text-foreground border border-border hover:bg-accent'
               )}
             >
               <IndianRupee className="h-3 w-3" /> INR (₹)
             </button>
             <button
+              type="button"
               onClick={() => onCurrencyChange('USD')}
               className={cn(
-                'px-3.5 py-1.5 rounded-[4px] text-xs font-medium font-mono transition-colors flex items-center gap-1 cursor-pointer',
+                'px-3.5 py-1.5 rounded-[4px] text-xs font-medium font-mono transition-all duration-200 flex items-center gap-1 cursor-pointer select-none active:scale-95',
                 currency === 'USD'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-background text-muted-foreground hover:text-foreground border border-border'
+                  ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
+                  : 'bg-background text-muted-foreground hover:text-foreground border border-border hover:bg-accent'
               )}
             >
               <DollarSign className="h-3 w-3" /> USD ($)
@@ -144,11 +146,12 @@ export function CalculatorForm({
             {availableDestinations.map((d) => (
               <button
                 key={d}
+                type="button"
                 onClick={() => onDestinationChange(d)}
                 className={cn(
-                  'px-3 py-2 rounded-[4px] text-xs font-medium transition-colors border text-center cursor-pointer',
+                  'px-3 py-2 rounded-[4px] text-xs font-medium transition-all duration-200 border text-center cursor-pointer select-none active:scale-95',
                   destination === d
-                    ? 'bg-primary text-primary-foreground border-primary'
+                    ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
                     : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
                 )}
               >
@@ -168,11 +171,12 @@ export function CalculatorForm({
             {roomTypes.map((r) => (
               <button
                 key={r.id}
+                type="button"
                 onClick={() => onRoomTypeChange(r.id)}
                 className={cn(
-                  'p-2.5 rounded-[4px] text-center transition-colors border cursor-pointer',
+                  'p-2.5 rounded-[4px] text-center transition-all duration-200 border cursor-pointer select-none active:scale-95',
                   roomType === r.id
-                    ? 'bg-primary text-primary-foreground border-primary'
+                    ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                     : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
                 )}
               >
@@ -193,11 +197,12 @@ export function CalculatorForm({
             {companionOptions.map((c) => (
               <button
                 key={c.id}
+                type="button"
                 onClick={() => onCompanionsChange(c.id)}
                 className={cn(
-                  'p-2 rounded-[4px] text-xs font-medium transition-colors border text-center cursor-pointer',
+                  'p-2 rounded-[4px] text-xs font-medium transition-all duration-200 border text-center cursor-pointer select-none active:scale-95',
                   companions === c.id
-                    ? 'bg-primary text-primary-foreground border-primary'
+                    ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
                     : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
                 )}
               >
@@ -231,9 +236,10 @@ export function CalculatorForm({
         {/* Calculation Actions (4px buttons) */}
         <div className="flex gap-2.5 pt-3">
           <Button
+            type="button"
             onClick={onCalculate}
             disabled={calculating || !selectedProcedure}
-            className="flex-1 h-11 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors cursor-pointer"
+            className="group flex-1 h-11 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs transition-all duration-200 cursor-pointer active:scale-[0.98] shadow-xs hover:shadow-md"
           >
             {calculating ? (
               <div className="flex items-center gap-2">
@@ -244,16 +250,17 @@ export function CalculatorForm({
               <div className="flex items-center gap-1.5">
                 <Calculator className="h-4 w-4" />
                 <span>Calculate Itemized Cost</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             )}
           </Button>
 
           {result && (
             <Button
+              type="button"
               onClick={onReset}
               variant="outline"
-              className="h-11 px-4 rounded-[4px] border-border text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="h-11 px-4 rounded-[4px] border-border text-foreground hover:bg-accent transition-all duration-200 cursor-pointer active:scale-[0.96]"
               title="Reset Calculation"
             >
               <RefreshCw className="h-4 w-4" />

@@ -220,10 +220,10 @@ export function Testimonial2({
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              initial={{ opacity: 0, scale: 0.95, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.15 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 28 }}
               className="relative w-full max-w-lg bg-card text-card-foreground p-8 rounded-[8px] border border-border shadow-modal z-50"
             >
               <button
@@ -282,7 +282,6 @@ export function Testimonial2({
     </section>
   )
 }
-
 function Capsule({
   testimonial,
   onClick,
@@ -293,19 +292,19 @@ function Capsule({
   return (
     <div
       onClick={onClick}
-      className="group flex items-center gap-3.5 p-3 pr-6 rounded-[8px] bg-card hover:bg-accent border border-border cursor-pointer transition-colors shadow-none"
+      className="group flex items-center gap-3.5 p-3 pr-6 rounded-[8px] bg-card hover:bg-accent hover:border-foreground/30 hover:shadow-layered hover:-translate-y-0.5 border border-border cursor-pointer transition-all duration-200 shadow-none active:scale-[0.97]"
     >
-      <div className="relative w-10 h-10 rounded-[4px] overflow-hidden border border-border shrink-0">
+      <div className="relative w-10 h-10 rounded-[4px] overflow-hidden border border-border group-hover:border-foreground/40 shrink-0 transition-colors">
         <Image
           src={testimonial.image}
           alt={testimonial.name}
           fill
-          className="object-cover object-top"
+          className="object-cover object-top group-hover:scale-110 transition-transform duration-300"
           sizes="40px"
         />
       </div>
       <div className="flex flex-col items-start leading-tight">
-        <span className="text-xs font-semibold text-foreground flex items-center gap-1">
+        <span className="text-xs font-semibold text-foreground flex items-center gap-1 group-hover:text-primary transition-colors">
           <span>{testimonial.name}</span>
           {testimonial.flag && <span className="text-xs">{testimonial.flag}</span>}
         </span>
