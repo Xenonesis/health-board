@@ -11,7 +11,8 @@ import {
   Lock,
 } from 'lucide-react'
 import { footerColumns, accreditedBadges } from '@/components/mediserve/data/footer-links'
-import { BrandLogo } from '@/components/ui/brand-logo'
+import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
+
 export function Footer() {
   return (
     <footer className="bg-[#080808] text-[#a3a3a3] pt-16 lg:pt-20 pb-12 mt-auto border-t border-white/10">
@@ -60,16 +61,8 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-14">
           {/* Brand & Clinical Hotline */}
           <div className="col-span-2 lg:col-span-2 space-y-5">
-            <Link href="/" className="flex items-center gap-3">
-              <BrandLogo size="md" alt="MediserveIndia Footer Brand Logo" />
-              <div className="leading-tight">
-                <span className="text-xl font-semibold tracking-tight text-white">
-                  Mediserve<span className="text-[#a3a3a3]">India</span>
-                </span>
-                <div className="text-[10px] font-mono text-[#a3a3a3] tracking-wide mt-0.5">
-                  CARE CONCIERGE · NEW DELHI
-                </div>
-              </div>
+            <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[6px]">
+              <BrandWordmark size="md" variant="inverted" tagline="CARE CONCIERGE · NEW DELHI" />
             </Link>
 
             <p className="text-xs text-[#a3a3a3] leading-relaxed max-w-sm">

@@ -15,7 +15,7 @@ import {
   Search,
   MessageCircle,
 } from 'lucide-react'
-import { BrandLogo } from '@/components/ui/brand-logo'
+import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 export default function PatientLoginPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -77,16 +77,8 @@ export default function PatientLoginPage() {
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
       {/* Header */}
       <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 group focus-visible:outline-none">
-          <BrandLogo size="sm" alt="MediservePortal Logo" />
-          <div className="leading-tight">
-            <div className="font-semibold text-base tracking-tight text-foreground">
-              Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">Portal</span>
-            </div>
-            <div className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
-              International Patient Desk
-            </div>
-          </div>
+        <Link href="/" className="focus-visible:outline-none rounded-[6px]">
+          <BrandWordmark size="sm" tagline="PATIENT CARE DESK" />
         </Link>
 
         <div className="flex items-center gap-3">

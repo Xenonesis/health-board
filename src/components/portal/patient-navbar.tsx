@@ -13,7 +13,7 @@ import {
   User,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { BrandLogo } from '@/components/ui/brand-logo'
+import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 interface PatientNavbarProps {
   patientName?: string
   referenceNumber?: string
@@ -38,16 +38,8 @@ export function PatientNavbar({ patientName, referenceNumber, email }: PatientNa
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Brand */}
         <div className="flex items-center gap-6">
-          <Link href="/portal" className="flex items-center gap-2.5 group focus-visible:outline-none">
-            <BrandLogo size="sm" alt="MediservePortal Logo" />
-            <div className="leading-tight">
-              <div className="font-semibold text-base tracking-tight text-foreground">
-                Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">Portal</span>
-              </div>
-              <div className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
-                International Patient Desk
-              </div>
-            </div>
+          <Link href="/portal" className="focus-visible:outline-none rounded-[6px]">
+            <BrandWordmark size="sm" tagline="PATIENT CARE DESK" />
           </Link>
 
           {/* Navigation links */}

@@ -17,7 +17,7 @@ import {
   ArrowLeft,
   Building2,
 } from 'lucide-react'
-import { BrandLogo } from '@/components/ui/brand-logo'
+import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -91,17 +91,9 @@ export default function AdminLoginPage() {
       <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-2.5 group focus-visible:outline-none"
+          className="focus-visible:outline-none rounded-[6px]"
         >
-          <BrandLogo size="sm" alt="MediserveIndia Admin Logo" />
-          <div className="leading-tight">
-            <div className="font-semibold text-base tracking-tight text-foreground">
-              Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">India</span>
-            </div>
-            <div className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
-              Staff & Coordinator Portal
-            </div>
-          </div>
+          <BrandWordmark size="sm" tagline="STAFF & COORDINATOR PORTAL" />
         </Link>
 
         <Link

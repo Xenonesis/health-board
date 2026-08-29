@@ -24,7 +24,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { BrandLogo } from '@/components/ui/brand-logo'
+import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
 import {
@@ -165,24 +165,11 @@ export function Header() {
             {/* 1. MediserveIndia Brand Wordmark */}
             <Link
               href="/"
-              className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[4px]"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[6px] transition-transform active:scale-[0.98]"
               aria-label="MediserveIndia Home"
               onClick={() => setActiveMenu(null)}
             >
-              <BrandLogo size="md" priority alt="MediserveIndia Brand Logo" />
-
-              <div className="leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xl sm:text-[22px] font-semibold tracking-tight text-foreground">
-                    Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">India</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-[10px] font-mono tracking-wider text-muted-foreground uppercase font-medium">
-                    Patient Concierge
-                  </span>
-                </div>
-              </div>
+              <BrandLogo size="md" priority />
             </Link>
 
             {/* 2. Desktop Navigation Nodes */}

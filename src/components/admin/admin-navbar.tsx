@@ -75,7 +75,7 @@ export function AdminNavbar({
             href="/admin"
             className="flex items-center gap-2.5 group focus-visible:outline-none shrink-0"
           >
-            <BrandLogo size="sm" alt="MediserveCRM Logo" />
+            <BrandLogo size="sm" variant="icon" alt="MediserveCRM Logo" />
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
                 <span className="font-semibold text-sm tracking-tight text-foreground">
