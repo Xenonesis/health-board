@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react'
 import { PulseFitHero } from '@/components/ui/pulse-fit-hero'
 import { useQuoteStore } from '@/lib/quote-store'
-import { HeroStats } from '@/components/mediserve/hero-stats'
 import { useRouter } from 'next/navigation'
 import { formatPrice } from '@/lib/utils'
 
@@ -87,8 +86,8 @@ export function Hero() {
           text: "NABH & JCI Hospital Network",
           highlight: "Zero Patient Advisory Fees",
         }}
-        title="World-class medical care in India, transparent and simplified."
-        subtitle="Compare accredited JCI & NABH tertiary hospitals, receive verified surgeon opinions within 24 hours, and get transparent price estimates with zero paperwork stress."
+        title="30 Years of Helping Patients Access Treatment in India."
+        subtitle="Helping international patients find the right specialists, accredited JCI & NABH tertiary hospitals, and transparent treatment options in India with expert guidance and end-to-end support."
         primaryAction={{
           label: "Get Free Doctor Opinion",
           onClick: () => openModal(),
@@ -112,15 +111,10 @@ export function Hero() {
             "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
             "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face",
           ],
-          text: "Guiding 12,500+ international patients across 45+ countries",
+          text: "Trusted by 12,500+ international patients across 45+ countries",
         }}
         programs={programs}
       />
-
-      {/* Trust & SLA Verification Stats Strip */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-border">
-        <HeroStats />
-      </div>
     </div>
   )
 }
