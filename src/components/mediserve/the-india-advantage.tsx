@@ -282,6 +282,56 @@ const renderProcedureIcon = (type: ProcedureComparison['iconType']) => {
   }
 }
 
+// Reusable Taj Mahal image card component
+function TajMahalCard() {
+  return (
+    <div className="relative w-56 h-36 rounded-2xl overflow-hidden shadow-[0_8px_25px_rgba(0,0,0,0.08)] border border-[#e2ecf9] dark:border-slate-800 group">
+      <Image
+        src="/images/taj-mahal.webp"
+        alt="Taj Mahal, Agra, India - Global Medical Tourism Destination"
+        fill
+        className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        sizes="(max-width: 768px) 100vw, 250px"
+        priority
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white drop-shadow-md text-[10px] font-bold tracking-wide uppercase">
+        <span>Agra, India</span>
+        <span className="bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/30 text-[9px]">World Wonder</span>
+      </div>
+    </div>
+  )
+}
+
+// Reusable World Map + Heart Badge component
+function WorldMapBadge() {
+  return (
+    <div className="relative w-56 h-36 flex items-center justify-center">
+      {/* Dotted / Pale World Map Vector */}
+      <svg className="w-full h-full text-slate-300 dark:text-slate-700 opacity-65" viewBox="0 0 240 120" fill="currentColor">
+        <circle cx="45" cy="35" r="2" /><circle cx="55" cy="30" r="2" /><circle cx="65" cy="32" r="2.5" />
+        <circle cx="40" cy="45" r="2.5" /><circle cx="50" cy="42" r="3" /><circle cx="60" cy="45" r="2" />
+        <circle cx="48" cy="55" r="2" /><circle cx="58" cy="52" r="2.5" />
+        <circle cx="75" cy="72" r="2.5" /><circle cx="82" cy="80" r="3" /><circle cx="85" cy="90" r="2.5" /><circle cx="80" cy="100" r="2" />
+        <circle cx="115" cy="32" r="2.5" /><circle cx="125" cy="30" r="2" /><circle cx="130" cy="38" r="2.5" />
+        <circle cx="122" cy="55" r="3" /><circle cx="130" cy="62" r="3.5" /><circle cx="128" cy="75" r="3" /><circle cx="135" cy="85" r="2.5" />
+        <circle cx="150" cy="32" r="2.5" /><circle cx="162" cy="30" r="3" /><circle cx="175" cy="35" r="2.5" />
+        <circle cx="155" cy="45" r="3" /><circle cx="168" cy="48" r="3" /><circle cx="180" cy="45" r="2.5" />
+        <circle cx="160" cy="60" r="3.5" /><circle cx="165" cy="68" r="2.5" />
+        <circle cx="205" cy="82" r="3" /><circle cx="215" cy="85" r="2.5" /><circle cx="210" cy="92" r="2" />
+      </svg>
+
+      {/* Green Heart Badge with ECG Pulse */}
+      <div className="absolute right-2 top-1/2 -translate-y-1/2 w-13 h-13 rounded-2xl bg-gradient-to-br from-[#006644] to-[#004d33] shadow-[0_8px_20px_rgba(0,102,68,0.35)] flex items-center justify-center border-2 border-white dark:border-emerald-400/40">
+        <svg className="w-7 h-7 text-white stroke-current fill-none stroke-[2.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          <path d="M3.5 12h3.5l2-4 3 8 2-5 1.5 1h5" strokeWidth="1.8" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export function TheIndiaAdvantage() {
   return (
     <section className="py-14 sm:py-20 bg-[#f8fbff] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
@@ -293,29 +343,20 @@ export function TheIndiaAdvantage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* 1. Header Section with Authentic Taj Mahal Photograph & World Map Graphics */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-10 sm:mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-y-0 items-center mb-10 sm:mb-12">
           
-          {/* Left: Authentic Real Taj Mahal Image with Soft Edge Blend */}
-          <div className="hidden md:flex md:col-span-3 items-center justify-start">
-            <div className="relative w-56 h-36 rounded-2xl overflow-hidden shadow-[0_8px_25px_rgba(0,0,0,0.08)] border border-[#e2ecf9] dark:border-slate-800 group">
-              <Image
-                src="/images/taj-mahal.webp"
-                alt="Taj Mahal, Agra, India - Global Medical Tourism Destination"
-                fill
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, 250px"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white drop-shadow-md text-[10px] font-bold tracking-wide uppercase">
-                <span>Agra, India</span>
-                <span className="bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/30 text-[9px]">World Wonder</span>
-              </div>
-            </div>
+          {/* Mobile: Taj Mahal image shown on small screens, hidden on desktop */}
+          <div className="flex md:hidden justify-center mb-4">
+            <TajMahalCard />
+          </div>
+
+          {/* Desktop Left: Taj Mahal Image positioned at col-start-1 */}
+          <div className="hidden md:block md:col-span-3 md:col-start-1">
+            <TajMahalCard />
           </div>
 
           {/* Center: Title & Subtitle */}
-          <div className="md:col-span-6 text-center">
+          <div className="md:col-span-6 md:col-start-4 text-center px-2">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0a1c3b] dark:text-white uppercase font-sans">
               THE INDIA ADVANTAGE
             </h2>
@@ -328,31 +369,9 @@ export function TheIndiaAdvantage() {
             </div>
           </div>
 
-          {/* Right: World Map + Heart Badge Artwork matching Image #1 */}
-          <div className="hidden md:flex md:col-span-3 items-center justify-end">
-            <div className="relative w-56 h-36 flex items-center justify-center">
-              {/* Dotted / Pale World Map Vector */}
-              <svg className="w-full h-full text-slate-300 dark:text-slate-700 opacity-65" viewBox="0 0 240 120" fill="currentColor">
-                <circle cx="45" cy="35" r="2" /><circle cx="55" cy="30" r="2" /><circle cx="65" cy="32" r="2.5" />
-                <circle cx="40" cy="45" r="2.5" /><circle cx="50" cy="42" r="3" /><circle cx="60" cy="45" r="2" />
-                <circle cx="48" cy="55" r="2" /><circle cx="58" cy="52" r="2.5" />
-                <circle cx="75" cy="72" r="2.5" /><circle cx="82" cy="80" r="3" /><circle cx="85" cy="90" r="2.5" /><circle cx="80" cy="100" r="2" />
-                <circle cx="115" cy="32" r="2.5" /><circle cx="125" cy="30" r="2" /><circle cx="120" cy="40" r="3" /><circle cx="130" cy="38" r="2.5" />
-                <circle cx="122" cy="55" r="3" /><circle cx="130" cy="62" r="3.5" /><circle cx="128" cy="75" r="3" /><circle cx="135" cy="85" r="2.5" />
-                <circle cx="150" cy="32" r="2.5" /><circle cx="162" cy="30" r="3" /><circle cx="175" cy="35" r="2.5" />
-                <circle cx="155" cy="45" r="3" /><circle cx="168" cy="48" r="3" /><circle cx="180" cy="45" r="2.5" />
-                <circle cx="160" cy="60" r="3.5" /><circle cx="165" cy="68" r="2.5" />
-                <circle cx="205" cy="82" r="3" /><circle cx="215" cy="85" r="2.5" /><circle cx="210" cy="92" r="2" />
-              </svg>
-
-              {/* Green Heart Badge with ECG Pulse */}
-              <div className="absolute right-2 top-1/2 -translate-y-1/2 w-13 h-13 rounded-2xl bg-gradient-to-br from-[#006644] to-[#004d33] shadow-[0_8px_20px_rgba(0,102,68,0.35)] flex items-center justify-center border-2 border-white dark:border-emerald-400/40">
-                <svg className="w-7 h-7 text-white stroke-current fill-none stroke-[2.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                  <path d="M3.5 12h3.5l2-4 3 8 2-5 1.5 1h5" strokeWidth="1.8" />
-                </svg>
-              </div>
-            </div>
+          {/* Desktop Right: World Map + Heart Badge */}
+          <div className="hidden md:block md:col-span-3 md:col-start-10">
+            <WorldMapBadge />
           </div>
 
         </div>
@@ -422,15 +441,15 @@ export function TheIndiaAdvantage() {
                     </div>
                   </th>
 
-                  {/* Column 5: UK (London) (USD) */}
+                  {/* Column 5: UK (GBP) */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagUK />
-                      <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans leading-tight">
-                        UK<br /><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 normal-case">(London)</span>
+                      <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans">
+                        UK
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        (GBP)
                       </span>
                     </div>
                   </th>
@@ -461,15 +480,15 @@ export function TheIndiaAdvantage() {
                     </div>
                   </th>
 
-                  {/* Column 8: GERMANY (USD) */}
-                  <th className="py-4 px-3.5 text-center w-[11%]">
+                  {/* Column 8: GERMANY (EUR) */}
+                  <th className="py-4 px-3.5 text-center w-[11%] rounded-tr-2xl">
                     <div className="flex flex-col items-center justify-center">
                       <FlagGermany />
                       <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans">
                         GERMANY
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        (EUR)
                       </span>
                     </div>
                   </th>
@@ -492,7 +511,7 @@ export function TheIndiaAdvantage() {
                           {renderProcedureIcon(row.iconType)}
                         </div>
                         <div>
-                          <div className="font-bold text-[#0a1c3b] dark:text-white text-sm sm:text-[14.5px] leading-tight font-sans">
+                          <div className="font-black text-[#0a1c3b] dark:text-white text-sm sm:text-[14.5px] leading-tight font-sans">
                             {row.name}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
@@ -547,9 +566,7 @@ export function TheIndiaAdvantage() {
 
                     {/* Singapore */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <span className={cn(row.singapore === 'Quote required' || row.singapore === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
-                        {row.singapore}
-                      </span>
+                      <div>{row.singapore}</div>
                       {row.singaporeSub && (
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
                           {row.singaporeSub}
@@ -563,7 +580,6 @@ export function TheIndiaAdvantage() {
                         {row.germany}
                       </span>
                     </td>
-
                   </tr>
                 ))}
               </tbody>
@@ -571,169 +587,18 @@ export function TheIndiaAdvantage() {
           </div>
         </div>
 
-        {/* 3. Value Strip: "Why patients choose India" matching Image #1 */}
-        <div className="rounded-2xl bg-[#f0faf5] dark:bg-emerald-950/20 border border-[#c6ecda] dark:border-emerald-800/40 p-4 sm:p-5 mb-5 shadow-xs">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
-            
-            {/* Left Title */}
-            <div className="shrink-0 text-center lg:text-left">
-              <h3 className="text-base sm:text-lg font-black text-[#03543f] dark:text-emerald-400 leading-tight font-sans">
-                Why patients<br className="hidden lg:inline" /> choose India
-              </h3>
-            </div>
-
-            {/* 6 Value Pillars Grid with exact line-art SVGs */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full flex-1">
-              
-              {/* Pillar 1: Highly Experienced Specialists */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="7" r="4" />
-                    <path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" />
-                    <path d="M9 14l3 3 3-3" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  Highly Experienced Specialists
-                </span>
-              </div>
-
-              {/* Pillar 2: World-Class Hospitals & Infrastructure */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 21h18" />
-                    <path d="M7 21V7l5-4 5 4v14" />
-                    <path d="M12 9v4" />
-                    <path d="M10 11h4" />
-                    <circle cx="9" cy="17" r="0.8" fill="currentColor" />
-                    <circle cx="15" cy="17" r="0.8" fill="currentColor" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  World-Class Hospitals & Infrastructure
-                </span>
-              </div>
-
-              {/* Pillar 3: International Accreditations */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="9" r="6" />
-                    <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
-                    <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  International Accreditations
-                </span>
-              </div>
-
-              {/* Pillar 4: Transparent Pricing No Hidden Costs */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 6v12" />
-                    <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  Transparent Pricing No Hidden Costs
-                </span>
-              </div>
-
-              {/* Pillar 5: Dedicated International Patient Support */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="8" r="3.5" />
-                    <path d="M6 19a6 6 0 0 1 12 0" />
-                    <path d="M8 8a4 4 0 0 1 8 0v2.5" />
-                    <circle cx="16" cy="10.5" r="0.8" fill="currentColor" />
-                    <path d="M9 19v2a2 2 0 0 0 4 0v-2" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  Dedicated International Patient Support
-                </span>
-              </div>
-
-              {/* Pillar 6: Travel, Stay & Aftercare Support */}
-              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
-                  </svg>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
-                  Travel, Stay & Aftercare Support
-                </span>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-
-        {/* 4. Footnotes & Verification Details matching Image #1 */}
-        <div className="rounded-2xl bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-6 shadow-xs">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            
-            {/* Left: Disclaimer 4 Bullet Points */}
-            <div className="md:col-span-6 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center shrink-0 text-slate-500 dark:text-slate-400 mt-0.5">
-                <Info className="w-4 h-4" />
-              </div>
-              <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
-                <li className="flex items-start gap-1.5">
-                  <span className="text-slate-400">•</span>
-                  <span>Costs are indicative private-care estimates based on publicly available hospital, government and healthcare pricing data.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-slate-400">•</span>
-                  <span>Packages, inclusions, exchange rates and patient-specific requirements vary by country and provider.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-slate-400">•</span>
-                  <span>These figures are for comparison only and are not quotations.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-slate-400">•</span>
-                  <span>Final treatment costs are confirmed after clinical assessment and a hospital-issued estimate.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Middle: Footnotes * and ** */}
-            <div className="md:col-span-3 border-t md:border-t-0 md:border-l md:border-r border-slate-200 dark:border-slate-800 pt-4 md:pt-0 md:px-5 space-y-2 text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
-              <p>
-                <span className="font-bold text-slate-800 dark:text-slate-200">*</span> Spine surgery costs vary based on the specific procedure, levels involved and technology used.
-              </p>
-              <p>
-                <span className="font-bold text-slate-800 dark:text-slate-200">**</span> IVF costs vary based on medication, ICSI, genetic testing, embryo freezing and other components.
+        {/* 3. "Before You Choose Your Care, Know Who's Guiding You" Section (Editorial Light UI/UX) */}
+        <div className="relative z-20 w-full bg-[#faf7f2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-y border-[#ebe4dc] my-4 text-slate-900">
+          <div className="max-w-6xl mx-auto">
+            {/* Section Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-tight text-[#111c2e] leading-tight">
+                Before You Choose Your Care,<br className="hidden sm:inline" /> Know Who's Guiding You
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-slate-600 font-sans leading-relaxed">
+                Every procedure in this comparison table is supported by Mediserve's international patient team — board-certified specialists, transparent pricing, and end-to-end coordination from inquiry to recovery.
               </p>
             </div>
-
-            {/* Right: Last Updated Badge */}
-            <div className="md:col-span-3 flex items-center gap-3 bg-[#f8fbff] dark:bg-slate-900/60 p-3.5 rounded-xl border border-[#dce7f6] dark:border-slate-800">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                <Calendar className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                  Last Updated:
-                </div>
-                <div className="text-sm font-extrabold text-[#0a1c3b] dark:text-white">
-                  May 2026
-                </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                  Source: Hospital websites, government health data, industry reports.
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
 
