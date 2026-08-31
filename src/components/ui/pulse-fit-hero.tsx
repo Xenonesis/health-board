@@ -287,6 +287,119 @@ export function PulseFitHero({
 
       </div>
 
+      {/* 3. "Before You Choose Your Care, Know Who's Guiding You" Section (Editorial Light UI/UX) */}
+      <div className="relative z-20 w-full bg-[#faf7f2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-y border-[#ebe4dc] my-4 text-slate-900">
+        <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-tight text-[#111c2e] leading-tight">
+              Before You Choose Your Care, <br className="hidden sm:inline" />
+              <span className="text-[#2563eb] font-serif">
+                Know Who&apos;s Guiding You.
+              </span>
+            </h2>
+            {/* Accent Line */}
+            <div className="w-12 h-0.5 bg-[#f0a58f] mx-auto mt-3.5 mb-3.5 rounded-full" />
+            <p className="text-xs sm:text-sm text-[#556377] font-normal leading-relaxed">
+              Four questions every international patient should ask before travelling for treatment.
+            </p>
+          </div>
+
+          {/* 4 Guidance Question Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            
+            {/* Card 01 */}
+            <div className="relative flex flex-col items-center text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white border border-[#ebe4dc] shadow-[0_8px_30px_rgba(0,0,0,0.035)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] bg-[#fae9e2] px-2 py-0.5 rounded-md">
+                01
+              </span>
+              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-transform">
+                <svg className="w-9 h-9 text-[#c25e3e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] leading-snug min-h-[54px] flex items-center justify-center">
+                Why should I trust Mediserve?
+              </h3>
+              <div className="w-8 h-0.5 bg-[#f0a58f] mx-auto my-3.5 rounded-full" />
+              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                <strong className="font-semibold text-[#111c2e]">30 years of experience</strong> in medical travel and patient care.
+              </p>
+            </div>
+
+            {/* Card 02 */}
+            <div className="relative flex flex-col items-center text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white border border-[#ebe4dc] shadow-[0_8px_30px_rgba(0,0,0,0.035)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] bg-[#fae9e2] px-2 py-0.5 rounded-md">
+                02
+              </span>
+              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-transform">
+                <svg className="w-9 h-9 text-[#c25e3e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <circle cx="12" cy="11" r="2.5" />
+                  <path d="M7.5 18a4.5 4.5 0 0 1 9 0" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] leading-snug min-h-[54px] flex items-center justify-center">
+                How do you choose the right doctor &amp; hospital for my case?
+              </h3>
+              <div className="w-8 h-0.5 bg-[#f0a58f] mx-auto my-3.5 rounded-full" />
+              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                Our <strong className="font-semibold text-[#111c2e]">MSSM</strong> evaluates the specialist. Our <strong className="font-semibold text-[#111c2e]">MVI</strong> evaluates the hospital. We then match both to your specific medical needs.
+              </p>
+            </div>
+
+            {/* Card 03 */}
+            <div className="relative flex flex-col items-center text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white border border-[#ebe4dc] shadow-[0_8px_30px_rgba(0,0,0,0.035)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] bg-[#fae9e2] px-2 py-0.5 rounded-md">
+                03
+              </span>
+              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-transform">
+                <svg className="w-9 h-9 text-[#c25e3e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 4.5c-1.5-2-4.5-2-6 0-1.8 2.2-.5 4.5 2 6.5l4 3.5 4-3.5c2.5-2 3.8-4.3 2-6.5-1.5-2-4.5-2-6 0z" />
+                  <path d="M18 11.5l2.5 1.5c1 .6 1.5 1.7 1.5 2.8 0 2-1.7 3.7-3.7 3.7H15" />
+                  <path d="M6 11.5L3.5 13c-1 .6-1.5 1.7-1.5 2.8 0 2 1.7 3.7 3.7 3.7H9" />
+                  <path d="M9 19.5l3 2.5 3-2.5" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] leading-snug min-h-[54px] flex items-center justify-center">
+                Will someone support me after I arrive in India?
+              </h3>
+              <div className="w-8 h-0.5 bg-[#f0a58f] mx-auto my-3.5 rounded-full" />
+              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                From your first appointment to your <strong className="font-semibold text-[#111c2e]">journey home</strong>.
+              </p>
+            </div>
+
+            {/* Card 04 */}
+            <div className="relative flex flex-col items-center text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white border border-[#ebe4dc] shadow-[0_8px_30px_rgba(0,0,0,0.035)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] bg-[#fae9e2] px-2 py-0.5 rounded-md">
+                04
+              </span>
+              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-transform">
+                <svg className="w-9 h-9 text-[#c25e3e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <circle cx="14" cy="15.5" r="3.5" />
+                  <path d="M12.8 14.3h2.4" />
+                  <path d="M12.8 15.3h2.4" />
+                  <path d="M12.8 15.3c.7 0 1.2.3 1.2.8s-.5.8-1.2.8h-1.2l2.2 2" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] leading-snug min-h-[54px] flex items-center justify-center">
+                What will it cost?
+              </h3>
+              <div className="w-8 h-0.5 bg-[#f0a58f] mx-auto my-3.5 rounded-full" />
+              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                <strong className="font-semibold text-[#111c2e]">Clarity</strong> before you travel.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
       {/* Program / Speciality Cards Continuous Ticker Carousel */}
       {programs.length > 0 && (
         <div className="relative z-10 w-full overflow-hidden py-4 sm:py-5 border-t border-slate-800/80 bg-slate-950/50 mt-4 sm:mt-6">
