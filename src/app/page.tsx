@@ -3,6 +3,7 @@ import { Header } from '@/components/mediserve/header'
 import { Hero } from '@/components/mediserve/hero'
 import { PopularProcedures } from '@/components/mediserve/popular-procedures'
 import { HowItWorks } from '@/components/mediserve/how-it-works'
+import { TheHospitalsWeTrust } from '@/components/mediserve/the-hospitals-we-trust'
 import { FeaturedIn } from '@/components/mediserve/featured-in'
 import { FeaturedHospitals } from '@/components/mediserve/featured-hospitals'
 import { Accreditations } from '@/components/mediserve/accreditations'
@@ -35,9 +36,9 @@ export default function Home() {
         <Hero />
         <PopularProcedures />
         <HowItWorks />
+        <TheHospitalsWeTrust />
         <FeaturedIn />
         <FeaturedHospitals />
-        <CostCalculator />
         <CostComparisonChart />
         <Testimonials />
         <Accreditations />
