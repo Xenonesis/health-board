@@ -1,26 +1,17 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import {
-  Heart,
-  Activity,
   Calendar,
   Info,
-  CheckCircle2,
-  Plane,
-  Building2,
-  Award,
-  CircleDollarSign,
-  Headphones,
-  UserCheck,
-  Stethoscope,
-  Sparkles
+  Stethoscope
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-// SVG Country Flags
+// Flag Components matching Image #1
 const FlagIndia = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#f93" d="M0 0h640v160H0z" />
     <path fill="#fff" d="M0 160h640v160H0z" />
     <path fill="#128807" d="M0 320h640v160H0z" />
@@ -47,7 +38,7 @@ const FlagIndia = () => (
 )
 
 const FlagThailand = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#a51931" d="M0 0h640v480H0z" />
     <path fill="#f4f5f8" d="M0 80h640v320H0z" />
     <path fill="#2d2a4a" d="M0 160h640v160H0z" />
@@ -55,18 +46,18 @@ const FlagThailand = () => (
 )
 
 const FlagUAE = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#00732f" d="M0 0h640v160H0z" />
     <path fill="#fff" d="M0 160h640v160H0z" />
     <path fill="#000" d="M0 320h640v160H0z" />
-    <path fill="red" d="M0 0h220v480H0z" />
+    <path fill="red" d="M0 0h200v480H0z" />
   </svg>
 )
 
 const FlagUK = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
-    <clipPath id="uk-clip"><path d="M0 0h640v480H0z"/></clipPath>
-    <g clipPath="url(#uk-clip)">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <clipPath id="uk-clip-adv"><path d="M0 0h640v480H0z"/></clipPath>
+    <g clipPath="url(#uk-clip-adv)">
       <path fill="#012169" d="M0 0h640v480H0z" />
       <path fill="#fff" d="M0 0l640 480m0-480L0 480" stroke="#fff" strokeWidth="60" />
       <path fill="#c8102e" d="M0 0l640 480m0-480L0 480" stroke="#c8102e" strokeWidth="40" />
@@ -77,11 +68,10 @@ const FlagUK = () => (
 )
 
 const FlagUSA = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#bd3d44" d="M0 0h640v480H0z" />
     <path stroke="#fff" strokeWidth="37" d="M0 55.5h640M0 129.5h640M0 203.5h640M0 277.5h640M0 351.5h640M0 425.5h640" />
     <path fill="#192f5d" d="M0 0h260v260H0z" />
-    {/* Stars abstraction */}
     <g fill="#fff">
       <circle cx="40" cy="40" r="8" />
       <circle cx="90" cy="40" r="8" />
@@ -106,7 +96,7 @@ const FlagUSA = () => (
 )
 
 const FlagSingapore = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#ed2939" d="M0 0h640v240H0z" />
     <path fill="#fff" d="M0 240h640v240H0z" />
     <circle cx="120" cy="120" r="60" fill="#fff" />
@@ -122,118 +112,11 @@ const FlagSingapore = () => (
 )
 
 const FlagGermany = () => (
-  <svg className="w-8 h-5.5 rounded-sm shadow-xs border border-slate-200 dark:border-slate-700" viewBox="0 0 640 480">
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#000" d="M0 0h640v160H0z" />
     <path fill="#d00" d="M0 160h640v160H0z" />
     <path fill="#ffce00" d="M0 320h640v160H0z" />
   </svg>
-)
-
-// Taj Mahal Artwork SVG
-const TajMahalArt = () => (
-  <div className="relative w-36 sm:w-44 md:w-56 h-28 sm:h-32 flex items-center justify-center select-none pointer-events-none">
-    <svg className="w-full h-full drop-shadow-md text-[#d6b177] dark:text-[#c49a58]" viewBox="0 0 200 130" fill="none">
-      <defs>
-        <linearGradient id="tajSky" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#fff8ed" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#fdfbf7" stopOpacity="0.2" />
-        </linearGradient>
-        <linearGradient id="tajMarble" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="50%" stopColor="#f7f3ec" />
-          <stop offset="100%" stopColor="#e8dfcf" />
-        </linearGradient>
-      </defs>
-      
-      {/* Background Soft Glow */}
-      <circle cx="100" cy="65" r="55" fill="url(#tajSky)" />
-      
-      {/* Reflection Pool */}
-      <path d="M75 105 L125 105 L135 125 L65 125 Z" fill="#e8f3fc" stroke="#c0daf5" strokeWidth="0.8" opacity="0.7" />
-      <line x1="85" y1="112" x2="115" y2="112" stroke="#90c0ef" strokeWidth="0.6" strokeDasharray="3 2" />
-      <line x1="78" y1="118" x2="122" y2="118" stroke="#90c0ef" strokeWidth="0.6" strokeDasharray="4 2" />
-
-      {/* Base Plinth */}
-      <rect x="50" y="88" width="100" height="8" rx="1" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.9" />
-      
-      {/* Main Central Block */}
-      <rect x="68" y="58" width="64" height="30" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.9" />
-      {/* Grand Arch (Iwan) */}
-      <path d="M84 88 V68 Q100 58 116 68 V88 Z" fill="#4a3e31" stroke="currentColor" strokeWidth="0.8" />
-      <path d="M88 88 V72 Q100 64 112 72 V88 Z" fill="#2d241c" />
-      
-      {/* Side Arches Left & Right */}
-      <path d="M72 70 V62 Q76 58 80 62 V70 Z" fill="#ded5c4" stroke="currentColor" strokeWidth="0.6" />
-      <path d="M72 84 V76 Q76 72 80 76 V84 Z" fill="#ded5c4" stroke="currentColor" strokeWidth="0.6" />
-      <path d="M120 70 V62 Q124 58 128 62 V70 Z" fill="#ded5c4" stroke="currentColor" strokeWidth="0.6" />
-      <path d="M120 84 V76 Q124 72 128 76 V84 Z" fill="#ded5c4" stroke="currentColor" strokeWidth="0.6" />
-
-      {/* Main Central Onion Dome */}
-      <path d="M85 58 C85 40 92 32 100 24 C108 32 115 40 115 58 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="1" />
-      {/* Dome Finial */}
-      <line x1="100" y1="24" x2="100" y2="15" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="100" cy="15" r="1.5" fill="#d6b177" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Small Side Domes (Chattris) */}
-      <path d="M73 58 C73 50 77 46 80 44 C83 46 87 50 87 58 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="80" y1="44" x2="80" y2="39" stroke="currentColor" strokeWidth="0.8" />
-      <path d="M113 58 C113 50 117 46 120 44 C123 46 127 50 127 58 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="120" y1="44" x2="120" y2="39" stroke="currentColor" strokeWidth="0.8" />
-
-      {/* Left Outer Minaret */}
-      <path d="M38 96 L41 42 L45 42 L48 96 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.9" />
-      <line x1="39" y1="78" x2="47" y2="78" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="40" y1="60" x2="46" y2="60" stroke="currentColor" strokeWidth="0.8" />
-      <path d="M40 42 C40 38 43 36 43 34 C43 36 46 38 46 42 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="43" y1="34" x2="43" y2="30" stroke="currentColor" strokeWidth="0.8" />
-
-      {/* Right Outer Minaret */}
-      <path d="M152 96 L155 42 L159 42 L162 96 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.9" />
-      <line x1="153" y1="78" x2="161" y2="78" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="154" y1="60" x2="160" y2="60" stroke="currentColor" strokeWidth="0.8" />
-      <path d="M154 42 C154 38 157 36 157 34 C157 36 160 38 160 42 Z" fill="url(#tajMarble)" stroke="currentColor" strokeWidth="0.8" />
-      <line x1="157" y1="34" x2="157" y2="30" stroke="currentColor" strokeWidth="0.8" />
-
-      {/* Garden Trees */}
-      <circle cx="28" cy="92" r="6" fill="#7fa668" opacity="0.8" />
-      <circle cx="34" cy="94" r="5" fill="#5f8c47" opacity="0.8" />
-      <circle cx="166" cy="94" r="5" fill="#5f8c47" opacity="0.8" />
-      <circle cx="172" cy="92" r="6" fill="#7fa668" opacity="0.8" />
-    </svg>
-  </div>
-)
-
-// World Map with Heart Badge SVG
-const WorldMapHeartArt = () => (
-  <div className="relative w-36 sm:w-44 md:w-56 h-28 sm:h-32 flex items-center justify-center select-none pointer-events-none">
-    {/* Dotted World Map Background */}
-    <svg className="w-full h-full text-slate-300 dark:text-slate-700 opacity-60" viewBox="0 0 240 120" fill="currentColor">
-      {/* North America */}
-      <circle cx="45" cy="35" r="2" /><circle cx="55" cy="30" r="2" /><circle cx="65" cy="32" r="2.5" />
-      <circle cx="40" cy="45" r="2.5" /><circle cx="50" cy="42" r="3" /><circle cx="60" cy="45" r="2" />
-      <circle cx="48" cy="55" r="2" /><circle cx="58" cy="52" r="2.5" />
-      {/* South America */}
-      <circle cx="75" cy="72" r="2.5" /><circle cx="82" cy="80" r="3" /><circle cx="85" cy="90" r="2.5" /><circle cx="80" cy="100" r="2" />
-      {/* Europe */}
-      <circle cx="115" cy="32" r="2.5" /><circle cx="125" cy="30" r="2" /><circle cx="120" cy="40" r="3" /><circle cx="130" cy="38" r="2.5" />
-      {/* Africa */}
-      <circle cx="122" cy="55" r="3" /><circle cx="130" cy="62" r="3.5" /><circle cx="128" cy="75" r="3" /><circle cx="135" cy="85" r="2.5" />
-      {/* Asia & India */}
-      <circle cx="150" cy="32" r="2.5" /><circle cx="162" cy="30" r="3" /><circle cx="175" cy="35" r="2.5" />
-      <circle cx="155" cy="45" r="3" /><circle cx="168" cy="48" r="3" /><circle cx="180" cy="45" r="2.5" />
-      <circle cx="160" cy="60" r="3.5" /><circle cx="165" cy="68" r="2.5" /> {/* India Beacon */}
-      {/* Australia */}
-      <circle cx="205" cy="82" r="3" /><circle cx="215" cy="85" r="2.5" /><circle cx="210" cy="92" r="2" />
-    </svg>
-
-    {/* Green Heart Badge with ECG Pulse */}
-    <div className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#006644] to-[#004d33] shadow-[0_8px_20px_rgba(0,102,68,0.35)] flex items-center justify-center border-2 border-white/80 dark:border-emerald-400/40 transform hover:scale-105 transition-transform">
-      <svg className="w-7 h-7 text-white stroke-current fill-none stroke-[2.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-        <path d="M3.5 12h3.5l2-4 3 8 2-5 1.5 1h5" strokeWidth="1.8" />
-      </svg>
-    </div>
-  </div>
 )
 
 // Data Table Matrix
@@ -341,7 +224,7 @@ const COMPARISON_DATA: ProcedureComparison[] = [
   }
 ]
 
-// Procedure Icon Helper
+// Procedure Icon Helper matching Image #1
 const renderProcedureIcon = (type: ProcedureComparison['iconType']) => {
   switch (type) {
     case 'cardio':
@@ -401,7 +284,7 @@ const renderProcedureIcon = (type: ProcedureComparison['iconType']) => {
 
 export function TheIndiaAdvantage() {
   return (
-    <section className="py-14 sm:py-20 bg-[#f9fbfe] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
+    <section className="py-14 sm:py-20 bg-[#f8fbff] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
       
       {/* Background Subtle Ambient Glows */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
@@ -409,31 +292,67 @@ export function TheIndiaAdvantage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* 1. Header Section with Taj Mahal & World Map Graphics */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10 sm:mb-12">
+        {/* 1. Header Section with Authentic Taj Mahal Photograph & World Map Graphics */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-10 sm:mb-12">
           
-          {/* Left: Taj Mahal Artwork */}
-          <div className="hidden md:flex justify-start shrink-0">
-            <TajMahalArt />
+          {/* Left: Authentic Real Taj Mahal Image with Soft Edge Blend */}
+          <div className="hidden md:flex md:col-span-3 items-center justify-start">
+            <div className="relative w-56 h-36 rounded-2xl overflow-hidden shadow-[0_8px_25px_rgba(0,0,0,0.08)] border border-[#e2ecf9] dark:border-slate-800 group">
+              <Image
+                src="/images/taj-mahal.webp"
+                alt="Taj Mahal, Agra, India - Global Medical Tourism Destination"
+                fill
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                sizes="(max-width: 768px) 100vw, 250px"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white drop-shadow-md text-[10px] font-bold tracking-wide uppercase">
+                <span>Agra, India</span>
+                <span className="bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/30 text-[9px]">World Wonder</span>
+              </div>
+            </div>
           </div>
 
           {/* Center: Title & Subtitle */}
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0a1c3b] dark:text-white uppercase font-sans">
+          <div className="md:col-span-6 text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0a1c3b] dark:text-white uppercase font-sans">
               THE INDIA ADVANTAGE
             </h2>
-            <p className="mt-1.5 text-base sm:text-lg md:text-xl font-bold text-[#027a48] dark:text-emerald-400 font-sans tracking-tight">
+            <p className="mt-1.5 text-base sm:text-lg lg:text-xl font-bold text-[#027a48] dark:text-emerald-400 font-sans tracking-tight">
               World-class treatment. Exceptional expertise. Remarkable value.
             </p>
-            <div className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
+            <div className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
               <p>Indicative private-care treatment costs across key international destinations.</p>
               <p className="font-medium text-slate-700 dark:text-slate-200">India offers the right combination of quality, safety and affordability.</p>
             </div>
           </div>
 
-          {/* Right: World Map + Heart Badge Artwork */}
-          <div className="hidden md:flex justify-end shrink-0">
-            <WorldMapHeartArt />
+          {/* Right: World Map + Heart Badge Artwork matching Image #1 */}
+          <div className="hidden md:flex md:col-span-3 items-center justify-end">
+            <div className="relative w-56 h-36 flex items-center justify-center">
+              {/* Dotted / Pale World Map Vector */}
+              <svg className="w-full h-full text-slate-300 dark:text-slate-700 opacity-65" viewBox="0 0 240 120" fill="currentColor">
+                <circle cx="45" cy="35" r="2" /><circle cx="55" cy="30" r="2" /><circle cx="65" cy="32" r="2.5" />
+                <circle cx="40" cy="45" r="2.5" /><circle cx="50" cy="42" r="3" /><circle cx="60" cy="45" r="2" />
+                <circle cx="48" cy="55" r="2" /><circle cx="58" cy="52" r="2.5" />
+                <circle cx="75" cy="72" r="2.5" /><circle cx="82" cy="80" r="3" /><circle cx="85" cy="90" r="2.5" /><circle cx="80" cy="100" r="2" />
+                <circle cx="115" cy="32" r="2.5" /><circle cx="125" cy="30" r="2" /><circle cx="120" cy="40" r="3" /><circle cx="130" cy="38" r="2.5" />
+                <circle cx="122" cy="55" r="3" /><circle cx="130" cy="62" r="3.5" /><circle cx="128" cy="75" r="3" /><circle cx="135" cy="85" r="2.5" />
+                <circle cx="150" cy="32" r="2.5" /><circle cx="162" cy="30" r="3" /><circle cx="175" cy="35" r="2.5" />
+                <circle cx="155" cy="45" r="3" /><circle cx="168" cy="48" r="3" /><circle cx="180" cy="45" r="2.5" />
+                <circle cx="160" cy="60" r="3.5" /><circle cx="165" cy="68" r="2.5" />
+                <circle cx="205" cy="82" r="3" /><circle cx="215" cy="85" r="2.5" /><circle cx="210" cy="92" r="2" />
+              </svg>
+
+              {/* Green Heart Badge with ECG Pulse */}
+              <div className="absolute right-2 top-1/2 -translate-y-1/2 w-13 h-13 rounded-2xl bg-gradient-to-br from-[#006644] to-[#004d33] shadow-[0_8px_20px_rgba(0,102,68,0.35)] flex items-center justify-center border-2 border-white dark:border-emerald-400/40">
+                <svg className="w-7 h-7 text-white stroke-current fill-none stroke-[2.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  <path d="M3.5 12h3.5l2-4 3 8 2-5 1.5 1h5" strokeWidth="1.8" />
+                </svg>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -652,7 +571,7 @@ export function TheIndiaAdvantage() {
           </div>
         </div>
 
-        {/* 3. Value Strip: "Why patients choose India" */}
+        {/* 3. Value Strip: "Why patients choose India" matching Image #1 */}
         <div className="rounded-2xl bg-[#f0faf5] dark:bg-emerald-950/20 border border-[#c6ecda] dark:border-emerald-800/40 p-4 sm:p-5 mb-5 shadow-xs">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
             
@@ -663,63 +582,90 @@ export function TheIndiaAdvantage() {
               </h3>
             </div>
 
-            {/* 6 Value Pillars Grid */}
+            {/* 6 Value Pillars Grid with exact line-art SVGs */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full flex-1">
               
-              {/* Pillar 1 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 1: Highly Experienced Specialists */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <UserCheck className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" />
+                    <path d="M9 14l3 3 3-3" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Highly Experienced Specialists
                 </span>
               </div>
 
-              {/* Pillar 2 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 2: World-Class Hospitals & Infrastructure */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <Building2 className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M7 21V7l5-4 5 4v14" />
+                    <path d="M12 9v4" />
+                    <path d="M10 11h4" />
+                    <circle cx="9" cy="17" r="0.8" fill="currentColor" />
+                    <circle cx="15" cy="17" r="0.8" fill="currentColor" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   World-Class Hospitals & Infrastructure
                 </span>
               </div>
 
-              {/* Pillar 3 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 3: International Accreditations */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <Award className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
+                    <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   International Accreditations
                 </span>
               </div>
 
-              {/* Pillar 4 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 4: Transparent Pricing No Hidden Costs */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <CircleDollarSign className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 6v12" />
+                    <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Transparent Pricing No Hidden Costs
                 </span>
               </div>
 
-              {/* Pillar 5 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 5: Dedicated International Patient Support */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <Headphones className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="3.5" />
+                    <path d="M6 19a6 6 0 0 1 12 0" />
+                    <path d="M8 8a4 4 0 0 1 8 0v2.5" />
+                    <circle cx="16" cy="10.5" r="0.8" fill="currentColor" />
+                    <path d="M9 19v2a2 2 0 0 0 4 0v-2" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Dedicated International Patient Support
                 </span>
               </div>
 
-              {/* Pillar 6 */}
-              <div className="flex items-center gap-2.5 bg-white/70 dark:bg-slate-900/50 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+              {/* Pillar 6: Travel, Stay & Aftercare Support */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <Plane className="w-4 h-4" />
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
+                  </svg>
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Travel, Stay & Aftercare Support
@@ -731,7 +677,7 @@ export function TheIndiaAdvantage() {
           </div>
         </div>
 
-        {/* 4. Footnotes & Verification Details */}
+        {/* 4. Footnotes & Verification Details matching Image #1 */}
         <div className="rounded-2xl bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-6 shadow-xs">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             

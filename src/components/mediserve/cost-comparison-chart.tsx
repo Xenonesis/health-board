@@ -1,241 +1,402 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList } from 'recharts'
-import { TrendingDown, BarChart3, Info } from 'lucide-react'
-import { Card } from '@/components/ui/card'
-import { useCurrencyStore } from '@/lib/currency-store'
-import { formatPrice, formatPriceShort, convertToCurrency } from '@/lib/utils'
+import React from 'react'
+import {
+  ShieldCheck,
+  Info
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-interface CustomTooltipProps {
-  active?: boolean
-  payload?: { name: string; value: number; color: string; fill: string }[]
-  label?: string
-  currency: 'USD' | 'INR'
-}
+// Accurate SVG Country Flags matching Image #1
+const FlagIndia = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#f93" d="M0 0h640v160H0z" />
+    <path fill="#fff" d="M0 160h640v160H0z" />
+    <path fill="#128807" d="M0 320h640v160H0z" />
+    <g transform="matrix(3.2 0 0 3.2 320 240)">
+      <circle r="20" fill="#008" />
+      <circle r="17.5" fill="#fff" />
+      <circle r="3.5" fill="#008" />
+      <g id="d">
+        <g id="c">
+          <g id="b">
+            <g id="a">
+              <circle r=".9" fill="#008" transform="rotate(7.5) translate(17.5)" />
+              <path fill="#008" d="M0 17.5L.6 3 0 0l-.6 3L0 17.5z" />
+            </g>
+            <use href="#a" transform="scale(-1)" />
+          </g>
+          <use href="#b" transform="rotate(90)" />
+        </g>
+        <use href="#c" transform="rotate(45)" />
+      </g>
+      <use href="#d" transform="rotate(22.5)" />
+    </g>
+  </svg>
+)
 
-interface Procedure {
+const FlagThailand = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#a51931" d="M0 0h640v480H0z" />
+    <path fill="#f4f5f8" d="M0 80h640v320H0z" />
+    <path fill="#2d2a4a" d="M0 160h640v160H0z" />
+  </svg>
+)
+
+const FlagUAE = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#00732f" d="M0 0h640v160H0z" />
+    <path fill="#fff" d="M0 160h640v160H0z" />
+    <path fill="#000" d="M0 320h640v160H0z" />
+    <path fill="red" d="M0 0h200v480H0z" />
+  </svg>
+)
+
+const FlagChina = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#de2910" d="M0 0h640v480H0z" />
+    {/* Large Star */}
+    <g transform="translate(100, 120) scale(40)">
+      <polygon fill="#ffde00" points="0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809" />
+    </g>
+    {/* Small Stars */}
+    <g transform="translate(190, 50) rotate(-20) scale(14)">
+      <polygon fill="#ffde00" points="0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809" />
+    </g>
+    <g transform="translate(230, 90) rotate(10) scale(14)">
+      <polygon fill="#ffde00" points="0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809" />
+    </g>
+    <g transform="translate(230, 150) scale(14)">
+      <polygon fill="#ffde00" points="0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809" />
+    </g>
+    <g transform="translate(190, 190) rotate(20) scale(14)">
+      <polygon fill="#ffde00" points="0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809" />
+    </g>
+  </svg>
+)
+
+const FlagUK = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <clipPath id="uk-clip-chart"><path d="M0 0h640v480H0z"/></clipPath>
+    <g clipPath="url(#uk-clip-chart)">
+      <path fill="#012169" d="M0 0h640v480H0z" />
+      <path fill="#fff" d="M0 0l640 480m0-480L0 480" stroke="#fff" strokeWidth="60" />
+      <path fill="#c8102e" d="M0 0l640 480m0-480L0 480" stroke="#c8102e" strokeWidth="40" />
+      <path fill="#fff" d="M320 0v480M0 240h640" stroke="#fff" strokeWidth="100" />
+      <path fill="#c8102e" d="M320 0v480M0 240h640" stroke="#c8102e" strokeWidth="60" />
+    </g>
+  </svg>
+)
+
+const FlagGermany = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#000" d="M0 0h640v160H0z" />
+    <path fill="#d00" d="M0 160h640v160H0z" />
+    <path fill="#ffce00" d="M0 320h640v160H0z" />
+  </svg>
+)
+
+const FlagSingapore = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#ed2939" d="M0 0h640v240H0z" />
+    <path fill="#fff" d="M0 240h640v240H0z" />
+    <circle cx="120" cy="120" r="60" fill="#fff" />
+    <circle cx="140" cy="120" r="60" fill="#ed2939" />
+    <g fill="#fff">
+      <circle cx="160" cy="90" r="6" />
+      <circle cx="180" cy="110" r="6" />
+      <circle cx="170" cy="140" r="6" />
+      <circle cx="145" cy="140" r="6" />
+      <circle cx="135" cy="110" r="6" />
+    </g>
+  </svg>
+)
+
+const FlagUSA = () => (
+  <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
+    <path fill="#bd3d44" d="M0 0h640v480H0z" />
+    <path stroke="#fff" strokeWidth="37" d="M0 55.5h640M0 129.5h640M0 203.5h640M0 277.5h640M0 351.5h640M0 425.5h640" />
+    <path fill="#192f5d" d="M0 0h260v260H0z" />
+    <g fill="#fff">
+      <circle cx="40" cy="40" r="8" />
+      <circle cx="90" cy="40" r="8" />
+      <circle cx="140" cy="40" r="8" />
+      <circle cx="190" cy="40" r="8" />
+      <circle cx="65" cy="80" r="8" />
+      <circle cx="115" cy="80" r="8" />
+      <circle cx="165" cy="80" r="8" />
+      <circle cx="40" cy="120" r="8" />
+      <circle cx="90" cy="120" r="8" />
+      <circle cx="140" cy="120" r="8" />
+      <circle cx="190" cy="120" r="8" />
+      <circle cx="65" cy="160" r="8" />
+      <circle cx="115" cy="160" r="8" />
+      <circle cx="165" cy="160" r="8" />
+      <circle cx="40" cy="200" r="8" />
+      <circle cx="90" cy="200" r="8" />
+      <circle cx="140" cy="200" r="8" />
+      <circle cx="190" cy="200" r="8" />
+    </g>
+  </svg>
+)
+
+// 8 Countries Data Matrix
+interface ChartBarItem {
   id: string
   name: string
-  startingPrice: number
-  destinations: string[]
+  costFormatted: string
+  costValue: number // in thousands USD for height computation
+  barColor: string
+  flag: React.ReactNode
 }
 
-const DESTINATIONS = ['India', 'Turkey', 'Thailand', 'UAE', 'Spain']
-
-const destinationColors: Record<string, string> = {
-  India: '#080808', // Primary Ink / Best Value
-  Turkey: '#3b89ff', // Accent Blue
-  Thailand: '#ff6b00', // Accent Orange
-  UAE: '#7a3dff', // Accent Purple
-  Spain: '#ed52cb', // Accent Pink
-}
-
-const destinationMultipliers: Record<string, number> = {
-  India: 1.0,
-  Turkey: 1.25,
-  Thailand: 1.35,
-  UAE: 1.6,
-  Spain: 1.9,
-}
-
-const CustomTooltip = ({ active, payload, label, currency }: CustomTooltipProps) => {
-  if (active && payload && payload.length) {
-    const rawVal = payload[0]?.value || 0
-    return (
-      <div className="bg-card border border-border rounded-[4px] shadow-layered p-3 font-mono text-xs">
-        <p className="font-semibold text-foreground mb-1">{label}</p>
-        {payload.map((entry, idx: number) => (
-          <p key={idx} className="text-xs" style={{ color: entry.color }}>
-            <span className="font-medium">{entry.name}:</span>{' '}
-            {currency === 'USD' ? `$${rawVal.toLocaleString('en-US')}` : `₹${rawVal.toLocaleString('en-IN')}`}
-          </p>
-        ))}
-      </div>
-    )
+const BAR_CHART_DATA: ChartBarItem[] = [
+  {
+    id: 'india',
+    name: 'INDIA',
+    costFormatted: '$8K',
+    costValue: 8,
+    barColor: 'bg-[#0052cc] dark:bg-[#0066ff]',
+    flag: <FlagIndia />
+  },
+  {
+    id: 'thailand',
+    name: 'THAILAND',
+    costFormatted: '$20K',
+    costValue: 20,
+    barColor: 'bg-[#009688] dark:bg-[#0ea5e9]',
+    flag: <FlagThailand />
+  },
+  {
+    id: 'uae',
+    name: 'UAE',
+    costFormatted: '$30K',
+    costValue: 30,
+    barColor: 'bg-[#8b5cf6] dark:bg-[#a78bfa]',
+    flag: <FlagUAE />
+  },
+  {
+    id: 'china',
+    name: 'CHINA',
+    costFormatted: '$33K',
+    costValue: 33,
+    barColor: 'bg-[#ec4899] dark:bg-[#f472b6]',
+    flag: <FlagChina />
+  },
+  {
+    id: 'uk',
+    name: 'UK (LONDON)',
+    costFormatted: '$45K',
+    costValue: 45,
+    barColor: 'bg-[#f97316] dark:bg-[#fb923c]',
+    flag: <FlagUK />
+  },
+  {
+    id: 'germany',
+    name: 'GERMANY',
+    costFormatted: '$55K',
+    costValue: 55,
+    barColor: 'bg-[#0a2540] dark:bg-[#1e293b]',
+    flag: <FlagGermany />
+  },
+  {
+    id: 'singapore',
+    name: 'SINGAPORE',
+    costFormatted: '$60K',
+    costValue: 60,
+    barColor: 'bg-[#4f46e5] dark:bg-[#6366f1]',
+    flag: <FlagSingapore />
+  },
+  {
+    id: 'usa',
+    name: 'USA',
+    costFormatted: '$75K+',
+    costValue: 75,
+    barColor: 'bg-[#ef4444] dark:bg-[#f87171]',
+    flag: <FlagUSA />
   }
-  return null
-}
+]
+
+const Y_AXIS_TICKS = [
+  { label: '$80K', percent: 100 },
+  { label: '$70K', percent: 87.5 },
+  { label: '$60K', percent: 75 },
+  { label: '$50K', percent: 62.5 },
+  { label: '$40K', percent: 50 },
+  { label: '$30K', percent: 37.5 },
+  { label: '$20K', percent: 25 },
+  { label: '$10K', percent: 12.5 },
+  { label: '$0', percent: 0 }
+]
 
 export function CostComparisonChart() {
-  const [procedures, setProcedures] = useState<Procedure[]>([])
-  const [selectedProcedure, setSelectedProcedure] = useState<string>('')
-  const [loading, setLoading] = useState(true)
-  const { currency } = useCurrencyStore()
-
-  useEffect(() => {
-    fetch('/api/procedures')
-      .then(r => r.json())
-      .then(data => {
-        const procs = (data.procedures || []).map((p: Procedure & { destinations: string }) => ({
-          ...p,
-          destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations || '[]'),
-        }))
-        procs.sort((a: Procedure, b: Procedure) => a.name.localeCompare(b.name))
-        setProcedures(procs)
-        if (procs.length > 0) setSelectedProcedure(procs[0].id)
-        setLoading(false)
-      })
-      .catch(() => setLoading(false))
-  }, [])
-
-  const chartData = useMemo(() => {
-    const proc = procedures.find(p => p.id === selectedProcedure)
-    if (!proc) return []
-
-    // Convert base price to active currency
-    const basePrice = currency === 'USD' ? convertToCurrency(proc.startingPrice, 'USD') : proc.startingPrice
-
-    return DESTINATIONS.map(country => {
-      const mult = destinationMultipliers[country] ?? 1.5
-      const cost = Math.round(basePrice * mult)
-      return {
-        country,
-        cost,
-        fill: destinationColors[country] || '#64748b',
-        savings: country === 'India' ? 'Best Price' : `+${Math.round((mult - 1) * 100)}%`,
-      }
-    })
-  }, [selectedProcedure, procedures, currency])
-
-  const selectedProc = procedures.find(p => p.id === selectedProcedure)
-  const indiaCost = chartData.find(d => d.country === 'India')?.cost || 0
-  const maxCost = chartData.find(d => d.country === 'Spain')?.cost || 0
-  const savingsPct = maxCost > 0 ? Math.round(((maxCost - indiaCost) / maxCost) * 100) : 0
-
   return (
-    <section className="py-16 md:py-24 bg-[#fafafa] dark:bg-[#0c0c0c] border-y border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-muted border border-border text-xs font-mono font-medium text-foreground mb-4">
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span>GLOBAL HEALTHCARE BENCHMARK</span>
+    <section className="py-14 sm:py-20 bg-[#f8fbff] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
+      
+      {/* Subtle Background Glows */}
+      <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-[130px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* 1. Section Top Badge & Heading */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e6f0fc] dark:bg-sky-950/40 border border-[#cbe0fc] dark:border-sky-800/40 text-xs font-bold text-[#0052cc] dark:text-sky-400 uppercase tracking-wider mb-4 shadow-2xs">
+            <span>CROSS-BORDER PRICE TRANSPARENCY</span>
           </div>
-          <h2 className="font-display-lg text-foreground mb-3">
-            Cross-Border Price Transparency
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0a1c3b] dark:text-white uppercase font-sans">
+            See How India Offers World-Class Care at Lower Costs
           </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            Compare verified surgical packages in {currency === 'USD' ? 'USD ($)' : 'INR (₹)'} across accredited medical destinations. India offers world-class clinical outcomes at 40–80% lower cost.
+
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
+            Indicative private-care overall treatment costs in USD. Lower cost. Same quality. Better experience.
           </p>
+
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
-          {/* Controls & Procedure Selector */}
-          <div className="p-6 rounded-[8px] border border-border bg-card shadow-layered space-y-5">
-            <div>
-              <label className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2 font-mono">
-                Select Treatment Category
-              </label>
-              {loading ? (
-                <div className="h-10 rounded-[4px] bg-muted animate-pulse" />
-              ) : (
-                <select
-                  value={selectedProcedure}
-                  onChange={e => setSelectedProcedure(e.target.value)}
-                  className="w-full h-11 px-3.5 text-xs font-medium rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none text-foreground transition-colors cursor-pointer"
-                >
-                  {procedures.map(p => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              )}
+        {/* 2. Main Comparison Chart Card */}
+        <div className="rounded-[24px] bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-6 sm:p-8 lg:p-10 transition-all mb-6">
+          
+          {/* Card Sub-Header */}
+          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-6 pb-6 border-b border-[#eef4fc] dark:border-slate-800 mb-8">
+            
+            {/* Blue Pill Box */}
+            <div className="bg-[#0052cc] text-white px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wide flex items-center gap-2.5 shrink-0 shadow-xs">
+              <ShieldCheck className="w-5 h-5 text-white" />
+              <span>OVERALL TREATMENT COST COMPARISON <span className="font-normal text-white/90">(USD)</span></span>
             </div>
 
-            {/* Savings Callout Stat */}
-            <div className="p-4 rounded-[4px] bg-[#00d722]/10 border border-[#00d722]/30 space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#008f17] dark:text-[#00d722]">
-                <TrendingDown className="h-4 w-4" />
-                <span>Up to {savingsPct}% Cost Savings</span>
+            {/* Sub-Header Explanation */}
+            <div className="text-xs sm:text-sm text-[#0a1c3b] dark:text-slate-200 font-medium leading-relaxed">
+              Average indicative cost of major treatments across specialties including cardiac, orthopedics, oncology, transplant, neurosurgery and fertility.
+            </div>
+
+          </div>
+
+          {/* 3. Bar Chart Area */}
+          <div className="overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+            <div className="min-w-[760px] sm:min-w-[850px] relative pt-6 pb-2">
+              
+              {/* Y-Axis Label */}
+              <div className="absolute -top-1 left-0 text-[11px] sm:text-xs font-semibold text-[#0a1c3b] dark:text-slate-300 leading-tight">
+                Average Overall<br />Treatment Cost (USD)
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Treatment in India for {selectedProc?.name || 'this procedure'} saves you up to{' '}
-                <strong className="text-foreground">
-                  {currency === 'USD'
-                    ? `$${(maxCost - indiaCost).toLocaleString('en-US')}`
-                    : `₹${(maxCost - indiaCost).toLocaleString('en-IN')}`}
-                </strong>{' '}
-                compared to European private hospitals.
-              </p>
-            </div>
 
-            {/* Price Legend */}
-            <div className="space-y-2 pt-2 border-t border-border">
-              <span className="text-[11px] font-mono font-medium text-muted-foreground uppercase">
-                Est. Price Index ({currency})
-              </span>
-              <div className="space-y-1.5 font-mono text-xs">
-                {chartData.map(item => (
-                  <div key={item.country} className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.fill }} />
-                      <span className="text-foreground">{item.country}</span>
+              {/* Grid & Chart Container */}
+              <div className="relative h-[290px] sm:h-[320px] ml-14 sm:ml-16 mr-4 border-b border-slate-300 dark:border-slate-700">
+                
+                {/* Horizontal Dotted Grid Lines & Y-Axis Labels */}
+                {Y_AXIS_TICKS.map((tick, idx) => (
+                  <div 
+                    key={idx} 
+                    className="absolute w-full flex items-center"
+                    style={{ bottom: `${tick.percent}%` }}
+                  >
+                    {/* Tick Label */}
+                    <span className="absolute -left-14 sm:-left-16 w-12 sm:w-14 text-right pr-2 text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono select-none">
+                      {tick.label}
+                    </span>
+
+                    {/* Dotted Grid Line */}
+                    {tick.percent > 0 && (
+                      <div className="w-full border-b border-dashed border-slate-200 dark:border-slate-800/80" />
+                    )}
+                  </div>
+                ))}
+
+                {/* 8 Ascending Bars */}
+                <div className="absolute inset-0 flex items-end justify-between px-2 sm:px-4">
+                  {BAR_CHART_DATA.map((item) => {
+                    const heightPercent = Math.min(100, Math.max(5, (item.costValue / 80) * 100))
+                    return (
+                      <div 
+                        key={item.id}
+                        className="flex flex-col items-center group w-12 sm:w-16 md:w-20"
+                      >
+                        {/* Cost Value Label above Bar */}
+                        <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-white mb-1.5 font-sans group-hover:-translate-y-1 transition-transform">
+                          {item.costFormatted}
+                        </span>
+
+                        {/* Solid Colored Bar */}
+                        <div 
+                          className={cn(
+                            "w-full rounded-t-lg sm:rounded-t-xl transition-all duration-300 group-hover:brightness-110 shadow-xs",
+                            item.barColor
+                          )}
+                          style={{ height: `${heightPercent * 2.8}px` }}
+                        />
+                      </div>
+                    )
+                  })}
+                </div>
+
+              </div>
+
+              {/* X-Axis Flags & Country Names */}
+              <div className="flex items-start justify-between ml-14 sm:ml-16 mr-4 mt-3.5 px-2 sm:px-4">
+                {BAR_CHART_DATA.map((item) => (
+                  <div 
+                    key={item.id}
+                    className="flex flex-col items-center text-center w-12 sm:w-16 md:w-20"
+                  >
+                    <div className="mb-1.5">
+                      {item.flag}
                     </div>
-                    <span className="font-semibold text-foreground">
-                      {currency === 'USD' ? `$${item.cost.toLocaleString('en-US')}` : `₹${item.cost.toLocaleString('en-IN')}`}
+                    <span className="text-[11px] sm:text-xs font-black text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight font-sans">
+                      {item.name}
                     </span>
                   </div>
                 ))}
               </div>
+
             </div>
           </div>
 
-          {/* Recharts Bar Chart View */}
-          <div className="lg:col-span-2 p-6 rounded-[8px] border border-border bg-card shadow-layered">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-border">
-              <div>
-                <h3 className="text-sm font-semibold text-foreground">
-                  {selectedProc?.name || 'Procedure'} — Comparative Price Band
-                </h3>
-                <span className="text-[11px] text-muted-foreground">
-                  Normalized hospital pricing including surgeon fees, operating room &amp; 5-day inpatient stay
-                </span>
-              </div>
-              <div className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground px-2 py-0.5 rounded-[2px] bg-muted border border-border">
-                <Info className="h-3 w-3" />
-                <span>{currency}</span>
-              </div>
-            </div>
-
-            <div className="h-72 sm:h-80 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" className="dark:stroke-[#262626]" vertical={false} />
-                  <XAxis
-                    dataKey="country"
-                    stroke="#888888"
-                    fontSize={12}
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fill: 'currentColor' }}
-                    className="text-foreground font-mono"
-                  />
-                  <YAxis
-                    stroke="#888888"
-                    fontSize={11}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={v => (currency === 'USD' ? `$${(v / 1000).toFixed(0)}k` : `₹${(v / 100000).toFixed(1)}L`)}
-                    className="text-muted-foreground font-mono"
-                  />
-                  <Tooltip content={<CustomTooltip currency={currency} />} />
-                  <Bar dataKey="cost" name="Estimated Package" radius={[4, 4, 0, 0]}>
-                    {chartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.fill} />
-                    ))}
-                    <LabelList
-                      dataKey="savings"
-                      position="top"
-                      className="text-[10px] font-mono font-semibold fill-foreground"
-                    />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
         </div>
+
+        {/* 4. Bottom Two Reassurance Callout Boxes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          
+          {/* Left Reassurance Card */}
+          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs">
+            <div className="w-12 h-12 rounded-full bg-[#0052cc] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg className="w-6 h-6 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
+                <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
+              </svg>
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-[#0a1c3b] dark:text-slate-100 leading-relaxed font-sans">
+              India combines internationally accredited hospitals, highly experienced specialists and advanced technology with a fraction of the cost.
+            </div>
+          </div>
+
+          {/* Right Reassurance Card */}
+          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs">
+            <div className="w-12 h-12 rounded-full bg-[#0052cc] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-xl">
+              $
+            </div>
+            <div>
+              <div className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-white font-sans">
+                All costs are indicative and for comparison only.
+              </div>
+              <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed font-sans">
+                Final treatment costs are confirmed after clinical assessment and a hospital-issued estimate.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* 5. Verification Source Footnote */}
+        <div className="text-center text-xs text-slate-500 dark:text-slate-400 mt-4 flex items-center justify-center gap-1.5 font-sans">
+          <Info className="w-3.5 h-3.5 shrink-0" />
+          <span>Source: Hospital websites, government health portals, industry reports, and publicly available data as of May 2026.</span>
+        </div>
+
       </div>
     </section>
   )

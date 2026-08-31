@@ -9,7 +9,6 @@ import { FeaturedIn } from '@/components/mediserve/featured-in'
 import { FeaturedHospitals } from '@/components/mediserve/featured-hospitals'
 import { Accreditations } from '@/components/mediserve/accreditations'
 import { PopularDestinations } from '@/components/mediserve/popular-destinations'
-import { WhyUseMediserve } from '@/components/mediserve/why-use-mediserve'
 import { RecentArticles } from '@/components/mediserve/recent-articles'
 import { TopSpecialities } from '@/components/mediserve/top-specialities'
 import { TeleconsultationCTA } from '@/components/mediserve/teleconsultation-cta'
@@ -39,14 +38,12 @@ export default function Home() {
         <HowItWorks />
         <TheHospitalsWeTrust />
         <TheIndiaAdvantage />
+        <CostComparisonChart />
         <FeaturedIn />
         <FeaturedHospitals />
-        <CostComparisonChart />
-        <Testimonials />
         <Accreditations />
         <PopularDestinations />
         <TeleconsultationCTA />
-        <WhyUseMediserve />
         <TopSpecialities />
         <FAQSection />
         <RecentArticles />
