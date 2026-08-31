@@ -4,6 +4,7 @@ import { Hero } from '@/components/mediserve/hero'
 import { PopularProcedures } from '@/components/mediserve/popular-procedures'
 import { HowItWorks } from '@/components/mediserve/how-it-works'
 import { TheHospitalsWeTrust } from '@/components/mediserve/the-hospitals-we-trust'
+import { TheIndiaAdvantage } from '@/components/mediserve/the-india-advantage'
 import { FeaturedIn } from '@/components/mediserve/featured-in'
 import { FeaturedHospitals } from '@/components/mediserve/featured-hospitals'
 import { Accreditations } from '@/components/mediserve/accreditations'
@@ -37,6 +38,7 @@ export default function Home() {
         <PopularProcedures />
         <HowItWorks />
         <TheHospitalsWeTrust />
+        <TheIndiaAdvantage />
         <FeaturedIn />
         <FeaturedHospitals />
         <CostComparisonChart />
