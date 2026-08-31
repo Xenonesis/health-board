@@ -27,14 +27,14 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Audited post-op survival, infection-control rates & minimal complication metrics.',
     weight: '15%',
     icon: (
-      // Bar chart with 3 bars and trending up arrow
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 20h18" />
-        <rect x="5" y="14" width="3" height="6" rx="0.5" />
-        <rect x="10.5" y="10" width="3" height="10" rx="0.5" />
-        <rect x="16" y="6" width="3" height="14" rx="0.5" />
-        <path d="m5 10 5.5-4.5L16 9l4-5" />
-        <path d="M16 4h4v4" />
+      // 1. Clinical Outcomes: 3 ascending bars with upward trend arrow
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 26h24" />
+        <rect x="6.5" y="17" width="4" height="9" rx="0.5" />
+        <rect x="14" y="12" width="4" height="14" rx="0.5" />
+        <rect x="21.5" y="7" width="4" height="19" rx="0.5" />
+        <path d="M5 14l7.5-6 6 5 8-8" />
+        <path d="M22 5h4.5v4.5" />
       </svg>
     )
   },
@@ -45,12 +45,14 @@ const MVI_DIMENSIONS = [
     shortDesc: 'NMC & international board certifications, 20+ years super-specialty surgical volume.',
     weight: '15%',
     icon: (
-      // Doctor with stethoscope
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="7" r="3.5" />
-        <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-        <path d="M9 13.5v2a3 3 0 0 0 6 0v-2" />
-        <circle cx="15" cy="15.5" r="1" fill="currentColor" />
+      // 2. Specialist & Surgeon: Doctor bust with stethoscope & coat
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="16" cy="9" r="4.5" />
+        <path d="M12.5 6.5h7" />
+        <path d="M7.5 27v-2.5a5.5 5.5 0 0 1 5.5-5.5h6a5.5 5.5 0 0 1 5.5 5.5V27" />
+        <path d="M13 19l3 3.5 3-3.5" />
+        <path d="M11.5 16.5v3a4.5 4.5 0 0 0 9 0v-3" />
+        <circle cx="20.5" cy="19.5" r="1" fill="currentColor" />
       </svg>
     )
   },
@@ -61,13 +63,16 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Dedicated multilingual concierge desks, airport transit, and local embassy liaison teams.',
     weight: '10%',
     icon: (
-      // Patient liaison with headset & globe
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="7" r="3" />
-        <path d="M7 21v-2a5 5 0 0 1 10 0v2" />
-        <path d="M17 7a5 5 0 0 0-10 0v3a1 1 0 0 0 1 1h1" />
-        <path d="M15 13h1a1 1 0 0 0 1-1V7" />
-        <circle cx="17" cy="11" r="1.2" fill="currentColor" />
+      // 3. International Patient Services: Concierge coordinator with patient family
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="16" cy="8" r="3.5" />
+        <path d="M11.5 17a4.5 4.5 0 0 1 9 0" />
+        <circle cx="8" cy="12" r="2.8" />
+        <path d="M4 22v-1a4 4 0 0 1 6.5-3.1" />
+        <circle cx="24" cy="12" r="2.8" />
+        <path d="M21.5 17.9A4 4 0 0 1 28 21v1" />
+        <path d="M12 25h8" />
+        <path d="M16 20v5" />
       </svg>
     )
   },
@@ -78,11 +83,13 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Continuous JCI (Joint Commission International) & NABH Level-5 clinical certifications.',
     weight: '10%',
     icon: (
-      // Rosette medal with ribbon tails
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="9" r="5.5" />
-        <circle cx="12" cy="9" r="2.5" />
-        <path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" />
+      // 4. Accreditation Standing: Rosette medal with ribbon tails
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="16" cy="11.5" r="6.5" />
+        <circle cx="16" cy="11.5" r="3.2" />
+        <path d="M16 3.5l1.8 2.2 2.8-.5.8 2.7 2.7 1-.3 2.8 2 2-1.3 2.5.8 2.7-2.7.9-.7 2.8-2.8-.4L16 19.5l-2.2-2-2.8.4-.7-2.8-2.7-.9.8-2.7-1.3-2.5 2-2-.3-2.8 2.7-1 .8-2.7 2.8.5L16 3.5Z" strokeWidth="1.3" />
+        <path d="M12 18l-3 9.5 4-2 3 2-1.5-9.5" />
+        <path d="M20 18l3 9.5-4-2-3 2 1.5-9.5" />
       </svg>
     )
   },
@@ -93,15 +100,21 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Da Vinci Xi robotics, Proton Beam therapy, 256-slice CT, and 3T intra-operative MRI.',
     weight: '10%',
     icon: (
-      // Hospital building with cross & tech antennas
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 22h16" />
-        <path d="M6 22V7l6-3 6 3v15" />
-        <path d="M10 22v-4h4v4" />
-        <path d="M12 7v4" />
-        <path d="M10 9h4" />
-        <path d="M12 2v2" />
-        <circle cx="12" cy="2" r="0.75" fill="currentColor" />
+      // 5. Infrastructure & Technology: Hospital with cross, wings & tech broadcast antennas
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 27h24" />
+        <path d="M11 27V9l5-4 5 4v18" />
+        <path d="M16 11v5" />
+        <path d="M13.5 13.5h5" />
+        <path d="M6 27V15h5" />
+        <rect x="7.5" y="17" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
+        <rect x="7.5" y="21" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
+        <path d="M21 15h5v12" />
+        <rect x="22.5" y="17" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
+        <rect x="22.5" y="21" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
+        <path d="M16 5V2" />
+        <path d="M12.5 3.5l1.5 2" />
+        <path d="M19.5 3.5l-1.5 2" />
       </svg>
     )
   },
@@ -112,13 +125,13 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Transparent line-item pre-travel estimates with zero hidden hospital markups.',
     weight: '10%',
     icon: (
-      // Rupee symbol inside circle
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M8.5 7.5h7" />
-        <path d="M8.5 10.5h7" />
-        <path d="M8.5 7.5h4a2.5 2.5 0 0 1 0 5H8.5" />
-        <path d="m12.5 12.5-4 5" />
+      // 6. Pricing Transparency: Rupee symbol inside coin
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="16" cy="16" r="12" />
+        <path d="M11 9.5h10" />
+        <path d="M11 13.5h10" />
+        <path d="M11 9.5h5a3.2 3.2 0 0 1 0 6.4H11" />
+        <path d="m15.5 15.9 5.5 7.1" />
       </svg>
     )
   },
@@ -129,10 +142,11 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Proximity to international airports, 4-star recovery guest suites, and low-traffic zones.',
     weight: '10%',
     icon: (
-      // Location pin marker
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
-        <circle cx="12" cy="11" r="2" />
+      // 7. Location & Accessibility: Pin with ground navigation wave
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 26.5s-7.5-6.8-7.5-12.5a7.5 7.5 0 1 1 15 0c0 5.7-7.5 12.5-7.5 12.5Z" />
+        <circle cx="16" cy="14" r="2.8" />
+        <path d="M9 28c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2" strokeWidth="1.5" strokeDasharray="3 2" />
       </svg>
     )
   },
@@ -143,12 +157,12 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Verified international patient feedback, nurse-to-patient ratios, and prompt discharge.',
     weight: '10%',
     icon: (
-      // Speech bubble with 3 dots
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-        <circle cx="8" cy="12" r="1" fill="currentColor" />
-        <circle cx="12" cy="12" r="1" fill="currentColor" />
-        <circle cx="16" cy="12" r="1" fill="currentColor" />
+      // 8. Patient Reviews: Chat bubble with 3 feedback dots
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M27 15c0 5.5-4.9 10-11 10a12.5 12.5 0 0 1-4.8-1L5 26l1.8-4.5A9.4 9.4 0 0 1 5 15C5 9.5 9.9 5 16 5s11 4.5 11 10Z" />
+        <circle cx="11" cy="15" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="15" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="21" cy="15" r="1.4" fill="currentColor" stroke="none" />
       </svg>
     )
   },
@@ -159,10 +173,11 @@ const MVI_DIMENSIONS = [
     shortDesc: 'In-house physiotherapy gyms, dietitians, and 12-month post-op tele-consultation portals.',
     weight: '5%',
     icon: (
-      // Two hands holding a heart
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-        <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l1-1 1 1c.87.78 2.18.75 3-.07a2.17 2.17 0 0 0 0-3.08L12 5Z" />
+      // 9. Aftercare: Two hands cupping and supporting a heart
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 11.5c-1.8-2.6-5-2.6-6.8 0-1.8 2.6 0 5.8 6.8 11 6.8-5.2 8.6-8.4 6.8-11-1.8-2.6-5-2.6-6.8 0Z" />
+        <path d="M6.5 18c-1.5 2-1 4.5.5 6.5 2 2.2 4.8 2.8 9 2" strokeWidth="1.5" />
+        <path d="M25.5 18c1.5 2 1 4.5-.5 6.5-2 2.2-4.8 2.8-9 2" strokeWidth="1.5" />
       </svg>
     )
   },
@@ -173,11 +188,11 @@ const MVI_DIMENSIONS = [
     shortDesc: 'Global cashless TPA network, direct wire transfers, and currency exchange facilities.',
     weight: '5%',
     icon: (
-      // Protective umbrella
-      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 12A10 10 0 0 0 2 12Z" />
-        <path d="M12 12v6a2 2 0 0 0 4 0" />
-        <path d="M12 2v2" />
+      // 10. Insurance & Payment: Umbrella with 3 bottom arches and J-handle
+      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M28 16A12 12 0 0 0 4 16c0 0 4-1.5 8 0 4-1.5 8 0 8 0s4-1.5 8 0Z" />
+        <path d="M16 15v10a2.5 2.5 0 0 0 5 0" />
+        <path d="M16 4v2" />
       </svg>
     )
   }
@@ -383,73 +398,106 @@ export function TheHospitalsWeTrust() {
         </div>
 
         {/* 1. Top Card: THE MEDISERVE VERIFIED INDEX™ (MVI) */}
-        <div className="mb-6 rounded-[24px] bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-6 sm:p-8 lg:p-10 transition-all">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="relative mb-6 rounded-[24px] bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-6 sm:p-7 lg:p-8 transition-all">
+          
+          {/* Heartbeat pulse widget breaking top border in center */}
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white dark:bg-[#070e1b] px-3 flex items-center justify-center">
+            <svg className="w-9 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 36 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M0 9h9l3-7 4 14 3-10 3 5 3-2h11" />
+            </svg>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             
-            {/* Left Column: Laurel Badge, MVI Headline & Score */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full border-b lg:border-b-0 lg:border-r border-[#e2ecf9] dark:border-slate-800 pb-8 lg:pb-0 lg:pr-8">
+            {/* Left Column: Laurel Badge, MVI Headline, Description, Benchmark & Button */}
+            <div className="lg:col-span-5 flex flex-col justify-between h-full border-b lg:border-b-0 lg:border-r border-[#e2ecf9] dark:border-slate-800 pb-6 lg:pb-0 lg:pr-7">
               <div>
-                {/* Gold Laurel Wreath with Shield SVG */}
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
-                    {/* Laurel Wreath Graphic */}
-                    <svg className="w-full h-full text-[#d49b28]" viewBox="0 0 120 120" fill="none" stroke="currentColor">
-                      {/* Left Laurel Branch with paired leaves */}
-                      <path d="M36 94C20 76 20 40 44 20" strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M28 86c-4-4-5-10-3-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M23 70c-5-4-5-11-2-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M25 54c-4-5-3-12 1-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M32 40c-3-6-1-12 5-15" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                {/* Top Part: Laurel Wreath + Heading */}
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-3">
+                  {/* Gold Laurel Wreath Graphic with center shield */}
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center">
+                    <svg className="w-full h-full text-[#d49b28]" viewBox="0 0 140 140" fill="none" stroke="currentColor">
+                      <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#f59e0b" />
+                          <stop offset="50%" stopColor="#d97706" />
+                          <stop offset="100%" stopColor="#b45309" />
+                        </linearGradient>
+                      </defs>
+                      
+                      {/* Left Laurel Branch */}
+                      <path d="M42 110C24 90 22 46 52 24" stroke="url(#goldGrad)" strokeWidth="3" strokeLinecap="round" />
+                      {/* Paired Laurel leaves left */}
+                      <path d="M34 100c-6-4-8-12-5-19 3 2 6 7 5 19Z" fill="url(#goldGrad)" />
+                      <path d="M44 95c-5 4-11 4-17 0 5-3 10-2 17 0Z" fill="url(#goldGrad)" />
+                      <path d="M26 80c-7-4-8-13-4-20 3 3 6 8 4 20Z" fill="url(#goldGrad)" />
+                      <path d="M37 76c-6 4-12 3-17-1 5-4 11-2 17 1Z" fill="url(#goldGrad)" />
+                      <path d="M27 60c-7-4-8-13-3-19 3 3 6 8 3 19Z" fill="url(#goldGrad)" />
+                      <path d="M38 56c-6 3-12 2-17-2 5-3 11-1 17 2Z" fill="url(#goldGrad)" />
+                      <path d="M34 40c-6-5-6-13-1-18 3 3 5 8 1 18Z" fill="url(#goldGrad)" />
+                      <path d="M44 38c-5 4-11 2-15-3 5-3 10-1 15 3Z" fill="url(#goldGrad)" />
+                      <path d="M48 26c-4-6-2-13 4-16 2 4 2 9-4 16Z" fill="url(#goldGrad)" />
 
-                      {/* Right Laurel Branch with paired leaves */}
-                      <path d="M84 94C100 76 100 40 76 20" strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M92 86c4-4 5-10 3-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M97 70c5-4 5-11 2-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M95 54c4-5 3-12-1-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
-                      <path d="M88 40c3-6 1-12-5-15" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      {/* Right Laurel Branch */}
+                      <path d="M98 110C116 90 118 46 88 24" stroke="url(#goldGrad)" strokeWidth="3" strokeLinecap="round" />
+                      {/* Paired Laurel leaves right */}
+                      <path d="M106 100c6-4 8-12 5-19-3 2-6 7-5 19Z" fill="url(#goldGrad)" />
+                      <path d="M96 95c5 4 11 4 17 0-5-3-10-2-17 0Z" fill="url(#goldGrad)" />
+                      <path d="M114 80c7-4 8-13 4-20-3 3-6 8-4 20Z" fill="url(#goldGrad)" />
+                      <path d="M103 76c6 4 12 3 17-1-5-4-11-2-17 1Z" fill="url(#goldGrad)" />
+                      <path d="M113 60c7-4 8-13 3-19-3 3-6 8-3 19Z" fill="url(#goldGrad)" />
+                      <path d="M102 56c6 3 12 2 17-2-5-3-11-1-17 2Z" fill="url(#goldGrad)" />
+                      <path d="M106 40c6-5 6-13 1-18-3 3-5 8-1 18Z" fill="url(#goldGrad)" />
+                      <path d="M96 38c5 4 11 2 15-3-5-3-10-1-15 3Z" fill="url(#goldGrad)" />
+                      <path d="M92 26c4-6 2-13-4-16-2 4-2 9 4 16Z" fill="url(#goldGrad)" />
 
-                      {/* Bottom Ribbon Knot */}
-                      <circle cx="60" cy="98" r="3.5" fill="currentColor" />
+                      {/* Bottom Ribbon Knot & loops */}
+                      <path d="M60 114c-6 2-12 8-14 14 6-2 11-6 14-14Z" fill="url(#goldGrad)" />
+                      <path d="M80 114c6 2 12 8 14 14-6-2-11-6-14-14Z" fill="url(#goldGrad)" />
+                      <circle cx="70" cy="114" r="4.5" fill="url(#goldGrad)" />
                     </svg>
 
                     {/* Central Shield with MVI Emblem */}
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <div className="w-9 h-9 rounded-lg bg-[#0a1c3b] dark:bg-slate-900 border border-amber-400 flex items-center justify-center shadow-xs mb-1">
-                        <ShieldCheck className="w-5 h-5 text-amber-400" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0a1c3b] dark:bg-slate-900 border-2 border-amber-400 flex items-center justify-center shadow-md mb-0.5">
+                        <svg className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
                       </div>
-                      <div className="font-extrabold text-base text-[#0a1c3b] dark:text-white leading-none font-sans">
+                      <div className="font-extrabold text-base sm:text-lg text-[#0a1c3b] dark:text-white leading-none font-sans tracking-wide">
                         MVI
                       </div>
-                      <div className="text-[8px] font-mono font-bold text-slate-700 dark:text-slate-300 uppercase tracking-tighter mt-1 leading-tight">
+                      <div className="text-[7px] sm:text-[7.5px] font-mono font-bold text-slate-800 dark:text-slate-200 uppercase tracking-tight mt-0.5 leading-[1.1]">
                         MEDISERVE<br />VERIFIED INDEX
                       </div>
                     </div>
                   </div>
 
-                  <div>
-                    <h3 className="font-sans font-bold text-lg sm:text-xl text-[#0a1c3b] dark:text-white leading-tight">
+                  {/* Title & Subtitle */}
+                  <div className="flex-1 text-center sm:text-left">
+                    <h3 className="font-sans font-extrabold text-lg sm:text-xl text-[#0a1c3b] dark:text-white leading-tight">
                       THE MEDISERVE VERIFIED INDEX™ (MVI)
                     </h3>
-                    <p className="text-xs text-[#0052cc] dark:text-sky-400 font-medium mt-1">
+                    <p className="text-xs sm:text-[13px] text-[#0052cc] dark:text-sky-400 font-semibold mt-1 leading-snug">
                       Our proprietary system for evaluating the hospitals we recommend.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                  MVI score is based on <strong className="font-semibold text-slate-900 dark:text-white">10 critical dimensions</strong> that ensure<br className="hidden sm:inline" />
-                  the highest standards of care, safety and patient experience.
+                {/* Description text */}
+                <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mb-4 text-center sm:text-left">
+                  MVI score is based on <strong className="font-semibold text-slate-900 dark:text-white">10 critical dimensions</strong> that ensure the highest standards of care, safety and patient experience.
                 </p>
 
-                {/* Score Benchmark Callout Box */}
-                <div className="p-3.5 rounded-xl bg-[#f8fbff] dark:bg-slate-900/90 border border-[#dce7f6] dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
-                  <div className="text-[11px] text-slate-600 dark:text-slate-300 text-center sm:text-left leading-snug max-w-[210px]">
-                    Only hospitals that meet<br />our benchmark make the<br />Mediserve recommended list.
+                {/* Benchmark Score Callout Box */}
+                <div className="p-3 sm:p-3.5 rounded-xl bg-[#f8fbff] dark:bg-slate-900/90 border border-[#dce7f6] dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug max-w-[190px] text-center sm:text-left">
+                    Only hospitals that meet our benchmark make the Mediserve recommended list.
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <div className="text-[9px] font-mono font-bold text-slate-500 uppercase">MVI SCORE</div>
-                      <div className="text-2xl font-bold text-[#16a34a] font-mono leading-none">
+                      <div className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-tight">MVI SCORE</div>
+                      <div className="text-2xl sm:text-3xl font-extrabold text-[#16a34a] font-mono leading-none">
                         90<span className="text-xs font-normal text-slate-400">+/100</span>
                       </div>
                     </div>
@@ -460,7 +508,7 @@ export function TheHospitalsWeTrust() {
                           <Star key={i} className="w-3.5 h-3.5 fill-[#f59e0b]" />
                         ))}
                       </div>
-                      <div className="text-[8.5px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                      <div className="text-[8.5px] font-mono text-[#0052cc] dark:text-sky-400 mt-1 whitespace-nowrap font-medium">
                         Trusted. Evaluated. Recommended.
                       </div>
                     </div>
@@ -468,23 +516,24 @@ export function TheHospitalsWeTrust() {
                 </div>
               </div>
 
-              {/* Action Button */}
+              {/* Explore How MVI Works Action Button */}
               <div>
                 <button
                   type="button"
                   onClick={() => setIsMviModalOpen(true)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#0052cc] text-[#0052cc] dark:text-sky-400 dark:border-sky-500 hover:bg-[#0052cc] hover:text-white dark:hover:bg-sky-500 dark:hover:text-slate-900 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer group shadow-2xs"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#0052cc] text-[#0052cc] dark:text-sky-400 dark:border-sky-500 bg-white dark:bg-transparent hover:bg-[#0052cc] hover:text-white dark:hover:bg-sky-500 dark:hover:text-slate-900 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer group shadow-2xs"
                 >
-                  <ShieldCheck className="w-4 h-4" />
+                  <Shield className="w-4 h-4" />
                   <span>Explore How MVI Works</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
+
             </div>
 
             {/* Right Column: 10 Critical Dimensions Grid */}
-            <div className="lg:col-span-7">
-              <div className="text-xs font-bold text-[#0052cc] dark:text-sky-400 mb-5 text-center lg:text-left">
+            <div className="lg:col-span-7 flex flex-col justify-center h-full">
+              <div className="text-sm font-bold text-[#0052cc] dark:text-sky-400 mb-5 text-center">
                 We evaluate hospitals across 10 critical dimensions
               </div>
 
@@ -492,9 +541,9 @@ export function TheHospitalsWeTrust() {
                 {MVI_DIMENSIONS.map((dim) => (
                   <div
                     key={dim.id}
-                    className="flex flex-col items-center text-center p-2.5 rounded-2xl bg-white dark:bg-slate-900/60 hover:bg-[#f0f6ff] dark:hover:bg-slate-800 border border-transparent hover:border-[#cbe0fc] hover:shadow-md transition-all duration-200 group cursor-default"
+                    className="flex flex-col items-center text-center p-2 rounded-2xl bg-white dark:bg-slate-900/60 hover:bg-[#f0f6ff] dark:hover:bg-slate-800 border border-transparent hover:border-[#cbe0fc] hover:shadow-sm transition-all duration-200 group cursor-default"
                   >
-                    <div className="w-14 h-14 rounded-full border border-[#cbe0fc] dark:border-sky-500/30 bg-[#f0f6ff] dark:bg-sky-950/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full border border-[#cbe0fc] dark:border-sky-500/30 bg-[#f0f6ff] dark:bg-sky-950/40 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform shadow-2xs">
                       {dim.icon}
                     </div>
                     <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-tight">

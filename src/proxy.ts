@@ -2,9 +2,8 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { verifyAdminSessionToken, ADMIN_COOKIE_NAME } from '@/lib/auth'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
-  const isDev = process.env.NODE_ENV === 'development'
 
   // 1. Admin Route Protection
   const isAdminRoute = pathname.startsWith('/admin')

@@ -17,6 +17,10 @@ import {
 import { db } from '@/lib/db'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
+import { Footer } from '@/components/mediserve/footer'
+import { StickyContact } from '@/components/mediserve/sticky-contact'
+import { QuoteModal } from '@/components/mediserve/quote-modal'
+import { ScrollProgress } from '@/components/mediserve/scroll-progress'
 interface ArticleItem {
   id: string
   title: string
@@ -70,6 +74,7 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
       <main className="flex-1">
         {/* Article Breadcrumb & Header */}
         <article className="py-12 md:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div>
               <Link
                 href="/blog"
