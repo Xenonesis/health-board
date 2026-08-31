@@ -6,13 +6,7 @@ import {
   ShieldCheck,
   Star,
   ArrowRight,
-  MapPin,
-  Clock,
-  UserCheck,
-  HeartHandshake,
-  Globe2,
-  BriefcaseMedical,
-  Users
+  MapPin
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useQuoteStore } from '@/lib/quote-store'
@@ -34,7 +28,7 @@ const MVI_DIMENSIONS = [
     weight: '15%',
     icon: (
       // Bar chart with 3 bars and trending up arrow
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 20h18" />
         <rect x="5" y="14" width="3" height="6" rx="0.5" />
         <rect x="10.5" y="10" width="3" height="10" rx="0.5" />
@@ -52,7 +46,7 @@ const MVI_DIMENSIONS = [
     weight: '15%',
     icon: (
       // Doctor with stethoscope
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="7" r="3.5" />
         <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
         <path d="M9 13.5v2a3 3 0 0 0 6 0v-2" />
@@ -68,7 +62,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Patient liaison with headset & globe
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="7" r="3" />
         <path d="M7 21v-2a5 5 0 0 1 10 0v2" />
         <path d="M17 7a5 5 0 0 0-10 0v3a1 1 0 0 0 1 1h1" />
@@ -85,7 +79,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Rosette medal with ribbon tails
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="9" r="5.5" />
         <circle cx="12" cy="9" r="2.5" />
         <path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" />
@@ -100,7 +94,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Hospital building with cross & tech antennas
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 22h16" />
         <path d="M6 22V7l6-3 6 3v15" />
         <path d="M10 22v-4h4v4" />
@@ -119,7 +113,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Rupee symbol inside circle
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="9.5" />
         <path d="M8.5 7.5h7" />
         <path d="M8.5 10.5h7" />
@@ -136,7 +130,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Location pin marker
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
         <circle cx="12" cy="11" r="2" />
       </svg>
@@ -150,7 +144,7 @@ const MVI_DIMENSIONS = [
     weight: '10%',
     icon: (
       // Speech bubble with 3 dots
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
         <circle cx="8" cy="12" r="1" fill="currentColor" />
         <circle cx="12" cy="12" r="1" fill="currentColor" />
@@ -166,7 +160,7 @@ const MVI_DIMENSIONS = [
     weight: '5%',
     icon: (
       // Two hands holding a heart
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l1-1 1 1c.87.78 2.18.75 3-.07a2.17 2.17 0 0 0 0-3.08L12 5Z" />
       </svg>
@@ -180,7 +174,7 @@ const MVI_DIMENSIONS = [
     weight: '5%',
     icon: (
       // Protective umbrella
-      <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 12A10 10 0 0 0 2 12Z" />
         <path d="M12 12v6a2 2 0 0 0 4 0" />
         <path d="M12 2v2" />
@@ -397,36 +391,36 @@ export function TheHospitalsWeTrust() {
               <div>
                 {/* Gold Laurel Wreath with Shield SVG */}
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+                  <div className="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
                     {/* Laurel Wreath Graphic */}
-                    <svg className="w-full h-full text-[#c89228]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                      {/* Left Laurel Branch */}
-                      <path d="M28 80C16 64 16 34 36 18" strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M24 72c-4-4-5-9-3-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M20 58c-5-4-5-10-2-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M22 44c-4-5-3-11 1-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M28 32c-3-5-1-10 4-13" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
+                    <svg className="w-full h-full text-[#d49b28]" viewBox="0 0 120 120" fill="none" stroke="currentColor">
+                      {/* Left Laurel Branch with paired leaves */}
+                      <path d="M36 94C20 76 20 40 44 20" strokeWidth="2.5" strokeLinecap="round" />
+                      <path d="M28 86c-4-4-5-10-3-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M23 70c-5-4-5-11-2-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M25 54c-4-5-3-12 1-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M32 40c-3-6-1-12 5-15" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
 
-                      {/* Right Laurel Branch */}
-                      <path d="M72 80C84 64 84 34 64 18" strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M76 72c4-4 5-9 3-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M80 58c5-4 5-10 2-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M78 44c4-5 3-11-1-14" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
-                      <path d="M72 32c3-5 1-10-4-13" strokeWidth="2" fill="currentColor" fillOpacity="0.35" />
+                      {/* Right Laurel Branch with paired leaves */}
+                      <path d="M84 94C100 76 100 40 76 20" strokeWidth="2.5" strokeLinecap="round" />
+                      <path d="M92 86c4-4 5-10 3-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M97 70c5-4 5-11 2-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M95 54c4-5 3-12-1-16" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
+                      <path d="M88 40c3-6 1-12-5-15" strokeWidth="2" fill="currentColor" fillOpacity="0.4" />
 
                       {/* Bottom Ribbon Knot */}
-                      <circle cx="50" cy="85" r="3" fill="currentColor" />
+                      <circle cx="60" cy="98" r="3.5" fill="currentColor" />
                     </svg>
 
                     {/* Central Shield with MVI Emblem */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <div className="w-8 h-8 rounded-lg bg-[#0a1c3b] dark:bg-slate-900 border border-amber-400 flex items-center justify-center shadow-xs mb-1">
+                      <div className="w-9 h-9 rounded-lg bg-[#0a1c3b] dark:bg-slate-900 border border-amber-400 flex items-center justify-center shadow-xs mb-1">
                         <ShieldCheck className="w-5 h-5 text-amber-400" />
                       </div>
-                      <div className="font-extrabold text-sm text-[#0a1c3b] dark:text-white leading-none font-sans">
+                      <div className="font-extrabold text-base text-[#0a1c3b] dark:text-white leading-none font-sans">
                         MVI
                       </div>
-                      <div className="text-[7.5px] font-mono font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tighter mt-0.5 leading-tight">
+                      <div className="text-[8px] font-mono font-bold text-slate-700 dark:text-slate-300 uppercase tracking-tighter mt-1 leading-tight">
                         MEDISERVE<br />VERIFIED INDEX
                       </div>
                     </div>
@@ -443,13 +437,14 @@ export function TheHospitalsWeTrust() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                  MVI score is based on <strong className="font-semibold text-slate-900 dark:text-white">10 critical dimensions</strong> that ensure the highest standards of care, safety and patient experience.
+                  MVI score is based on <strong className="font-semibold text-slate-900 dark:text-white">10 critical dimensions</strong> that ensure<br className="hidden sm:inline" />
+                  the highest standards of care, safety and patient experience.
                 </p>
 
                 {/* Score Benchmark Callout Box */}
                 <div className="p-3.5 rounded-xl bg-[#f8fbff] dark:bg-slate-900/90 border border-[#dce7f6] dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
-                  <div className="text-[11px] text-slate-600 dark:text-slate-300 text-center sm:text-left leading-snug max-w-[200px]">
-                    Only hospitals that meet our benchmark make the Mediserve recommended list.
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300 text-center sm:text-left leading-snug max-w-[210px]">
+                    Only hospitals that meet<br />our benchmark make the<br />Mediserve recommended list.
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
@@ -458,7 +453,7 @@ export function TheHospitalsWeTrust() {
                         90<span className="text-xs font-normal text-slate-400">+/100</span>
                       </div>
                     </div>
-                    <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
+                    <div className="h-8 w-px bg-slate-200 dark:bg-slate-700" />
                     <div>
                       <div className="flex text-[#f59e0b] gap-0.5">
                         {[...Array(5)].map((_, i) => (
@@ -499,7 +494,7 @@ export function TheHospitalsWeTrust() {
                     key={dim.id}
                     className="flex flex-col items-center text-center p-2.5 rounded-2xl bg-white dark:bg-slate-900/60 hover:bg-[#f0f6ff] dark:hover:bg-slate-800 border border-transparent hover:border-[#cbe0fc] hover:shadow-md transition-all duration-200 group cursor-default"
                   >
-                    <div className="w-12 h-12 rounded-full border border-[#cbe0fc] dark:border-sky-500/30 bg-[#f0f6ff] dark:bg-sky-950/40 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-14 h-14 rounded-full border border-[#cbe0fc] dark:border-sky-500/30 bg-[#f0f6ff] dark:bg-sky-950/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform shadow-2xs">
                       {dim.icon}
                     </div>
                     <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-tight">
@@ -529,120 +524,120 @@ export function TheHospitalsWeTrust() {
             
             {/* Left Dotted India Map Visual */}
             <div className="lg:col-span-3 flex items-center justify-center p-2">
-              <div className="relative w-48 h-56 sm:w-56 sm:h-64 flex items-center justify-center">
+              <div className="relative w-52 h-60 sm:w-60 sm:h-68 flex items-center justify-center">
                 {/* Stylized Dotted India Map SVG */}
                 <svg className="w-full h-full text-slate-400 dark:text-slate-600" viewBox="0 0 200 240" fill="none">
                   {/* Grid of Map Matrix Dots */}
                   <g fill="currentColor" opacity="0.55">
                     {/* North (Kashmir/Punjab/Delhi) */}
-                    <circle cx="80" cy="30" r="2" />
-                    <circle cx="90" cy="30" r="2" />
-                    <circle cx="75" cy="40" r="2" />
-                    <circle cx="85" cy="40" r="2" />
-                    <circle cx="95" cy="40" r="2" />
-                    <circle cx="70" cy="50" r="2" />
-                    <circle cx="80" cy="50" r="2.5" />
-                    <circle cx="90" cy="50" r="2" />
-                    <circle cx="100" cy="50" r="2" />
+                    <circle cx="80" cy="25" r="2" />
+                    <circle cx="90" cy="25" r="2" />
+                    <circle cx="75" cy="35" r="2" />
+                    <circle cx="85" cy="35" r="2" />
+                    <circle cx="95" cy="35" r="2" />
+                    <circle cx="70" cy="45" r="2" />
+                    <circle cx="80" cy="45" r="2" />
+                    <circle cx="90" cy="45" r="2" />
+                    <circle cx="100" cy="45" r="2" />
 
                     {/* Central / West (Rajasthan, Gujarat, MP) */}
-                    <circle cx="50" cy="70" r="2" />
-                    <circle cx="60" cy="70" r="2" />
-                    <circle cx="70" cy="70" r="2" />
-                    <circle cx="80" cy="70" r="2" />
-                    <circle cx="90" cy="70" r="2" />
-                    <circle cx="100" cy="70" r="2" />
-                    <circle cx="110" cy="70" r="2" />
+                    <circle cx="50" cy="65" r="2" />
+                    <circle cx="60" cy="65" r="2" />
+                    <circle cx="70" cy="65" r="2" />
+                    <circle cx="80" cy="65" r="2" />
+                    <circle cx="90" cy="65" r="2" />
+                    <circle cx="100" cy="65" r="2" />
+                    <circle cx="110" cy="65" r="2" />
                     
-                    <circle cx="45" cy="90" r="2" />
-                    <circle cx="55" cy="90" r="2" />
-                    <circle cx="65" cy="90" r="2" />
-                    <circle cx="75" cy="90" r="2" />
-                    <circle cx="85" cy="90" r="2" />
-                    <circle cx="95" cy="90" r="2" />
-                    <circle cx="105" cy="90" r="2" />
-                    <circle cx="115" cy="90" r="2" />
-                    <circle cx="125" cy="90" r="2" />
-                    <circle cx="135" cy="90" r="2" />
-                    <circle cx="145" cy="90" r="2" />
+                    <circle cx="45" cy="85" r="2" />
+                    <circle cx="55" cy="85" r="2" />
+                    <circle cx="65" cy="85" r="2" />
+                    <circle cx="75" cy="85" r="2" />
+                    <circle cx="85" cy="85" r="2" />
+                    <circle cx="95" cy="85" r="2" />
+                    <circle cx="105" cy="85" r="2" />
+                    <circle cx="115" cy="85" r="2" />
+                    <circle cx="125" cy="85" r="2" />
+                    <circle cx="135" cy="85" r="2" />
+                    <circle cx="145" cy="85" r="2" />
 
                     {/* East (Bengal, Northeast) */}
-                    <circle cx="155" cy="80" r="2" />
-                    <circle cx="165" cy="80" r="2" />
-                    <circle cx="175" cy="80" r="2" />
-                    <circle cx="130" cy="100" r="2" />
-                    <circle cx="140" cy="100" r="2" />
+                    <circle cx="155" cy="75" r="2" />
+                    <circle cx="165" cy="75" r="2" />
+                    <circle cx="175" cy="75" r="2" />
+                    <circle cx="130" cy="95" r="2" />
+                    <circle cx="140" cy="95" r="2" />
 
                     {/* Deccan / West Coast (Maharashtra, Goa, Telangana) */}
-                    <circle cx="55" cy="115" r="2" />
-                    <circle cx="65" cy="115" r="2" />
-                    <circle cx="75" cy="115" r="2" />
-                    <circle cx="85" cy="115" r="2" />
-                    <circle cx="95" cy="115" r="2" />
-                    <circle cx="105" cy="115" r="2" />
-                    <circle cx="115" cy="115" r="2" />
+                    <circle cx="55" cy="110" r="2" />
+                    <circle cx="65" cy="110" r="2" />
+                    <circle cx="75" cy="110" r="2" />
+                    <circle cx="85" cy="110" r="2" />
+                    <circle cx="95" cy="110" r="2" />
+                    <circle cx="105" cy="110" r="2" />
+                    <circle cx="115" cy="110" r="2" />
 
-                    <circle cx="60" cy="135" r="2" />
-                    <circle cx="70" cy="135" r="2" />
-                    <circle cx="80" cy="135" r="2" />
-                    <circle cx="90" cy="135" r="2" />
-                    <circle cx="100" cy="135" r="2" />
-                    <circle cx="110" cy="135" r="2" />
+                    <circle cx="60" cy="130" r="2" />
+                    <circle cx="70" cy="130" r="2" />
+                    <circle cx="80" cy="130" r="2" />
+                    <circle cx="90" cy="130" r="2" />
+                    <circle cx="100" cy="130" r="2" />
+                    <circle cx="110" cy="130" r="2" />
 
                     {/* South (Karnataka, AP, Tamil Nadu, Kerala) */}
-                    <circle cx="65" cy="155" r="2" />
-                    <circle cx="75" cy="155" r="2" />
-                    <circle cx="85" cy="155" r="2" />
-                    <circle cx="95" cy="155" r="2" />
-                    <circle cx="105" cy="155" r="2" />
+                    <circle cx="65" cy="150" r="2" />
+                    <circle cx="75" cy="150" r="2" />
+                    <circle cx="85" cy="150" r="2" />
+                    <circle cx="95" cy="150" r="2" />
+                    <circle cx="105" cy="150" r="2" />
 
-                    <circle cx="70" cy="175" r="2" />
-                    <circle cx="80" cy="175" r="2" />
-                    <circle cx="90" cy="175" r="2" />
-                    <circle cx="100" cy="175" r="2" />
+                    <circle cx="70" cy="170" r="2" />
+                    <circle cx="80" cy="170" r="2" />
+                    <circle cx="90" cy="170" r="2" />
+                    <circle cx="100" cy="170" r="2" />
 
-                    <circle cx="75" cy="195" r="2" />
-                    <circle cx="85" cy="195" r="2" />
-                    <circle cx="95" cy="195" r="2" />
+                    <circle cx="75" cy="190" r="2" />
+                    <circle cx="85" cy="190" r="2" />
+                    <circle cx="95" cy="190" r="2" />
 
-                    <circle cx="85" cy="215" r="2" />
+                    <circle cx="85" cy="210" r="2" />
                   </g>
 
-                  {/* 6 Blue Location Pins */}
+                  {/* 6 Teardrop Blue Location Pins with White Dot */}
                   {/* Delhi */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[0])}>
-                    <circle cx="82" cy="58" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="82" cy="58" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[0])}>
+                    <path d="M82 46c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="82" cy="52" r="2" fill="white" />
                   </g>
 
                   {/* Mumbai */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[1])}>
-                    <circle cx="58" cy="120" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="58" cy="120" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[1])}>
+                    <path d="M58 108c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="58" cy="114" r="2" fill="white" />
                   </g>
 
                   {/* Kolkata */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[5])}>
-                    <circle cx="140" cy="105" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="140" cy="105" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[5])}>
+                    <path d="M140 94c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="140" cy="100" r="2" fill="white" />
                   </g>
 
                   {/* Hyderabad */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[3])}>
-                    <circle cx="88" cy="138" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="88" cy="138" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[3])}>
+                    <path d="M88 128c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="88" cy="134" r="2" fill="white" />
                   </g>
 
                   {/* Bangalore */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[4])}>
-                    <circle cx="78" cy="170" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="78" cy="170" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[4])}>
+                    <path d="M78 160c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="78" cy="166" r="2" fill="white" />
                   </g>
 
                   {/* Chennai */}
-                  <g className="cursor-pointer" onClick={() => setSelectedCity(CITIES[2])}>
-                    <circle cx="95" cy="178" r="8" className="fill-blue-500/25 animate-ping" />
-                    <circle cx="95" cy="178" r="5" className="fill-[#0052cc] stroke-white dark:stroke-slate-900 stroke-2" />
+                  <g className="cursor-pointer group" onClick={() => setSelectedCity(CITIES[2])}>
+                    <path d="M96 168c-3.3 0-6 2.7-6 6 0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" fill="#0052cc" />
+                    <circle cx="96" cy="174" r="2" fill="white" />
                   </g>
                 </svg>
               </div>
@@ -655,7 +650,7 @@ export function TheHospitalsWeTrust() {
                   <div
                     key={city.id}
                     onClick={() => setSelectedCity(city)}
-                    className="flex flex-col items-center justify-between p-3.5 rounded-2xl bg-[#fbfdff] dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800 border border-[#dce7f6] dark:border-slate-800 hover:border-[#0052cc] hover:shadow-lg dark:hover:shadow-[0_8px_25px_rgba(0,0,0,0.6)] cursor-pointer transition-all duration-300 group text-center min-h-[205px]"
+                    className="flex flex-col items-center justify-between p-3.5 rounded-2xl bg-[#fbfdff] dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800 border border-[#dce7f6] dark:border-slate-800 hover:border-[#0052cc] hover:shadow-lg dark:hover:shadow-[0_8px_25px_rgba(0,0,0,0.6)] cursor-pointer transition-all duration-300 group text-center min-h-[210px]"
                   >
                     {/* Landmark Graphic */}
                     <div className="h-16 flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -687,8 +682,8 @@ export function TheHospitalsWeTrust() {
           
           {/* Left Headline */}
           <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="w-11 h-11 rounded-xl bg-[#0052cc] text-white flex items-center justify-center shadow-xs shrink-0">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-xl bg-[#0052cc] text-white flex items-center justify-center shadow-xs shrink-0">
+              <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
               <h4 className="font-bold text-sm sm:text-base text-[#0a1c3b] dark:text-white">
