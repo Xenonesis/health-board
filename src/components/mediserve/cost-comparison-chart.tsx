@@ -277,15 +277,15 @@ export function CostComparisonChart() {
 
           {/* 3. Bar Chart Area */}
           <div className="overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
-            <div className="min-w-[760px] sm:min-w-[850px] relative pt-6 pb-2">
+            <div className="min-w-[760px] sm:min-w-[850px] relative pt-12 sm:pt-14 pb-2">
               
-              {/* Y-Axis Label */}
-              <div className="absolute -top-1 left-0 text-[11px] sm:text-xs font-semibold text-[#0a1c3b] dark:text-slate-300 leading-tight">
+              {/* Y-Axis Label positioned comfortably above the chart without overlap */}
+              <div className="absolute top-0 left-0 text-[11px] sm:text-xs font-bold text-[#0a1c3b] dark:text-slate-200 leading-tight">
                 Average Overall<br />Treatment Cost (USD)
               </div>
 
               {/* Grid & Chart Container */}
-              <div className="relative h-[290px] sm:h-[320px] ml-14 sm:ml-16 mr-4 border-b border-slate-300 dark:border-slate-700">
+              <div className="relative h-[290px] sm:h-[320px] ml-16 sm:ml-20 mr-4 border-b border-slate-300 dark:border-slate-700">
                 
                 {/* Horizontal Dotted Grid Lines & Y-Axis Labels */}
                 {Y_AXIS_TICKS.map((tick, idx) => (
@@ -295,7 +295,7 @@ export function CostComparisonChart() {
                     style={{ bottom: `${tick.percent}%` }}
                   >
                     {/* Tick Label */}
-                    <span className="absolute -left-14 sm:-left-16 w-12 sm:w-14 text-right pr-2 text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono select-none">
+                    <span className="absolute -left-16 sm:-left-20 w-14 sm:w-18 text-right pr-3 text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono select-none">
                       {tick.label}
                     </span>
 

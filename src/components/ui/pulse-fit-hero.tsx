@@ -371,115 +371,118 @@ export function PulseFitHero({
 
       </div>
 
-      {/* 3. "Before You Choose Your Care, Know Who's Guiding You" Section (High-Aesthetic Light & Dark UI/UX) */}
-      <div className="relative z-20 w-full bg-[#faf7f2] dark:bg-[#050912] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-[#ebe4dc] dark:border-slate-800/80 my-4 text-slate-900 dark:text-slate-100 transition-colors relative overflow-hidden">
-        {/* Subtle Dark Mode Atmospheric Ambient Glows */}
-        <div className="hidden dark:block absolute top-0 left-1/4 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="hidden dark:block absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* 3. "Before You Choose Your Care, Know Who's Guiding You" Section (Agency-Grade Clinical UI/UX) */}
+      <div className="relative z-20 w-full bg-[#f8fbff] dark:bg-[#030712] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
+        {/* Atmospheric Ambient Glows */}
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/5 dark:bg-sky-500/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-500/5 dark:bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
         
-        <div className="relative max-w-6xl mx-auto z-10">
+        <div className="relative max-w-7xl mx-auto z-10">
           {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-tight text-[#111c2e] dark:text-white leading-tight">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+            
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#e6f0fc] dark:bg-sky-950/40 border border-[#cbe0fc] dark:border-sky-800/40 text-xs font-bold text-[#0052cc] dark:text-sky-400 uppercase tracking-wider mb-3.5 shadow-2xs">
+              <span>PATIENT GUIDANCE PROTOCOL</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight text-[#0a1c3b] dark:text-white uppercase font-sans leading-tight">
               Before You Choose Your Care, <br className="hidden sm:inline" />
-              <span className="text-[#2563eb] dark:text-sky-400 font-serif font-medium drop-shadow-[0_0_24px_rgba(56,189,248,0.3)]">
-                Know Who&apos;s Guiding You.
+              <span className="text-[#0052cc] dark:text-sky-400">
+                Know Who&apos;s Guiding You
               </span>
             </h2>
-            {/* Accent Line */}
-            <div className="w-14 h-0.5 bg-[#f0a58f] dark:bg-gradient-to-r dark:from-sky-400 dark:via-teal-300 dark:to-indigo-400 mx-auto mt-4 mb-4 rounded-full shadow-[0_0_10px_rgba(240,165,143,0.5)] dark:shadow-[0_0_12px_rgba(56,189,248,0.4)]" />
-            <p className="text-xs sm:text-sm text-[#556377] dark:text-slate-300 font-normal leading-relaxed">
-              Four questions every international patient should ask before travelling for treatment.
+            
+            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-sans max-w-2xl mx-auto leading-relaxed">
+              Four critical questions every international patient should ask before travelling for treatment.
             </p>
           </div>
-
           {/* 4 Guidance Question Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
             
             {/* Card 01 - Trust (Sky Blue Theme) */}
-            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#0b1424]/90 backdrop-blur-xl border border-[#ebe4dc] dark:border-sky-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.035)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(56,189,248,0.22)] dark:hover:border-sky-400/60 dark:hover:bg-[#0f1b30] hover:-translate-y-2 transition-all duration-300 group h-full">
-              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] dark:text-sky-300 bg-[#fae9e2] dark:bg-sky-950/80 px-2.5 py-0.5 rounded-md border border-transparent dark:border-sky-500/40 dark:shadow-[0_0_12px_rgba(56,189,248,0.25)] transition-colors">
+            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#070e1b] backdrop-blur-xl border border-[#dce7f6] dark:border-sky-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] hover:shadow-[0_16px_40px_rgba(0,82,204,0.1)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(56,189,248,0.22)] hover:border-[#0052cc]/50 dark:hover:border-sky-400/60 hover:-translate-y-2 transition-all duration-300 group h-full">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#0052cc] dark:text-sky-300 bg-[#e6f0fc] dark:bg-sky-950/80 px-2.5 py-0.5 rounded-md border border-[#cbe0fc] dark:border-sky-500/40 shadow-2xs">
                 01
               </span>
               <div className="w-full flex flex-col items-center">
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] dark:bg-sky-500/10 border border-transparent dark:border-sky-500/30 dark:shadow-[0_0_24px_rgba(56,189,248,0.2)] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 group-hover:dark:border-sky-400/60 transition-all duration-300">
-                  <svg className="w-9 h-9 text-[#c25e3e] dark:text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#f0f6ff] dark:bg-sky-500/10 border border-[#cbe0fc] dark:border-sky-500/30 flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-all duration-300">
+                  <svg className="w-8 h-8 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="m9 12 2 2 4-4" />
                   </svg>
                 </div>
-                <div className="min-h-[58px] sm:min-h-[64px] flex items-center justify-center">
-                  <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] dark:text-white leading-snug">
+                <div className="min-h-[52px] sm:min-h-[58px] flex items-center justify-center">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#0a1c3b] dark:text-white leading-snug">
                     Why should I trust Mediserve?
                   </h3>
                 </div>
-                <div className="w-8 h-0.5 bg-[#f0a58f] dark:bg-sky-400/80 mx-auto my-3.5 rounded-full dark:shadow-[0_0_8px_rgba(56,189,248,0.5)]" />
+                <div className="w-8 h-0.5 bg-[#0052cc]/40 dark:bg-sky-400/80 mx-auto my-3 rounded-full" />
               </div>
-              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-slate-300 leading-relaxed mt-auto">
-                <strong className="font-semibold text-[#111c2e] dark:text-white">30 years of experience</strong> in medical travel and patient care.
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-auto">
+                <strong className="font-semibold text-[#0a1c3b] dark:text-white">30 years of experience</strong> in medical travel and patient care.
               </p>
             </div>
 
             {/* Card 02 - Selection (Teal / Emerald Theme) */}
-            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#0b1424]/90 backdrop-blur-xl border border-[#ebe4dc] dark:border-teal-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.035)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(20,184,166,0.22)] dark:hover:border-teal-400/60 dark:hover:bg-[#0f1b30] hover:-translate-y-2 transition-all duration-300 group h-full">
-              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] dark:text-teal-300 bg-[#fae9e2] dark:bg-teal-950/80 px-2.5 py-0.5 rounded-md border border-transparent dark:border-teal-500/40 dark:shadow-[0_0_12px_rgba(20,184,166,0.25)] transition-colors">
+            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#070e1b] backdrop-blur-xl border border-[#dce7f6] dark:border-emerald-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] hover:shadow-[0_16px_40px_rgba(0,82,204,0.1)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(16,185,129,0.22)] hover:border-emerald-500/50 dark:hover:border-emerald-400/60 hover:-translate-y-2 transition-all duration-300 group h-full">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#007a3d] dark:text-emerald-300 bg-[#f0faf5] dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-md border border-[#c6ecda] dark:border-emerald-500/40 shadow-2xs">
                 02
               </span>
               <div className="w-full flex flex-col items-center">
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] dark:bg-teal-500/10 border border-transparent dark:border-teal-500/30 dark:shadow-[0_0_24px_rgba(20,184,166,0.2)] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 group-hover:dark:border-teal-400/60 transition-all duration-300">
-                  <svg className="w-9 h-9 text-[#c25e3e] dark:text-teal-400 drop-shadow-[0_0_8px_rgba(20,184,166,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#f0faf5] dark:bg-emerald-500/10 border border-[#c6ecda] dark:border-emerald-500/30 flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-all duration-300">
+                  <svg className="w-8 h-8 text-[#007a3d] dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
                     <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                     <circle cx="12" cy="11" r="2.5" />
                     <path d="M7.5 18a4.5 4.5 0 0 1 9 0" />
                   </svg>
                 </div>
-                <div className="min-h-[58px] sm:min-h-[64px] flex items-center justify-center">
-                  <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] dark:text-white leading-snug">
+                <div className="min-h-[52px] sm:min-h-[58px] flex items-center justify-center">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#0a1c3b] dark:text-white leading-snug">
                     How do you choose the right doctor &amp; hospital?
                   </h3>
                 </div>
-                <div className="w-8 h-0.5 bg-[#f0a58f] dark:bg-teal-400/80 mx-auto my-3.5 rounded-full dark:shadow-[0_0_8px_rgba(20,184,166,0.5)]" />
+                <div className="w-8 h-0.5 bg-[#007a3d]/40 dark:bg-emerald-400/80 mx-auto my-3 rounded-full" />
               </div>
-              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-slate-300 leading-relaxed mt-auto">
-                Our <strong className="font-semibold text-[#111c2e] dark:text-white">MSSM</strong> evaluates the specialist and <strong className="font-semibold text-[#111c2e] dark:text-white">MVI</strong> evaluates the hospital for your exact case.
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-auto">
+                Our <strong className="font-semibold text-[#0a1c3b] dark:text-white">MSSM</strong> evaluates the specialist and <strong className="font-semibold text-[#0a1c3b] dark:text-white">MVI</strong> evaluates the hospital for your exact case.
               </p>
             </div>
 
             {/* Card 03 - Support (Indigo / Blue Theme) */}
-            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#0b1424]/90 backdrop-blur-xl border border-[#ebe4dc] dark:border-indigo-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.035)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(99,102,241,0.22)] dark:hover:border-indigo-400/60 dark:hover:bg-[#0f1b30] hover:-translate-y-2 transition-all duration-300 group h-full">
-              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] dark:text-indigo-300 bg-[#fae9e2] dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-md border border-transparent dark:border-indigo-500/40 dark:shadow-[0_0_12px_rgba(99,102,241,0.25)] transition-colors">
+            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#070e1b] backdrop-blur-xl border border-[#dce7f6] dark:border-indigo-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] hover:shadow-[0_16px_40px_rgba(0,82,204,0.1)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(99,102,241,0.22)] hover:border-indigo-500/50 dark:hover:border-indigo-400/60 hover:-translate-y-2 transition-all duration-300 group h-full">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#4f46e5] dark:text-indigo-300 bg-[#eef2ff] dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-md border border-[#c7d2fe] dark:border-indigo-500/40 shadow-2xs">
                 03
               </span>
               <div className="w-full flex flex-col items-center">
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] dark:bg-indigo-500/10 border border-transparent dark:border-indigo-500/30 dark:shadow-[0_0_24px_rgba(99,102,241,0.2)] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 group-hover:dark:border-indigo-400/60 transition-all duration-300">
-                  <svg className="w-9 h-9 text-[#c25e3e] dark:text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#eef2ff] dark:bg-indigo-500/10 border border-[#c7d2fe] dark:border-indigo-500/30 flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-all duration-300">
+                  <svg className="w-8 h-8 text-[#4f46e5] dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 4.5c-1.5-2-4.5-2-6 0-1.8 2.2-.5 4.5 2 6.5l4 3.5 4-3.5c2.5-2 3.8-4.3 2-6.5-1.5-2-4.5-2-6 0z" />
                     <path d="M18 11.5l2.5 1.5c1 .6 1.5 1.7 1.5 2.8 0 2-1.7 3.7-3.7 3.7H15" />
                     <path d="M6 11.5L3.5 13c-1 .6-1.5 1.7-1.5 2.8 0 2 1.7 3.7 3.7 3.7H9" />
                     <path d="M9 19.5l3 2.5 3-2.5" />
                   </svg>
                 </div>
-                <div className="min-h-[58px] sm:min-h-[64px] flex items-center justify-center">
-                  <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] dark:text-white leading-snug">
+                <div className="min-h-[52px] sm:min-h-[58px] flex items-center justify-center">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#0a1c3b] dark:text-white leading-snug">
                     Will someone support me after I arrive?
                   </h3>
                 </div>
-                <div className="w-8 h-0.5 bg-[#f0a58f] dark:bg-indigo-400/80 mx-auto my-3.5 rounded-full dark:shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
+                <div className="w-8 h-0.5 bg-[#4f46e5]/40 dark:bg-indigo-400/80 mx-auto my-3 rounded-full" />
               </div>
-              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-slate-300 leading-relaxed mt-auto">
-                From airport pickup and your first appointment to your <strong className="font-semibold text-[#111c2e] dark:text-white">journey home</strong>.
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-auto">
+                From airport pickup and your first appointment to your <strong className="font-semibold text-[#0a1c3b] dark:text-white">journey home</strong>.
               </p>
             </div>
 
             {/* Card 04 - Cost (Amber / Gold Theme) */}
-            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#0b1424]/90 backdrop-blur-xl border border-[#ebe4dc] dark:border-amber-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.035)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(245,158,11,0.22)] dark:hover:border-amber-400/60 dark:hover:bg-[#0f1b30] hover:-translate-y-2 transition-all duration-300 group h-full">
-              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#c25e3e] dark:text-amber-300 bg-[#fae9e2] dark:bg-amber-950/80 px-2.5 py-0.5 rounded-md border border-transparent dark:border-amber-500/40 dark:shadow-[0_0_12px_rgba(245,158,11,0.25)] transition-colors">
+            <div className="relative flex flex-col items-center justify-between text-center p-6 sm:p-7 pt-7 pb-8 rounded-[22px] bg-white dark:bg-[#070e1b] backdrop-blur-xl border border-[#dce7f6] dark:border-amber-500/20 dark:ring-1 dark:ring-white/10 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] hover:shadow-[0_16px_40px_rgba(0,82,204,0.1)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(245,158,11,0.22)] hover:border-amber-500/50 dark:hover:border-amber-400/60 hover:-translate-y-2 transition-all duration-300 group h-full">
+              <span className="absolute top-4 left-4 font-mono text-[11px] font-bold text-[#d97706] dark:text-amber-300 bg-[#fef3c7] dark:bg-amber-950/80 px-2.5 py-0.5 rounded-md border border-[#fde68a] dark:border-amber-500/40 shadow-2xs">
                 04
               </span>
               <div className="w-full flex flex-col items-center">
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#fae9e2] dark:bg-amber-500/10 border border-transparent dark:border-amber-500/30 dark:shadow-[0_0_24px_rgba(245,158,11,0.2)] flex items-center justify-center mb-5 mx-auto group-hover:scale-105 group-hover:dark:border-amber-400/60 transition-all duration-300">
-                  <svg className="w-9 h-9 text-[#c25e3e] dark:text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#fef3c7] dark:bg-amber-500/10 border border-[#fde68a] dark:border-amber-500/30 flex items-center justify-center mb-5 mx-auto group-hover:scale-105 transition-all duration-300">
+                  <svg className="w-8 h-8 text-[#d97706] dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
                     <circle cx="14" cy="15.5" r="3.5" />
@@ -488,15 +491,15 @@ export function PulseFitHero({
                     <path d="M12.8 15.3c.7 0 1.2.3 1.2.8s-.5.8-1.2.8h-1.2l2.2 2" />
                   </svg>
                 </div>
-                <div className="min-h-[58px] sm:min-h-[64px] flex items-center justify-center">
-                  <h3 className="font-serif text-lg sm:text-[19px] font-bold text-[#111c2e] dark:text-white leading-snug">
+                <div className="min-h-[52px] sm:min-h-[58px] flex items-center justify-center">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#0a1c3b] dark:text-white leading-snug">
                     What will it cost?
                   </h3>
                 </div>
-                <div className="w-8 h-0.5 bg-[#f0a58f] dark:bg-amber-400/80 mx-auto my-3.5 rounded-full dark:shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+                <div className="w-8 h-0.5 bg-[#d97706]/40 dark:bg-amber-400/80 mx-auto my-3 rounded-full" />
               </div>
-              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-slate-300 leading-relaxed mt-auto">
-                <strong className="font-semibold text-[#111c2e] dark:text-white">Clarity</strong> before you travel with upfront, transparent cost estimates.
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-auto">
+                <strong className="font-semibold text-[#0a1c3b] dark:text-white">Clarity</strong> before you travel with upfront, transparent cost estimates.
               </p>
             </div>
 

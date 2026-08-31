@@ -587,21 +587,171 @@ export function TheIndiaAdvantage() {
           </div>
         </div>
 
-        {/* 3. "Before You Choose Your Care, Know Who's Guiding You" Section (Editorial Light UI/UX) */}
-        <div className="relative z-20 w-full bg-[#faf7f2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-y border-[#ebe4dc] my-4 text-slate-900">
-          <div className="max-w-6xl mx-auto">
-            {/* Section Header */}
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-tight text-[#111c2e] leading-tight">
-                Before You Choose Your Care,<br className="hidden sm:inline" /> Know Who's Guiding You
-              </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-600 font-sans leading-relaxed">
-                Every procedure in this comparison table is supported by Mediserve's international patient team — board-certified specialists, transparent pricing, and end-to-end coordination from inquiry to recovery.
-              </p>
+        {/* 3. Value Strip: "Why patients choose India" matching Image #1 */}
+        <div className="rounded-2xl bg-[#f0faf5] dark:bg-emerald-950/20 border border-[#c6ecda] dark:border-emerald-800/40 p-4 sm:p-5 mb-5 shadow-xs">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
+            
+            {/* Left Title */}
+            <div className="shrink-0 text-center lg:text-left">
+              <h3 className="text-base sm:text-lg font-black text-[#03543f] dark:text-emerald-400 leading-tight font-sans">
+                Why patients<br className="hidden lg:inline" /> choose India
+              </h3>
             </div>
+
+            {/* 6 Value Pillars Grid with exact line-art SVGs */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full flex-1">
+              
+              {/* Pillar 1: Highly Experienced Specialists */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" />
+                    <path d="M9 14l3 3 3-3" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  Highly Experienced Specialists
+                </span>
+              </div>
+
+              {/* Pillar 2: World-Class Hospitals & Infrastructure */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M7 21V7l5-4 5 4v14" />
+                    <path d="M12 9v4" />
+                    <path d="M10 11h4" />
+                    <circle cx="9" cy="17" r="0.8" fill="currentColor" />
+                    <circle cx="15" cy="17" r="0.8" fill="currentColor" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  World-Class Hospitals & Infrastructure
+                </span>
+              </div>
+
+              {/* Pillar 3: International Accreditations */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
+                    <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  International Accreditations
+                </span>
+              </div>
+
+              {/* Pillar 4: Transparent Pricing No Hidden Costs */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 6v12" />
+                    <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  Transparent Pricing No Hidden Costs
+                </span>
+              </div>
+
+              {/* Pillar 5: Dedicated International Patient Support */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="3.5" />
+                    <path d="M6 19a6 6 0 0 1 12 0" />
+                    <path d="M8 8a4 4 0 0 1 8 0v2.5" />
+                    <circle cx="16" cy="10.5" r="0.8" fill="currentColor" />
+                    <path d="M9 19v2a2 2 0 0 0 4 0v-2" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  Dedicated International Patient Support
+                </span>
+              </div>
+
+              {/* Pillar 6: Travel, Stay & Aftercare Support */}
+              <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
+                  </svg>
+                </div>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                  Travel, Stay & Aftercare Support
+                </span>
+              </div>
+
+            </div>
+
           </div>
         </div>
 
+        {/* 4. Footnotes & Verification Details matching Image #1 */}
+        <div className="rounded-2xl bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-6 shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            
+            {/* Left: Disclaimer 4 Bullet Points */}
+            <div className="md:col-span-6 flex items-start gap-3">
+              <div className="w-8 h-8 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center shrink-0 text-slate-500 dark:text-slate-400 mt-0.5">
+                <Info className="w-4 h-4" />
+              </div>
+              <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+                <li className="flex items-start gap-1.5">
+                  <span className="text-slate-400">•</span>
+                  <span>Costs are indicative private-care estimates based on publicly available hospital, government and healthcare pricing data.</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-slate-400">•</span>
+                  <span>Packages, inclusions, exchange rates and patient-specific requirements vary by country and provider.</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-slate-400">•</span>
+                  <span>These figures are for comparison only and are not quotations.</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-slate-400">•</span>
+                  <span>Final treatment costs are confirmed after clinical assessment and a hospital-issued estimate.</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Middle: Footnotes * and ** */}
+            <div className="md:col-span-3 border-t md:border-t-0 md:border-l md:border-r border-slate-200 dark:border-slate-800 pt-4 md:pt-0 md:px-5 space-y-2 text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+              <p>
+                <span className="font-bold text-slate-800 dark:text-slate-200">*</span> Spine surgery costs vary based on the specific procedure, levels involved and technology used.
+              </p>
+              <p>
+                <span className="font-bold text-slate-800 dark:text-slate-200">**</span> IVF costs vary based on medication, ICSI, genetic testing, embryo freezing and other components.
+              </p>
+            </div>
+
+            {/* Right: Last Updated Badge */}
+            <div className="md:col-span-3 flex items-center gap-3 bg-[#f8fbff] dark:bg-slate-900/60 p-3.5 rounded-xl border border-[#dce7f6] dark:border-slate-800">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                  Last Updated:
+                </div>
+                <div className="text-sm font-extrabold text-[#0a1c3b] dark:text-white">
+                  May 2026
+                </div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                  Source: Hospital websites, government health data, industry reports.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </div>
     </section>
   )
