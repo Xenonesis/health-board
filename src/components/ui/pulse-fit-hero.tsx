@@ -110,14 +110,12 @@ export function PulseFitHero({
   return (
     <section
       className={cn(
-        "relative w-full flex flex-col text-white transition-colors p-0 m-0 overflow-hidden bg-[#070407]",
+        "relative w-full flex flex-col text-white transition-colors p-0 m-0 overflow-hidden bg-[#060b11]",
         className
       )}
       style={{
         backgroundPosition: "center",
-        backgroundImage: `url("/anygradient-noise.svg"), radial-gradient(circle at 85% 20%, rgba(225, 29, 72, 0.12) 0%, transparent 50%), radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.1) 0%, transparent 60%), linear-gradient(180deg in srgb, #050205 0.00%, #0d040a 25.00%, #170410 50.00%, #0f030a 75.00%, #050205 100.00%)`,
-        backgroundSize: "540px 540px, auto, auto, auto",
-        backgroundRepeat: "repeat, no-repeat, no-repeat, no-repeat",
+        backgroundImage: `radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08) 0%, transparent 60%), radial-gradient(circle at 85% 60%, rgba(217, 119, 6, 0.05) 0%, transparent 50%), linear-gradient(180deg, #05080e 0%, #08101a 40%, #0a1422 70%, #05080e 100%)`,
         ...style,
       }}
       role="banner"
@@ -137,25 +135,25 @@ export function PulseFitHero({
       </div>
 
       {/* 2. Interactive Search & Instant Conversion Actions Bar */}
-      <div className="relative z-30 w-full max-w-4xl mx-auto px-4 sm:px-6 -mt-3 sm:-mt-6 lg:-mt-8 mb-4">
+      <div className="relative z-30 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-2">
         
         {/* Double-Bezel Interactive Search Box */}
         <div ref={searchRef} className="relative w-full">
           {/* Outer Bezel */}
-          <div className="p-1 sm:p-1.5 rounded-[14px] sm:rounded-[16px] bg-black/90 backdrop-blur-2xl border border-amber-400/40 shadow-[0_16px_50px_rgba(0,0,0,0.95),0_0_30px_rgba(245,158,11,0.25)] ring-1 ring-white/20">
+          <div className="p-1 sm:p-1.5 rounded-2xl bg-[#0b1420]/95 backdrop-blur-2xl border border-sky-500/30 shadow-[0_16px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(14,165,233,0.15)] ring-1 ring-white/15">
             
             {/* Inner Search Field */}
-            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-[10px] sm:rounded-[12px] bg-[#0c050b]/95 border border-white/10">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-xl bg-[#060c14]/95 border border-white/10">
               
               <div className="flex items-center gap-2.5 flex-1 w-full px-3 py-1.5">
-                <Search className="h-4 sm:h-5 w-4 sm:w-5 text-amber-400 shrink-0" />
+                <Search className="h-4 sm:h-5 w-4 sm:w-5 text-sky-400 shrink-0" />
                 <input
                   type="text"
                   placeholder="Search 150+ procedures (e.g. Knee Replacement, Cardiac Bypass, Liver Transplant, IVF)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}
-                  className="flex-1 bg-transparent text-xs sm:text-sm md:text-base text-white placeholder:text-white/55 focus:outline-none"
+                  className="flex-1 bg-transparent text-xs sm:text-sm md:text-base text-white placeholder:text-slate-400 focus:outline-none"
                   aria-label="Search procedures and hospitals"
                 />
                 {searchQuery && (
@@ -175,7 +173,7 @@ export function PulseFitHero({
                 <button
                   type="button"
                   onClick={() => openModal(searchQuery || undefined)}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-[8px] bg-gradient-to-r from-rose-600 via-rose-500 to-rose-600 hover:from-rose-500 hover:to-rose-400 text-white text-xs sm:text-sm font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-md shadow-sky-900/30 active:scale-95 cursor-pointer"
                 >
                   <span>Get Free Quote</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -185,7 +183,7 @@ export function PulseFitHero({
                   href="https://wa.me/919810147453?text=Hello%20MediserveIndia%20Team,%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-[8px] bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/60 text-[#25D366] text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#25D366] text-xs sm:text-sm font-semibold transition-all active:scale-95 cursor-pointer"
                 >
                   <MessageCircle className="h-4 w-4 fill-current" />
                   <span className="hidden md:inline">WhatsApp Desk</span>
@@ -203,7 +201,7 @@ export function PulseFitHero({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className="absolute left-0 right-0 top-full mt-2 rounded-[12px] bg-[#120710]/95 backdrop-blur-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden z-50 p-3 space-y-2 text-left"
+                className="absolute left-0 right-0 top-full mt-2 rounded-xl bg-[#09121d]/98 backdrop-blur-2xl border border-sky-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden z-50 p-3 space-y-2 text-left"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
@@ -268,8 +266,8 @@ export function PulseFitHero({
           </AnimatePresence>
 
           {/* Quick Filter Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2.5">
-            <span className="text-[11px] text-white/60 font-mono mr-1">Popular:</span>
+          <div className="flex flex-wrap items-center justify-center gap-1.5 pt-3">
+            <span className="text-[11px] text-slate-400 font-mono mr-1">Popular:</span>
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip.label}
@@ -278,7 +276,7 @@ export function PulseFitHero({
                   setSearchQuery(chip.query)
                   setIsSearchFocused(true)
                 }}
-                className="px-2.5 py-0.5 rounded-full bg-black/70 hover:bg-white/15 border border-white/15 text-[11px] text-white/90 hover:text-white font-medium transition-all cursor-pointer shadow-xs"
+                className="px-2.5 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 hover:border-sky-400/40 text-[11px] text-slate-300 hover:text-white font-medium transition-all cursor-pointer shadow-xs"
               >
                 {chip.label}
               </button>
@@ -291,11 +289,10 @@ export function PulseFitHero({
 
       {/* Program / Speciality Cards Continuous Ticker Carousel */}
       {programs.length > 0 && (
-        <div className="relative z-10 w-full overflow-hidden py-4 sm:py-5 border-t border-white/10 bg-black/40 mt-4 sm:mt-6">
+        <div className="relative z-10 w-full overflow-hidden py-4 sm:py-5 border-t border-slate-800/80 bg-slate-950/50 mt-4 sm:mt-6">
           {/* Gradient Edge Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-r from-[#050205] to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-l from-[#050205] to-transparent" />
-
+          <div className="absolute left-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-r from-[#05080e] to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 z-10 w-16 sm:w-28 pointer-events-none bg-gradient-to-l from-[#05080e] to-transparent" />
           {/* Scrolling Ticker Container */}
           <motion.div
             className="flex gap-4 sm:gap-6 w-max"
