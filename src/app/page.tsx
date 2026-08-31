@@ -19,9 +19,7 @@ import { Newsletter } from '@/components/mediserve/newsletter'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
-import { CompareBar } from '@/components/mediserve/compare-hospitals'
 import { ScrollProgress } from '@/components/mediserve/scroll-progress'
-
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
@@ -57,7 +55,6 @@ export default function Home() {
       {/* Floating elements */}
       <StickyContact />
       <QuoteModal />
-      <CompareBar />
     </div>
   )
 }

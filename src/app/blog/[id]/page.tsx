@@ -12,17 +12,26 @@ import {
   ShieldCheck,
   Building2,
   Stethoscope,
+  Sparkles,
 } from 'lucide-react'
 import { db } from '@/lib/db'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
-import { Footer } from '@/components/mediserve/footer'
-import { StickyContact } from '@/components/mediserve/sticky-contact'
-import { QuoteModal } from '@/components/mediserve/quote-modal'
+interface ArticleItem {
+  id: string
+  title: string
+  excerpt: string
+  content: string
+  image: string
+  category: string
+  author: string
+  publishedAt: string
+  readTime: number
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
-  const article = await db.article.findUnique({ where: { id } })
+  const article = (await db.article.findUnique({ where: { id } })) as unknown as ArticleItem | null
   if (!article) return { title: 'Article Not Found | MediserveIndia' }
 
   return {
@@ -38,18 +47,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function SingleArticlePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const article = await db.article.findUnique({ where: { id } })
+  const article = (await db.article.findUnique({ where: { id } })) as unknown as ArticleItem | null
 
   if (!article) {
     notFound()
   }
 
   // Get other recent articles for footer recommendation
-  const recentArticles = await db.article.findMany({ take: 3 })
-  const otherArticles = recentArticles.filter((a: any) => a.id !== id).slice(0, 2)
-
+  const recentArticles = (await db.article.findMany({ take: 3 })) as unknown as ArticleItem[]
+  const otherArticles = recentArticles.filter((a) => a.id !== id).slice(0, 2)
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
+    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors relative">
+      {/* Reading Progress Indicator */}
+      <ScrollProgress />
+
       {/* Fixed Sticky Navigation */}
       <div className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-xl shadow-layered">
         <TopBar />
@@ -59,8 +70,6 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
       <main className="flex-1">
         {/* Article Breadcrumb & Header */}
         <article className="py-12 md:py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-8">
-            {/* Top Navigation Back Link */}
             <div>
               <Link
                 href="/blog"
@@ -128,31 +137,33 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
               ))}
             </div>
 
-            {/* Clinical Assistance Callout Box */}
-            <div className="p-8 rounded-[8px] bg-card border border-border shadow-layered space-y-4 mt-12">
-              <div className="flex items-center gap-2 text-xs font-mono font-semibold text-foreground">
+            {/* Clinical Assistance Callout Box with Glowing Double Bezel */}
+            <div className="p-8 sm:p-10 rounded-[14px] bg-card border border-border/80 shadow-layered space-y-4 mt-12 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-primary to-sky-500" />
+              
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-primary uppercase">
                 <ShieldCheck className="h-4 w-4" />
                 <span>NEED FREE DOCTOR EVALUATION FOR THIS PROCEDURE?</span>
               </div>
-              <h3 className="text-base sm:text-lg font-semibold text-foreground">
+              <h3 className="text-lg sm:text-xl font-bold text-foreground">
                 Get a No-Obligation Treatment Plan &amp; Hospital Quotation
               </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Send your current diagnostic reports or MRI scans to our senior medical desk. We coordinate directly with top department chairs across Apollo, Fortis, and Medanta hospitals.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/medical-inquiry"
-                  className="h-9 px-5 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium flex items-center gap-1.5 hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer"
+                  className="group/btn h-10 px-6 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold flex items-center gap-2 transition-all shadow-sm hover:shadow-md cursor-pointer"
                 >
                   <span>Request Free Doctor Opinion</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
                 <a
                   href="https://wa.me/919810147453"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-9 px-4 rounded-[4px] border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-medium flex items-center gap-1.5 hover:bg-emerald-500/20 transition-colors"
+                  className="h-10 px-5 rounded-[6px] border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 transition-colors"
                 >
                   <span>Chat on WhatsApp (+91 981 014 7453)</span>
                 </a>
@@ -162,7 +173,7 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
             {/* Related Articles */}
             {otherArticles.length > 0 && (
               <div className="pt-12 border-t border-border space-y-6">
-                <h3 className="text-base font-semibold text-foreground">
+                <h3 className="text-lg font-bold text-foreground">
                   Related Medical Tourism Guides
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-6">
@@ -170,23 +181,23 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
                     <Link
                       key={rel.id}
                       href={`/blog/${rel.id}`}
-                      className="p-5 rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between group"
+                      className="p-6 rounded-[12px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group block"
                     >
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-muted-foreground">
+                        <span className="text-[10px] font-mono font-bold uppercase text-primary">
                           {rel.category}
                         </span>
-                        <h4 className="text-sm font-semibold text-foreground mt-1 group-hover:text-[#3b89ff] transition-colors leading-snug">
+                        <h4 className="text-base font-bold text-foreground mt-1 group-hover:text-primary transition-colors leading-snug">
                           {rel.title}
                         </h4>
                         <p className="text-xs text-muted-foreground line-clamp-2 mt-2 leading-relaxed">
                           {rel.excerpt}
                         </p>
                       </div>
-                      <div className="pt-4 mt-3 border-t border-border flex items-center justify-between text-xs font-medium">
+                      <div className="pt-4 mt-4 border-t border-border/80 flex items-center justify-between text-xs font-medium">
                         <span className="text-muted-foreground font-mono">{rel.readTime} min read</span>
-                        <span className="text-foreground flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                          Read <ArrowRight className="h-3 w-3" />
+                        <span className="text-primary font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                          Read Guide <ArrowRight className="h-3.5 w-3.5" />
                         </span>
                       </div>
                     </Link>

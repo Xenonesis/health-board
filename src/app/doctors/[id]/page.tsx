@@ -218,21 +218,20 @@ export default async function DoctorProfilePage({
               {/* Doctor Main Details */}
               <div className="lg:col-span-8 space-y-6">
                 <div className="flex flex-col sm:flex-row gap-6 items-start">
-                  {/* Doctor Avatar */}
-                  <div className="relative shrink-0">
-                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-[8px] overflow-hidden border-2 border-border shadow-layered bg-muted">
+                  {/* Doctor Avatar with Glowing Double-Bezel */}
+                  <div className="relative shrink-0 group/avatar">
+                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-[12px] overflow-hidden border-2 border-border group-hover/avatar:border-primary shadow-layered bg-muted transition-all duration-300">
                       <img
                         src={doctor.image}
                         alt={doctor.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover/avatar:scale-108 transition-transform duration-500"
                       />
                     </div>
-                    <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[11px] font-semibold px-2.5 py-1 rounded-[4px] shadow-sm flex items-center gap-1">
+                    <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-1 rounded-[6px] shadow-md flex items-center gap-1.5 border-2 border-card">
                       <Award className="h-3.5 w-3.5" />
                       <span>{doctor.experience}+ Yrs Exp</span>
                     </div>
                   </div>
-
                   {/* Doctor Primary Info */}
                   <div className="space-y-2 flex-1">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] bg-primary/10 border border-primary/20 text-xs font-mono font-medium text-primary">
@@ -302,12 +301,21 @@ export default async function DoctorProfilePage({
               </div>
 
               {/* Action Callout Box */}
-              <div className="lg:col-span-4 p-6 rounded-[8px] border border-border bg-background shadow-layered space-y-4">
-                <div className="space-y-1">
-                  <div className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
-                    Official Case Assessment
+              {/* Action Callout Box with Glowing Double Bezel */}
+              <div className="lg:col-span-4 p-6 sm:p-7 rounded-[12px] border border-border bg-background shadow-layered space-y-4 relative overflow-hidden group/cta">
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0084d1] via-[#10b981] to-[#0084d1] animate-pulse" />
+                
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">
+                      Official Case Assessment
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Accepting Patients
+                    </span>
                   </div>
-                  <h2 className="text-lg font-bold text-foreground">
+                  <h2 className="text-lg font-bold text-foreground leading-snug">
                     Request Review by {doctor.name.split(' ')[1] || doctor.name}
                   </h2>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -318,16 +326,16 @@ export default async function DoctorProfilePage({
                 <div className="space-y-2.5 pt-2">
                   <a
                     href="#request-review"
-                    className="w-full h-11 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+                    className="group/btn w-full h-11 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg cursor-pointer"
                   >
                     <FileText className="h-4 w-4" />
                     <span>Request Doctor Review</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
                   </a>
 
                   <Link
                     href={`/medical-inquiry?speciality=${encodeURIComponent(doctor.speciality)}&doctor=${encodeURIComponent(doctor.name)}&hospital=${encodeURIComponent(doctor.hospital)}`}
-                    className="w-full h-10 rounded-[4px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-2 border border-border transition-colors cursor-pointer"
+                    className="w-full h-10 rounded-[6px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-2 border border-border transition-colors cursor-pointer"
                   >
                     <span>Open Multi-Step Intake Wizard</span>
                   </Link>
@@ -338,7 +346,7 @@ export default async function DoctorProfilePage({
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                     100% Free &amp; Confidential
                   </span>
-                  <span>Direct WhatsApp Assistance</span>
+                  <span>24/7 Care Desk</span>
                 </div>
               </div>
             </div>
@@ -403,10 +411,10 @@ export default async function DoctorProfilePage({
                   {procedures.map((proc, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-[6px] bg-background border border-border flex items-start gap-2.5 text-xs text-foreground font-medium"
+                      className="group/proc p-3.5 rounded-[8px] bg-background border border-border/80 hover:border-primary/40 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-2.5 text-xs text-foreground font-medium"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{proc}</span>
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 group-hover/proc:scale-115 transition-transform" />
+                      <span className="group-hover/proc:text-primary transition-colors">{proc}</span>
                     </div>
                   ))}
                 </div>
@@ -463,17 +471,17 @@ export default async function DoctorProfilePage({
             {/* Right Sidebar */}
             <div className="lg:col-span-4 space-y-6">
               {/* Hospital Affiliation Card */}
-              <div className="p-6 rounded-[8px] border border-border bg-card space-y-4">
+              <div className="p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-300 space-y-4">
                 <div className="flex items-center gap-2 border-b border-border pb-3">
                   <Building2 className="h-4 w-4 text-primary" />
                   <h3 className="text-sm font-bold text-foreground">Operating Hospital</h3>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold text-foreground">{doctor.hospital}</div>
+                  <div className="text-sm font-bold text-foreground">{doctor.hospital}</div>
                   <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" />
-                    <span>{doctor.location}</span>
+                    <MapPin className="h-3.5 w-3.5 text-primary" />
+                    <span className="font-medium text-foreground/80">{doctor.location}</span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed pt-1">
                     Premier multi-specialty institution equipped with next-generation robotic surgical suites, hybrid catheterization labs, and specialized international patient lounges.
@@ -483,16 +491,16 @@ export default async function DoctorProfilePage({
                 <div className="pt-2">
                   <Link
                     href={`/hospitals?search=${encodeURIComponent(doctor.hospital)}`}
-                    className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
+                    className="group/link text-xs text-primary font-semibold hover:underline flex items-center gap-1.5"
                   >
                     <span>View Hospital Profile &amp; Facilities</span>
-                    <ArrowRight className="h-3 w-3" />
+                    <ArrowRight className="h-3.5 w-3.5 group-hover/link:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </div>
 
               {/* Patient Reviews Breakdown */}
-              <div className="p-6 rounded-[8px] border border-border bg-card space-y-4">
+              <div className="p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-300 space-y-4">
                 <div className="flex items-center gap-2 border-b border-border pb-3">
                   <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
                   <h3 className="text-sm font-bold text-foreground">Patient Satisfaction</h3>
@@ -506,7 +514,7 @@ export default async function DoctorProfilePage({
                         <Star key={i} className="h-3.5 w-3.5 fill-amber-500" />
                       ))}
                     </div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                    <div className="text-[11px] text-muted-foreground mt-0.5 font-medium">
                       {doctor.reviews} Verified International Reviews
                     </div>
                   </div>
@@ -515,41 +523,41 @@ export default async function DoctorProfilePage({
                 <div className="space-y-2 text-xs text-muted-foreground border-t border-border pt-3">
                   <div className="flex justify-between">
                     <span>Clinical Explanation:</span>
-                    <strong className="text-foreground">99%</strong>
+                    <strong className="text-emerald-600 dark:text-emerald-400 font-mono">99%</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Hospital Cleanliness &amp; Care:</span>
-                    <strong className="text-foreground">98%</strong>
+                    <strong className="text-emerald-600 dark:text-emerald-400 font-mono">98%</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Post-Operative Recovery:</span>
-                    <strong className="text-foreground">97%</strong>
+                    <strong className="text-emerald-600 dark:text-emerald-400 font-mono">97%</strong>
                   </div>
                 </div>
               </div>
 
               {/* Related Specialists */}
               {relatedDoctors.length > 0 && (
-                <div className="p-6 rounded-[8px] border border-border bg-card space-y-4">
+                <div className="p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-300 space-y-4">
                   <div className="flex items-center gap-2 border-b border-border pb-3">
                     <Users className="h-4 w-4 text-primary" />
                     <h3 className="text-sm font-bold text-foreground">Other {doctor.speciality} Specialists</h3>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {relatedDoctors.map((relDoc) => (
                       <Link
                         key={relDoc.id}
                         href={`/doctors/${relDoc.id}`}
-                        className="flex items-center gap-3 group p-2 rounded-[6px] hover:bg-muted transition-colors"
+                        className="flex items-center gap-3 group p-2 rounded-[8px] hover:bg-accent/70 border border-transparent hover:border-border transition-all"
                       >
                         <img
                           src={relDoc.image}
                           alt={relDoc.name}
-                          className="w-11 h-11 rounded-[4px] object-cover border border-border shrink-0"
+                          className="w-11 h-11 rounded-full object-cover border border-border shrink-0 group-hover:scale-108 transition-transform"
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                          <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
                             {relDoc.name}
                           </div>
                           <div className="text-[11px] text-muted-foreground truncate">

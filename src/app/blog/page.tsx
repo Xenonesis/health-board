@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   FileText,
   Search,
@@ -11,13 +12,14 @@ import {
   ArrowRight,
   RefreshCw,
   Sparkles,
+  BookOpen,
 } from 'lucide-react'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
-
+import { cn } from '@/lib/utils'
 interface Article {
   id: string
   title: string
@@ -109,104 +111,138 @@ export default function BlogPage() {
         {/* Blog Catalog */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-8">
-            {/* Categories */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-[4px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all cursor-pointer ${
-                    selectedCategory === cat
-                      ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
-                      : 'bg-background text-muted-foreground hover:text-foreground border-border hover:bg-accent'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {/* Categories with Active Glow */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border no-scrollbar">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat
+                const count = cat === 'All'
+                  ? articles.length
+                  : articles.filter((a) => a.category.toLowerCase().includes(cat.toLowerCase())).length
+
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={cn(
+                      'relative px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2',
+                      isSelected
+                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-md scale-[1.02]'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
+                    )}
+                  >
+                    <span>{cat}</span>
+                    <span className={cn(
+                      'px-1.5 py-0.5 rounded-full text-[10px] font-mono',
+                      isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
+                    )}>
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
-            {/* Grid */}
+            {/* Grid with Framer Motion Stagger */}
             {loading ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-2">
-                <RefreshCw className="h-6 w-6 animate-spin mx-auto text-foreground" />
-                <div>Loading medical articles from database...</div>
+              <div className="py-20 text-center text-xs text-muted-foreground space-y-3">
+                <RefreshCw className="h-7 w-7 animate-spin mx-auto text-primary" />
+                <div className="font-mono uppercase tracking-wider text-[11px]">Loading medical insights &amp; guides...</div>
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-3">
-                <p>No articles match your search criteria.</p>
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="py-20 text-center text-xs text-muted-foreground space-y-4 max-w-md mx-auto p-8 rounded-[12px] border border-dashed border-border"
+              >
+                <BookOpen className="h-10 w-10 mx-auto text-muted-foreground/50" />
+                <p className="text-sm font-medium text-foreground">No articles match your search criteria.</p>
+                <p className="text-xs text-muted-foreground">Try clearing keywords or exploring all guide categories.</p>
                 <button
                   onClick={() => {
                     setSearch('')
                     setSelectedCategory('All')
                   }}
-                  className="h-8 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium"
+                  className="h-9 px-5 rounded-[6px] border border-border bg-card hover:bg-accent text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                 >
                   Reset Filters
                 </button>
-              </div>
+              </motion.div>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filtered.map((art) => (
-                  <Link
-                    key={art.id}
-                    href={`/blog/${art.id}`}
-                    className="rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between overflow-hidden group"
-                  >
-                    <div>
-                      <div className="relative h-48 w-full bg-muted overflow-hidden">
-                        <img
-                          src={art.image}
-                          alt={art.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute top-3 left-3">
-                          <span className="px-2.5 py-1 rounded-[2px] bg-[#080808]/80 backdrop-blur-xs text-white text-[10px] font-mono font-medium">
-                            {art.category}
-                          </span>
+              <motion.div 
+                layout
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                <AnimatePresence mode="popLayout">
+                  {filtered.map((art, index) => (
+                    <motion.div
+                      key={art.id}
+                      layout
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.3) }}
+                    >
+                      <Link
+                        href={`/blog/${art.id}`}
+                        className="h-full rounded-[12px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group block"
+                      >
+                        <div>
+                          {/* Image with Zoom */}
+                          <div className="relative h-52 w-full bg-muted overflow-hidden">
+                            <img
+                              src={art.image}
+                              alt={art.title}
+                              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                            />
+                            <div className="absolute top-3 left-3">
+                              <span className="px-2.5 py-1 rounded-[4px] bg-[#080808]/80 backdrop-blur-md text-white text-[10px] font-mono font-bold shadow-xs border border-white/10">
+                                {art.category}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-6 space-y-3">
+                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
+                              <span className="flex items-center gap-1">
+                                <Calendar className="h-3 w-3" />
+                                {new Date(art.publishedAt).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                })}
+                              </span>
+                              <span>•</span>
+                              <span className="flex items-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                {art.readTime} min read
+                              </span>
+                            </div>
+
+                            <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                              {art.title}
+                            </h3>
+
+                            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                              {art.excerpt}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="p-6 space-y-3">
-                        <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-3 w-3" />
-                            {new Date(art.publishedAt).toLocaleDateString('en-US', {
-                              month: 'short',
-                              day: 'numeric',
-                              year: 'numeric',
-                            })}
-                          </span>
-                          <span>•</span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="h-3 w-3" />
-                            {art.readTime} min read
-                          </span>
+                        <div className="p-6 pt-0">
+                          <div className="pt-4 border-t border-border/80 flex items-center justify-between text-xs">
+                            <span className="text-muted-foreground font-medium truncate max-w-[180px]">
+                              By {art.author}
+                            </span>
+                            <span className="font-semibold text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                              Read Guide <ArrowRight className="h-3.5 w-3.5" />
+                            </span>
+                          </div>
                         </div>
-
-                        <h3 className="text-base font-semibold text-foreground leading-snug group-hover:text-[#3b89ff] transition-colors">
-                          {art.title}
-                        </h3>
-
-                        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                          {art.excerpt}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="p-6 pt-0">
-                      <div className="pt-4 border-t border-border flex items-center justify-between text-xs">
-                        <span className="text-muted-foreground font-medium truncate max-w-[180px]">
-                          By {art.author}
-                        </span>
-                        <span className="font-semibold text-foreground flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                          Read Guide <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             )}
           </div>
         </section>

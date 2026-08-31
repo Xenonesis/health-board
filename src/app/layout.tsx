@@ -17,9 +17,9 @@ const inconsolata = Inconsolata({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
 });
-
+import { GlobalCommandPalette } from "@/components/mediserve/global-command-palette";
+import { ComparisonDrawer } from "@/components/mediserve/comparison-drawer";
 export const metadata: Metadata = {
   title: "MediserveIndia | World-Class Medical Care in India — Patients, Not Paperwork",
   description:
@@ -95,6 +95,8 @@ export default async function RootLayout({
             disableTransitionOnChange
           >
             {children}
+            <GlobalCommandPalette />
+            <ComparisonDrawer />
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>

@@ -76,9 +76,10 @@ export function RecentArticles() {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {articles.map((article, idx) => (
-              <div
+              <a
                 key={article.id}
-                className={`group overflow-hidden rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between cursor-pointer ${
+                href={`/blog/${article.id}`}
+                className={`group overflow-hidden rounded-[12px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between cursor-pointer block ${
                   idx === 0 ? 'lg:col-span-2 lg:row-span-2' : ''
                 }`}
               >
@@ -87,11 +88,11 @@ export function RecentArticles() {
                   <img
                     src={article.image}
                     alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                   {/* Category badge */}
-                  <div className="absolute top-4 left-4 px-2.5 py-1 rounded-[2px] bg-black/80 text-white text-[10px] font-mono font-medium uppercase tracking-wider">
+                  <div className="absolute top-4 left-4 px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm border border-white/10">
                     {article.category}
                   </div>
                 </div>
@@ -99,7 +100,7 @@ export function RecentArticles() {
                 {/* Content */}
                 <div className={`p-6 flex flex-col justify-between flex-1 ${idx === 0 ? 'lg:p-8' : ''}`}>
                   <div>
-                    <h3 className={`font-semibold text-foreground mb-2 line-clamp-2 ${
+                    <h3 className={`font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2 ${
                       idx === 0 ? 'text-lg lg:text-2xl' : 'text-sm'
                     }`}>
                       {article.title}
@@ -111,32 +112,32 @@ export function RecentArticles() {
 
                   <div>
                     {/* Meta */}
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border/80">
                       <div className="flex items-center gap-1.5">
-                        <Calendar className="h-3 w-3 text-muted-foreground" />
+                        <Calendar className="h-3 w-3 text-primary" />
                         <span>{formatDate(article.publishedAt)}</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="h-3 w-3" />
+                      <div className="flex items-center gap-1.5 font-medium">
+                        <Clock className="h-3 w-3 text-muted-foreground" />
                         <span>{article.readTime} min read</span>
                       </div>
                     </div>
 
                     {/* Author */}
                     {idx === 0 && (
-                      <div className="flex items-center gap-2.5 mt-4 pt-3 border-t border-border">
-                        <div className="h-7 w-7 rounded-[2px] bg-muted flex items-center justify-center text-foreground font-medium text-xs">
+                      <div className="flex items-center gap-2.5 mt-4 pt-3 border-t border-border/80">
+                        <div className="h-7 w-7 rounded-[4px] bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-medium text-xs">
                           <User className="h-3.5 w-3.5" />
                         </div>
                         <div>
-                          <div className="text-xs font-semibold text-foreground">{article.author}</div>
-                          <div className="text-[10px] text-muted-foreground">Medical Editor</div>
+                          <div className="text-xs font-bold text-foreground">{article.author}</div>
+                          <div className="text-[10px] text-muted-foreground">Senior Medical Editor</div>
                         </div>
                       </div>
                     )}
                   </div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         )}

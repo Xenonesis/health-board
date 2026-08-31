@@ -22,7 +22,12 @@ import {
   Compass,
   FileText,
   MapPin,
+  Star,
+  Award,
+  BedDouble,
+  Sparkles,
 } from 'lucide-react'
+import { useApi } from '@/lib/hooks/use-api'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 import { useCurrencyStore } from '@/lib/currency-store'
@@ -43,6 +48,44 @@ export function Header() {
   const navRef = useRef<HTMLElement>(null)
   const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const { currency } = useCurrencyStore()
+
+  // Dynamic Database Query for Partner Hospitals (with instant static fallback)
+  const { data: dbHospitalsData } = useApi<{
+    hospitals: Array<{
+      id: string
+      name: string
+      location: string
+      rating: number
+      reviews: number
+      specialities: string[]
+      accredited: boolean
+    }>
+  }>('/api/hospitals?featured=true&limit=6')
+
+  const hospitalsList = useMemo(() => {
+    if (dbHospitalsData?.hospitals && dbHospitalsData.hospitals.length > 0) {
+      return hospitalHighlights.map((curated) => {
+        const match = dbHospitalsData.hospitals.find(
+          (h) =>
+            h.name.toLowerCase().includes(curated.name.toLowerCase().split(' ')[0]) ||
+            curated.name.toLowerCase().includes(h.name.toLowerCase().split(' ')[0])
+        )
+        if (match) {
+          return {
+            ...curated,
+            rating: String(match.rating || curated.rating),
+            reviewCount: match.reviews || curated.reviewCount,
+            specialityTags:
+              match.specialities && match.specialities.length > 0
+                ? match.specialities.slice(0, 3)
+                : curated.specialityTags,
+          }
+        }
+        return curated
+      })
+    }
+    return hospitalHighlights
+  }, [dbHospitalsData])
 
   useEffect(() => {
     setMounted(true)
@@ -268,6 +311,20 @@ export function Header() {
 
             {/* 3. Action Buttons Suite (Desktop: lg:flex) */}
             <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+              {/* Quick Search / Command Palette Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+                className="h-9 px-2.5 xl:px-3 rounded-[4px] bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/80 text-xs font-medium flex items-center gap-2 transition-all cursor-pointer group shadow-2xs"
+                title="Global Search (Ctrl + K)"
+              >
+                <Search className="h-3.5 w-3.5 text-primary group-hover:scale-110 transition-transform" />
+                <span className="hidden xl:inline text-muted-foreground">Search...</span>
+                <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground bg-background border border-border rounded-[3px]">
+                  ⌘K
+                </kbd>
+              </button>
+
               {/* Branded Emerald WhatsApp Concierge Button */}
               <a
                 href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
@@ -299,6 +356,17 @@ export function Header() {
 
             {/* 4. Mobile Controls (lg:hidden) */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+              {/* Mobile Command Palette Search Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+                className="h-9 w-9 rounded-[4px] bg-muted/60 hover:bg-muted text-foreground flex items-center justify-center border border-border transition-colors cursor-pointer"
+                title="Search"
+                aria-label="Open Search"
+              >
+                <Search className="h-4 w-4 text-primary" />
+              </button>
+
               <Link
                 href="/medical-inquiry"
                 className="hidden sm:flex h-9 px-3 rounded-[4px] bg-foreground text-background font-medium text-xs items-center gap-1.5 whitespace-nowrap shadow-2xs"
@@ -455,65 +523,152 @@ export function Header() {
 
           {activeMenu === 'hospitals' && (
             <div
-              className="absolute left-0 right-0 top-full pt-2 mx-auto max-w-[800px] animate-in fade-in zoom-in-95 duration-150 z-50"
+              className="absolute left-0 right-0 top-full pt-2 mx-auto max-w-[880px] xl:max-w-[940px] animate-in fade-in zoom-in-95 duration-150 z-50 px-2 sm:px-0"
               onMouseEnter={() => handleMouseEnter('hospitals')}
               onMouseLeave={handleMouseLeave}
             >
-              <div className="bg-white dark:bg-[#121212] rounded-[8px] shadow-layered border border-[#d8d8d8] dark:border-[#262626] overflow-hidden p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#d8d8d8] dark:border-[#262626]">
-                  <div className="flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-[#080808] dark:text-white" />
-                    <span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
-                      Top Partner Tertiary Institutions
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">Delhi NCR · Mumbai · Chennai · Bengaluru</span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3.5">
-                  {hospitalHighlights.map((hosp) => (
-                    <div
-                      key={hosp.name}
-                      className="p-3.5 rounded-[8px] bg-[#fafafa] dark:bg-[#171717] border border-[#e8e8e8] dark:border-[#222222] hover:bg-white dark:hover:bg-[#1c1c1c] hover:border-[#3b89ff]/40 transition-all space-y-1.5 group/hosp"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-xs font-semibold text-foreground leading-snug">
-                          {hosp.name}
-                        </h4>
-                        <span className="font-mono text-[10px] font-medium px-2 py-0.5 rounded-[2px] bg-white dark:bg-[#222222] border border-[#d8d8d8] dark:border-[#333333] text-foreground shrink-0">
-                          {hosp.beds}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3 w-3 text-muted-foreground" />
-                          {hosp.city}, {hosp.state}
-                        </span>
-                        <span>•</span>
-                        <span className="font-medium text-foreground">
-                          {hosp.accreditation}
-                        </span>
-                      </div>
-                      <div className="text-[10px] text-muted-foreground truncate">
-                        {hosp.speciality}
-                      </div>
+              <div className="bg-white/98 dark:bg-[#121212]/98 backdrop-blur-2xl rounded-[12px] shadow-2xl border border-border/80 overflow-hidden p-5 sm:p-6 space-y-4">
+                {/* Header Strip with Live Active Badge and Top Hub Cities */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/70">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-7 w-7 rounded-[6px] bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
+                      <Building2 className="h-4 w-4" />
                     </div>
-                  ))}
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                          Top Partner Tertiary Institutions
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          50+ Verified Centers
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground">
+                        Direct surgeon reviews &amp; expedited priority medical visas
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground flex-wrap">
+                    <span className="px-2 py-0.5 rounded-full bg-accent/60 border border-border/60 text-foreground text-[10px]">Delhi NCR</span>
+                    <span className="px-2 py-0.5 rounded-full bg-accent/60 border border-border/60 text-foreground text-[10px]">Mumbai</span>
+                    <span className="px-2 py-0.5 rounded-full bg-accent/60 border border-border/60 text-foreground text-[10px]">Chennai</span>
+                    <span className="px-2 py-0.5 rounded-full bg-accent/60 border border-border/60 text-foreground text-[10px]">Bengaluru</span>
+                  </div>
                 </div>
 
-                <div className="bg-[#f7f7f7] dark:bg-[#181818] -mx-6 -mb-4 px-6 py-3 flex items-center justify-between border-t border-[#d8d8d8] dark:border-[#262626] text-xs">
+                {/* 6 Hospital Cards Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {hospitalsList.map((hosp) => {
+                    const theme = hosp.colorTheme || {
+                      gradient: 'from-accent/30 to-transparent',
+                      border: 'hover:border-primary/40',
+                      badgeBg: 'bg-primary/10 text-primary border-primary/25',
+                      iconBg: 'bg-primary/15 text-primary',
+                      iconColor: 'text-primary',
+                      tagBg: 'bg-accent text-muted-foreground border-border',
+                    }
+
+                    return (
+                      <Link
+                        key={hosp.id || hosp.name}
+                        href="/hospitals"
+                        onClick={() => setActiveMenu(null)}
+                        className={cn(
+                          'p-3.5 rounded-[10px] bg-gradient-to-br transition-all duration-200 border border-border hover:shadow-md relative overflow-hidden flex flex-col justify-between group/hosp cursor-pointer',
+                          theme.gradient,
+                          theme.border,
+                          'hover:bg-card/95 hover:-translate-y-0.5'
+                        )}
+                      >
+                        {/* Top Ambient Glow Indicator on Hover */}
+                        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover/hosp:opacity-100 transition-opacity" />
+
+                        <div className="space-y-2">
+                          {/* Title & Bed Count */}
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="space-y-0.5">
+                              {hosp.badge && (
+                                <span className={cn('inline-block text-[9px] font-semibold px-2 py-0.5 rounded-[3px] border mb-1 uppercase tracking-tight', theme.badgeBg)}>
+                                  {hosp.badge}
+                                </span>
+                              )}
+                              <h4 className="text-[13px] font-bold text-foreground leading-snug group-hover/hosp:text-primary transition-colors">
+                                {hosp.name}
+                              </h4>
+                            </div>
+                            <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 shrink-0 flex items-center gap-1">
+                              <BedDouble className="h-3 w-3" />
+                              {hosp.beds}
+                            </span>
+                          </div>
+
+                          {/* Location & Accreditation Row */}
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground pt-0.5">
+                            <span className="flex items-center gap-1 font-medium text-foreground/80">
+                              <MapPin className="h-3 w-3 text-muted-foreground shrink-0" />
+                              {hosp.city}, {hosp.state}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/15 px-1.5 py-0.5 rounded-[3px] text-[10px]">
+                              <ShieldCheck className="h-3 w-3" />
+                              {hosp.accreditation}
+                            </span>
+                          </div>
+
+                          {/* Specialty Tags */}
+                          {hosp.specialityTags && hosp.specialityTags.length > 0 ? (
+                            <div className="flex items-center gap-1.5 flex-wrap pt-1">
+                              {hosp.specialityTags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className={cn('text-[10px] font-medium px-2 py-0.5 rounded-[3px] border', theme.tagBg)}
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="text-[10px] text-muted-foreground truncate pt-0.5">
+                              {hosp.speciality}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Rating & Action Hover Strip */}
+                        <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-border/40 text-[11px]">
+                          <div className="flex items-center gap-1 text-amber-500 font-semibold">
+                            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                            <span>{hosp.rating}</span>
+                            <span className="text-[10px] text-muted-foreground font-normal">
+                              ({hosp.reviewCount.toLocaleString()}+ reviews)
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-semibold text-primary opacity-0 group-hover/hosp:opacity-100 group-hover/hosp:translate-x-0.5 transition-all flex items-center gap-1">
+                            <span>View Hospital</span>
+                            <ArrowRight className="h-3 w-3" />
+                          </span>
+                        </div>
+                      </Link>
+                    )
+                  })}
+                </div>
+
+                {/* Footer Strip */}
+                <div className="bg-accent/40 dark:bg-accent/20 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border/80 text-xs">
                   <div className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5 text-[#080808] dark:text-white" />
-                    <span>All partner facilities offer priority airport transfers &amp; international suites.</span>
+                    <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span>All partner hospitals offer VIP international patient lounges &amp; airport pick-up.</span>
                   </div>
-                  <Link
-                    href="/hospitals"
-                    onClick={() => setActiveMenu(null)}
-                    className="text-xs font-semibold text-foreground hover:underline flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>Explore All 50+ Accredited Hospitals</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href="/hospitals"
+                      onClick={() => setActiveMenu(null)}
+                      className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer shrink-0"
+                    >
+                      <span>Explore All 50+ Accredited Hospitals</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -530,20 +685,10 @@ export function Header() {
             <div className="h-16 px-4 flex items-center justify-between border-b border-[#d8d8d8] dark:border-[#262626] bg-background shrink-0">
               <Link
                 href="/"
-                className="flex items-center gap-2.5"
+                className="flex items-center gap-2"
                 onClick={() => setMobileOpen(false)}
               >
-                <div className="h-8 w-8 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-bold flex items-center justify-center">
-                  <span>M</span>
-                </div>
-                <div>
-                  <span className="text-lg font-semibold text-foreground">
-                    Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">India</span>
-                  </span>
-                  <div className="text-[9px] font-mono text-muted-foreground uppercase">
-                    Patient Concierge
-                  </div>
-                </div>
+                <BrandLogo size="sm" priority />
               </Link>
 
               <div className="flex items-center gap-2">
@@ -703,33 +848,71 @@ export function Header() {
                 </button>
 
                 {mobileAccordion === 'hospitals' && (
-                  <div className="p-3 bg-background space-y-2.5 border-t border-[#d8d8d8] dark:border-[#262626]">
-                    {hospitalHighlights.map((hosp) => (
-                      <div
-                        key={hosp.name}
-                        className="p-3 rounded-[4px] bg-card border border-[#d8d8d8] dark:border-[#262626] space-y-1"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="font-semibold text-xs text-foreground">{hosp.name}</div>
-                          <span className="font-mono text-[9px] text-muted-foreground">
-                            {hosp.beds}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
-                          <MapPin className="h-3 w-3 shrink-0" />
-                          <span>{hosp.city}, {hosp.state}</span>
-                          <span>•</span>
-                          <span className="text-foreground">{hosp.accreditation}</span>
-                        </div>
-                      </div>
-                    ))}
-                    <a
-                      href="/#hospitals"
-                      onClick={(e) => scrollToSection(e, 'hospitals')}
-                      className="block text-center text-xs font-medium text-foreground hover:underline pt-1 cursor-pointer"
+                  <div className="p-3 bg-background space-y-2.5 border-t border-border">
+                    {hospitalsList.map((hosp) => {
+                      const theme = hosp.colorTheme || {
+                        gradient: 'from-accent/30 to-transparent',
+                        border: 'border-border',
+                        badgeBg: 'bg-primary/10 text-primary border-primary/25',
+                        tagBg: 'bg-accent text-muted-foreground border-border',
+                      }
+
+                      return (
+                        <Link
+                          key={hosp.name}
+                          href="/hospitals"
+                          onClick={() => setMobileOpen(false)}
+                          className={cn(
+                            'p-3 rounded-[8px] border bg-gradient-to-br flex flex-col space-y-1.5 transition-all block',
+                            theme.gradient,
+                            'border-border hover:border-primary/40'
+                          )}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="space-y-0.5">
+                              {hosp.badge && (
+                                <span className={cn('text-[9px] font-semibold px-1.5 py-0.5 rounded-[3px] border inline-block', theme.badgeBg)}>
+                                  {hosp.badge}
+                                </span>
+                              )}
+                              <div className="font-bold text-xs text-foreground leading-snug">{hosp.name}</div>
+                            </div>
+                            <span className="font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 shrink-0 flex items-center gap-1">
+                              <BedDouble className="h-2.5 w-2.5" />
+                              {hosp.beds}
+                            </span>
+                          </div>
+
+                          <div className="text-[11px] text-muted-foreground flex items-center justify-between gap-1.5 pt-0.5">
+                            <span className="flex items-center gap-1">
+                              <MapPin className="h-3 w-3 shrink-0 text-muted-foreground" />
+                              <span>{hosp.city}, {hosp.state}</span>
+                            </span>
+                            <span className="text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] flex items-center gap-0.5">
+                              <ShieldCheck className="h-3 w-3" />
+                              {hosp.accreditation}
+                            </span>
+                          </div>
+
+                          {hosp.specialityTags && hosp.specialityTags.length > 0 && (
+                            <div className="flex items-center gap-1 flex-wrap pt-0.5">
+                              {hosp.specialityTags.map((tag) => (
+                                <span key={tag} className={cn('text-[9px] font-medium px-1.5 py-0.2 rounded border', theme.tagBg)}>
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </Link>
+                      )
+                    })}
+                    <Link
+                      href="/hospitals"
+                      onClick={() => setMobileOpen(false)}
+                      className="block text-center text-xs font-semibold text-primary hover:underline pt-1 cursor-pointer"
                     >
                       View All 50+ Partner Hospitals →
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>

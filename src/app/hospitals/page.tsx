@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Building2,
   Search,
@@ -12,13 +13,20 @@ import {
   ArrowRight,
   RefreshCw,
   Phone,
+  BedDouble,
+  Sparkles,
+  Award,
+  ExternalLink,
+  Scale,
+  Check,
 } from 'lucide-react'
+import { useComparisonStore } from '@/lib/comparison-store'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
-
+import { cn } from '@/lib/utils'
 interface Hospital {
   id: string
   name: string
@@ -34,12 +42,12 @@ interface Hospital {
 }
 
 const cities = ['All', 'Delhi NCR', 'Gurgaon', 'Mumbai', 'Chennai', 'Bengaluru']
-
 export default function HospitalsPage() {
   const [hospitals, setHospitals] = useState<Hospital[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [selectedCity, setSelectedCity] = useState('All')
+  const { hospitals: comparedHospitals, toggleHospital } = useComparisonStore()
 
   useEffect(() => {
     fetch('/api/hospitals')
@@ -105,125 +113,188 @@ export default function HospitalsPage() {
         {/* Directory Body */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-8">
-            {/* City Filters */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border">
-              {cities.map((city) => (
-                <button
-                  key={city}
-                  onClick={() => setSelectedCity(city)}
-                  className={`px-4 py-2 rounded-[4px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all cursor-pointer ${
-                    selectedCity === city
-                      ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
-                      : 'bg-background text-muted-foreground hover:text-foreground border-border hover:bg-accent'
-                  }`}
-                >
-                  {city}
-                </button>
-              ))}
+            {/* City Filters with Active Glow */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border no-scrollbar">
+              {cities.map((city) => {
+                const isSelected = selectedCity === city
+                const count = city === 'All' 
+                  ? hospitals.length 
+                  : hospitals.filter(h => h.location.toLowerCase().includes(city.toLowerCase())).length
+                return (
+                  <button
+                    key={city}
+                    onClick={() => setSelectedCity(city)}
+                    className={cn(
+                      'relative px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2',
+                      isSelected
+                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-md scale-[1.02]'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
+                    )}
+                  >
+                    <span>{city}</span>
+                    <span className={cn(
+                      'px-1.5 py-0.5 rounded-full text-[10px] font-mono',
+                      isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
+                    )}>
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
-            {/* Hospitals Grid */}
+            {/* Hospitals Grid with Stagger Entrance */}
             {loading ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-2">
-                <RefreshCw className="h-6 w-6 animate-spin mx-auto text-foreground" />
-                <div>Loading live hospital directory from database...</div>
+              <div className="py-20 text-center text-xs text-muted-foreground space-y-3">
+                <RefreshCw className="h-7 w-7 animate-spin mx-auto text-primary" />
+                <div className="font-mono uppercase tracking-wider text-[11px]">Syncing live accredited hospitals from database...</div>
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-3">
-                <p>No partner hospitals match your filter.</p>
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="py-20 text-center text-xs text-muted-foreground space-y-4 max-w-md mx-auto p-8 rounded-[12px] border border-dashed border-border"
+              >
+                <Building2 className="h-10 w-10 mx-auto text-muted-foreground/50" />
+                <p className="text-sm font-medium text-foreground">No partner hospitals match your filter.</p>
+                <p className="text-xs text-muted-foreground">Try clearing your search query or selecting "All" cities.</p>
                 <button
                   onClick={() => {
                     setSearch('')
                     setSelectedCity('All')
                   }}
-                  className="h-8 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium"
+                  className="h-9 px-5 rounded-[6px] border border-border bg-card hover:bg-accent text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                 >
                   Reset Filters
                 </button>
-              </div>
+              </motion.div>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filtered.map((hosp) => (
-                  <div
-                    key={hosp.id}
-                    className="rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between overflow-hidden group"
-                  >
-                    <div>
-                      {/* Image Header */}
-                      <div className="relative h-48 w-full bg-muted overflow-hidden">
-                        <img
-                          src={hosp.image}
-                          alt={hosp.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                          {hosp.accredited && (
-                            <span className="px-2 py-0.5 rounded-[2px] bg-[#080808]/80 backdrop-blur-xs text-white text-[10px] font-mono font-medium flex items-center gap-1">
-                              <ShieldCheck className="h-3 w-3 text-[#00d722]" />
-                              NABH / JCI
-                            </span>
-                          )}
-                          {hosp.featured && (
-                            <span className="px-2 py-0.5 rounded-[2px] bg-amber-500 text-[#080808] text-[10px] font-mono font-semibold">
-                              PREMIER
-                            </span>
-                          )}
-                        </div>
-                        <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-[2px] bg-black/75 backdrop-blur-xs text-white text-[11px] font-mono flex items-center gap-1">
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                          <span>{hosp.rating}</span>
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className="p-6 space-y-3">
-                        <div>
-                          <div className="flex items-center gap-1 text-xs text-muted-foreground mb-1">
-                            <MapPin className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                            <span>{hosp.location}</span>
+              <motion.div 
+                layout
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                <AnimatePresence mode="popLayout">
+                  {filtered.map((hosp, index) => (
+                    <motion.div
+                      key={hosp.id}
+                      layout
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
+                      className="group rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                    >
+                      <div>
+                        {/* Image Header with Zoom & Badges */}
+                        <div className="relative h-52 w-full bg-muted overflow-hidden">
+                          <img
+                            src={hosp.image}
+                            alt={hosp.name}
+                            className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                          
+                          {/* Top Badges */}
+                          <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
+                            {hosp.accredited && (
+                              <span className="px-2.5 py-1 rounded-[4px] bg-[#080808]/85 backdrop-blur-md text-white text-[10px] font-mono font-medium flex items-center gap-1 shadow-sm border border-white/10">
+                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                                JCI &amp; NABH
+                              </span>
+                            )}
+                            {hosp.featured && (
+                              <span className="px-2.5 py-1 rounded-[4px] bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-mono font-bold shadow-sm flex items-center gap-1">
+                                <Sparkles className="h-3 w-3" />
+                                PREMIER
+                              </span>
+                            )}
                           </div>
-                          <h3 className="text-base font-semibold text-foreground leading-snug">
+
+                          {/* Compare Quick Toggle */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault()
+                              e.stopPropagation()
+                              toggleHospital({
+                                id: hosp.id,
+                                name: hosp.name,
+                                location: hosp.location,
+                                country: hosp.country,
+                                rating: hosp.rating,
+                                reviews: hosp.reviews,
+                                accreditations: 'JCI & NABH Accredited',
+                                image: hosp.image,
+                                specialities: Array.isArray(hosp.specialities) ? hosp.specialities : [],
+                              })
+                            }}
+                            className={cn(
+                              'absolute top-3 right-3 px-2.5 py-1 rounded-[4px] text-[11px] font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer backdrop-blur-md',
+                              comparedHospitals.some((h) => h.id === hosp.id)
+                                ? 'bg-primary text-primary-foreground border border-primary'
+                                : 'bg-black/75 hover:bg-black text-white hover:text-primary-foreground border border-white/15'
+                            )}
+                          >
+                            <Scale className="h-3.5 w-3.5" />
+                            <span>{comparedHospitals.some((h) => h.id === hosp.id) ? 'Comparing' : '+ Compare'}</span>
+                          </button>
+
+                          {/* Rating & Review Counter */}
+                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md text-white text-[11px] font-mono font-medium flex items-center gap-1.5 shadow-sm border border-white/10">
+                          </div>
+
+                          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white text-xs font-medium">
+                            <MapPin className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                            <span className="drop-shadow-sm font-semibold">{hosp.location}</span>
+                          </div>
+                        </div>
+
+                        {/* Content Body */}
+                        <div className="p-6 space-y-3.5">
+                          <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
                             {hosp.name}
                           </h3>
-                        </div>
 
-                        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                          {hosp.description}
-                        </p>
+                          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                            {hosp.description}
+                          </p>
 
-                        {/* Specialties */}
-                        <div className="pt-2">
-                          <span className="text-[10px] font-mono text-muted-foreground uppercase">
-                            Key Centers of Excellence:
-                          </span>
-                          <div className="flex flex-wrap gap-1.5 mt-1.5">
-                            {(Array.isArray(hosp.specialities) ? hosp.specialities : []).slice(0, 4).map((s) => (
-                              <span
-                                key={s}
-                                className="text-[10px] px-2 py-0.5 rounded-[2px] bg-muted border border-border text-foreground font-medium"
-                              >
-                                {s}
-                              </span>
-                            ))}
+                          {/* Specialties Matrix */}
+                          <div className="pt-2">
+                            <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1">
+                              <Award className="h-3 w-3 text-primary" />
+                              <span>Key Centers of Excellence</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {(Array.isArray(hosp.specialities) ? hosp.specialities : []).slice(0, 4).map((s) => (
+                                <span
+                                  key={s}
+                                  className="text-[10px] px-2.5 py-1 rounded-[4px] bg-accent/60 dark:bg-accent/40 border border-border text-foreground font-medium group-hover:border-primary/20 transition-colors"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="p-6 pt-0">
-                      <div className="pt-4 border-t border-border flex items-center gap-2">
-                        <Link
-                          href={`/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`}
-                          className="flex-1 h-9 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <span>Get Hospital Quote</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
+                      {/* Card Footer & Interactive Action Button */}
+                      <div className="p-6 pt-0">
+                        <div className="pt-4 border-t border-border flex items-center gap-2">
+                          <Link
+                            href={`/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`}
+                            className="group/btn flex-1 h-10 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-all shadow-xs hover:shadow-md cursor-pointer"
+                          >
+                            <span>Get Free Hospital Quote</span>
+                            <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                          </Link>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             )}
           </div>
         </section>

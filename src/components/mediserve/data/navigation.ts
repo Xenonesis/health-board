@@ -38,9 +38,18 @@ export interface HospitalHighlight {
   accreditation: string
   beds: string
   speciality: string
+  specialityTags?: string[]
   rating: string
   reviewCount: number
   badge?: string
+  colorTheme?: {
+    gradient: string
+    border: string
+    badgeBg: string
+    iconBg: string
+    iconColor: string
+    tagBg: string
+  }
 }
 
 export const treatmentCategories: MegaCategory[] = [
@@ -157,9 +166,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'JCI & NABH Certified',
     beds: '1,250+ Beds',
     speciality: 'Cardiology, Liver Transplant, Oncology',
+    specialityTags: ['Cardiology', 'Liver Transplant', 'Robotics'],
     rating: '4.9',
     reviewCount: 2450,
     badge: 'Flagship Multi-Speciality',
+    colorTheme: {
+      gradient: 'from-amber-500/10 via-orange-500/5 to-transparent',
+      border: 'hover:border-amber-500/40 dark:hover:border-amber-400/40',
+      badgeBg: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25',
+      iconBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+      iconColor: 'text-amber-600 dark:text-amber-400',
+      tagBg: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
+    },
   },
   {
     id: 'apollo-delhi',
@@ -169,9 +187,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'JCI & NABH Certified',
     beds: '1,000+ Beds',
     speciality: 'Multi-Organ Transplant, Oncology, Robotic Surgery',
+    specialityTags: ['Organ Transplant', 'Oncology', 'Robotics'],
     rating: '4.8',
     reviewCount: 3100,
     badge: 'Pioneer Transplant Center',
+    colorTheme: {
+      gradient: 'from-sky-500/10 via-blue-500/5 to-transparent',
+      border: 'hover:border-sky-500/40 dark:hover:border-sky-400/40',
+      badgeBg: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
+      iconBg: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+      iconColor: 'text-sky-600 dark:text-sky-400',
+      tagBg: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20',
+    },
   },
   {
     id: 'fortis-fmri',
@@ -181,9 +208,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'JCI & NABH Certified',
     beds: '1,000+ Beds',
     speciality: 'Neurosurgery, Bone Marrow, Robotic Surgery',
+    specialityTags: ['Neurosurgery', 'BMT', 'CyberKnife'],
     rating: '4.9',
     reviewCount: 1890,
     badge: 'Next-Gen Robotic Hub',
+    colorTheme: {
+      gradient: 'from-emerald-500/10 via-teal-500/5 to-transparent',
+      border: 'hover:border-emerald-500/40 dark:hover:border-emerald-400/40',
+      badgeBg: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+      iconBg: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+      iconColor: 'text-emerald-600 dark:text-emerald-400',
+      tagBg: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+    },
   },
   {
     id: 'max-saket',
@@ -193,9 +229,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'NABH & NABL Certified',
     beds: '550+ Beds',
     speciality: 'Cardiology, Orthopedics, Cancer Care',
+    specialityTags: ['Cardiology', 'Orthopedics', 'Oncology'],
     rating: '4.8',
     reviewCount: 2150,
     badge: 'Top Clinical Outcomes',
+    colorTheme: {
+      gradient: 'from-violet-500/10 via-purple-500/5 to-transparent',
+      border: 'hover:border-violet-500/40 dark:hover:border-violet-400/40',
+      badgeBg: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25',
+      iconBg: 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
+      iconColor: 'text-violet-600 dark:text-violet-400',
+      tagBg: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/20',
+    },
   },
   {
     id: 'manipal-bengaluru',
@@ -205,9 +250,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'JCI & NABH Certified',
     beds: '600+ Beds',
     speciality: 'Organ Transplants, Spine, IVF Center',
+    specialityTags: ['Organ Transplant', 'Spine Care', 'IVF'],
     rating: '4.8',
     reviewCount: 1720,
     badge: 'South India Hub',
+    colorTheme: {
+      gradient: 'from-cyan-500/10 via-teal-500/5 to-transparent',
+      border: 'hover:border-cyan-500/40 dark:hover:border-cyan-400/40',
+      badgeBg: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
+      iconBg: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400',
+      iconColor: 'text-cyan-600 dark:text-cyan-400',
+      tagBg: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/20',
+    },
   },
   {
     id: 'apollo-chennai',
@@ -217,9 +271,18 @@ export const hospitalHighlights: HospitalHighlight[] = [
     accreditation: 'JCI & NABH Certified',
     beds: '600+ Beds',
     speciality: 'Proton Therapy, Heart, Kidney Care',
+    specialityTags: ['Proton Therapy', 'Cardiac', 'Nephrology'],
     rating: '4.9',
     reviewCount: 2840,
     badge: 'Asia Proton Leader',
+    colorTheme: {
+      gradient: 'from-rose-500/10 via-pink-500/5 to-transparent',
+      border: 'hover:border-rose-500/40 dark:hover:border-rose-400/40',
+      badgeBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25',
+      iconBg: 'bg-rose-500/15 text-rose-600 dark:text-rose-400',
+      iconColor: 'text-rose-600 dark:text-rose-400',
+      tagBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20',
+    },
   },
 ]
 

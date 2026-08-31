@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Heart,
   Brain,
@@ -17,12 +18,16 @@ import {
   RefreshCw,
   DollarSign,
   IndianRupee,
+  Sparkles,
+  Award,
+  CheckCircle2,
 } from 'lucide-react'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
+import { cn } from '@/lib/utils'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { useQuoteStore } from '@/lib/quote-store'
 import { formatPrice } from '@/lib/utils'
@@ -135,130 +140,163 @@ export default function TreatmentsPage() {
         {/* Catalog Body */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-8">
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-[4px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all cursor-pointer ${
-                    activeCategory === cat
-                      ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
-                      : 'bg-background text-muted-foreground hover:text-foreground border-border hover:bg-accent'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {/* Category Filter Pills with Active Glow & Count Badges */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border no-scrollbar">
+              {categories.map((cat) => {
+                const isSelected = activeCategory === cat
+                const count = cat === 'All'
+                  ? procedures.length
+                  : procedures.filter((p) => p.category.toLowerCase().includes(cat.toLowerCase())).length
+
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={cn(
+                      'relative px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2',
+                      isSelected
+                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-md scale-[1.02]'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
+                    )}
+                  >
+                    <span>{cat}</span>
+                    <span className={cn(
+                      'px-1.5 py-0.5 rounded-full text-[10px] font-mono',
+                      isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
+                    )}>
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
-            {/* Procedures Grid */}
+            {/* Procedures Grid with Stagger Entrance */}
             {loading ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-2">
-                <RefreshCw className="h-6 w-6 animate-spin mx-auto text-foreground" />
-                <div>Loading live treatments from database...</div>
+              <div className="py-20 text-center text-xs text-muted-foreground space-y-3">
+                <RefreshCw className="h-7 w-7 animate-spin mx-auto text-primary" />
+                <div className="font-mono uppercase tracking-wider text-[11px]">Loading clinical procedures catalog...</div>
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-16 text-center text-xs text-muted-foreground space-y-3">
-                <p>No medical procedures found matching your query.</p>
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="py-20 text-center text-xs text-muted-foreground space-y-4 max-w-md mx-auto p-8 rounded-[12px] border border-dashed border-border"
+              >
+                <Activity className="h-10 w-10 mx-auto text-muted-foreground/50" />
+                <p className="text-sm font-medium text-foreground">No medical procedures found matching your query.</p>
+                <p className="text-xs text-muted-foreground">Try clearing your search query or choosing another treatment department.</p>
                 <button
                   onClick={() => {
                     setSearch('')
                     setActiveCategory('All')
                   }}
-                  className="h-8 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium"
+                  className="h-9 px-5 rounded-[6px] border border-border bg-card hover:bg-accent text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                 >
                   Reset Filters
                 </button>
-              </div>
+              </motion.div>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filtered.map((proc) => {
-                  const Icon = iconMap[proc.icon] || Heart
-                  return (
-                    <div
-                      key={proc.id}
-                      className="p-6 rounded-[8px] border border-border bg-card hover:shadow-layered transition-all flex flex-col justify-between group"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="h-10 w-10 rounded-[4px] bg-background border border-border text-foreground flex items-center justify-center">
-                            <Icon className="h-5 w-5" />
+              <motion.div 
+                layout
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                <AnimatePresence mode="popLayout">
+                  {filtered.map((proc, index) => {
+                    const Icon = iconMap[proc.icon] || Heart
+                    return (
+                      <motion.div
+                        key={proc.id}
+                        layout
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.3) }}
+                        className="group p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                      >
+                        {/* Top Accent Gradient on Hover */}
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                        <div>
+                          <div className="flex items-start justify-between mb-4">
+                            <div className="h-11 w-11 rounded-[8px] bg-primary/10 border border-primary/20 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-xs">
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-semibold border border-emerald-500/25">
+                              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                              <span>NABH / JCI</span>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-muted text-foreground font-mono text-[10px] font-medium border border-border">
-                            <ShieldCheck className="h-3 w-3 text-foreground" />
-                            <span>NABH Certified</span>
+
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-primary font-bold">
+                            {proc.category}
+                          </span>
+                          <h3 className="text-base font-bold text-foreground mt-0.5 mb-2 leading-snug group-hover:text-primary transition-colors">
+                            {proc.name}
+                          </h3>
+                          <p className="text-xs text-muted-foreground line-clamp-2 mb-5 leading-relaxed">
+                            {proc.description}
+                          </p>
+
+                          {/* Pricing & Stay Timeline Box */}
+                          <div className="space-y-2 mb-6 p-4 rounded-[8px] bg-accent/40 dark:bg-accent/20 border border-border/80 text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="text-muted-foreground flex items-center gap-1.5 font-medium">
+                                {currency === 'USD' ? (
+                                  <DollarSign className="h-3.5 w-3.5 text-primary" />
+                                ) : (
+                                  <IndianRupee className="h-3.5 w-3.5 text-primary" />
+                                )}
+                                <span>Starting Price Band</span>
+                              </span>
+                              <span className="font-mono font-bold text-foreground text-sm">
+                                {formatPrice(proc.startingPrice, currency)}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center justify-between pt-1 border-t border-border/60">
+                              <span className="text-muted-foreground flex items-center gap-1.5">
+                                <Clock className="h-3.5 w-3.5 text-muted-foreground" />
+                                <span>Hospital Stay</span>
+                              </span>
+                              <span className="font-medium text-foreground font-mono">
+                                {proc.duration}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <span className="text-muted-foreground flex items-center gap-1.5">
+                                <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+                                <span>Key Hubs</span>
+                              </span>
+                              <span className="font-medium text-foreground truncate max-w-[160px]">
+                                {Array.isArray(proc.destinations) ? proc.destinations.join(', ') : 'India'}
+                              </span>
+                            </div>
                           </div>
                         </div>
 
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                          {proc.category}
-                        </span>
-                        <h3 className="text-base font-semibold text-foreground mt-0.5 mb-2">
-                          {proc.name}
-                        </h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2 mb-6 leading-relaxed">
-                          {proc.description}
-                        </p>
-
-                        {/* Specs */}
-                        <div className="space-y-2 mb-6 p-3.5 rounded-[4px] bg-muted/40 border border-border text-xs">
-                          <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground flex items-center gap-1.5">
-                              {currency === 'USD' ? (
-                                <DollarSign className="h-3.5 w-3.5 text-foreground" />
-                              ) : (
-                                <IndianRupee className="h-3.5 w-3.5 text-foreground" />
-                              )}
-                              <span>Starting Estimate</span>
-                            </span>
-                            <span className="font-mono font-semibold text-foreground">
-                              {formatPrice(proc.startingPrice, currency)}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground flex items-center gap-1.5">
-                              <Clock className="h-3.5 w-3.5 text-muted-foreground" />
-                              <span>Hospital Stay</span>
-                            </span>
-                            <span className="font-medium text-foreground font-mono">
-                              {proc.duration}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
-                              <span>Hubs</span>
-                            </span>
-                            <span className="font-medium text-foreground truncate max-w-[150px]">
-                              {Array.isArray(proc.destinations) ? proc.destinations.join(', ') : 'India'}
-                            </span>
-                          </div>
+                        <div className="flex items-center gap-2 pt-3 border-t border-border/80">
+                          <Link
+                            href={`/medical-inquiry?treatment=${encodeURIComponent(proc.name)}`}
+                            className="group/btn flex-1 h-9.5 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer"
+                          >
+                            <span>Get Free Quote</span>
+                            <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                          </Link>
+                          <button
+                            onClick={() => openModal(proc.name)}
+                            className="h-9.5 px-3 rounded-[6px] bg-secondary hover:bg-accent text-secondary-foreground border border-border text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+                            title="View Price Breakdown"
+                          >
+                            <span>Details</span>
+                          </button>
                         </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-3 border-t border-border">
-                        <Link
-                          href={`/medical-inquiry?treatment=${encodeURIComponent(proc.name)}`}
-                          className="flex-1 h-9 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <span>Get Free Quote</span>
-                        </Link>
-                        <button
-                          onClick={() => openModal(proc.name)}
-                          className="h-9 px-3 rounded-[4px] bg-background hover:bg-accent text-foreground border border-border text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
-                          title="View Price Breakdown"
-                        >
-                          <span>Details</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
+                      </motion.div>
+                    )
+                  })}
+                </AnimatePresence>
+              </motion.div>
             )}
           </div>
         </section>
