@@ -16,67 +16,129 @@ interface ProcedureItem {
   duration: string
 }
 
-const DEFAULT_PROGRAMS = [
+export const SPECIALTY_PROGRAMS = [
   {
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80",
+    id: "cardiology",
+    image: "/images/section images/cardiology-banner.webp",
+    fallbackImage: "/images/section images/cardiology-banner.jpeg",
     category: "CARDIOLOGY",
-    title: "Cardiac Bypass & Valve Surgery",
-    subtitle: "Apollo & Fortis Network · From ₹3,73,500 ($4,500)",
+    title: "Cardiology & Heart Surgery",
+    subtitle: "Apollo & Fortis Network · Advanced Cardiac Care",
   },
   {
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80",
-    category: "ORTHOPEDICS",
-    title: "Robotic Joint Replacement",
-    subtitle: "Max Healthcare & Manipal · From ₹3,73,500 ($4,500)",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&auto=format&fit=crop&q=80",
+    id: "oncology",
+    image: "/images/section images/oncology-banner.webp",
+    fallbackImage: "/images/section images/oncology-banner.jpeg",
     category: "ONCOLOGY",
-    title: "Proton Beam & Cancer Surgery",
-    subtitle: "Tata Memorial & Apollo Proton · From ₹29,05,000 ($35,000)",
+    title: "Oncology & Cancer Care",
+    subtitle: "Tata Memorial & Apollo Proton · Precision Oncology",
   },
   {
-    image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80",
-    category: "NEURO & SPINE",
-    title: "Minimally Invasive Spine Surgery",
-    subtitle: "Medanta The Medicity · From ₹6,22,500 ($7,500)",
+    id: "cosmetic-surgery",
+    image: "/images/section images/cosmetic-surgery-banner.webp",
+    fallbackImage: "/images/section images/cosmetic-surgery-banner.jpeg",
+    category: "COSMETIC SURGERY",
+    title: "Cosmetic & Plastic Surgery",
+    subtitle: "Board-Certified Aesthetic Surgeons",
   },
   {
-    image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=80",
+    id: "gastroenterology",
+    image: "/images/section images/gastroenterology-banner.webp",
+    fallbackImage: "/images/section images/gastroenterology-banner.jpeg",
+    category: "GASTROENTEROLOGY",
+    title: "Bariatric & Gastroenterology",
+    subtitle: "Laparoscopic Weight Loss & GI Care",
+  },
+  {
+    id: "ophthalmology",
+    image: "/images/section images/ophthalmology-banner.webp",
+    fallbackImage: "/images/section images/ophthalmology-banner.jpeg",
+    category: "OPHTHALMOLOGY",
+    title: "Ophthalmology & Eye Surgery",
+    subtitle: "SMILE, LASIK & Retinal Surgery",
+  },
+  {
+    id: "organ-transplant",
+    image: "/images/section images/organ-transplant-banner.webp",
+    fallbackImage: "/images/section images/organ-transplant-banner.jpeg",
     category: "TRANSPLANTS",
-    title: "Living Donor Liver & Kidney",
-    subtitle: "Gleneagles & Fortis · 95%+ High Success Rate",
+    title: "Organ Transplants (Liver, Kidney, Heart)",
+    subtitle: "Living Donor Excellence · High Success Rates",
+  },
+  {
+    id: "orthopaedics",
+    image: "/images/section images/orthopaedics-banner.webp",
+    fallbackImage: "/images/section images/orthopaedics-banner.jpeg",
+    category: "ORTHOPAEDICS",
+    title: "Robotic Joint Replacement",
+    subtitle: "Max Healthcare & Manipal · Knee & Hip Surgery",
+  },
+  {
+    id: "ivf-fertility",
+    image: "/images/section images/ivf-fertility-banner.webp",
+    fallbackImage: "/images/section images/ivf-fertility-banner.jpeg",
+    category: "IVF & FERTILITY",
+    title: "IVF & Advanced Fertility Care",
+    subtitle: "ICSI, PGT-A & High Clinical Pregnancy Rates",
+  },
+  {
+    id: "neuro-spine",
+    image: "/images/section images/neuro-spine-banner.webp",
+    fallbackImage: "/images/section images/neuro-spine-banner.jpeg",
+    category: "NEURO & SPINE",
+    title: "Spine & Neuro Surgery",
+    subtitle: "Medanta The Medicity · Minimally Invasive Spine",
+  },
+  {
+    id: "dental-surgery",
+    image: "/images/section images/dental-surgery-banner.webp",
+    fallbackImage: "/images/section images/dental-surgery-banner.jpeg",
+    category: "DENTAL CARE",
+    title: "Dental Implants & Smile Restoration",
+    subtitle: "All-on-4 Implants & Full Mouth Rehabilitation",
+  },
+  {
+    id: "urology-nephrology",
+    image: "/images/section images/urology-nephrology-banner.webp",
+    fallbackImage: "/images/section images/urology-nephrology-banner.jpeg",
+    category: "UROLOGY",
+    title: "Urology & Kidney Care",
+    subtitle: "Laser Stone Removal & Robotic Prostatectomy",
+  },
+  {
+    id: "pediatric-cardiac",
+    image: "/images/section images/pediatric-cardiac-banner.webp",
+    fallbackImage: "/images/section images/pediatric-cardiac-banner.jpeg",
+    category: "PEDIATRICS",
+    title: "Pediatric Care & Pediatric Cardiac",
+    subtitle: "Congenital Heart Defect & Neonatal Surgery",
+  },
+  {
+    id: "bone-marrow-transplant",
+    image: "/images/section images/bone-marrow-transplant-banner.webp",
+    fallbackImage: "/images/section images/bone-marrow-transplant-banner.jpeg",
+    category: "HEMATOLOGY",
+    title: "Bone Marrow & Stem Cell Transplant",
+    subtitle: "Autologous & Allogeneic BMT Center",
+  },
+  {
+    id: "ent-cochlear",
+    image: "/images/section images/ent-cochlear-banner.webp",
+    fallbackImage: "/images/section images/ent-cochlear-banner.jpeg",
+    category: "ENT CARE",
+    title: "ENT & Cochlear Implant Surgery",
+    subtitle: "Hearing Restoration & Endoscopic Sinus",
   },
 ]
 
 export function Hero() {
   const { openModal } = useQuoteStore()
   const router = useRouter()
-  const [programs, setPrograms] = useState(DEFAULT_PROGRAMS)
 
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/procedures?limit=6')
-      .then((r) => r.json())
-      .then((data) => {
-        if (!cancelled && data.procedures && Array.isArray(data.procedures) && data.procedures.length > 0) {
-          const mapped = data.procedures.slice(0, 6).map((p: ProcedureItem) => ({
-            image: p.image || "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80",
-            category: p.category.toUpperCase(),
-            title: p.name,
-            subtitle: `From ${formatPrice(p.startingPrice, 'INR')} (~$${p.startingPrice.toLocaleString()}) · ${p.duration}`,
-            onClick: () => openModal(p.name),
-          }))
-          setPrograms(mapped)
-        }
-      })
-      .catch((err) => {
-        console.warn('Hero dynamic procedures load fallback:', err)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [openModal])
+  const programs = SPECIALTY_PROGRAMS.map((item) => ({
+    ...item,
+    onClick: () => openModal(item.title),
+  }))
 
   return (
     <div className="relative border-b border-border bg-background">
