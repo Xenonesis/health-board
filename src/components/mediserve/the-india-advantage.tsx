@@ -7,8 +7,8 @@ import {
   Info,
   Stethoscope
 } from 'lucide-react'
+import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
-
 // Flag Components matching Image #1
 const FlagIndia = () => (
   <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
@@ -119,23 +119,33 @@ const FlagGermany = () => (
   </svg>
 )
 
-// Data Table Matrix
+// Data Table Matrix with dual USD & INR support
 interface ProcedureComparison {
   id: string
   name: string
   subtitle: string
   iconType: 'cardio' | 'knee' | 'hip' | 'spine' | 'liver' | 'ivf'
   footnote?: string
-  india: string
-  thailand: string
-  thailandSub?: string
-  uae: string
-  uaeSub?: string
-  uk: string
-  usa: string
-  singapore: string
-  singaporeSub?: string
-  germany: string
+  indiaUsd: string
+  indiaInr: string
+  thailandUsd: string
+  thailandInr: string
+  thailandSubUsd?: string
+  thailandSubInr?: string
+  uaeUsd: string
+  uaeInr: string
+  uaeSubUsd?: string
+  uaeSubInr?: string
+  ukUsd: string
+  ukInr: string
+  usaUsd: string
+  usaInr: string
+  singaporeUsd: string
+  singaporeInr: string
+  singaporeSubUsd?: string
+  singaporeSubInr?: string
+  germanyUsd: string
+  germanyInr: string
 }
 
 const COMPARISON_DATA: ProcedureComparison[] = [
@@ -144,39 +154,60 @@ const COMPARISON_DATA: ProcedureComparison[] = [
     name: 'Heart Bypass Surgery',
     subtitle: '(CABG)',
     iconType: 'cardio',
-    india: '$4,500 – $6,600',
-    thailand: '$35,000 – $43,000',
-    uae: '$45,000+',
-    uk: '$27,000 – $41,000',
-    usa: '$70,000+',
-    singapore: '$80,000 – $90,000+',
-    germany: '$35,000 – $50,000'
+    indiaUsd: '$4,500 – $6,600',
+    indiaInr: '₹3,75,000 – ₹5,50,000',
+    thailandUsd: '$35,000 – $43,000',
+    thailandInr: '₹29,00,000 – ₹35,70,000',
+    uaeUsd: '$45,000+',
+    uaeInr: '₹37,35,000+',
+    ukUsd: '$27,000 – $41,000',
+    ukInr: '₹22,40,000 – ₹34,00,000',
+    usaUsd: '$70,000+',
+    usaInr: '₹58,10,000+',
+    singaporeUsd: '$80,000 – $90,000+',
+    singaporeInr: '₹66,40,000 – ₹74,70,000+',
+    germanyUsd: '$35,000 – $50,000',
+    germanyInr: '₹29,00,000 – ₹41,50,000'
   },
   {
     id: 'knee',
     name: 'Knee Replacement',
     subtitle: '(Single Knee)',
     iconType: 'knee',
-    india: '$3,000 – $5,500',
-    thailand: '$9,000 – $14,000',
-    uae: 'Quote required',
-    uk: '~$21,000',
-    usa: '$40,000+',
-    singapore: '$29,000 – $38,000',
-    germany: '$18,000 – $28,000'
+    indiaUsd: '$3,000 – $5,500',
+    indiaInr: '₹2,50,000 – ₹4,55,000',
+    thailandUsd: '$9,000 – $14,000',
+    thailandInr: '₹7,50,000 – ₹11,60,000',
+    uaeUsd: 'Quote required',
+    uaeInr: 'Quote required',
+    ukUsd: '~$21,000',
+    ukInr: '~₹17,45,000',
+    usaUsd: '$40,000+',
+    usaInr: '₹33,20,000+',
+    singaporeUsd: '$29,000 – $38,000',
+    singaporeInr: '₹24,00,000 – ₹31,50,000',
+    germanyUsd: '$18,000 – $28,000',
+    germanyInr: '₹14,95,000 – ₹23,25,000'
   },
   {
     id: 'hip',
     name: 'Hip Replacement',
     subtitle: '(Total Hip)',
     iconType: 'hip',
-    india: '$3,600 – $6,500',
-    thailand: '$13,000+',
-    uae: 'Quote required',
-    uk: '~$21,000',
-    usa: '$35,000+',
-    singapore: '$35,000 – $43,000',
-    germany: '$20,000 – $30,000'
+    indiaUsd: '$3,600 – $6,500',
+    indiaInr: '₹3,00,000 – ₹5,40,000',
+    thailandUsd: '$13,000+',
+    thailandInr: '₹10,80,000+',
+    uaeUsd: 'Quote required',
+    uaeInr: 'Quote required',
+    ukUsd: '~$21,000',
+    ukInr: '~₹17,45,000',
+    usaUsd: '$35,000+',
+    usaInr: '₹29,05,000+',
+    singaporeUsd: '$35,000 – $43,000',
+    singaporeInr: '₹29,05,000 – ₹35,70,000',
+    germanyUsd: '$20,000 – $30,000',
+    germanyInr: '₹16,60,000 – ₹24,90,000'
   },
   {
     id: 'spine',
@@ -184,26 +215,40 @@ const COMPARISON_DATA: ProcedureComparison[] = [
     subtitle: '(Lumbar Fusion / Discectomy)',
     iconType: 'spine',
     footnote: '*',
-    india: '$3,600 – $7,200',
-    thailand: '$12,000 – $20,000',
-    uae: 'Quote required',
-    uk: '$13,000+',
-    usa: '$40,000+',
-    singapore: 'Quote required',
-    germany: '$15,000 – $25,000'
+    indiaUsd: '$3,600 – $7,200',
+    indiaInr: '₹3,00,000 – ₹6,00,000',
+    thailandUsd: '$12,000 – $20,000',
+    thailandInr: '₹9,95,000 – ₹16,60,000',
+    uaeUsd: 'Quote required',
+    uaeInr: 'Quote required',
+    ukUsd: '$13,000+',
+    ukInr: '₹10,80,000+',
+    usaUsd: '$40,000+',
+    usaInr: '₹33,20,000+',
+    singaporeUsd: 'Quote required',
+    singaporeInr: 'Quote required',
+    germanyUsd: '$15,000 – $25,000',
+    germanyInr: '₹12,45,000 – ₹20,75,000'
   },
   {
     id: 'liver',
     name: 'Liver Transplant',
     subtitle: '(Living Donor)',
     iconType: 'liver',
-    india: '$24,000 – $35,000',
-    thailand: 'Not comparable',
-    uae: 'Quote required',
-    uk: 'Not comparable',
-    usa: 'Highly variable',
-    singapore: 'Not comparable',
-    germany: 'Not comparable'
+    indiaUsd: '$24,000 – $35,000',
+    indiaInr: '₹20,00,000 – ₹29,00,000',
+    thailandUsd: 'Not comparable',
+    thailandInr: 'Not comparable',
+    uaeUsd: 'Quote required',
+    uaeInr: 'Quote required',
+    ukUsd: 'Not comparable',
+    ukInr: 'Not comparable',
+    usaUsd: 'Highly variable',
+    usaInr: 'Highly variable',
+    singaporeUsd: 'Not comparable',
+    singaporeInr: 'Not comparable',
+    germanyUsd: 'Not comparable',
+    germanyInr: 'Not comparable'
   },
   {
     id: 'ivf',
@@ -211,16 +256,26 @@ const COMPARISON_DATA: ProcedureComparison[] = [
     subtitle: '(One Cycle)',
     iconType: 'ivf',
     footnote: '**',
-    india: '$1,000 – $2,500',
-    thailand: 'Varies',
-    thailandSub: '(Approx. $3,000 – $6,000)',
-    uae: 'Varies',
-    uaeSub: '(Approx. $4,000 – $7,000)',
-    uk: '$6,000 – $8,000+',
-    usa: '$12,000 – $20,000+',
-    singapore: 'Varies',
-    singaporeSub: '(Approx. $6,000 – $10,000)',
-    germany: '$3,500 – $6,500'
+    indiaUsd: '$1,000 – $2,500',
+    indiaInr: '₹83,000 – ₹2,08,000',
+    thailandUsd: 'Varies',
+    thailandInr: 'Varies',
+    thailandSubUsd: '(Approx. $3,000 – $6,000)',
+    thailandSubInr: '(Approx. ₹2.5L – ₹5.0L)',
+    uaeUsd: 'Varies',
+    uaeInr: 'Varies',
+    uaeSubUsd: '(Approx. $4,000 – $7,000)',
+    uaeSubInr: '(Approx. ₹3.3L – ₹5.8L)',
+    ukUsd: '$6,000 – $8,000+',
+    ukInr: '₹4,98,000 – ₹6,64,000+',
+    usaUsd: '$12,000 – $20,000+',
+    usaInr: '₹9,96,000 – ₹16,60,000+',
+    singaporeUsd: 'Varies',
+    singaporeInr: 'Varies',
+    singaporeSubUsd: '(Approx. $6,000 – $10,000)',
+    singaporeSubInr: '(Approx. ₹5.0L – ₹8.3L)',
+    germanyUsd: '$3,500 – $6,500',
+    germanyInr: '₹2,90,000 – ₹5,40,000'
   }
 ]
 
@@ -333,6 +388,9 @@ function WorldMapBadge() {
 }
 
 export function TheIndiaAdvantage() {
+  const { currency } = useCurrencyStore()
+  const isINR = currency === 'INR'
+
   return (
     <section className="py-14 sm:py-20 bg-[#f8fbff] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
       
@@ -364,7 +422,7 @@ export function TheIndiaAdvantage() {
               World-class treatment. Exceptional expertise. Remarkable value.
             </p>
             <div className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-              <p>Indicative private-care treatment costs across key international destinations.</p>
+              <p>Indicative private-care treatment costs in {currency} across key international destinations.</p>
               <p className="font-medium text-slate-700 dark:text-slate-200">India offers the right combination of quality, safety and affordability.</p>
             </div>
           </div>
@@ -402,7 +460,7 @@ export function TheIndiaAdvantage() {
                     </div>
                   </th>
 
-                  {/* Column 2: INDIA (USD) - Highlighted Column */}
+                  {/* Column 2: INDIA (USD/INR) - Highlighted Column */}
                   <th className="py-4 px-4 text-center w-[12%] bg-[#f0faf5] dark:bg-emerald-950/40 border-t-2 border-t-[#007a3d] dark:border-t-emerald-400 border-x border-[#c6ecda] dark:border-emerald-800/40">
                     <div className="flex flex-col items-center justify-center">
                       <FlagIndia />
@@ -410,12 +468,12 @@ export function TheIndiaAdvantage() {
                         INDIA
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 3: THAILAND (USD) */}
+                  {/* Column 3: THAILAND */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagThailand />
@@ -423,12 +481,12 @@ export function TheIndiaAdvantage() {
                         THAILAND
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 4: UAE (USD) */}
+                  {/* Column 4: UAE */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagUAE />
@@ -436,25 +494,25 @@ export function TheIndiaAdvantage() {
                         UAE
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 5: UK (GBP) */}
+                  {/* Column 5: UK (London) */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagUK />
-                      <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans">
-                        UK
+                      <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans leading-tight">
+                        UK<br /><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 normal-case">(London)</span>
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (GBP)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 6: USA (USD) */}
+                  {/* Column 6: USA */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagUSA />
@@ -462,12 +520,12 @@ export function TheIndiaAdvantage() {
                         USA
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 7: SINGAPORE (USD) */}
+                  {/* Column 7: SINGAPORE */}
                   <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagSingapore />
@@ -475,20 +533,20 @@ export function TheIndiaAdvantage() {
                         SINGAPORE
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (USD)
+                        ({currency})
                       </span>
                     </div>
                   </th>
 
-                  {/* Column 8: GERMANY (EUR) */}
-                  <th className="py-4 px-3.5 text-center w-[11%] rounded-tr-2xl">
+                  {/* Column 8: GERMANY */}
+                  <th className="py-4 px-3.5 text-center w-[11%]">
                     <div className="flex flex-col items-center justify-center">
                       <FlagGermany />
                       <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-slate-100 uppercase tracking-tight mt-1.5 font-sans">
                         GERMANY
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        (EUR)
+                        ({currency})
                       </span>
                     </div>
                   </th>
@@ -511,7 +569,7 @@ export function TheIndiaAdvantage() {
                           {renderProcedureIcon(row.iconType)}
                         </div>
                         <div>
-                          <div className="font-black text-[#0a1c3b] dark:text-white text-sm sm:text-[14.5px] leading-tight font-sans">
+                          <div className="font-bold text-[#0a1c3b] dark:text-white text-sm sm:text-[14.5px] leading-tight font-sans">
                             {row.name}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
@@ -524,69 +582,71 @@ export function TheIndiaAdvantage() {
                     {/* India - Highlighted Pricing Cell */}
                     <td className="py-4 px-3 text-center bg-[#f0faf5] dark:bg-emerald-950/30 border-x border-[#c6ecda] dark:border-emerald-800/40 align-middle">
                       <span className="font-black text-[#007a3d] dark:text-emerald-400 text-sm sm:text-base font-sans tracking-tight">
-                        {row.india}
+                        {isINR ? row.indiaInr : row.indiaUsd}
                       </span>
                     </td>
 
                     {/* Thailand */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <div>{row.thailand}</div>
-                      {row.thailandSub && (
+                      <div>{isINR ? row.thailandInr : row.thailandUsd}</div>
+                      {(isINR ? row.thailandSubInr : row.thailandSubUsd) && (
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
-                          {row.thailandSub}
+                          {isINR ? row.thailandSubInr : row.thailandSubUsd}
                         </div>
                       )}
                     </td>
 
                     {/* UAE */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <span className={cn(row.uae === 'Quote required' ? 'text-slate-600 dark:text-slate-400 font-normal text-xs' : '')}>
-                        {row.uae}
+                      <span className={cn((isINR ? row.uaeInr : row.uaeUsd) === 'Quote required' ? 'text-slate-600 dark:text-slate-400 font-normal text-xs' : '')}>
+                        {isINR ? row.uaeInr : row.uaeUsd}
                       </span>
-                      {row.uaeSub && (
+                      {(isINR ? row.uaeSubInr : row.uaeSubUsd) && (
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
-                          {row.uaeSub}
+                          {isINR ? row.uaeSubInr : row.uaeSubUsd}
                         </div>
                       )}
                     </td>
 
                     {/* UK */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <span className={cn(row.uk === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
-                        {row.uk}
+                      <span className={cn((isINR ? row.ukInr : row.ukUsd) === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
+                        {isINR ? row.ukInr : row.ukUsd}
                       </span>
                     </td>
 
                     {/* USA */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <span className={cn(row.usa === 'Highly variable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
-                        {row.usa}
+                      <span className={cn((isINR ? row.usaInr : row.usaUsd) === 'Highly variable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
+                        {isINR ? row.usaInr : row.usaUsd}
                       </span>
                     </td>
 
                     {/* Singapore */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <div>{row.singapore}</div>
-                      {row.singaporeSub && (
+                      <span className={cn((isINR ? row.singaporeInr : row.singaporeUsd) === 'Quote required' || (isINR ? row.singaporeInr : row.singaporeUsd) === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
+                        {isINR ? row.singaporeInr : row.singaporeUsd}
+                      </span>
+                      {(isINR ? row.singaporeSubInr : row.singaporeSubUsd) && (
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
-                          {row.singaporeSub}
+                          {isINR ? row.singaporeSubInr : row.singaporeSubUsd}
                         </div>
                       )}
                     </td>
 
                     {/* Germany */}
                     <td className="py-4 px-3 text-center text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm align-middle">
-                      <span className={cn(row.germany === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
-                        {row.germany}
+                      <span className={cn((isINR ? row.germanyInr : row.germanyUsd) === 'Not comparable' ? 'text-slate-500 dark:text-slate-400 font-normal text-xs' : '')}>
+                        {isINR ? row.germanyInr : row.germanyUsd}
                       </span>
                     </td>
+
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </div>
-
         {/* 3. Value Strip: "Why patients choose India" matching Image #1 */}
         <div className="rounded-2xl bg-[#f0faf5] dark:bg-emerald-950/20 border border-[#c6ecda] dark:border-emerald-800/40 p-4 sm:p-5 mb-5 shadow-xs">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">

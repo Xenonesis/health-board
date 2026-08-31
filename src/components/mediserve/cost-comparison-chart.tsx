@@ -5,9 +5,8 @@ import {
   ShieldCheck,
   Info
 } from 'lucide-react'
+import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
-
-// Accurate SVG Country Flags matching Image #1
 const FlagIndia = () => (
   <svg className="w-8 h-5.5 rounded-[4px] shadow-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0" viewBox="0 0 640 480">
     <path fill="#f93" d="M0 0h640v160H0z" />
@@ -144,7 +143,8 @@ const FlagUSA = () => (
 interface ChartBarItem {
   id: string
   name: string
-  costFormatted: string
+  costFormattedUsd: string
+  costFormattedInr: string
   costValue: number // in thousands USD for height computation
   barColor: string
   flag: React.ReactNode
@@ -154,7 +154,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'india',
     name: 'INDIA',
-    costFormatted: '$8K',
+    costFormattedUsd: '$8K',
+    costFormattedInr: '₹6.6L',
     costValue: 8,
     barColor: 'bg-[#0052cc] dark:bg-[#0066ff]',
     flag: <FlagIndia />
@@ -162,7 +163,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'thailand',
     name: 'THAILAND',
-    costFormatted: '$20K',
+    costFormattedUsd: '$20K',
+    costFormattedInr: '₹16.6L',
     costValue: 20,
     barColor: 'bg-[#009688] dark:bg-[#0ea5e9]',
     flag: <FlagThailand />
@@ -170,7 +172,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'uae',
     name: 'UAE',
-    costFormatted: '$30K',
+    costFormattedUsd: '$30K',
+    costFormattedInr: '₹24.9L',
     costValue: 30,
     barColor: 'bg-[#8b5cf6] dark:bg-[#a78bfa]',
     flag: <FlagUAE />
@@ -178,7 +181,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'china',
     name: 'CHINA',
-    costFormatted: '$33K',
+    costFormattedUsd: '$33K',
+    costFormattedInr: '₹27.4L',
     costValue: 33,
     barColor: 'bg-[#ec4899] dark:bg-[#f472b6]',
     flag: <FlagChina />
@@ -186,7 +190,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'uk',
     name: 'UK (LONDON)',
-    costFormatted: '$45K',
+    costFormattedUsd: '$45K',
+    costFormattedInr: '₹37.3L',
     costValue: 45,
     barColor: 'bg-[#f97316] dark:bg-[#fb923c]',
     flag: <FlagUK />
@@ -194,7 +199,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'germany',
     name: 'GERMANY',
-    costFormatted: '$55K',
+    costFormattedUsd: '$55K',
+    costFormattedInr: '₹45.6L',
     costValue: 55,
     barColor: 'bg-[#0a2540] dark:bg-[#1e293b]',
     flag: <FlagGermany />
@@ -202,7 +208,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'singapore',
     name: 'SINGAPORE',
-    costFormatted: '$60K',
+    costFormattedUsd: '$60K',
+    costFormattedInr: '₹49.8L',
     costValue: 60,
     barColor: 'bg-[#4f46e5] dark:bg-[#6366f1]',
     flag: <FlagSingapore />
@@ -210,7 +217,8 @@ const BAR_CHART_DATA: ChartBarItem[] = [
   {
     id: 'usa',
     name: 'USA',
-    costFormatted: '$75K+',
+    costFormattedUsd: '$75K+',
+    costFormattedInr: '₹62.2L+',
     costValue: 75,
     barColor: 'bg-[#ef4444] dark:bg-[#f87171]',
     flag: <FlagUSA />
@@ -218,18 +226,20 @@ const BAR_CHART_DATA: ChartBarItem[] = [
 ]
 
 const Y_AXIS_TICKS = [
-  { label: '$80K', percent: 100 },
-  { label: '$70K', percent: 87.5 },
-  { label: '$60K', percent: 75 },
-  { label: '$50K', percent: 62.5 },
-  { label: '$40K', percent: 50 },
-  { label: '$30K', percent: 37.5 },
-  { label: '$20K', percent: 25 },
-  { label: '$10K', percent: 12.5 },
-  { label: '$0', percent: 0 }
+  { labelUsd: '$80K', labelInr: '₹66.4L', percent: 100 },
+  { labelUsd: '$70K', labelInr: '₹58.1L', percent: 87.5 },
+  { labelUsd: '$60K', labelInr: '₹49.8L', percent: 75 },
+  { labelUsd: '$50K', labelInr: '₹41.5L', percent: 62.5 },
+  { labelUsd: '$40K', labelInr: '₹33.2L', percent: 50 },
+  { labelUsd: '$30K', labelInr: '₹24.9L', percent: 37.5 },
+  { labelUsd: '$20K', labelInr: '₹16.6L', percent: 25 },
+  { labelUsd: '$10K', labelInr: '₹8.3L', percent: 12.5 },
+  { labelUsd: '$0', labelInr: '₹0', percent: 0 }
 ]
-
 export function CostComparisonChart() {
+  const { currency } = useCurrencyStore()
+  const isINR = currency === 'INR'
+
   return (
     <section className="py-14 sm:py-20 bg-[#f8fbff] dark:bg-[#030712] text-slate-900 dark:text-slate-100 border-b border-[#e2ecf9] dark:border-slate-800 relative overflow-hidden transition-colors">
       
@@ -251,7 +261,7 @@ export function CostComparisonChart() {
           </h2>
 
           <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-            Indicative private-care overall treatment costs in USD. Lower cost. Same quality. Better experience.
+            Indicative private-care overall treatment costs in {currency}. Lower cost. Same quality. Better experience.
           </p>
 
         </div>
@@ -265,7 +275,7 @@ export function CostComparisonChart() {
             {/* Blue Pill Box */}
             <div className="bg-[#0052cc] text-white px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wide flex items-center gap-2.5 shrink-0 shadow-xs">
               <ShieldCheck className="w-5 h-5 text-white" />
-              <span>OVERALL TREATMENT COST COMPARISON <span className="font-normal text-white/90">(USD)</span></span>
+              <span>OVERALL TREATMENT COST COMPARISON <span className="font-normal text-white/90">({currency})</span></span>
             </div>
 
             {/* Sub-Header Explanation */}
@@ -281,7 +291,7 @@ export function CostComparisonChart() {
               
               {/* Y-Axis Label positioned comfortably above the chart without overlap */}
               <div className="absolute top-0 left-0 text-[11px] sm:text-xs font-bold text-[#0a1c3b] dark:text-slate-200 leading-tight">
-                Average Overall<br />Treatment Cost (USD)
+                Average Overall<br />Treatment Cost ({currency})
               </div>
 
               {/* Grid & Chart Container */}
@@ -296,7 +306,7 @@ export function CostComparisonChart() {
                   >
                     {/* Tick Label */}
                     <span className="absolute -left-16 sm:-left-20 w-14 sm:w-18 text-right pr-3 text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono select-none">
-                      {tick.label}
+                      {isINR ? tick.labelInr : tick.labelUsd}
                     </span>
 
                     {/* Dotted Grid Line */}
@@ -317,7 +327,7 @@ export function CostComparisonChart() {
                       >
                         {/* Cost Value Label above Bar */}
                         <span className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-white mb-1.5 font-sans group-hover:-translate-y-1 transition-transform">
-                          {item.costFormatted}
+                          {isINR ? item.costFormattedInr : item.costFormattedUsd}
                         </span>
 
                         {/* Solid Colored Bar */}
