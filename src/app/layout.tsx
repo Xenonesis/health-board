@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Inconsolata } from "next/font/google";
+import { Inter, Inconsolata, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -17,6 +17,12 @@ const inconsolata = Inconsolata({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
+});
+const playfair = Playfair_Display({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 import { GlobalCommandPalette } from "@/components/mediserve/global-command-palette";
 import { ComparisonDrawer } from "@/components/mediserve/comparison-drawer";
@@ -85,7 +91,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body
-        className={`${inter.variable} ${inconsolata.variable} antialiased min-h-screen bg-[#ffffff] dark:bg-[#080808] text-[#080808] dark:text-[#ffffff] font-sans`}
+        className={`${inter.variable} ${inconsolata.variable} ${playfair.variable} antialiased min-h-screen bg-[#ffffff] dark:bg-[#080808] text-[#080808] dark:text-[#ffffff] font-sans`}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider
