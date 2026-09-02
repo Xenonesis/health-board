@@ -39,10 +39,12 @@ export default function Home() {
         <TheHospitalsWeTrust />
         <TheIndiaAdvantage />
         <CostComparisonChart />
+        <CostCalculator />
         <FeaturedIn />
         <FeaturedHospitals />
         <Accreditations />
         <PopularDestinations />
+        <Testimonials />
         <TeleconsultationCTA />
         <TopSpecialities />
         <FAQSection />

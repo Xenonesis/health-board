@@ -201,7 +201,7 @@ export function Header() {
       {/* Main Canonical Sticky Navbar */}
       <header
         ref={navRef}
-        className="w-full bg-background/95 backdrop-blur-xl border-b border-[#d8d8d8] dark:border-[#262626]"
+        className="w-full bg-background/95 backdrop-blur-xl border-b border-border/80"
       >
         <div className="container mx-auto px-4 sm:px-6 relative">
           <div className="flex items-center justify-between h-16 lg:h-18">
@@ -382,8 +382,8 @@ export function Header() {
                 className={cn(
                   'h-9 w-9 rounded-[4px] flex items-center justify-center text-foreground transition-colors border cursor-pointer',
                   mobileOpen
-                    ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white'
-                    : 'bg-background hover:bg-accent border-[#d8d8d8] dark:border-[#262626]'
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-background hover:bg-accent border border-border/80'
                 )}
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
@@ -401,15 +401,15 @@ export function Header() {
               onMouseEnter={() => handleMouseEnter('treatments')}
               onMouseLeave={handleMouseLeave}
             >
-              <div className="bg-white dark:bg-[#121212] rounded-[8px] shadow-layered border border-[#d8d8d8] dark:border-[#262626] overflow-hidden p-6 space-y-4">
+              <div className="bg-card rounded-xl shadow-layered border border-border/70 dark:border-border/60 overflow-hidden p-6 space-y-4">
                 {/* Header Row with Search */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#d8d8d8] dark:border-[#262626] gap-4">
+                <div className="flex items-center justify-between pb-3.5 border-b border-border/70 gap-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground flex items-center gap-1.5">
                       <Stethoscope className="h-3.5 w-3.5 text-[#080808] dark:text-white" />
                       Clinical Specialty Directory
                     </span>
-                    <span className="text-[#d8d8d8] dark:text-[#262626]">•</span>
+                    <span className="text-muted-foreground/40">•</span>
                     <span className="text-xs text-muted-foreground">150+ Verified Procedures</span>
                   </div>
 
@@ -421,7 +421,7 @@ export function Header() {
                       placeholder="Filter procedures..."
                       value={megaSearch}
                       onChange={(e) => setMegaSearch(e.target.value)}
-                      className="w-full h-8 pl-8 pr-3 text-xs rounded-[4px] bg-[#fafafa] dark:bg-[#1c1c1c] border border-[#d8d8d8] dark:border-[#262626] focus:border-[#080808] dark:focus:border-white focus:outline-none placeholder:text-muted-foreground text-foreground transition-colors"
+                      className="w-full h-8 pl-8 pr-3 text-xs rounded-md bg-muted/40 border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground text-foreground transition-colors"
                     />
                     {megaSearch && (
                       <button
@@ -480,7 +480,7 @@ export function Header() {
                                   {link.name}
                                 </span>
                                 {link.tag && (
-                                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-[2px] bg-white dark:bg-[#262626] border border-[#d8d8d8] dark:border-[#333333] text-muted-foreground shrink-0 ml-1">
+                                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-xs bg-muted border border-border/70 text-muted-foreground shrink-0 ml-1">
                                     {link.tag}
                                   </span>
                                 )}
@@ -494,7 +494,7 @@ export function Header() {
                 </div>
 
                 {/* Bottom Dispatch Ribbon */}
-                <div className="bg-[#f7f7f7] dark:bg-[#181818] -mx-6 -mb-4 px-6 py-3 flex items-center justify-between border-t border-[#d8d8d8] dark:border-[#262626]">
+                <div className="bg-muted/30 -mx-6 -mb-4 px-6 py-3 flex items-center justify-between border-t border-border/70">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <ShieldCheck className="h-4 w-4 text-[#080808] dark:text-white shrink-0" />
                     <span>Seeking custom surgeon second opinions or unlisted procedures?</span>
@@ -682,7 +682,7 @@ export function Header() {
         createPortal(
           <div className="fixed inset-0 z-[100] bg-background flex flex-col animate-in fade-in duration-150">
             {/* Top Bar of Mobile Drawer */}
-            <div className="h-16 px-4 flex items-center justify-between border-b border-[#d8d8d8] dark:border-[#262626] bg-background shrink-0">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-border/80 bg-background shrink-0">
               <Link
                 href="/"
                 className="flex items-center gap-2"
@@ -696,7 +696,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="h-9 w-9 rounded-[4px] bg-background hover:bg-accent border border-[#d8d8d8] dark:border-[#262626] flex items-center justify-center text-foreground transition-colors cursor-pointer"
+                  className="h-9 w-9 rounded-md bg-background hover:bg-accent border border-border/80 flex items-center justify-center text-foreground transition-colors cursor-pointer"
                   aria-label="Close navigation"
                 >
                   <X className="h-5 w-5" />
@@ -714,7 +714,7 @@ export function Header() {
                   placeholder="Search 150+ surgeries &amp; partner hospitals..."
                   value={mobileSearch}
                   onChange={(e) => setMobileSearch(e.target.value)}
-                  className="w-full h-11 pl-10 pr-9 text-xs rounded-[4px] bg-background border border-[#d8d8d8] dark:border-[#262626] focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
+                  className="w-full h-11 pl-10 pr-9 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
                 />
                 {mobileSearch && (
                   <button
@@ -755,7 +755,7 @@ export function Header() {
                 {/* 24/7 International Calling Hotline */}
                 <a
                   href="tel:+919810147453"
-                  className="p-3 rounded-[8px] bg-card border border-[#d8d8d8] dark:border-[#262626] flex flex-col justify-between text-left space-y-2 hover:bg-accent transition-colors"
+                  className="p-3 rounded-xl bg-card border border-border/70 dark:border-border/60 flex flex-col justify-between text-left space-y-2 hover:bg-accent transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="h-7 w-7 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center">
@@ -775,7 +775,7 @@ export function Header() {
               </div>
 
               {/* Accordion 1: Specialized Treatments */}
-              <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] overflow-hidden bg-card">
+              <div className="rounded-xl border border-border/70 dark:border-border/60 overflow-hidden bg-card">
                 <button
                   type="button"
                   onClick={() => setMobileAccordion(mobileAccordion === 'treatments' ? null : 'treatments')}
@@ -794,12 +794,12 @@ export function Header() {
                 </button>
 
                 {mobileAccordion === 'treatments' && (
-                  <div className="p-3 bg-background space-y-3 border-t border-[#d8d8d8] dark:border-[#262626]">
+                  <div className="p-3 bg-background space-y-3 border-t border-border/70">
                     {treatmentCategories.map((cat) => {
                       return (
                         <div
                           key={cat.title}
-                          className="p-3 rounded-[4px] bg-card border border-[#d8d8d8] dark:border-[#262626] space-y-2"
+                          className="p-3 rounded-lg bg-card border border-border/70 space-y-2"
                         >
                           <div className="flex items-center justify-between">
                             <div className="text-xs font-semibold text-foreground">{cat.title}</div>
@@ -829,7 +829,7 @@ export function Header() {
               </div>
 
               {/* Accordion 2: Accredited Hospitals */}
-              <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] overflow-hidden bg-card">
+              <div className="rounded-xl border border-border/70 dark:border-border/60 overflow-hidden bg-card">
                 <button
                   type="button"
                   onClick={() => setMobileAccordion(mobileAccordion === 'hospitals' ? null : 'hospitals')}
@@ -918,7 +918,7 @@ export function Header() {
               </div>
 
               {/* Quick Links Menu List to Dedicated Routes */}
-              <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] overflow-hidden bg-card divide-y divide-[#d8d8d8] dark:divide-[#262626]">
+              <div className="rounded-xl border border-border/70 dark:border-border/60 overflow-hidden bg-card divide-y divide-border/60">
                 <Link
                   href="/doctors"
                   onClick={() => setMobileOpen(false)}
@@ -982,7 +982,7 @@ export function Header() {
             </div>
 
             {/* Sticky Bottom Action Bar */}
-            <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t border-[#d8d8d8] dark:border-[#262626] shadow-layered space-y-2 z-[101]">
+            <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t border-border/80 shadow-layered space-y-2 z-[101]">
               <Link
                 href="/medical-inquiry"
                 onClick={() => setMobileOpen(false)}

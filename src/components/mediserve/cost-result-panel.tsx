@@ -41,19 +41,9 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
     )
   }
 
-  const procedureCost =
-    (result.breakdown as any)?.procedure ??
-    (result.breakdown as any)?.medical ??
-    0
-
-  const roomCost =
-    (result.breakdown as any)?.room ??
-    (result.breakdown as any)?.accommodation ??
-    0
-
-  const companionCost =
-    (result.breakdown as any)?.companions ??
-    0
+  const procedureCost = result.breakdown.medical ?? 0
+  const roomCost = result.breakdown.accommodation ?? 0
+  const companionCost = result.breakdown.companions ?? 0
 
   const procDisplayName = result.procedure || 'Medical Treatment'
   return (

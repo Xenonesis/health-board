@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
 
         <Link
           href="/"
-          className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors px-3 py-1.5 rounded-[4px] hover:bg-accent border border-transparent hover:border-[#d8d8d8] dark:hover:border-[#262626]"
+          className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors px-3 py-1.5 rounded-md hover:bg-accent border border-transparent hover:border-border"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Main Site</span>
@@ -110,7 +110,7 @@ export default function AdminLoginPage() {
         <div className="w-full max-w-md space-y-6 animate-in fade-in duration-200">
           
           {/* Card Frame */}
-          <div className="bg-card rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] shadow-layered p-6 sm:p-8 relative overflow-hidden">
+          <div className="bg-card rounded-xl border border-border/70 dark:border-border/60 shadow-layered p-6 sm:p-8 relative overflow-hidden">
             
             {/* Header / Lock Badge */}
             <div className="text-center space-y-2 mb-6">
@@ -126,7 +126,7 @@ export default function AdminLoginPage() {
             </div>
 
             {/* Quick Demo Helper Box */}
-            <div className="mb-6 p-3.5 rounded-[4px] bg-muted border border-[#d8d8d8] dark:border-[#262626] text-xs space-y-2">
+            <div className="mb-6 p-3.5 rounded-lg bg-muted border border-border/70 text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-foreground flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider">
                   <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
                   <span>1-Click Auto Fill</span>
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-2 text-[11px] font-mono pt-1 text-muted-foreground border-t border-[#d8d8d8] dark:border-[#262626]">
+              <div className="grid grid-cols-2 gap-2 text-[11px] font-mono pt-1 text-muted-foreground border-t border-border/60">
                 <div>
                   <span className="text-foreground font-medium">ID:</span> admin
                 </div>
@@ -190,7 +190,7 @@ export default function AdminLoginPage() {
                     placeholder="admin or admin@mediserveindia.com"
                     autoComplete="username"
                     disabled={isLoading || isSuccess}
-                    className="w-full h-10 pl-10 pr-3.5 rounded-[4px] bg-background border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-all disabled:opacity-50"
+                    className="w-full h-10 pl-10 pr-3.5 rounded-md bg-background border border-border/80 text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-all disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function AdminLoginPage() {
                     placeholder="Enter admin password"
                     autoComplete="current-password"
                     disabled={isLoading || isSuccess}
-                    className="w-full h-10 pl-10 pr-10 rounded-[4px] bg-background border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-all disabled:opacity-50"
+                    className="w-full h-10 pl-10 pr-10 rounded-md bg-background border border-border/80 text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-all disabled:opacity-50"
                   />
                   <button
                     type="button"
@@ -241,7 +241,7 @@ export default function AdminLoginPage() {
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
                     disabled={isLoading || isSuccess}
-                    className="h-4 w-4 rounded-[2px] border-[#d8d8d8] dark:border-[#262626] text-[#080808] focus:ring-[#080808]"
+                    className="h-4 w-4 rounded-xs border-border/80 text-primary focus:ring-ring"
                   />
                   <span className="text-xs text-muted-foreground">
                     Keep me signed in for 30 days
@@ -253,7 +253,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={isLoading || isSuccess}
-                className="w-full h-11 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] font-medium text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-2 shadow-sm cursor-pointer"
+                className="w-full h-11 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-2 shadow-xs cursor-pointer"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">
@@ -275,7 +275,7 @@ export default function AdminLoginPage() {
             </form>
 
             {/* Security Badge Ribbon */}
-            <div className="mt-6 pt-5 border-t border-[#d8d8d8] dark:border-[#262626] flex items-center justify-center gap-4 text-[11px] text-muted-foreground">
+            <div className="mt-6 pt-5 border-t border-border/70 flex items-center justify-center gap-4 text-[11px] text-muted-foreground">
               <div className="flex items-center gap-1.5 font-medium">
                 <ShieldCheck className="h-3.5 w-3.5 text-foreground" />
                 <span>256-Bit SSL Encrypted</span>
@@ -305,7 +305,7 @@ export default function AdminLoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-4 text-center text-xs text-muted-foreground border-t border-[#d8d8d8] dark:border-[#262626]">
+      <footer className="py-4 text-center text-xs text-muted-foreground border-t border-border/80">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>&copy; 2026 MediserveIndia Healthcare Facilitation Network. All rights reserved.</span>
           <span className="font-mono text-[10px]">Portal Version 2.4.0-Enterprise</span>

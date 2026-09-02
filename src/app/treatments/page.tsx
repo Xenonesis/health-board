@@ -76,11 +76,11 @@ export default function TreatmentsPage() {
     fetch('/api/procedures')
       .then((r) => r.json())
       .then((data) => {
-        const procs = (data.procedures || []).map((p: any) => ({
+        const procs = (data.procedures || []).map((p: Procedure & { destinations: string | string[] }) => ({
           ...p,
           destinations: Array.isArray(p.destinations)
             ? p.destinations
-            : JSON.parse(p.destinations || '[]'),
+            : JSON.parse((p.destinations as string) || '[]'),
         }))
         setProcedures(procs)
         setLoading(false)

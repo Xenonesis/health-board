@@ -18,7 +18,7 @@ export default function Error({
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4">
       <div className="max-w-md mx-auto text-center space-y-6">
-        <div className="h-16 w-16 rounded-[4px] bg-[#ee1d36]/10 border border-[#ee1d36]/30 text-[#ee1d36] flex items-center justify-center mx-auto">
+        <div className="h-16 w-16 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive flex items-center justify-center mx-auto shadow-xs">
           <AlertTriangle className="h-8 w-8" />
         </div>
 
@@ -38,14 +38,14 @@ export default function Error({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors shadow-xs cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Try Again</span>
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-background hover:bg-accent text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-background hover:bg-accent text-foreground border border-border/80 text-xs font-medium transition-colors shadow-2xs"
           >
             <span>Back to Home</span>
             <ArrowRight className="h-3.5 w-3.5" />

@@ -61,7 +61,7 @@ export default async function LeadDetailPage({ params }: PageProps) {
       />
       <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="max-w-[1720px] mx-auto">
-          <LeadDetailView inquiry={serialized as any} />
+          <LeadDetailView inquiry={serialized as unknown as Parameters<typeof LeadDetailView>[0]['inquiry']} />
         </div>
       </div>
     </div>

@@ -17,9 +17,8 @@ export function ThemeToggle({ className }: { className?: string }) {
   if (!mounted) {
     return (
       <button
-        type="button"
         className={cn(
-          'h-10 w-10 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background flex items-center justify-center text-foreground transition-colors cursor-pointer',
+          'h-10 w-10 rounded-md border border-border/80 bg-background flex items-center justify-center text-foreground transition-colors cursor-pointer',
           className
         )}
         aria-label="Toggle theme"
@@ -40,9 +39,8 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={handleToggle}
       className={cn(
-        'h-10 w-10 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background hover:bg-accent flex items-center justify-center text-foreground transition-colors cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'h-10 w-10 rounded-md border border-border/80 bg-background hover:bg-accent flex items-center justify-center text-foreground transition-colors cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className
       )}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}

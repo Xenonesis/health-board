@@ -34,8 +34,8 @@ export function PatientNavbar({ patientName, referenceNumber, email }: PatientNa
   }
 
   return (
-    <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-30 px-4 sm:px-8 py-3.5">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <header className="border-b border-border/80 bg-background/95 backdrop-blur-md sticky top-0 z-30 px-4 sm:px-8 py-3.5">
+      <div className="max-w-[1720px] mx-auto flex items-center justify-between gap-4">
         {/* Brand */}
         <div className="flex items-center gap-6">
           <Link href="/portal" className="focus-visible:outline-none rounded-[6px]">

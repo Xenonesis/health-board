@@ -88,7 +88,7 @@ export default async function AdminLeadsPage() {
           </div>
 
           {/* Leads Table Container */}
-          <LeadsTable initialInquiries={serialized as any} />
+          <LeadsTable initialInquiries={serialized as unknown as Parameters<typeof LeadsTable>[0]['initialInquiries']} />
         </div>
       </div>
     </div>
