@@ -253,164 +253,6 @@ export function CinematicTrustHero() {
               Helping international patients find verified super-specialists, premier accredited tertiary hospitals, and transparent treatment options in India with clinical concierge guidance and zero paperwork stress.
             </p>
 
-            {/* 4 Gold Circular Guidance Pillars */}
-            {/* 4 Gold Circular Guidance Pillars - Spaced from Search Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full mb-11 pt-1">
-              
-              {/* Pillar 1: Expert Specialist Guidance */}
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-[#091526]/60 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/80 group">
-                <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                  <Stethoscope className="w-4 h-4 stroke-current" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#fae498] leading-tight">Expert</span>
-                  <span className="text-[11px] text-slate-300 leading-tight">Specialist Guidance</span>
-                </div>
-              </div>
-
-              {/* Pillar 2: Curated Hospitals */}
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-[#091526]/60 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/80 group">
-                <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                  <Building2 className="w-4 h-4 stroke-current" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#fae498] leading-tight">Curated</span>
-                  <span className="text-[11px] text-slate-300 leading-tight">Top Hospitals</span>
-                </div>
-              </div>
-
-              {/* Pillar 3: Transparent Treatment Options */}
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-[#091526]/60 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/80 group">
-                <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                  <Receipt className="w-4 h-4 stroke-current" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#fae498] leading-tight">Transparent</span>
-                  <span className="text-[11px] text-slate-300 leading-tight">Treatment Costs</span>
-                </div>
-              </div>
-
-              {/* Pillar 4: End-to-End Care Support */}
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-[#091526]/60 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/80 group">
-                <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                  <HeartHandshake className="w-4 h-4 stroke-current" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#fae498] leading-tight">End-to-End</span>
-                  <span className="text-[11px] text-slate-300 leading-tight">Care Support</span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Interactive Search & Direct Consultation Bar */}
-            <div className="w-full max-w-xl relative" ref={searchRef}>
-              <form onSubmit={handleSearchSubmit} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div className="relative flex-1 flex items-center">
-                  <Search className="absolute left-4 w-5 h-5 text-[#d4af37]" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => {
-                      setSearchQuery(e.target.value)
-                      setIsSearchFocused(true)
-                    }}
-                    onFocus={() => setIsSearchFocused(true)}
-                    placeholder="Search procedure or hospital (e.g. CABG, Knee, Oncology)..."
-                    className="w-full pl-12 pr-10 py-3.5 bg-[#071324]/95 border border-[#d4af37]/45 focus:border-[#fae498] rounded-xl text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3.5 p-1 text-slate-400 hover:text-white"
-                      aria-label="Clear search"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Primary CTA: Free Consultation */}
-                <button
-                  type="button"
-                  onClick={() => openModal(searchQuery || 'General Medical Inquiry')}
-                  className="px-5 py-3.5 bg-gradient-to-r from-[#d4af37] via-[#fae498] to-[#e5a83b] hover:from-[#fae498] hover:to-[#e5a83b] text-[#050b14] font-bold text-sm rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.5)] transition-all shrink-0 flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
-                >
-                  <span>Free Consultation</span>
-                  <ArrowRight className="w-4 h-4 text-[#050b14]" />
-                </button>
-              </form>
-
-              {/* Quick Specialty Chips */}
-              <div className="flex flex-wrap items-center gap-1.5 mt-3">
-                <span className="text-[11px] font-bold text-[#fae498]/90 uppercase tracking-wider mr-1">Popular:</span>
-                {QUICK_SPECIALTY_CHIPS.map((chip) => (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery(chip.query)
-                      setIsSearchFocused(true)
-                    }}
-                    className="px-3.5 py-1.5 rounded-md bg-[#0a1628]/90 hover:bg-[#122542] border border-[#d4af37]/30 hover:border-[#fae498]/70 text-xs font-medium text-slate-200 hover:text-white transition-all cursor-pointer shadow-sm"
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Search Suggestions Dropdown with Benchmark Pricing */}
-              {isSearchFocused && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-[#061120] border border-[#d4af37]/45 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50 overflow-hidden backdrop-blur-2xl divide-y divide-slate-800/80 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3.5 py-2.5 bg-[#030812] text-xs font-bold text-[#fae498] flex items-center justify-between border-b border-slate-800">
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#fae498]" />
-                      Accredited Procedures in India
-                    </span>
-                    <span className="text-[10px] font-normal text-emerald-400">Direct Hospital Billing · 0% Markup</span>
-                  </div>
-                  <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/50">
-                    {filteredProcedures.map((item) => (
-                      <div
-                        key={item.name}
-                        onClick={() => handleSelectProcedure(item.name)}
-                        className="p-3 hover:bg-[#0c1c33] transition-colors cursor-pointer flex items-center justify-between group"
-                      >
-                        <div>
-                          <div className="text-sm font-semibold text-white group-hover:text-[#fae498] transition-colors">
-                            {item.name}
-                          </div>
-                          <div className="text-xs text-slate-400 mt-0.5">
-                            {item.hospital} · <span className="text-emerald-400 font-medium">{item.category}</span>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0 ml-3">
-                          <div className="text-xs font-bold text-[#fae498]">
-                            {currency === 'INR' ? formatPrice(item.inr, 'INR') : item.usd}
-                          </div>
-                          <div className="text-[10px] text-slate-400">Est. starting</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Secondary Link: Hospital Cost Comparison */}
-            <div className="mt-5 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={scrollToCalculator}
-                className="text-xs sm:text-sm font-medium text-slate-300 hover:text-[#fae498] transition-colors flex items-center gap-1.5 cursor-pointer group"
-              >
-                <span>Compare hospital treatment packages</span>
-                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform text-[#e5a83b]" />
-              </button>
-              <span className="text-slate-600">·</span>
-              <span className="text-xs text-slate-400">Free, no-obligation medical inquiry</span>
-            </div>
 
           </div>
 
@@ -425,6 +267,182 @@ export function CinematicTrustHero() {
             <HeroContactForm />
           </div>
 
+        </div>
+      </div>
+
+      {/* ============================================================ */}
+      {/* 2.5 Dedicated Procedure & Hospital Search Bar (Below Hero)   */}
+      {/* ============================================================ */}
+      <div className="relative w-full bg-[#030914] border-t border-[#14233a] py-6 sm:py-8 z-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#d4af37]/15 text-[#fae498] border border-[#d4af37]/30 mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#fae498]" />
+              Find Your Treatment &amp; Hospital
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Compare Hospital Treatment Packages in India
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl mx-auto">
+              Search 350+ medical procedures, verify top hospital costs, and receive a free doctor second opinion.
+            </p>
+          </div>
+
+          {/* 4 Gold Circular Guidance Pillars */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mx-auto mb-6 text-left">
+            {/* Pillar 1: Expert Specialist Guidance */}
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
+              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
+                <Stethoscope className="w-4 h-4 stroke-current" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[#fae498] leading-tight">Expert</span>
+                <span className="text-[11px] text-slate-300 leading-tight">Specialist Guidance</span>
+              </div>
+            </div>
+
+            {/* Pillar 2: Curated Hospitals */}
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
+              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
+                <Building2 className="w-4 h-4 stroke-current" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[#fae498] leading-tight">Curated</span>
+                <span className="text-[11px] text-slate-300 leading-tight">Top Hospitals</span>
+              </div>
+            </div>
+
+            {/* Pillar 3: Transparent Treatment Options */}
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
+              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
+                <Receipt className="w-4 h-4 stroke-current" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[#fae498] leading-tight">Transparent</span>
+                <span className="text-[11px] text-slate-300 leading-tight">Treatment Costs</span>
+              </div>
+            </div>
+
+            {/* Pillar 4: End-to-End Care Support */}
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
+              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
+                <HeartHandshake className="w-4 h-4 stroke-current" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[#fae498] leading-tight">End-to-End</span>
+                <span className="text-[11px] text-slate-300 leading-tight">Care Support</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Search Bar */}
+          <div className="w-full max-w-2xl mx-auto relative" ref={searchRef}>
+            <form onSubmit={handleSearchSubmit} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="relative flex-1 flex items-center">
+                <Search className="absolute left-4 w-5 h-5 text-[#d4af37]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setIsSearchFocused(true)
+                  }}
+                  onFocus={() => setIsSearchFocused(true)}
+                  placeholder="Search procedure or hospital (e.g. CABG, Knee, Oncology)..."
+                  className="w-full pl-12 pr-10 py-3.5 bg-[#071324]/95 border border-[#d4af37]/45 focus:border-[#fae498] rounded-xl text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3.5 p-1 text-slate-400 hover:text-white"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Primary CTA: Free Consultation */}
+              <button
+                type="button"
+                onClick={() => openModal(searchQuery || 'General Medical Inquiry')}
+                className="px-6 py-3.5 bg-gradient-to-r from-[#d4af37] via-[#fae498] to-[#e5a83b] hover:from-[#fae498] hover:to-[#e5a83b] text-[#050b14] font-bold text-sm rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.5)] transition-all shrink-0 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              >
+                <span>Free Consultation</span>
+                <ArrowRight className="w-4 h-4 text-[#050b14]" />
+              </button>
+            </form>
+
+            {/* Quick Specialty Chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-3.5">
+              <span className="text-[11px] font-bold text-[#fae498]/90 uppercase tracking-wider mr-1">Popular:</span>
+              {QUICK_SPECIALTY_CHIPS.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery(chip.query)
+                    setIsSearchFocused(true)
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0a1628]/90 hover:bg-[#122542] border border-[#d4af37]/30 hover:border-[#fae498]/70 text-xs font-medium text-slate-200 hover:text-white transition-all cursor-pointer shadow-sm"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Suggestions Dropdown with Benchmark Pricing */}
+            {isSearchFocused && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-[#061120] border border-[#d4af37]/45 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50 overflow-hidden backdrop-blur-2xl divide-y divide-slate-800/80 text-left animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="px-3.5 py-2.5 bg-[#030812] text-xs font-bold text-[#fae498] flex items-center justify-between border-b border-slate-800">
+                  <span className="flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#fae498]" />
+                    Accredited Procedures in India
+                  </span>
+                  <span className="text-[10px] font-normal text-emerald-400">Direct Hospital Billing · 0% Markup</span>
+                </div>
+                <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/50">
+                  {filteredProcedures.map((item) => (
+                    <div
+                      key={item.name}
+                      onClick={() => handleSelectProcedure(item.name)}
+                      className="p-3 hover:bg-[#0c1c33] transition-colors cursor-pointer flex items-center justify-between group"
+                    >
+                      <div>
+                        <div className="text-sm font-semibold text-white group-hover:text-[#fae498] transition-colors">
+                          {item.name}
+                        </div>
+                        <div className="text-xs text-slate-400 mt-0.5">
+                          {item.hospital} · <span className="text-emerald-400 font-medium">{item.category}</span>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0 ml-3">
+                        <div className="text-xs font-bold text-[#fae498]">
+                          {currency === 'INR' ? formatPrice(item.inr, 'INR') : item.usd}
+                        </div>
+                        <div className="text-[10px] text-slate-400">Est. starting</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Secondary Link: Hospital Cost Comparison */}
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={scrollToCalculator}
+              className="text-xs sm:text-sm font-medium text-slate-300 hover:text-[#fae498] transition-colors flex items-center gap-1.5 cursor-pointer group"
+            >
+              <span>Compare hospital treatment packages</span>
+              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform text-[#e5a83b]" />
+            </button>
+            <span className="text-slate-600">·</span>
+            <span className="text-xs text-slate-400">Free, no-obligation medical inquiry</span>
+          </div>
         </div>
       </div>
 
