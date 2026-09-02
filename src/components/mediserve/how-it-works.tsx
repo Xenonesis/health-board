@@ -33,6 +33,7 @@ import {
   Hotel
 } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 import { cn } from '@/lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -43,6 +44,7 @@ const careSteps = [
   {
     step: '01',
     icon: FileUp,
+    image: '/images/concierge/step-intake.jpg',
     title: 'Secure Report Intake',
     subtitle: 'Encrypted Digital Dossier',
     description: 'Submit your recent MRI scans, biopsy reports, or diagnostic history through our HIPAA-compliant intake portal. Zero upfront fees.',
@@ -64,6 +66,7 @@ const careSteps = [
   {
     step: '02',
     icon: Stethoscope,
+    image: '/images/concierge/step-doctors.jpg',
     title: 'Doctor Panel Review',
     subtitle: '3 Multi-Hospital Quotes',
     description: 'Chief surgeons across 2–3 accredited Indian hospitals (Apollo, Fortis, Max, Medanta) evaluate your case and provide itemized pricing.',
@@ -85,6 +88,7 @@ const careSteps = [
   {
     step: '03',
     icon: PlaneTakeoff,
+    image: '/images/concierge/step-travel.jpg',
     title: 'Medical Visa & Travel',
     subtitle: 'Priority Embassy Dispatch',
     description: 'Receive official medical visa invitation letters within 24h, personalized flight booking guidance, and dedicated hotel booking assistance.',
@@ -106,6 +110,7 @@ const careSteps = [
   {
     step: '04',
     icon: HeartHandshake,
+    image: '/images/concierge/step-recovery.jpg',
     title: 'VIP Care & Recovery',
     subtitle: 'Dedicated 1-on-1 Liaison',
     description: 'A dedicated bilingual coordinator stays by your side from airport arrival, admission, and surgery through complete post-op telemedicine.',
@@ -502,14 +507,15 @@ export function HowItWorks() {
                           </span>
                         </div>
 
-                        {/* Colorful Step Icon Container with Kinetic Hover */}
-                        <div
-                          className={cn(
-                            'h-12 w-12 rounded-[10px] border flex items-center justify-center mb-4 transition-all duration-300 shadow-2xs group-hover:scale-105',
-                            item.iconBox
-                          )}
-                        >
-                          <item.icon className="h-6 w-6 transition-transform duration-300 group-hover:rotate-3" />
+                        {/* Authentic Process Step Photo */}
+                        <div className="w-full aspect-[16/10] rounded-[10px] overflow-hidden relative mb-4 border border-border/80 shadow-2xs group-hover:scale-[1.02] transition-transform duration-300 bg-muted">
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, 25vw"
+                          />
                         </div>
 
                         <div className="space-y-1 mb-3">

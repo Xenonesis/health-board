@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import {
   ShieldCheck,
   Info
@@ -371,23 +372,36 @@ export function CostComparisonChart() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           
           {/* Left Reassurance Card */}
-          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs">
-            <div className="w-12 h-12 rounded-full bg-[#0052cc] text-white flex items-center justify-center shrink-0 shadow-xs">
-              <svg className="w-6 h-6 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="9" r="6" />
-                <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
-                <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
-              </svg>
+          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs hover:border-[#0052cc]/30 transition-all">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden relative shrink-0 border border-blue-200 dark:border-blue-900 shadow-xs bg-slate-100 dark:bg-slate-800">
+              <Image
+                src="/images/concierge/pillar-hospital.jpg"
+                alt="Accredited Hospital Infrastructure"
+                fill
+                className="object-cover"
+                sizes="56px"
+              />
             </div>
-            <div className="text-xs sm:text-sm font-bold text-[#0a1c3b] dark:text-slate-100 leading-relaxed font-sans">
-              India combines internationally accredited hospitals, highly experienced specialists and advanced technology with a fraction of the cost.
+            <div>
+              <div className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-white font-sans">
+                World-Class Accredited Care
+              </div>
+              <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed font-sans">
+                India combines internationally accredited hospitals, highly experienced specialists and advanced technology with a fraction of the cost.
+              </div>
             </div>
           </div>
 
           {/* Right Reassurance Card */}
-          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs">
-            <div className="w-12 h-12 rounded-full bg-[#0052cc] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-xl">
-              $
+          <div className="rounded-2xl bg-[#f0f6ff] dark:bg-slate-900/60 border border-[#dce7f6] dark:border-slate-800 p-4 sm:p-5 flex items-center gap-4 shadow-2xs hover:border-[#0052cc]/30 transition-all">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden relative shrink-0 border border-blue-200 dark:border-blue-900 shadow-xs bg-slate-100 dark:bg-slate-800">
+              <Image
+                src="/images/concierge/pillar-pricing.jpg"
+                alt="Transparent Treatment Costs"
+                fill
+                className="object-cover"
+                sizes="56px"
+              />
             </div>
             <div>
               <div className="text-xs sm:text-sm font-extrabold text-[#0a1c3b] dark:text-white font-sans">

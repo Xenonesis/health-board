@@ -19,184 +19,88 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 
-// 10 Dimensions matching reference image exactly
+// 10 Dimensions matching authentic clinical evaluation domains
 const MVI_DIMENSIONS = [
   {
     id: 1,
     line1: '1. Clinical Outcomes',
     line2: '& Success Rates',
+    image: '/images/dimensions/clinical-outcomes.jpg',
     shortDesc: 'Audited post-op survival, infection-control rates & minimal complication metrics.',
     weight: '15%',
-    icon: (
-      // 1. Clinical Outcomes: 3 ascending bars with upward trend arrow
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 26h24" />
-        <rect x="6.5" y="17" width="4" height="9" rx="0.5" />
-        <rect x="14" y="12" width="4" height="14" rx="0.5" />
-        <rect x="21.5" y="7" width="4" height="19" rx="0.5" />
-        <path d="M5 14l7.5-6 6 5 8-8" />
-        <path d="M22 5h4.5v4.5" />
-      </svg>
-    )
   },
   {
     id: 2,
     line1: '2. Specialist &',
     line2: 'Surgeon Credentials',
+    image: '/images/dimensions/specialist-credentials.jpg',
     shortDesc: 'NMC & international board certifications, 20+ years super-specialty surgical volume.',
     weight: '15%',
-    icon: (
-      // 2. Specialist & Surgeon: Doctor bust with stethoscope & coat
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="16" cy="9" r="4.5" />
-        <path d="M12.5 6.5h7" />
-        <path d="M7.5 27v-2.5a5.5 5.5 0 0 1 5.5-5.5h6a5.5 5.5 0 0 1 5.5 5.5V27" />
-        <path d="M13 19l3 3.5 3-3.5" />
-        <path d="M11.5 16.5v3a4.5 4.5 0 0 0 9 0v-3" />
-        <circle cx="20.5" cy="19.5" r="1" fill="currentColor" />
-      </svg>
-    )
   },
   {
     id: 3,
     line1: '3. International',
     line2: 'Patient Services',
+    image: '/images/dimensions/international-services.jpg',
     shortDesc: 'Dedicated multilingual concierge desks, airport transit, and local embassy liaison teams.',
     weight: '10%',
-    icon: (
-      // 3. International Patient Services: Concierge coordinator with patient family
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="16" cy="8" r="3.5" />
-        <path d="M11.5 17a4.5 4.5 0 0 1 9 0" />
-        <circle cx="8" cy="12" r="2.8" />
-        <path d="M4 22v-1a4 4 0 0 1 6.5-3.1" />
-        <circle cx="24" cy="12" r="2.8" />
-        <path d="M21.5 17.9A4 4 0 0 1 28 21v1" />
-        <path d="M12 25h8" />
-        <path d="M16 20v5" />
-      </svg>
-    )
   },
   {
     id: 4,
     line1: '4. Accreditation',
     line2: 'Standing',
+    image: '/images/dimensions/accreditation-standing.jpg',
     shortDesc: 'Continuous JCI (Joint Commission International) & NABH Level-5 clinical certifications.',
     weight: '10%',
-    icon: (
-      // 4. Accreditation Standing: Rosette medal with ribbon tails
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="16" cy="11.5" r="6.5" />
-        <circle cx="16" cy="11.5" r="3.2" />
-        <path d="M16 3.5l1.8 2.2 2.8-.5.8 2.7 2.7 1-.3 2.8 2 2-1.3 2.5.8 2.7-2.7.9-.7 2.8-2.8-.4L16 19.5l-2.2-2-2.8.4-.7-2.8-2.7-.9.8-2.7-1.3-2.5 2-2-.3-2.8 2.7-1 .8-2.7 2.8.5L16 3.5Z" strokeWidth="1.3" />
-        <path d="M12 18l-3 9.5 4-2 3 2-1.5-9.5" />
-        <path d="M20 18l3 9.5-4-2-3 2 1.5-9.5" />
-      </svg>
-    )
   },
   {
     id: 5,
     line1: '5. Infrastructure &',
     line2: 'Technology',
+    image: '/images/dimensions/infrastructure-technology.jpg',
     shortDesc: 'Da Vinci Xi robotics, Proton Beam therapy, 256-slice CT, and 3T intra-operative MRI.',
     weight: '10%',
-    icon: (
-      // 5. Infrastructure & Technology: Hospital with cross, wings & tech broadcast antennas
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 27h24" />
-        <path d="M11 27V9l5-4 5 4v18" />
-        <path d="M16 11v5" />
-        <path d="M13.5 13.5h5" />
-        <path d="M6 27V15h5" />
-        <rect x="7.5" y="17" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
-        <rect x="7.5" y="21" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
-        <path d="M21 15h5v12" />
-        <rect x="22.5" y="17" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
-        <rect x="22.5" y="21" width="2" height="2" rx="0.3" fill="currentColor" stroke="none" />
-        <path d="M16 5V2" />
-        <path d="M12.5 3.5l1.5 2" />
-        <path d="M19.5 3.5l-1.5 2" />
-      </svg>
-    )
   },
   {
     id: 6,
     line1: '6. Pricing Transparency',
     line2: '& Stability',
+    image: '/images/dimensions/pricing-transparency.jpg',
     shortDesc: 'Transparent line-item pre-travel estimates with zero hidden hospital markups.',
     weight: '10%',
-    icon: (
-      // 6. Pricing Transparency: Rupee symbol inside coin
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="16" cy="16" r="12" />
-        <path d="M11 9.5h10" />
-        <path d="M11 13.5h10" />
-        <path d="M11 9.5h5a3.2 3.2 0 0 1 0 6.4H11" />
-        <path d="m15.5 15.9 5.5 7.1" />
-      </svg>
-    )
   },
   {
     id: 7,
     line1: '7. Location &',
     line2: 'Accessibility',
+    image: '/images/dimensions/location-accessibility.jpg',
     shortDesc: 'Proximity to international airports, 4-star recovery guest suites, and low-traffic zones.',
     weight: '10%',
-    icon: (
-      // 7. Location & Accessibility: Pin with ground navigation wave
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 26.5s-7.5-6.8-7.5-12.5a7.5 7.5 0 1 1 15 0c0 5.7-7.5 12.5-7.5 12.5Z" />
-        <circle cx="16" cy="14" r="2.8" />
-        <path d="M9 28c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2" strokeWidth="1.5" strokeDasharray="3 2" />
-      </svg>
-    )
   },
   {
     id: 8,
     line1: '8. Patient Reviews',
     line2: '& Experience',
+    image: '/images/dimensions/patient-reviews.jpg',
     shortDesc: 'Verified international patient feedback, nurse-to-patient ratios, and prompt discharge.',
     weight: '10%',
-    icon: (
-      // 8. Patient Reviews: Chat bubble with 3 feedback dots
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M27 15c0 5.5-4.9 10-11 10a12.5 12.5 0 0 1-4.8-1L5 26l1.8-4.5A9.4 9.4 0 0 1 5 15C5 9.5 9.9 5 16 5s11 4.5 11 10Z" />
-        <circle cx="11" cy="15" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="16" cy="15" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="21" cy="15" r="1.4" fill="currentColor" stroke="none" />
-      </svg>
-    )
   },
   {
     id: 9,
     line1: '9. Aftercare &',
     line2: 'Rehabilitation',
+    image: '/images/dimensions/aftercare-rehab.jpg',
     shortDesc: 'In-house physiotherapy gyms, dietitians, and 12-month post-op tele-consultation portals.',
     weight: '5%',
-    icon: (
-      // 9. Aftercare: Two hands cupping and supporting a heart
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 11.5c-1.8-2.6-5-2.6-6.8 0-1.8 2.6 0 5.8 6.8 11 6.8-5.2 8.6-8.4 6.8-11-1.8-2.6-5-2.6-6.8 0Z" />
-        <path d="M6.5 18c-1.5 2-1 4.5.5 6.5 2 2.2 4.8 2.8 9 2" strokeWidth="1.5" />
-        <path d="M25.5 18c1.5 2 1 4.5-.5 6.5-2 2.2-4.8 2.8-9 2" strokeWidth="1.5" />
-      </svg>
-    )
   },
   {
     id: 10,
     line1: '10. Insurance &',
     line2: 'Payment Support',
+    image: '/images/dimensions/insurance-payment.jpg',
     shortDesc: 'Global cashless TPA network, direct wire transfers, and currency exchange facilities.',
     weight: '5%',
-    icon: (
-      // 10. Insurance & Payment: Umbrella with 3 bottom arches and J-handle
-      <svg className="w-7 h-7 text-[#0052cc] dark:text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M28 16A12 12 0 0 0 4 16c0 0 4-1.5 8 0 4-1.5 8 0 8 0s4-1.5 8 0Z" />
-        <path d="M16 15v10a2.5 2.5 0 0 0 5 0" />
-        <path d="M16 4v2" />
-      </svg>
-    )
-  }
+  },
 ]
 
 // 7 City cards with authentic landmark photography
@@ -452,16 +356,23 @@ export function TheHospitalsWeTrust() {
                 We evaluate hospitals across 10 critical dimensions
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
                 {MVI_DIMENSIONS.map((dim) => (
                   <div
                     key={dim.id}
-                    className="flex flex-col items-center text-center p-2 rounded-2xl bg-white dark:bg-slate-900/60 hover:bg-[#f0f6ff] dark:hover:bg-slate-800 border border-transparent hover:border-[#cbe0fc] hover:shadow-sm transition-all duration-200 group cursor-default"
+                    className="flex flex-col items-center text-center p-2 rounded-2xl bg-white dark:bg-slate-900/60 hover:bg-[#f0f6ff] dark:hover:bg-slate-800 border border-[#dce7f6]/60 dark:border-slate-800/80 hover:border-[#0052cc] hover:shadow-md transition-all duration-300 group cursor-default"
                   >
-                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full border border-[#cbe0fc] dark:border-sky-500/30 bg-[#f0f6ff] dark:bg-sky-950/40 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform shadow-2xs">
-                      {dim.icon}
+                    {/* Real Dimension Photo */}
+                    <div className="w-full aspect-4/3 rounded-xl overflow-hidden relative mb-2 bg-slate-100 dark:bg-slate-800 shadow-2xs border border-slate-200/60 dark:border-slate-800/80">
+                      <Image
+                        src={dim.image}
+                        alt={`${dim.line1} ${dim.line2}`}
+                        fill
+                        className="object-cover group-hover:scale-108 transition-transform duration-500"
+                        sizes="(max-width: 640px) 50vw, 20vw"
+                      />
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+                    <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-tight group-hover:text-[#0052cc] dark:group-hover:text-sky-400 transition-colors">
                       {dim.line1}<br />{dim.line2}
                     </span>
                   </div>
@@ -671,13 +582,8 @@ export function TheHospitalsWeTrust() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-xs text-slate-700 dark:text-slate-300 font-medium w-full lg:w-auto">
             {/* Pillar 1 */}
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-[#0052cc] dark:text-sky-400 shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2" />
-                  <path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3" />
-                  <line x1="12" y1="11" x2="12" y2="17" />
-                  <line x1="9" y1="14" x2="15" y2="14" />
-                </svg>
+              <div className="w-8 h-8 rounded-lg overflow-hidden relative border border-blue-200 dark:border-blue-900 shrink-0 shadow-2xs">
+                <Image src="/images/concierge/pillar-doctor.jpg" alt="30+ Years Experience" fill className="object-cover" sizes="32px" />
               </div>
               <div className="leading-tight">
                 <div className="font-bold text-[#0a1c3b] dark:text-white">30+ Years</div>
@@ -687,13 +593,8 @@ export function TheHospitalsWeTrust() {
 
             {/* Pillar 2 */}
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-[#0052cc] dark:text-sky-400 shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
+              <div className="w-8 h-8 rounded-lg overflow-hidden relative border border-blue-200 dark:border-blue-900 shrink-0 shadow-2xs">
+                <Image src="/images/concierge/pillar-care.jpg" alt="Personalized Guidance" fill className="object-cover" sizes="32px" />
               </div>
               <div className="leading-tight">
                 <div className="font-bold text-[#0a1c3b] dark:text-white">Personalized</div>
@@ -703,11 +604,8 @@ export function TheHospitalsWeTrust() {
 
             {/* Pillar 3 */}
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-[#0052cc] dark:text-sky-400 shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                  <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l1-1 1 1c.87.78 2.18.75 3-.07a2.17 2.17 0 0 0 0-3.08L12 5Z" />
-                </svg>
+              <div className="w-8 h-8 rounded-lg overflow-hidden relative border border-blue-200 dark:border-blue-900 shrink-0 shadow-2xs">
+                <Image src="/images/concierge/step-recovery.jpg" alt="End-to-End Support" fill className="object-cover" sizes="32px" />
               </div>
               <div className="leading-tight">
                 <div className="font-bold text-[#0a1c3b] dark:text-white">End-to-End</div>
@@ -717,12 +615,8 @@ export function TheHospitalsWeTrust() {
 
             {/* Pillar 4 */}
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-[#0052cc] dark:text-sky-400 shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
+              <div className="w-8 h-8 rounded-lg overflow-hidden relative border border-blue-200 dark:border-blue-900 shrink-0 shadow-2xs">
+                <Image src="/images/concierge/step-travel.jpg" alt="Trusted by Patients from 30+ Countries" fill className="object-cover" sizes="32px" />
               </div>
               <div className="leading-tight">
                 <div className="font-bold text-[#0a1c3b] dark:text-white">Trusted by Patients</div>
@@ -754,18 +648,28 @@ export function TheHospitalsWeTrust() {
           <div className="space-y-4 my-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {MVI_DIMENSIONS.map((dim) => (
-                <div key={dim.id} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-slate-900 dark:text-white">
-                      {dim.line1} {dim.line2}
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold">
-                      {dim.weight}
-                    </span>
+                <div key={dim.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-3 items-center">
+                  <div className="w-14 h-12 rounded-lg overflow-hidden relative shrink-0 border border-slate-200/80 dark:border-slate-800">
+                    <Image
+                      src={dim.image}
+                      alt={`${dim.line1} ${dim.line2}`}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {dim.shortDesc}
-                  </p>
+                  <div className="space-y-0.5 flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                        {dim.line1} {dim.line2}
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold shrink-0">
+                        {dim.weight}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
+                      {dim.shortDesc}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

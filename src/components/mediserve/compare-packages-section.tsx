@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import {
   Search,
   ArrowRight,
@@ -117,14 +118,20 @@ export function ComparePackagesSection() {
           </p>
         </div>
 
-        {/* 4 Gold Circular Guidance Pillars */}
+        {/* 4 Gold Circular Guidance Pillars with Authentic Imagery */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mx-auto mb-8 text-left">
           {/* Pillar 1: Expert Specialist Guidance */}
           <div className="flex items-center gap-3 p-3 rounded-xl bg-[#091526]/90 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33] group shadow-sm">
-            <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-              <Stethoscope className="w-4 h-4 stroke-current" />
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-[#d4af37]/60 shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.25)] group-hover:scale-105 transition-transform bg-[#0d1c33]">
+              <Image
+                src="/images/concierge/pillar-doctor.jpg"
+                alt="Expert Specialist Guidance"
+                fill
+                className="object-cover"
+                sizes="44px"
+              />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="text-xs font-bold text-[#fae498] leading-tight">Expert</span>
               <span className="text-[11px] text-slate-300 leading-tight mt-0.5">Specialist Guidance</span>
             </div>
@@ -132,10 +139,16 @@ export function ComparePackagesSection() {
 
           {/* Pillar 2: Curated Hospitals */}
           <div className="flex items-center gap-3 p-3 rounded-xl bg-[#091526]/90 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33] group shadow-sm">
-            <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-              <Building2 className="w-4 h-4 stroke-current" />
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-[#d4af37]/60 shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.25)] group-hover:scale-105 transition-transform bg-[#0d1c33]">
+              <Image
+                src="/images/concierge/pillar-hospital.jpg"
+                alt="Curated Top Hospitals"
+                fill
+                className="object-cover"
+                sizes="44px"
+              />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="text-xs font-bold text-[#fae498] leading-tight">Curated</span>
               <span className="text-[11px] text-slate-300 leading-tight mt-0.5">Top Hospitals</span>
             </div>
@@ -143,10 +156,16 @@ export function ComparePackagesSection() {
 
           {/* Pillar 3: Transparent Treatment Options */}
           <div className="flex items-center gap-3 p-3 rounded-xl bg-[#091526]/90 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33] group shadow-sm">
-            <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-              <Receipt className="w-4 h-4 stroke-current" />
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-[#d4af37]/60 shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.25)] group-hover:scale-105 transition-transform bg-[#0d1c33]">
+              <Image
+                src="/images/concierge/pillar-pricing.jpg"
+                alt="Transparent Treatment Costs"
+                fill
+                className="object-cover"
+                sizes="44px"
+              />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="text-xs font-bold text-[#fae498] leading-tight">Transparent</span>
               <span className="text-[11px] text-slate-300 leading-tight mt-0.5">Treatment Costs</span>
             </div>
@@ -154,10 +173,16 @@ export function ComparePackagesSection() {
 
           {/* Pillar 4: End-to-End Care Support */}
           <div className="flex items-center gap-3 p-3 rounded-xl bg-[#091526]/90 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33] group shadow-sm">
-            <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-              <HeartHandshake className="w-4 h-4 stroke-current" />
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-[#d4af37]/60 shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.25)] group-hover:scale-105 transition-transform bg-[#0d1c33]">
+              <Image
+                src="/images/concierge/pillar-care.jpg"
+                alt="End-to-End Care Support"
+                fill
+                className="object-cover"
+                sizes="44px"
+              />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="text-xs font-bold text-[#fae498] leading-tight">End-to-End</span>
               <span className="text-[11px] text-slate-300 leading-tight mt-0.5">Care Support</span>
             </div>

@@ -279,62 +279,23 @@ const COMPARISON_DATA: ProcedureComparison[] = [
   }
 ]
 
-// Procedure Icon Helper matching Image #1
+const PROCEDURE_IMAGES: Record<string, string> = {
+  cardio: '/images/procedures/cabg.jpg',
+  knee: '/images/procedures/knee-replacement.jpg',
+  hip: '/images/procedures/hip-replacement.jpg',
+  spine: '/images/procedures/spinal-surgery.jpg',
+  liver: '/images/specialties/organ-transplant.webp',
+  ivf: '/images/specialties/ivf-fertility.webp',
+}
+
+// Procedure Photo Helper
 const renderProcedureIcon = (type: ProcedureComparison['iconType']) => {
-  switch (type) {
-    case 'cardio':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-          <path d="M3.5 12h3l2-3 3 6 2-4 1.5 1h5" strokeWidth="1.5" />
-        </svg>
-      )
-    case 'knee':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 4v4" />
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 16v4" />
-          <path d="M8 8a6 6 0 0 1 8 0" />
-          <path d="M8 16a6 6 0 0 0 8 0" />
-        </svg>
-      )
-    case 'hip':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 6c2-2 6-2 8 1l3 5" />
-          <circle cx="16" cy="12" r="3.5" />
-          <path d="M16 15.5v5.5" />
-          <path d="M5 6v6a4 4 0 0 0 4 4" />
-        </svg>
-      )
-    case 'spine':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3v18" strokeDasharray="1 2" strokeWidth="1.2" />
-          <rect x="8" y="4" width="8" height="3" rx="1" />
-          <rect x="7" y="9" width="10" height="3" rx="1" />
-          <rect x="7" y="14" width="10" height="3" rx="1" />
-          <rect x="8" y="19" width="8" height="3" rx="1" />
-        </svg>
-      )
-    case 'liver':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 10c0-3.5 3-6 7.5-6 6.5 0 9.5 4 9.5 8.5 0 5-4.5 7.5-9 7.5-4 0-8-3-8-10Z" />
-          <path d="M12 7c2 2 3 5 3 7" strokeWidth="1.4" />
-        </svg>
-      )
-    case 'ivf':
-      return (
-        <svg className="w-5 h-5 text-[#0052cc] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="9" cy="13" r="5" />
-          <circle cx="15" cy="11" r="5" />
-          <circle cx="10" cy="13" r="1.5" fill="currentColor" />
-          <circle cx="14" cy="11" r="1.5" fill="currentColor" />
-        </svg>
-      )
-  }
+  const src = PROCEDURE_IMAGES[type] || '/images/procedures/orthopedics.jpg'
+  return (
+    <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-slate-200 dark:border-slate-700 shadow-2xs bg-slate-100 dark:bg-slate-800">
+      <Image src={src} alt={type} fill className="object-cover" sizes="32px" />
+    </div>
+  )
 }
 
 // Reusable Taj Mahal image card component
@@ -663,12 +624,8 @@ export function TheIndiaAdvantage() {
               
               {/* Pillar 1: Highly Experienced Specialists */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="7" r="4" />
-                    <path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" />
-                    <path d="M9 14l3 3 3-3" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/concierge/pillar-doctor.jpg" alt="Experienced Specialists" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Highly Experienced Specialists
@@ -677,15 +634,8 @@ export function TheIndiaAdvantage() {
 
               {/* Pillar 2: World-Class Hospitals & Infrastructure */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 21h18" />
-                    <path d="M7 21V7l5-4 5 4v14" />
-                    <path d="M12 9v4" />
-                    <path d="M10 11h4" />
-                    <circle cx="9" cy="17" r="0.8" fill="currentColor" />
-                    <circle cx="15" cy="17" r="0.8" fill="currentColor" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/concierge/pillar-hospital.jpg" alt="World-Class Hospitals" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   World-Class Hospitals & Infrastructure
@@ -694,12 +644,8 @@ export function TheIndiaAdvantage() {
 
               {/* Pillar 3: International Accreditations */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="9" r="6" />
-                    <path d="M12 3l1.5 1.8 2.3-.4.6 2.3 2.3.8-.3 2.4 1.7 1.7-1.1 2.1.7 2.3-2.3.8-.6 2.3-2.3-.3L12 15l-1.8-1.7-2.3.3-.6-2.3-2.3-.8.7-2.3-1.1-2.1 1.7-1.7-.3-2.4 2.3-.8.6-2.3 2.3.4L12 3Z" strokeWidth="1.3" />
-                    <path d="M8.5 14.5L7 21l5-2 5 2-1.5-6.5" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/dimensions/accreditation-standing.jpg" alt="International Accreditations" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   International Accreditations
@@ -708,12 +654,8 @@ export function TheIndiaAdvantage() {
 
               {/* Pillar 4: Transparent Pricing No Hidden Costs */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 6v12" />
-                    <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/concierge/pillar-pricing.jpg" alt="Transparent Pricing" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Transparent Pricing No Hidden Costs
@@ -722,14 +664,8 @@ export function TheIndiaAdvantage() {
 
               {/* Pillar 5: Dedicated International Patient Support */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="8" r="3.5" />
-                    <path d="M6 19a6 6 0 0 1 12 0" />
-                    <path d="M8 8a4 4 0 0 1 8 0v2.5" />
-                    <circle cx="16" cy="10.5" r="0.8" fill="currentColor" />
-                    <path d="M9 19v2a2 2 0 0 0 4 0v-2" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/concierge/pillar-care.jpg" alt="Dedicated Patient Support" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Dedicated International Patient Support
@@ -738,16 +674,13 @@ export function TheIndiaAdvantage() {
 
               {/* Pillar 6: Travel, Stay & Aftercare Support */}
               <div className="flex items-center gap-2.5 bg-white/75 dark:bg-slate-900/60 p-2 sm:p-2.5 rounded-xl border border-[#d2efe2] dark:border-emerald-900/50">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0 text-[#007a3d] dark:text-emerald-400">
-                  <svg className="w-4.5 h-4.5 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
-                  </svg>
+                <div className="w-8 h-8 rounded-lg overflow-hidden relative shrink-0 border border-emerald-300 dark:border-emerald-700 shadow-2xs">
+                  <Image src="/images/concierge/step-travel.jpg" alt="Travel, Stay & Aftercare Support" fill className="object-cover" sizes="32px" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight">
                   Travel, Stay & Aftercare Support
                 </span>
               </div>
-
             </div>
 
           </div>
