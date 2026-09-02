@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import {
   Shield,
   ShieldCheck,
@@ -198,164 +199,77 @@ const MVI_DIMENSIONS = [
   }
 ]
 
-// 7 City cards with authentic architectural line illustrations
+// 7 City cards with authentic landmark photography
 const CITIES = [
   {
     id: 'delhi',
     name: 'Delhi NCR',
+    landmarkName: 'India Gate',
+    image: '/images/cities/delhi.jpg',
     subtext1: 'Advanced care across',
     subtext2: 'all major specialities',
     hospitals: 'Medanta The Medicity, Fortis Memorial Research Institute, Artemis Hospital, Max Super Speciality, Apollo Indraprastha',
     specialties: 'Robotic Surgery, Cardiology, Oncology, Organ Transplants',
-    landmark: (
-      // India Gate Illustration
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 56h48" />
-        <path d="M12 56V24h40v32" />
-        <path d="M10 24h44" />
-        <path d="M16 24V16h32v8" />
-        <path d="M22 16V10h20v6" />
-        <path d="M24 56V34a8 8 0 0 1 16 0v22" />
-        <line x1="18" y1="28" x2="18" y2="52" />
-        <line x1="46" y1="28" x2="46" y2="52" />
-        <rect x="26" y="12" width="12" height="2" />
-      </svg>
-    )
   },
   {
     id: 'mumbai',
     name: 'Mumbai',
+    landmarkName: 'Gateway of India',
+    image: '/images/cities/mumbai.jpg',
     subtext1: 'World-class specialists',
     subtext2: '& advanced treatments',
     hospitals: 'Kokilaben Dhirubhai Ambani Hospital, Fortis Mulund, P.D. Hinduja Hospital, Global Hospital, Nanavati Max',
     specialties: 'Pediatric Cardiac, Bone Marrow, Robotic Joint, Cosmetic',
-    landmark: (
-      // Gateway of India Illustration
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 56h52" />
-        <path d="M10 56V22h44v34" />
-        <path d="M8 22h48" />
-        <path d="M14 22V14h36v8" />
-        <path d="M22 56V30a10 10 0 0 1 20 0v26" />
-        <path d="M12 22l-2-6h4l-2 6" />
-        <path d="M52 22l-2-6h4l-2 6" />
-        <circle cx="16" cy="28" r="2" />
-        <circle cx="48" cy="28" r="2" />
-        <path d="M28 14c0-4 8-4 8 0" />
-      </svg>
-    )
   },
   {
     id: 'chennai',
     name: 'Chennai',
+    landmarkName: 'Kapaleeshwarar Temple',
+    image: '/images/cities/chennai.jpg',
     subtext1: 'Excellence in cardiac care,',
     subtext2: 'transplants & more',
     hospitals: 'Apollo Hospitals Greams Road, MGM Healthcare, MIOT International, Gleneagles HealthCity',
     specialties: 'Heart & Lung Transplants, Proton Beam Therapy, Orthopedics, Ophthalmology',
-    landmark: (
-      // South Indian Temple Gopuram
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 56h40" />
-        <path d="M16 56V44h32v12" />
-        <path d="M18 44V34h28v10" />
-        <path d="M21 34V24h22v10" />
-        <path d="M24 24V14h16v10" />
-        <path d="M27 14V6h10v8" />
-        <path d="M26 56V48a6 6 0 0 1 12 0v8" />
-        <line x1="14" y1="44" x2="50" y2="44" />
-        <line x1="16" y1="34" x2="48" y2="34" />
-        <line x1="19" y1="24" x2="45" y2="24" />
-        <line x1="22" y1="14" x2="42" y2="14" />
-        <circle cx="32" cy="4" r="1.5" />
-      </svg>
-    )
   },
   {
     id: 'hyderabad',
     name: 'Hyderabad',
+    landmarkName: 'Charminar',
+    image: '/images/cities/hyderabad-charminar.jpg',
     subtext1: 'Advanced oncology,',
     subtext2: 'transplants & minimal invasive care',
     hospitals: 'Yashoda Hospitals, Apollo Jubilee Hills, AIG Hospitals, KIMS Hospitals',
     specialties: 'Gastroenterology & Liver, Robotic Oncology, Kidney Care, Neurosurgery',
-    landmark: (
-      // Charminar Illustration
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10 56h44" />
-        <path d="M14 56V24h36v32" />
-        <path d="M12 24h40" />
-        <path d="M11 56V12l3-4 3 4v44" />
-        <path d="M47 56V12l3-4 3 4v44" />
-        <path d="M22 56V34a10 10 0 0 1 20 0v22" />
-        <path d="M24 24V16h16v8" />
-        <circle cx="32" cy="20" r="2" />
-      </svg>
-    )
   },
   {
     id: 'bangalore',
     name: 'Bangalore',
+    landmarkName: 'Vidhana Soudha',
+    image: '/images/cities/bangalore-vidhana.jpg',
     subtext1: 'Leading experts in oncology,',
     subtext2: 'neurosciences & robotics',
     hospitals: 'Manipal Hospitals, Narayana Health City, Fortis Cunningham Road, Aster CMI',
     specialties: 'Pediatric Cardiac, Bone Marrow, Robotic Neurology, CyberKnife',
-    landmark: (
-      // Vidhana Soudha Illustration
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 56h52" />
-        <path d="M12 56V28h40v28" />
-        <path d="M8 28h48" />
-        <path d="M22 28V18a10 10 0 0 1 20 0v10" />
-        <path d="M32 10v8" />
-        <circle cx="32" cy="8" r="1.5" fill="currentColor" />
-        <path d="M24 56V40a8 8 0 0 1 16 0v16" />
-        <line x1="16" y1="28" x2="16" y2="56" />
-        <line x1="48" y1="28" x2="48" y2="56" />
-      </svg>
-    )
   },
   {
     id: 'kolkata',
     name: 'Kolkata',
+    landmarkName: 'Howrah Bridge',
+    image: '/images/cities/kolkata-howrah.jpg',
     subtext1: 'Trusted care in cardiac,',
     subtext2: 'oncology & complex surgery',
-    hospitals: 'Apollo Multispeciality Hospitals, Medica Superspecialty, Fortis Anandapur',
     specialties: 'Cardiology, Radiation Oncology, Joint Replacement, Urology',
-    landmark: (
-      // Howrah Bridge Illustration
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 52h56" />
-        <path d="M8 52V18l24 16 24-16v34" />
-        <path d="M8 18h48" />
-        <line x1="18" y1="25" x2="18" y2="52" />
-        <line x1="32" y1="34" x2="32" y2="52" />
-        <line x1="46" y1="25" x2="46" y2="52" />
-        <line x1="8" y1="18" x2="32" y2="52" />
-        <line x1="56" y1="18" x2="32" y2="52" />
-      </svg>
-    )
   },
   {
     id: 'more-cities',
     name: 'More Cities',
+    landmarkName: 'Jaipur, Pune, Ahmedabad',
+    image: '/images/cities/more-cities.jpg',
     subtext1: 'Ahmedabad, Pune,',
     subtext2: 'Jaipur & many more',
     hospitals: 'Marengo CIMS Ahmedabad, Ruby Hall Clinic Pune, Manipal Hospitals Jaipur',
     specialties: 'IVF & Fertility, Ayurveda, Bariatrics, Dental, Rehabilitation',
-    landmark: (
-      // 9 Dots Matrix Hub Icon
-      <svg className="w-14 h-14 text-[#0052cc] dark:text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="18" cy="18" r="3.5" fill="currentColor" />
-        <circle cx="32" cy="18" r="3.5" fill="currentColor" />
-        <circle cx="46" cy="18" r="3.5" fill="currentColor" />
-        <circle cx="18" cy="32" r="3.5" fill="currentColor" />
-        <circle cx="32" cy="32" r="3.5" fill="currentColor" />
-        <circle cx="46" cy="32" r="3.5" fill="currentColor" />
-        <circle cx="18" cy="46" r="3.5" fill="currentColor" />
-        <circle cx="32" cy="46" r="3.5" fill="currentColor" />
-        <circle cx="46" cy="46" r="3.5" fill="currentColor" />
-      </svg>
-    )
-  }
+  },
 ]
 
 export function TheHospitalsWeTrust() {
@@ -693,20 +607,26 @@ export function TheHospitalsWeTrust() {
             </div>
 
             {/* Right 7 City Landmark Cards */}
+            {/* Right 7 City Landmark Cards */}
             <div className="lg:col-span-9">
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
                 {CITIES.map((city) => (
                   <div
                     key={city.id}
                     onClick={() => setSelectedCity(city)}
-                    className="flex flex-col items-center justify-between p-3.5 rounded-2xl bg-[#fbfdff] dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800 border border-[#dce7f6] dark:border-slate-800 hover:border-[#0052cc] hover:shadow-lg dark:hover:shadow-[0_8px_25px_rgba(0,0,0,0.6)] cursor-pointer transition-all duration-300 group text-center min-h-[210px]"
+                    className="flex flex-col items-center justify-between p-3 rounded-2xl bg-[#fbfdff] dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800 border border-[#dce7f6] dark:border-slate-800 hover:border-[#0052cc] hover:shadow-lg dark:hover:shadow-[0_8px_25px_rgba(0,0,0,0.6)] cursor-pointer transition-all duration-300 group text-center min-h-[220px]"
                   >
-                    {/* Landmark Graphic */}
-                    <div className="h-16 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      {city.landmark}
+                    {/* Real Landmark Photo */}
+                    <div className="w-full aspect-4/3 rounded-xl overflow-hidden relative mb-2.5 bg-slate-100 dark:bg-slate-800 shadow-2xs border border-slate-200/60 dark:border-slate-800/80">
+                      <Image
+                        src={city.image}
+                        alt={city.name}
+                        fill
+                        className="object-cover group-hover:scale-108 transition-transform duration-500"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 15vw"
+                      />
                     </div>
-
-                    <div className="my-auto">
+                    <div className="my-auto w-full">
                       <h4 className="font-bold text-xs sm:text-sm text-[#0a1c3b] dark:text-white group-hover:text-[#0052cc] dark:group-hover:text-sky-400 transition-colors">
                         {city.name}
                       </h4>
@@ -715,7 +635,7 @@ export function TheHospitalsWeTrust() {
                       </p>
                     </div>
 
-                    <div className="pt-2 text-[#0052cc] dark:text-sky-400 group-hover:translate-x-1 transition-transform">
+                    <div className="pt-2 text-[#0052cc] dark:text-sky-400 group-hover:translate-x-1 transition-transform flex items-center justify-center">
                       <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -872,21 +792,28 @@ export function TheHospitalsWeTrust() {
       {/* City Detail Dialog */}
       <Dialog open={!!selectedCity} onOpenChange={(open) => !open && setSelectedCity(null)}>
         {selectedCity && (
-          <DialogContent className="max-w-lg p-6">
-            <DialogHeader>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#0052cc]" />
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase">Hospital Hub</span>
+          <DialogContent className="max-w-lg p-0 overflow-hidden">
+            {/* Real Landmark Photo Header */}
+            <div className="relative h-44 w-full bg-slate-900">
+              <Image
+                src={selectedCity.image}
+                alt={selectedCity.name}
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-4 left-6 right-6 text-white">
+                <DialogTitle className="text-xl font-serif font-bold text-white">
+                  {selectedCity.name} Hospital Network
+                </DialogTitle>
+                <DialogDescription className="text-xs text-slate-200 mt-0.5">
+                  {selectedCity.subtext1} {selectedCity.subtext2}
+                </DialogDescription>
               </div>
-              <DialogTitle className="text-xl font-serif font-bold text-slate-900 dark:text-white mt-1">
-                {selectedCity.name} Hospital Network
-              </DialogTitle>
-              <DialogDescription className="text-xs text-slate-600 dark:text-slate-400">
-                {selectedCity.subtext1} {selectedCity.subtext2}
-              </DialogDescription>
-            </DialogHeader>
+            </div>
 
-            <div className="space-y-4 my-4 text-xs">
+            <div className="p-6 pt-4 space-y-4 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
                 <strong className="text-slate-900 dark:text-white block font-semibold">Key Accredited Hospitals:</strong>
                 <p className="text-slate-600 dark:text-slate-300">{selectedCity.hospitals}</p>
@@ -896,21 +823,21 @@ export function TheHospitalsWeTrust() {
                 <strong className="text-slate-900 dark:text-white block font-semibold">Flagship Specialties:</strong>
                 <p className="text-slate-600 dark:text-slate-300">{selectedCity.specialties}</p>
               </div>
-            </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const cityName = selectedCity.name
-                  setSelectedCity(null)
-                  openModal(`Hospital in ${cityName}`)
-                }}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#0052cc] text-white hover:bg-blue-700 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-              >
-                <span>Find Doctors in {selectedCity.name}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const cityName = selectedCity.name
+                    setSelectedCity(null)
+                    openModal(`Hospital in ${cityName}`)
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0052cc] text-white hover:bg-blue-700 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                >
+                  <span>Find Doctors in {selectedCity.name}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </DialogContent>
         )}
