@@ -1,11 +1,7 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { PulseFitHero } from '@/components/ui/pulse-fit-hero'
-import { useQuoteStore } from '@/lib/quote-store'
-import { useRouter } from 'next/navigation'
-import { formatPrice } from '@/lib/utils'
-
+import React from 'react'
+import { CinematicTrustHero } from './cinematic-trust-hero'
 interface ProcedureItem {
   id: string
   name: string
@@ -132,51 +128,5 @@ export const SPECIALTY_PROGRAMS = [
 ]
 
 export function Hero() {
-  const { openModal } = useQuoteStore()
-  const router = useRouter()
-
-  const programs = SPECIALTY_PROGRAMS.map((item) => ({
-    ...item,
-    onClick: () => openModal(item.title),
-  }))
-
-  return (
-    <div className="relative border-b border-border bg-background">
-      <PulseFitHero
-        showHeader={false}
-        pillBadge={{
-          text: "NABH & JCI Hospital Network",
-          highlight: "Zero Patient Advisory Fees",
-        }}
-        title="30 Years of Helping Patients Access Treatment in India."
-        subtitle="Helping international patients find the right specialists, accredited JCI & NABH tertiary hospitals, and transparent treatment options in India with expert guidance and end-to-end support."
-        primaryAction={{
-          label: "Get Free Doctor Opinion",
-          onClick: () => openModal(),
-        }}
-        secondaryAction={{
-          label: "Compare Hospital Costs",
-          onClick: () => {
-            const el = document.getElementById('cost-calculator')
-            if (el) {
-              el.scrollIntoView({ behavior: 'smooth' })
-            } else {
-              router.push('/medical-inquiry')
-            }
-          },
-        }}
-        disclaimer="*Free patient advisory service · Direct hospital billing with zero markup"
-        socialProof={{
-          avatars: [
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
-            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face",
-          ],
-          text: "Trusted by 12,500+ international patients across 45+ countries",
-        }}
-        programs={programs}
-      />
-    </div>
-  )
+  return <CinematicTrustHero />
 }
