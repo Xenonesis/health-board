@@ -284,6 +284,27 @@ export const hospitalHighlights: HospitalHighlight[] = [
       tagBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20',
     },
   },
+  {
+    id: 'kokilaben-mumbai',
+    name: 'Kokilaben Dhirubhai Ambani Hospital',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    accreditation: 'JCI & NABH Certified',
+    beds: '750+ Beds',
+    speciality: 'Robotic Surgery, Oncology, Pediatric Cardiac',
+    specialityTags: ['Robotic Surgery', 'Pediatric Cardiac', 'Oncology'],
+    rating: '4.9',
+    reviewCount: 2260,
+    badge: 'Western India Flagship',
+    colorTheme: {
+      gradient: 'from-blue-500/10 via-indigo-500/5 to-transparent',
+      border: 'hover:border-blue-500/40 dark:hover:border-blue-400/40',
+      badgeBg: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+      iconBg: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
+      iconColor: 'text-blue-600 dark:text-blue-400',
+      tagBg: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20',
+    },
+  },
 ]
 
 export const primaryNavItems = [

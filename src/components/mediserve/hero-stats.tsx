@@ -9,10 +9,10 @@ export function HeroStats() {
         </div>
         <div>
           <div className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-            NABH &amp; JCI
+            Top Tier Network
           </div>
           <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-            Accredited Hospital Network
+            Partner Hospital Network
           </div>
         </div>
       </div>

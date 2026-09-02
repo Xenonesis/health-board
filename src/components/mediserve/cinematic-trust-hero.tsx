@@ -23,6 +23,7 @@ import {
 import { useQuoteStore } from '@/lib/quote-store'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { formatPrice } from '@/lib/utils'
+import { HeroContactForm } from './hero-contact-form'
 
 // Verified procedures with realistic dual-currency benchmark pricing
 const FEATURED_PROCEDURES = [
@@ -134,7 +135,7 @@ export function CinematicTrustHero() {
       </div>
 
       {/* 2. Main Hero Grid Canvas */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16 pb-12 sm:pb-20 z-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 lg:pt-9 pb-8 sm:pb-12 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* ============================================================ */}
           {/* LEFT COLUMN: 3D Emblem, Headline, Guidance Pillars, Search */}
@@ -249,7 +250,7 @@ export function CinematicTrustHero() {
             {/* Narrative Subtitle */}
             {/* Narrative Subtitle - Refined Sizing on Desktop */}
             <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 font-sans leading-relaxed max-w-xl mb-7">
-              Helping international patients find verified super-specialists, accredited JCI &amp; NABH tertiary hospitals, and transparent treatment options in India with clinical concierge guidance and zero paperwork stress.
+              Helping international patients find verified super-specialists, premier accredited tertiary hospitals, and transparent treatment options in India with clinical concierge guidance and zero paperwork stress.
             </p>
 
             {/* 4 Gold Circular Guidance Pillars */}
@@ -420,50 +421,8 @@ export function CinematicTrustHero() {
           {/* RIGHT COLUMN: Streamlined Floating Trust Badges Over Photo   */}
           {/* Scaled down ~12% & shifted right for clean aesthetic balance */}
           {/* ============================================================ */}
-          <div className="lg:col-span-5 relative flex flex-col justify-end lg:justify-center items-start lg:items-end gap-3.5 z-20 mt-6 lg:mt-0 min-h-[200px] sm:min-h-[280px] lg:translate-x-3 xl:translate-x-6 pointer-events-auto">
-            
-            {/* Floating Credential 1: JCI & NABH Accreditation */}
-            <div className="bg-[#050c18]/85 border border-[#d4af37]/40 backdrop-blur-xl px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.55)]">
-              <div className="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              </div>
-              <div>
-                <div className="text-[11px] sm:text-xs font-bold text-[#fae498] tracking-wide leading-tight">NABH &amp; JCI Accredited Network</div>
-                <div className="text-[10px] sm:text-[11px] text-slate-300 leading-tight mt-0.5">Top 35+ Tertiary Hospitals</div>
-              </div>
-            </div>
-
-            {/* Floating Credential 2: Direct Hospital Billing Guarantee */}
-            <div className="bg-[#050c18]/90 border border-[#d4af37]/35 backdrop-blur-xl p-3.5 rounded-xl shadow-[0_10px_32px_rgba(0,0,0,0.65)] max-w-[310px] w-full">
-              <div className="flex items-center justify-between gap-2.5 mb-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#d4af37]/25 to-[#e5a83b]/10 border border-[#d4af37]/45 flex items-center justify-center text-[#fae498] shrink-0">
-                    <ShieldCheck className="w-4 h-4 text-[#fae498]" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white flex items-center gap-1 leading-tight">
-                      <span>Direct Hospital Billing</span>
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                    </div>
-                    <div className="text-[10.5px] text-slate-300 leading-tight mt-0.5">Zero Patient Advisory Fees</div>
-                  </div>
-                </div>
-                <button
-                  onClick={() => openModal()}
-                  className="px-2.5 py-1 bg-[#d4af37] hover:bg-[#fae498] text-[#050b14] text-[11px] font-bold rounded-md transition-all shadow-[0_2px_8px_rgba(212,175,55,0.3)] cursor-pointer shrink-0 active:scale-95"
-                >
-                  Inquire
-                </button>
-              </div>
-              <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10.5px] text-slate-400">
-                <span className="flex items-center gap-1">
-                  <UserCheck className="w-3 h-3 text-[#fae498]" />
-                  12,500+ Patients
-                </span>
-                <span className="text-[#fae498] font-medium">45+ Countries</span>
-              </div>
-            </div>
-
+          <div className="lg:col-span-5 relative flex flex-col justify-center items-center lg:items-end z-20 mt-8 lg:mt-0 pointer-events-auto">
+            <HeroContactForm />
           </div>
 
         </div>

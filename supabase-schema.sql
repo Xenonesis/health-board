@@ -180,8 +180,8 @@ INSERT INTO "Hospital" ("name", "location", "country", "image", "description", "
 ('Max Super Specialty Hospital', 'Saket, New Delhi, India', 'India', 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80', '530+ bed NABH accredited hospital providing comprehensive super-specialty care. Known for cardiac sciences, oncology and transplant programs.', 4.7, 2560, true, '["Cardiology", "Oncology", "Transplants", "Neurology"]'),
 ('BLK Super Speciality Hospital', 'New Delhi, India', 'India', 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80', '650-bed NABH accredited super-specialty hospital renowned for its Bone Marrow Transplant centre, oncology and comprehensive cardiac care.', 4.7, 1980, true, '["Transplants", "Oncology", "Cardiology", "Orthopedics"]'),
 ('Apollo Proton Cancer Centre', 'Chennai, India', 'India', 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80', 'South Asia & Middle East''s first and only Proton Therapy centre. A dedicated comprehensive cancer care hospital with cutting-edge technology.', 4.8, 760, true, '["Oncology"]'),
-('Fortis Memorial Research Institute', 'Gurgaon, India', 'India', 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&auto=format&fit=crop&q=80', '1000-bed multi-super specialty quaternary care hospital, considered one of the best oncology and transplant centres in the region.', 4.6, 2100, true, '["Oncology", "Transplants", "Cardiology", "Neurology"]');
-
+('Fortis Memorial Research Institute', 'Gurgaon, India', 'India', 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&auto=format&fit=crop&q=80', '1000-bed multi-super specialty quaternary care hospital, considered one of the best oncology and transplant centres in the region.', 4.6, 2100, true, '["Oncology", "Transplants", "Cardiology", "Neurology"]'),
+('Kokilaben Dhirubhai Ambani Hospital', 'Mumbai, India', 'India', 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=800&auto=format&fit=crop&q=80', 'Western India''s premier quaternary care hospital with 750+ beds, featuring advanced robotic surgical suites and pediatric cardiac sciences.', 4.9, 2260, true, '["Robotic Surgery", "Pediatric Cardiac", "Oncology", "Transplants"]');
 DELETE FROM "Destination";
 INSERT INTO "Destination" ("name", "country", "image", "description", "hospitals", "treatments") VALUES
 ('India', 'India', 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&auto=format&fit=crop&q=80', 'Top destination for affordable, world-class medical care with NABH & JCI accredited hospitals. Most popular for cardiac surgery, transplants and orthopedics.', 120, 350),
@@ -221,3 +221,50 @@ DELETE FROM "Article";
 INSERT INTO "Article" ("title", "excerpt", "content", "image", "category", "author", "publishedAt", "readTime") VALUES
 ('Tetralogy of Fallot Surgery Survival Rate in India', 'Tetralogy of Fallot Surgery Success Rate in India. Fallot''s tetralogy is a difficult and uncommon condition that can only be addressed by surgery.', 'Tetralogy of Fallot (TOF) is a congenital heart defect that affects approximately 5 in every 10,000 babies. India offers world-class cardiac surgery at significantly lower costs than Western countries.', 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80', 'Cardiology', 'Dr. Muthu Jothi', NOW(), 7),
 ('Best Hospitals for Knee Replacement in India', 'Discover the top accredited hospitals for knee replacement surgery in India, with costs starting at ₹3,75,000.', 'Knee replacement surgery in India has become increasingly popular among international patients due to the combination of affordable pricing and world-class medical care.', 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80', 'Orthopedics', 'MediserveIndia Editorial', NOW(), 7);
+
+-- 4. Enable Row Level Security (RLS) & Public Access Policies
+ALTER TABLE "Hospital" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Hospitals" ON "Hospital";
+CREATE POLICY "Public Read Hospitals" ON "Hospital" FOR SELECT USING (true);
+
+ALTER TABLE "Doctor" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Doctors" ON "Doctor";
+CREATE POLICY "Public Read Doctors" ON "Doctor" FOR SELECT USING (true);
+
+ALTER TABLE "Procedure" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Procedures" ON "Procedure";
+CREATE POLICY "Public Read Procedures" ON "Procedure" FOR SELECT USING (true);
+
+ALTER TABLE "Article" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Articles" ON "Article";
+CREATE POLICY "Public Read Articles" ON "Article" FOR SELECT USING (true);
+
+ALTER TABLE "Destination" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Destinations" ON "Destination";
+CREATE POLICY "Public Read Destinations" ON "Destination" FOR SELECT USING (true);
+
+ALTER TABLE "Testimonial" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Testimonials" ON "Testimonial";
+CREATE POLICY "Public Read Testimonials" ON "Testimonial" FOR SELECT USING (true);
+
+ALTER TABLE "PatientReview" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Read Reviews" ON "PatientReview";
+CREATE POLICY "Public Read Reviews" ON "PatientReview" FOR SELECT USING (true);
+
+ALTER TABLE "MedicalInquiry" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Insert Inquiry" ON "MedicalInquiry";
+CREATE POLICY "Public Insert Inquiry" ON "MedicalInquiry" FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Public Read Inquiry" ON "MedicalInquiry";
+CREATE POLICY "Public Read Inquiry" ON "MedicalInquiry" FOR SELECT USING (true);
+
+ALTER TABLE "MedicalReport" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Insert Report" ON "MedicalReport";
+CREATE POLICY "Public Insert Report" ON "MedicalReport" FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Public Read Report" ON "MedicalReport";
+CREATE POLICY "Public Read Report" ON "MedicalReport" FOR SELECT USING (true);
+
+ALTER TABLE "QuoteRequest" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public Insert Quote" ON "QuoteRequest";
+CREATE POLICY "Public Insert Quote" ON "QuoteRequest" FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Public Read Quote" ON "QuoteRequest";
+CREATE POLICY "Public Read Quote" ON "QuoteRequest" FOR SELECT USING (true);

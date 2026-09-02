@@ -38,6 +38,12 @@ export const db = {
         if (args?.where?.location && args?.where?.location !== 'All') {
           query = query.ilike('location', `%${args.where.location}%`);
         }
+        if (args?.where?.OR && Array.isArray(args.where.OR)) {
+          const searchVal = args.where.OR[0]?.name?.contains || args.where.OR[0]?.location?.contains || args.where.OR[0]?.description?.contains;
+          if (searchVal) {
+            query = query.or(`name.ilike.%${searchVal}%,location.ilike.%${searchVal}%,description.ilike.%${searchVal}%`);
+          }
+        }
         if (args?.orderBy?.rating) {
           query = query.order('rating', { ascending: args.orderBy.rating === 'asc' });
         } else {
@@ -47,11 +53,14 @@ export const db = {
           query = query.limit(args.take);
         }
         const { data, error } = await query;
-        if (!error && data && data.length > 0) {
-          return data.map((h: any) => ({
+        if (!error && data) {
+          return data.map((h: Record<string, unknown>) => ({
             ...h,
-            specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(h.specialities || '[]')
+            specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(typeof h.specialities === 'string' ? h.specialities : '[]')
           }));
+        }
+        if (error) {
+          console.error('Supabase query error:', error);
         }
       } catch (err) {
         console.warn('Supabase Hospital query error, using local fallback:', err);
@@ -829,43 +838,47 @@ export const db = {
   },
 
   quoteRequest: {
-    create: async (args: { data: any }) => {
-      const id = 'qr-' + Math.random().toString(36).substr(2, 9);
-      const record = { id, ...args.data, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    create: async (args: {
+      data: {
+        name: string;
+        email: string;
+        phone: string;
+        country?: string;
+        procedure?: string;
+        message?: string;
+        status?: string;
+      };
+    }) => {
+      const id = 'qr-' + Math.random().toString(36).substring(2, 11);
+      const record = {
+        id,
+        name: args.data.name,
+        email: args.data.email,
+        phone: args.data.phone,
+        country: args.data.country || '',
+        procedure: args.data.procedure || '',
+        message: args.data.message || '',
+        status: args.data.status || 'new',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
       try {
         const { data, error } = await supabase.from('QuoteRequest').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO QuoteRequest (id, name, email, phone, country, procedure, message, status, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.email, record.phone, record.country, record.procedure, record.message, record.status || 'new');
-        }
-      } catch {}
       return record;
     },
-    findMany: async (args?: { orderBy?: any; take?: number }) => {
+    findMany: async (args?: { orderBy?: Record<string, 'asc' | 'desc'>; take?: number }) => {
       try {
         let query = supabase.from('QuoteRequest').select('*');
         if (args?.take) query = query.limit(args.take);
         const { data, error } = await query;
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        const limitStr = args?.take ? `LIMIT ${args.take}` : '';
-        return rawDb.prepare(`SELECT * FROM QuoteRequest ORDER BY createdAt DESC ${limitStr}`).all();
-      } catch {
-        return [];
-      }
+      return [];
     },
     deleteMany: async () => {
       try { await supabase.from('QuoteRequest').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM QuoteRequest').run(); } catch {}
       return { count: 0 };
     }
   },
