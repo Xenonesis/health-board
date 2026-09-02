@@ -1,6 +1,7 @@
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Hero } from '@/components/mediserve/hero'
+import { ComparePackagesSection } from '@/components/mediserve/compare-packages-section'
 import { PopularProcedures } from '@/components/mediserve/popular-procedures'
 import { HowItWorks } from '@/components/mediserve/how-it-works'
 import { TheHospitalsWeTrust } from '@/components/mediserve/the-hospitals-we-trust'
@@ -34,6 +35,7 @@ export default function Home() {
 
       <main className="flex-1">
         <Hero />
+        <ComparePackagesSection />
         <PopularProcedures />
         <HowItWorks />
         <TheHospitalsWeTrust />

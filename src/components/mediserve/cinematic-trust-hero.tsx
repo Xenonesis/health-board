@@ -1,127 +1,38 @@
 'use client'
 
-import React, { useState, useRef, useEffect, useMemo } from 'react'
+import React from 'react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
 import {
-  Search,
-  ArrowRight,
-  ShieldCheck,
   Clock,
   Globe,
   HeartHandshake,
-  Shield,
-  X,
-  Sparkles,
-  Stethoscope,
-  Building2,
-  Receipt,
-  UserCheck,
-  CheckCircle2,
-  ChevronRight
+  ShieldCheck,
+  Shield
 } from 'lucide-react'
-import { useQuoteStore } from '@/lib/quote-store'
-import { useCurrencyStore } from '@/lib/currency-store'
-import { formatPrice } from '@/lib/utils'
 import { HeroContactForm } from './hero-contact-form'
 
-// Verified procedures with realistic dual-currency benchmark pricing
-const FEATURED_PROCEDURES = [
-  { name: 'Coronary Artery Bypass (CABG)', category: 'Cardiology', inr: 375000, usd: '$4,500', hospital: 'Apollo & Fortis Network' },
-  { name: 'Robotic Total Knee Replacement', category: 'Orthopedics', inr: 250000, usd: '$3,000', hospital: 'Max Super Speciality & Manipal' },
-  { name: 'Living Donor Liver Transplant', category: 'Organ Transplants', inr: 2000000, usd: '$24,000', hospital: 'Medanta The Medicity & Gleneagles' },
-  { name: 'Proton Beam Therapy & Oncology', category: 'Oncology', inr: 150000, usd: '$1,950', hospital: 'Tata Memorial & Apollo Proton' },
-  { name: 'Minimally Invasive Spine Fusion', category: 'Neurosurgery', inr: 300000, usd: '$3,600', hospital: 'Medanta & Artemis Hospitals' },
-  { name: 'IVF with ICSI & PGT-A Genetics', category: 'Fertility Care', inr: 125000, usd: '$1,500', hospital: 'Nova IVF & Cloudnine Fertility' },
-  { name: 'All-on-4 Dental Implant Rehabilitation', category: 'Dental Care', inr: 80000, usd: '$950', hospital: 'Apollo White Dental & FMS' },
-]
-
-const QUICK_SPECIALTY_CHIPS = [
-  { label: 'Cardiology', query: 'CABG Bypass' },
-  { label: 'Orthopedics', query: 'Knee Replacement' },
-  { label: 'Oncology', query: 'Proton Therapy' },
-  { label: 'Transplants', query: 'Liver Transplant' },
-  { label: 'Neuro & Spine', query: 'Spine Fusion' },
-  { label: 'IVF Fertility', query: 'IVF Treatment' },
-]
-
 export function CinematicTrustHero() {
-  const { openModal } = useQuoteStore()
-  const { currency } = useCurrencyStore()
-  const router = useRouter()
-
-  const [searchQuery, setSearchQuery] = useState('')
-  const [isSearchFocused, setIsSearchFocused] = useState(false)
-  const searchRef = useRef<HTMLDivElement>(null)
-
-  // Filter recommendations based on active search query
-  const filteredProcedures = useMemo(() => {
-    if (!searchQuery.trim()) return FEATURED_PROCEDURES.slice(0, 5)
-    return FEATURED_PROCEDURES.filter(
-      item =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.hospital.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  }, [searchQuery])
-
-  // Handle outside click dismissal of search suggestions
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsSearchFocused(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  const handleSearchSubmit = (e?: React.SyntheticEvent) => {
-    if (e) e.preventDefault()
-    if (searchQuery.trim()) {
-      router.push(`/treatments?search=${encodeURIComponent(searchQuery.trim())}`)
-      setIsSearchFocused(false)
-    } else {
-      openModal()
-    }
-  }
-
-  const handleSelectProcedure = (procedureName: string) => {
-    setSearchQuery(procedureName)
-    setIsSearchFocused(false)
-    openModal(procedureName)
-  }
-
-  const scrollToCalculator = () => {
-    const el = document.getElementById('cost-calculator')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    } else {
-      router.push('/medical-inquiry')
-    }
-  }
-
   return (
     <section className="relative w-full bg-[#040812] text-white overflow-hidden border-b border-[#14233a] selection:bg-[#d4af37]/30 selection:text-[#fae498]">
       
       {/* 1. Full-Bleed Hero Background Image (Doctor & Patient Empathy Visual) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        {/* Background Image Container anchored to the right */}
-        <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[68%] xl:w-[62%] h-full">
+        {/* Calibrated Background Image Container: Perfectly framed & unzoomed */}
+        <div className="absolute right-0 top-0 w-full lg:w-[64%] h-full max-h-[500px] lg:max-h-[920px]">
           <Image
             src="/hero.webp"
             alt="Doctor comforting patient - 30 Years of Trusted Medical Care Navigation in India"
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-[78%_35%] sm:object-[72%_30%] lg:object-[65%_35%] filter brightness-[0.92] contrast-[1.05] saturate-[1.10]"
+            sizes="(max-width: 1024px) 100vw, 65vw"
+            className="object-cover object-[center_20%] sm:object-[center_30%] lg:object-[center_30%] filter brightness-[1.08] contrast-[1.05] saturate-[1.10]"
           />
 
-          {/* Cinematic Multi-Stop Directional Gradients with Brighter Hands Area */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#040812] via-[#040812]/80 sm:via-[#040812]/50 lg:via-[#040812]/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#040812] via-transparent to-[#040812]" />
-          <div className="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-[#040812] via-[#040812]/75 to-transparent" />
-
+          {/* Smooth Directional Gradient: Dark on Left (Text & Form), Crystal Clear on Right (Doctor & Patient Hands) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#040812] via-[#040812]/80 20% sm:via-[#040812]/50 35% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040812]/50 via-transparent to-[#040812]" />
+          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#040812] to-transparent" />
+          
           {/* Targeted Warm Sunlight Glow Specifically Over Doctor & Patient Hands */}
           <div className="absolute top-[36%] right-[24%] w-[380px] h-[380px] bg-amber-400/15 rounded-full blur-[90px] pointer-events-none" />
         </div>
@@ -143,7 +54,7 @@ export function CinematicTrustHero() {
           <div className="lg:col-span-7 flex flex-col items-start z-20">
             
             {/* Top 3D Metallic Gold Medallion & Ribbon: "30 YEARS OF TRUST & CARE" */}
-            <div className="mb-5 flex flex-wrap items-center gap-3.5">
+            <div className="mb-3 flex flex-wrap items-center gap-3.5">
               <div className="flex items-center gap-3.5 group">
                 
                 {/* 3D Minted Gold Medallion Emblem */}
@@ -232,7 +143,7 @@ export function CinematicTrustHero() {
             </div>
 
             {/* Editorial Serif Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-serif font-bold text-white leading-[1.12] tracking-tight mb-4">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] font-serif font-bold text-white leading-[1.14] tracking-tight mb-2.5">
               30 Years of Helping<br />
               Patients Access<br />
               <span className="bg-gradient-to-r from-[#ffeaa7] via-[#f5d77f] to-[#e5a83b] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(229,168,59,0.35)]">
@@ -241,18 +152,22 @@ export function CinematicTrustHero() {
             </h1>
 
             {/* Precision Gold Accent Divider */}
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-16 h-1 bg-gradient-to-r from-[#e5a83b] via-[#fae498] to-[#c18818] rounded-full shadow-[0_0_12px_rgba(229,168,59,0.6)]" />
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-14 h-1 bg-gradient-to-r from-[#e5a83b] via-[#fae498] to-[#c18818] rounded-full shadow-[0_0_12px_rgba(229,168,59,0.6)]" />
               <div className="w-1.5 h-1.5 rotate-45 bg-[#fae498] shadow-[0_0_6px_rgba(250,228,152,0.8)]" />
-              <div className="w-8 h-[1px] bg-[#d4af37]/40" />
+              <div className="w-7 h-[1px] bg-[#d4af37]/40" />
             </div>
 
             {/* Narrative Subtitle */}
             {/* Narrative Subtitle - Refined Sizing on Desktop */}
-            <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 font-sans leading-relaxed max-w-xl mb-7">
+            <p className="text-xs sm:text-sm lg:text-[15px] text-slate-300 font-sans leading-relaxed max-w-lg mb-4">
               Helping international patients find verified super-specialists, premier accredited tertiary hospitals, and transparent treatment options in India with clinical concierge guidance and zero paperwork stress.
             </p>
 
+            {/* Direct Inquiry Contact Form Under Subtitle */}
+            <div className="w-full max-w-[430px] z-30">
+              <HeroContactForm />
+            </div>
 
           </div>
 
@@ -263,189 +178,12 @@ export function CinematicTrustHero() {
           {/* RIGHT COLUMN: Streamlined Floating Trust Badges Over Photo   */}
           {/* Scaled down ~12% & shifted right for clean aesthetic balance */}
           {/* ============================================================ */}
-          <div className="lg:col-span-5 relative flex flex-col justify-center items-center lg:items-end z-20 mt-8 lg:mt-0 pointer-events-auto">
-            <HeroContactForm />
+          <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-end items-end z-20 min-h-[420px] pointer-events-none">
+            {/* Right side is intentionally clear to showcase doctor & patient background photo */}
           </div>
 
         </div>
       </div>
-
-      {/* ============================================================ */}
-      {/* 2.5 Dedicated Procedure & Hospital Search Bar (Below Hero)   */}
-      {/* ============================================================ */}
-      <div className="relative w-full bg-[#030914] border-t border-[#14233a] py-6 sm:py-8 z-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#d4af37]/15 text-[#fae498] border border-[#d4af37]/30 mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#fae498]" />
-              Find Your Treatment &amp; Hospital
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Compare Hospital Treatment Packages in India
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl mx-auto">
-              Search 350+ medical procedures, verify top hospital costs, and receive a free doctor second opinion.
-            </p>
-          </div>
-
-          {/* 4 Gold Circular Guidance Pillars */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mx-auto mb-6 text-left">
-            {/* Pillar 1: Expert Specialist Guidance */}
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
-              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                <Stethoscope className="w-4 h-4 stroke-current" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#fae498] leading-tight">Expert</span>
-                <span className="text-[11px] text-slate-300 leading-tight">Specialist Guidance</span>
-              </div>
-            </div>
-
-            {/* Pillar 2: Curated Hospitals */}
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
-              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                <Building2 className="w-4 h-4 stroke-current" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#fae498] leading-tight">Curated</span>
-                <span className="text-[11px] text-slate-300 leading-tight">Top Hospitals</span>
-              </div>
-            </div>
-
-            {/* Pillar 3: Transparent Treatment Options */}
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
-              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                <Receipt className="w-4 h-4 stroke-current" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#fae498] leading-tight">Transparent</span>
-                <span className="text-[11px] text-slate-300 leading-tight">Treatment Costs</span>
-              </div>
-            </div>
-
-            {/* Pillar 4: End-to-End Care Support */}
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#091526]/80 border border-[#d4af37]/25 hover:border-[#e5a83b]/60 transition-all hover:bg-[#0c1c33]/90 group">
-              <div className="w-10 h-10 rounded-full border border-[#d4af37]/60 bg-[#0d1c33] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.2)] text-[#f5d77f] group-hover:scale-105 transition-transform">
-                <HeartHandshake className="w-4 h-4 stroke-current" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#fae498] leading-tight">End-to-End</span>
-                <span className="text-[11px] text-slate-300 leading-tight">Care Support</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Search Bar */}
-          <div className="w-full max-w-2xl mx-auto relative" ref={searchRef}>
-            <form onSubmit={handleSearchSubmit} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div className="relative flex-1 flex items-center">
-                <Search className="absolute left-4 w-5 h-5 text-[#d4af37]" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value)
-                    setIsSearchFocused(true)
-                  }}
-                  onFocus={() => setIsSearchFocused(true)}
-                  placeholder="Search procedure or hospital (e.g. CABG, Knee, Oncology)..."
-                  className="w-full pl-12 pr-10 py-3.5 bg-[#071324]/95 border border-[#d4af37]/45 focus:border-[#fae498] rounded-xl text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3.5 p-1 text-slate-400 hover:text-white"
-                    aria-label="Clear search"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-              {/* Primary CTA: Free Consultation */}
-              <button
-                type="button"
-                onClick={() => openModal(searchQuery || 'General Medical Inquiry')}
-                className="px-6 py-3.5 bg-gradient-to-r from-[#d4af37] via-[#fae498] to-[#e5a83b] hover:from-[#fae498] hover:to-[#e5a83b] text-[#050b14] font-bold text-sm rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.5)] transition-all shrink-0 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-              >
-                <span>Free Consultation</span>
-                <ArrowRight className="w-4 h-4 text-[#050b14]" />
-              </button>
-            </form>
-
-            {/* Quick Specialty Chips */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-3.5">
-              <span className="text-[11px] font-bold text-[#fae498]/90 uppercase tracking-wider mr-1">Popular:</span>
-              {QUICK_SPECIALTY_CHIPS.map((chip) => (
-                <button
-                  key={chip.label}
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery(chip.query)
-                    setIsSearchFocused(true)
-                  }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#0a1628]/90 hover:bg-[#122542] border border-[#d4af37]/30 hover:border-[#fae498]/70 text-xs font-medium text-slate-200 hover:text-white transition-all cursor-pointer shadow-sm"
-                >
-                  {chip.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Search Suggestions Dropdown with Benchmark Pricing */}
-            {isSearchFocused && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-[#061120] border border-[#d4af37]/45 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50 overflow-hidden backdrop-blur-2xl divide-y divide-slate-800/80 text-left animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="px-3.5 py-2.5 bg-[#030812] text-xs font-bold text-[#fae498] flex items-center justify-between border-b border-slate-800">
-                  <span className="flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#fae498]" />
-                    Accredited Procedures in India
-                  </span>
-                  <span className="text-[10px] font-normal text-emerald-400">Direct Hospital Billing · 0% Markup</span>
-                </div>
-                <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/50">
-                  {filteredProcedures.map((item) => (
-                    <div
-                      key={item.name}
-                      onClick={() => handleSelectProcedure(item.name)}
-                      className="p-3 hover:bg-[#0c1c33] transition-colors cursor-pointer flex items-center justify-between group"
-                    >
-                      <div>
-                        <div className="text-sm font-semibold text-white group-hover:text-[#fae498] transition-colors">
-                          {item.name}
-                        </div>
-                        <div className="text-xs text-slate-400 mt-0.5">
-                          {item.hospital} · <span className="text-emerald-400 font-medium">{item.category}</span>
-                        </div>
-                      </div>
-                      <div className="text-right shrink-0 ml-3">
-                        <div className="text-xs font-bold text-[#fae498]">
-                          {currency === 'INR' ? formatPrice(item.inr, 'INR') : item.usd}
-                        </div>
-                        <div className="text-[10px] text-slate-400">Est. starting</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Secondary Link: Hospital Cost Comparison */}
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToCalculator}
-              className="text-xs sm:text-sm font-medium text-slate-300 hover:text-[#fae498] transition-colors flex items-center gap-1.5 cursor-pointer group"
-            >
-              <span>Compare hospital treatment packages</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform text-[#e5a83b]" />
-            </button>
-            <span className="text-slate-600">·</span>
-            <span className="text-xs text-slate-400">Free, no-obligation medical inquiry</span>
-          </div>
-        </div>
-      </div>
-
       {/* ============================================================ */}
       {/* 3. Full-Width Bottom Reassurance Strip (The 4 Trust Tenets)  */}
       {/* ============================================================ */}
