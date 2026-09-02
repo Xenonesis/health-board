@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import {
@@ -14,7 +14,7 @@ import {
   Settings,
   LogOut,
   ExternalLink,
-  Plus,
+  Search,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { BrandLogo } from '@/components/ui/brand-logo'
@@ -67,13 +67,14 @@ export function AdminNavbar({
   }
 
   return (
-    <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-2.5 transition-colors">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* Left: Brand Identity & Module Nav */}
-        <div className="flex items-center gap-6">
+    <header className="border-b border-border/70 dark:border-border/60 bg-background/85 dark:bg-background/90 backdrop-blur-xl sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-2.5 transition-colors shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-[0_1px_0_rgba(255,255,255,0.05)]">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+        {/* Left: Brand Identity, Module Navigation & Quick Search */}
+        <div className="flex items-center gap-3 xl:gap-5">
           <Link
             href="/admin"
             className="flex items-center gap-2.5 group focus-visible:outline-none shrink-0"
+            title="Mediserve Case Coordinator Portal"
           >
             <BrandLogo size="sm" variant="icon" alt="MediserveCRM Logo" />
             <div className="leading-tight">
@@ -81,15 +82,30 @@ export function AdminNavbar({
                 <span className="font-semibold text-sm tracking-tight text-foreground">
                   Mediserve<span className="text-[#5a5a5a] dark:text-[#a3a3a3]">CRM</span>
                 </span>
-                <span className="text-[8px] font-medium px-1 py-0.2 rounded-[2px] bg-[#00d722]/15 text-emerald-800 dark:text-[#00d722] border border-[#00d722]/30 font-mono">
+                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   ACTIVE
                 </span>
               </div>
             </div>
           </Link>
 
-          {/* Core Modules Navigation Bar */}
-          <nav className="hidden md:flex items-center gap-1 pl-3 border-l border-[#d8d8d8] dark:border-[#262626] text-xs">
+          {/* Global Quick Command Palette Trigger (Cmd+K / Ctrl+K) */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+            className="hidden xl:flex items-center gap-2 h-8 px-2.5 rounded-md bg-muted/50 hover:bg-muted border border-border/60 text-xs text-muted-foreground hover:text-foreground transition-all cursor-pointer group shadow-2xs"
+            title="Quick search leads, procedures, doctors (⌘K / Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
+            <span className="text-xs">Search...</span>
+            <kbd className="inline-flex items-center gap-0.5 font-mono text-[10px] font-semibold text-muted-foreground bg-background px-1.5 py-0.5 rounded border border-border/80 shadow-2xs">
+              ⌘K
+            </kbd>
+          </button>
+
+          {/* Core Modules Segmented Navigation Bar */}
+          <nav className="hidden lg:flex items-center p-1 rounded-lg bg-muted/60 dark:bg-muted/40 border border-border/50 text-xs gap-0.5">
             {navLinks.map((link) => {
               const Icon = link.icon
               const active = isLinkActive(link.href, link.exact)
@@ -97,11 +113,12 @@ export function AdminNavbar({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-[4px] font-medium transition-all flex items-center gap-1.5 border ${
+                  className={cn(
+                    'px-2.5 py-1.5 rounded-md font-medium transition-all flex items-center gap-1.5 text-xs select-none',
                     active
-                      ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white shadow-xs font-semibold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-accent border-transparent'
-                  }`}
+                      ? 'bg-background text-foreground shadow-2xs border border-border/70 font-semibold'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-background/40'
+                  )}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{link.label}</span>
@@ -111,26 +128,27 @@ export function AdminNavbar({
           </nav>
         </div>
 
-        {/* Right: Quick Links, Theme Toggle & User Actions */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Quick Links, Currency Pill, Theme Toggle & User Actions */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <Link
             href="/"
             target="_blank"
-            className="hidden sm:flex h-8 px-2.5 rounded-[4px] border border-border bg-background hover:bg-accent text-xs text-muted-foreground hover:text-foreground items-center gap-1 transition-colors"
+            className="hidden sm:flex h-8 px-2.5 rounded-md border border-border/70 bg-background hover:bg-accent text-xs text-muted-foreground hover:text-foreground items-center gap-1.5 transition-colors shadow-2xs"
+            title="Open live public website in new tab"
           >
-            <span>Live Website</span>
+            <span>Live Portal</span>
             <ExternalLink className="h-3 w-3 opacity-60" />
           </Link>
 
           {/* 1-Click Segmented Currency Pill (USD / INR) */}
-          <div className="flex items-center p-0.5 rounded-[4px] bg-muted border border-border" role="group" aria-label="Currency selection">
+          <div className="flex items-center p-0.5 rounded-md bg-muted/60 border border-border/70" role="group" aria-label="Currency selection">
             <button
               type="button"
               onClick={() => setCurrency('USD')}
               className={cn(
-                'px-2 py-1 rounded-[2px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
+                'px-2 py-1 rounded-[4px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
                 currency === 'USD'
-                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-semibold shadow-xs'
+                  ? 'bg-background text-foreground font-semibold shadow-2xs border border-border/50'
                   : 'text-muted-foreground hover:text-foreground'
               )}
               aria-pressed={currency === 'USD'}
@@ -142,9 +160,9 @@ export function AdminNavbar({
               type="button"
               onClick={() => setCurrency('INR')}
               className={cn(
-                'px-2 py-1 rounded-[2px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
+                'px-2 py-1 rounded-[4px] font-mono text-[10px] font-medium transition-all cursor-pointer select-none',
                 currency === 'INR'
-                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] font-semibold shadow-xs'
+                  ? 'bg-background text-foreground font-semibold shadow-2xs border border-border/50'
                   : 'text-muted-foreground hover:text-foreground'
               )}
               aria-pressed={currency === 'INR'}
@@ -156,36 +174,43 @@ export function AdminNavbar({
 
           <ThemeToggle />
 
-          {/* Logged-in Admin Badge */}
-          <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-muted border border-[#d8d8d8] dark:border-[#262626] text-xs">
-            <div className="h-5 w-5 rounded-[2px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center font-semibold font-mono text-[9px]">
-              AD
+          {/* Admin User Profile Badge & Quick Logout */}
+          <div className="flex items-center gap-1.5 pl-1.5 sm:pl-2 border-l border-border/60">
+            <div className="hidden md:flex items-center gap-2 px-2 py-1 rounded-md bg-muted/40 border border-border/50 text-xs" title={`Logged in as ${adminEmail}`}>
+              <div className="h-6 w-6 rounded-md bg-primary/10 border border-primary/20 text-primary flex items-center justify-center font-bold font-mono text-[10px] shrink-0">
+                {adminName ? adminName.split(' ').map((n) => n[0]).slice(0, 2).join('') : 'AD'}
+              </div>
+              <div className="flex flex-col text-left leading-none">
+                <span className="font-semibold text-foreground text-[11px] truncate max-w-[110px]">
+                  {adminName || 'Admin'}
+                </span>
+                <span className="text-[9px] font-mono text-muted-foreground mt-0.5">
+                  {adminRole || 'Super Admin'}
+                </span>
+              </div>
             </div>
-            <span className="font-semibold text-foreground text-[11px] truncate max-w-[120px]">
-              {adminEmail}
-            </span>
-          </div>
 
-          {/* Logout Button */}
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className="h-8 px-2.5 rounded-[4px] bg-background hover:bg-accent text-muted-foreground hover:text-foreground border border-[#d8d8d8] dark:border-[#262626] text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
-            title="Log out of Admin CRM"
-          >
-            {isLoggingOut ? (
-              <span className="h-3.5 w-3.5 border-2 border-foreground/30 border-t-foreground rounded-full animate-spin" />
-            ) : (
-              <LogOut className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">Logout</span>
-          </button>
+            {/* Logout Button */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              className="h-8 px-2.5 rounded-md bg-background hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 text-muted-foreground border border-border/70 text-xs font-medium flex items-center gap-1.5 transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
+              title="Log out of Admin CRM"
+            >
+              {isLoggingOut ? (
+                <span className="h-3.5 w-3.5 border-2 border-foreground/30 border-t-foreground rounded-full animate-spin" />
+              ) : (
+                <LogOut className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden lg:inline">Logout</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Sub-Navigation Bar */}
-      <div className="md:hidden flex items-center gap-1 overflow-x-auto pt-2 pb-1 border-t border-border mt-2 -mx-4 px-4 text-xs">
+      {/* Mobile / Tablet Sub-Navigation Bar */}
+      <div className="lg:hidden flex items-center gap-1 overflow-x-auto pt-2 pb-1 border-t border-border/60 mt-2 -mx-4 px-4 text-xs scrollbar-none">
         {navLinks.map((link) => {
           const Icon = link.icon
           const active = isLinkActive(link.href, link.exact)
@@ -193,13 +218,14 @@ export function AdminNavbar({
             <Link
               key={link.href}
               href={link.href}
-              className={`px-2.5 py-1 rounded-[4px] font-medium whitespace-nowrap flex items-center gap-1 shrink-0 border ${
+              className={cn(
+                'px-2.5 py-1.5 rounded-md font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 text-xs transition-all border',
                 active
-                  ? 'bg-[#080808] dark:bg-white text-white dark:text-[#080808] border-[#080808] dark:border-white'
-                  : 'text-muted-foreground hover:text-foreground bg-muted border-border'
-              }`}
+                  ? 'bg-background text-foreground shadow-2xs border-border/80 font-semibold'
+                  : 'text-muted-foreground hover:text-foreground bg-muted/40 border-border/40'
+              )}
             >
-              <Icon className="h-3 w-3" />
+              <Icon className="h-3.5 w-3.5" />
               <span>{link.label}</span>
             </Link>
           )

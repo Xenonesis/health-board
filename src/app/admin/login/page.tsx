@@ -88,7 +88,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
       {/* Top Header Strip */}
-      <header className="border-b border-[#d8d8d8] dark:border-[#262626] bg-background/95 backdrop-blur-md sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="border-b border-border/70 dark:border-border/60 bg-background/85 dark:bg-background/90 backdrop-blur-xl sticky top-0 z-20 px-4 sm:px-8 py-3 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-[0_1px_0_rgba(255,255,255,0.05)] transition-colors">
         <Link
           href="/"
           className="focus-visible:outline-none rounded-[6px]"
