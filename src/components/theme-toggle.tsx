@@ -39,6 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
+      onClick={handleToggle}
       className={cn(
         'h-10 w-10 rounded-md border border-border/80 bg-background hover:bg-accent flex items-center justify-center text-foreground transition-colors cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className
