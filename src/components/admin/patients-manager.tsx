@@ -1,21 +1,13 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import {
   Users,
   Search,
   MapPin,
-  Calendar,
-  FileText,
   ArrowRight,
   RefreshCw,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  Phone,
-  Mail,
-  MessageSquare,
 } from 'lucide-react'
 
 interface PatientRecord {
@@ -93,7 +85,7 @@ export function PatientsManager() {
           <button
             onClick={fetchPatients}
             disabled={loading}
-            className="h-9 px-3 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-3 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -111,14 +103,14 @@ export function PatientsManager() {
               placeholder="Search patient, ref #, country, treatment..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-9 pl-9 pr-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
+              className="w-full h-9 pl-9 pr-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground transition-colors"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none cursor-pointer font-mono"
+            className="h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none cursor-pointer font-mono transition-colors"
           >
             <option value="All">All Statuses</option>
             <option value="New">New</option>
@@ -135,7 +127,7 @@ export function PatientsManager() {
       </div>
 
       {/* Patients Table */}
-      <div className="rounded-[8px] border border-border bg-card overflow-hidden">
+      <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card shadow-xs overflow-hidden">
         {loading ? (
           <div className="py-12 text-center text-xs text-muted-foreground">
             <RefreshCw className="h-5 w-5 animate-spin mx-auto mb-2" />
@@ -214,7 +206,7 @@ export function PatientsManager() {
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           href={`/admin/leads/${patient.id}`}
-                          className="h-7 px-2.5 rounded-[2px] border border-border bg-background hover:bg-accent text-foreground text-xs font-medium flex items-center gap-1 transition-colors"
+                          className="h-8 px-3 rounded-md border border-border/80 bg-background hover:bg-accent text-foreground text-xs font-medium flex items-center gap-1.5 transition-colors shadow-2xs"
                         >
                           <span>Open Dossier</span>
                           <ArrowRight className="h-3 w-3" />

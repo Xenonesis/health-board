@@ -17,7 +17,6 @@ import {
 } from 'lucide-react'
 import { MedicalInquiry, InquiryStatus } from '@/lib/types'
 import { createWhatsAppChatUrl } from '@/lib/inquiry-schema'
-import { cn } from '@/lib/utils'
 
 const STATUS_OPTIONS: InquiryStatus[] = [
   'New',
@@ -109,7 +108,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
         <div className="flex items-center gap-3">
           <Link
             href="/admin/leads"
-            className="h-9 px-3.5 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background hover:bg-accent text-foreground text-xs font-medium transition-colors flex items-center gap-1.5"
+            className="h-9 px-3.5 rounded-md border border-border/70 bg-background hover:bg-accent text-foreground text-xs font-medium transition-colors flex items-center gap-1.5 shadow-2xs"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground" />
             <span>Back to Leads</span>
@@ -118,7 +117,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
             <span className="font-mono text-lg font-semibold text-foreground">
               {inquiry.referenceNumber}
             </span>
-            <span className="px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-medium bg-muted text-foreground border border-[#d8d8d8] dark:border-[#262626]">
+            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-medium bg-muted text-foreground border border-border/70">
               {status}
             </span>
           </div>
@@ -130,7 +129,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 rounded-[4px] bg-[#00d722] hover:bg-[#00c01e] text-[#080808] text-xs font-medium flex items-center gap-2 transition-all shadow-sm"
+            className="h-9 px-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-2 transition-all shadow-xs"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>Open WhatsApp Chat</span>
@@ -143,8 +142,8 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
         {/* Left Column (7 cols): Patient & Medical Details */}
         <div className="lg:col-span-7 space-y-6">
           {/* Patient Profile Card */}
-          <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card p-6 shadow-layered space-y-4">
-            <div className="flex items-center gap-2 text-xs font-medium font-mono uppercase tracking-wider text-muted-foreground border-b border-[#d8d8d8] dark:border-[#262626] pb-3">
+          <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card p-6 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 text-xs font-medium font-mono uppercase tracking-wider text-muted-foreground border-b border-border/70 dark:border-border/60 pb-3">
               <User className="h-4 w-4 text-foreground" />
               <span>Patient Profile</span>
             </div>
@@ -189,8 +188,8 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
           </div>
 
           {/* Medical Requirements Card */}
-          <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card p-6 shadow-layered space-y-4">
-            <div className="flex items-center gap-2 text-xs font-medium font-mono uppercase tracking-wider text-muted-foreground border-b border-[#d8d8d8] dark:border-[#262626] pb-3">
+          <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card p-6 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 text-xs font-medium font-mono uppercase tracking-wider text-muted-foreground border-b border-border/70 dark:border-border/60 pb-3">
               <Activity className="h-4 w-4 text-foreground" />
               <span>Medical Condition &amp; Treatment</span>
             </div>
@@ -210,13 +209,13 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
 
               <div>
                 <span className="text-muted-foreground block text-[11px]">Diagnosis / Description</span>
-                <div className="mt-1.5 p-4 rounded-[4px] bg-muted/60 border border-[#d8d8d8] dark:border-[#262626] text-foreground whitespace-pre-wrap leading-relaxed">
+                <div className="mt-1.5 p-4 rounded-lg bg-muted/50 border border-border/70 text-foreground whitespace-pre-wrap leading-relaxed">
                   {inquiry.diagnosis}
                 </div>
               </div>
 
               {(inquiry.medicalHistory || inquiry.currentCondition) && (
-                <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-[#d8d8d8] dark:border-[#262626]">
+                <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-border/70 dark:border-border/60">
                   {inquiry.medicalHistory && (
                     <div>
                       <span className="text-muted-foreground block text-[11px]">Medical History</span>
@@ -235,8 +234,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                   )}
                 </div>
               )}
-
-              <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-[#d8d8d8] dark:border-[#262626]">
+              <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-border/70 dark:border-border/60">
                 <div>
                   <span className="text-muted-foreground block text-[11px]">Preferred Hospital</span>
                   <span className="font-medium text-foreground">
@@ -258,7 +256,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
               </div>
 
               {inquiry.additionalNotes && (
-                <div className="pt-2 border-t border-[#d8d8d8] dark:border-[#262626]">
+                <div className="pt-2 border-t border-border/70 dark:border-border/60">
                   <span className="text-muted-foreground block text-[11px]">Patient Notes</span>
                   <p className="text-foreground italic mt-0.5">
                     {inquiry.additionalNotes}
@@ -269,8 +267,8 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
           </div>
 
           {/* Uploaded Reports Card */}
-          <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card p-6 shadow-layered space-y-4">
-            <div className="flex items-center justify-between border-b border-[#d8d8d8] dark:border-[#262626] pb-3">
+          <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-border/70 dark:border-border/60 pb-3">
               <div className="flex items-center gap-2 text-xs font-medium font-mono uppercase tracking-wider text-muted-foreground">
                 <FileCheck className="h-4 w-4 text-foreground" />
                 <span>Uploaded Medical Reports ({reports.length})</span>
@@ -325,8 +323,8 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
 
         {/* Right Column (5 cols): Admin CRM Status, Notes & Assignment */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card p-6 shadow-layered space-y-4">
-            <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider font-mono border-b border-[#d8d8d8] dark:border-[#262626] pb-3">
+          <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card p-6 shadow-xs space-y-4">
+            <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider font-mono border-b border-border/70 dark:border-border/60 pb-3">
               Case Coordinator Desk
             </h2>
 
@@ -339,7 +337,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                 id="lead-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full h-10 px-3 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-xs font-medium text-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-colors cursor-pointer"
+                className="w-full h-9 px-3 rounded-md border border-border/80 bg-background text-xs font-medium text-foreground focus:outline-none focus:border-foreground transition-colors cursor-pointer"
               >
                 {STATUS_OPTIONS.map((st) => (
                   <option key={st} value={st}>
@@ -360,7 +358,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                 value={assignedTo}
                 onChange={(e) => setAssignedTo(e.target.value)}
                 placeholder="e.g. Dr. Priya Sharma, Rahul V."
-                className="w-full h-10 px-3 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-colors"
+                className="w-full h-9 px-3 rounded-md border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors"
               />
             </div>
 
@@ -374,7 +372,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                 type="date"
                 value={nextFollowUpAt}
                 onChange={(e) => setNextFollowUpAt(e.target.value)}
-                className="w-full h-10 px-3 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-xs text-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white font-mono transition-colors"
+                className="w-full h-9 px-3 rounded-md border border-border/80 bg-background text-xs text-foreground focus:outline-none focus:border-foreground font-mono transition-colors"
               />
             </div>
 
@@ -389,7 +387,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                 value={staffNotes}
                 onChange={(e) => setStaffNotes(e.target.value)}
                 placeholder="Doctor recommendations, hospital cost comparisons shared, medical visa invitation status…"
-                className="w-full p-3 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-colors"
+                className="w-full p-3 rounded-md border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors"
               />
             </div>
 
@@ -399,7 +397,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                 type="button"
                 disabled={isSaving}
                 onClick={handleSaveChanges}
-                className="w-full h-11 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] font-medium text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-sm cursor-pointer"
+                className="w-full h-10 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-xs cursor-pointer"
               >
                 {isSaving ? (
                   <>
@@ -408,7 +406,7 @@ export function LeadDetailView({ inquiry: initialInquiry }: LeadDetailViewProps)
                   </>
                 ) : saveSuccess ? (
                   <>
-                    <Check className="h-4 w-4 text-[#00d722]" />
+                    <Check className="h-4 w-4 text-emerald-400" />
                     <span>Saved Successfully!</span>
                   </>
                 ) : (

@@ -92,7 +92,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
   return (
     <div className="space-y-4">
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-border/70 dark:border-border/60 bg-card shadow-xs">
         {/* Search input */}
         <div className="relative flex-1 min-w-[240px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
@@ -101,7 +101,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by case code, patient, country, or treatment…"
-            className="w-full h-10 pl-9 pr-4 text-xs rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-colors"
+            className="w-full h-9 pl-9 pr-4 text-xs rounded-md border border-border/80 bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors"
             spellCheck={false}
           />
         </div>
@@ -112,7 +112,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full h-10 px-3 text-xs rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background text-foreground focus:outline-none focus:border-[#080808] dark:focus:border-white transition-colors capitalize cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded-md border border-border/80 bg-background text-foreground focus:outline-none focus:border-foreground transition-colors capitalize cursor-pointer"
             >
               {ALL_STATUSES.map((status) => (
                 <option key={status} value={status}>
@@ -127,7 +127,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
             onClick={fetchLeads}
             disabled={loading}
             aria-label="Refresh Leads List"
-            className="h-10 px-3.5 rounded-[4px] border border-[#d8d8d8] dark:border-[#262626] bg-background hover:bg-accent text-foreground transition-colors flex items-center justify-center cursor-pointer"
+            className="h-9 px-3.5 rounded-md border border-border/80 bg-background hover:bg-accent text-foreground transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
           >
             <RefreshCw className={cn('h-3.5 w-3.5 text-foreground', loading && 'animate-spin')} />
           </button>
@@ -135,11 +135,11 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
       </div>
 
       {/* Table Container */}
-      <div className="rounded-[8px] border border-[#d8d8d8] dark:border-[#262626] bg-card shadow-layered overflow-hidden">
+      <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#d8d8d8] dark:border-[#262626] bg-muted/60 text-muted-foreground font-mono font-medium uppercase tracking-wider text-[10px]">
+              <tr className="border-b border-border/70 dark:border-border/60 bg-muted/40 text-muted-foreground font-mono font-medium uppercase tracking-wider text-[10px]">
                 <th className="py-3.5 px-4">Reference</th>
                 <th className="py-3.5 px-4">Patient Details</th>
                 <th className="py-3.5 px-4">Country</th>
@@ -151,7 +151,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#d8d8d8] dark:divide-[#262626]">
+            <tbody className="divide-y divide-border/60">
               {inquiries.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-muted-foreground font-mono">
@@ -179,7 +179,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                       <td className="py-3.5 px-4 font-mono font-semibold text-foreground">
                         <Link
                           href={`/admin/leads/${inquiry.id}`}
-                          className="hover:underline text-[#080808] dark:text-white"
+                          className="hover:underline text-foreground"
                         >
                           {inquiry.referenceNumber}
                         </Link>
@@ -240,7 +240,7 @@ export function LeadsTable({ initialInquiries = [] }: LeadsTableProps) {
                       {/* Reports */}
                       <td className="py-3.5 px-4">
                         {reportsCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-muted text-foreground font-mono text-[10px] font-medium border border-[#d8d8d8] dark:border-[#262626]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-muted text-foreground font-mono text-[10px] font-medium border border-border/70">
                             <Paperclip className="h-3 w-3 text-foreground" />
                             {reportsCount}
                           </span>

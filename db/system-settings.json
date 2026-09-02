@@ -1,0 +1,30 @@
+{
+  "generalSettings": {
+    "platformName": "MediserveIndia Healthcare Facilitation Network",
+    "hotline": "+91 981 014 7453",
+    "whatsapp": "+91 981 014 7453",
+    "supportEmail": "care@mediserveindia.com",
+    "address": "Sector 44, Institutional Area, Gurgaon, Delhi NCR - 122003, India",
+    "timezone": "Asia/Kolkata (IST +5:30)",
+    "operatingHours": "24/7/365 Emergency & Inpatient Response"
+  },
+  "currencySettings": {
+    "defaultCurrency": "INR",
+    "usdExchangeRate": 88,
+    "autoFetchRates": true,
+    "enableMultiCurrencyPill": true
+  },
+  "notificationSettings": {
+    "emailAlertsOnNewLead": true,
+    "whatsappDeskSync": true,
+    "doctorSlaThresholdHours": 24,
+    "escalateOverdueCases": true,
+    "coordinatorDigestDaily": true
+  },
+  "securitySettings": {
+    "twoFactorAuth": false,
+    "sessionTimeoutDays": 7,
+    "hipaaComplianceMode": true,
+    "auditLogRetentionDays": 90
+  }
+}

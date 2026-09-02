@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   X,
   RefreshCw,
-  ExternalLink,
 } from 'lucide-react'
 
 interface Hospital {
@@ -195,7 +194,7 @@ export function HospitalsManager() {
           <button
             onClick={fetchHospitals}
             disabled={loading}
-            className="h-9 px-3 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-3 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -203,7 +202,7 @@ export function HospitalsManager() {
 
           <button
             onClick={openAddModal}
-            className="h-9 px-4 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium flex items-center gap-1.5 hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer shadow-xs"
+            className="h-9 px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Hospital</span>
@@ -220,7 +219,7 @@ export function HospitalsManager() {
             placeholder="Search hospitals by name, city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-9 pl-9 pr-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
+            className="w-full h-9 pl-9 pr-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground transition-colors"
           />
         </div>
         <div className="text-xs font-mono text-muted-foreground">
@@ -229,7 +228,7 @@ export function HospitalsManager() {
       </div>
 
       {/* Hospitals Table */}
-      <div className="rounded-[8px] border border-border bg-card overflow-hidden">
+      <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card shadow-xs overflow-hidden">
         {loading ? (
           <div className="py-12 text-center text-xs text-muted-foreground">
             <RefreshCw className="h-5 w-5 animate-spin mx-auto mb-2" />
@@ -327,9 +326,9 @@ export function HospitalsManager() {
 
       {/* Add / Edit Hospital Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-xl bg-card border border-border rounded-[8px] shadow-layered overflow-hidden animate-in fade-in zoom-in-95 duration-100">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-xl bg-card border border-border/80 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/80">
               <h2 className="text-sm font-semibold text-foreground">
                 {editingHospital ? 'Edit Hospital Details' : 'Add New Hospital Facility'}
               </h2>
@@ -350,7 +349,7 @@ export function HospitalsManager() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Fortis Memorial Research Institute"
-                  className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -363,7 +362,7 @@ export function HospitalsManager() {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="e.g. Gurgaon, Delhi NCR"
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -373,7 +372,7 @@ export function HospitalsManager() {
                     required
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -385,7 +384,7 @@ export function HospitalsManager() {
                   value={formData.image}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                   placeholder="https://..."
-                  className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -396,7 +395,7 @@ export function HospitalsManager() {
                   value={formData.specialitiesText}
                   onChange={(e) => setFormData({ ...formData, specialitiesText: e.target.value })}
                   placeholder="Cardiology, Oncology, Orthopedics, Neurology"
-                  className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -410,7 +409,7 @@ export function HospitalsManager() {
                     max="5"
                     value={formData.rating}
                     onChange={(e) => setFormData({ ...formData, rating: parseFloat(e.target.value) })}
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none font-mono"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none font-mono transition-colors"
                   />
                 </div>
                 <div>
@@ -419,7 +418,7 @@ export function HospitalsManager() {
                     type="number"
                     value={formData.reviews}
                     onChange={(e) => setFormData({ ...formData, reviews: parseInt(e.target.value, 10) })}
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none font-mono"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none font-mono transition-colors"
                   />
                 </div>
               </div>
@@ -450,14 +449,14 @@ export function HospitalsManager() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-9 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium cursor-pointer"
+                  className="h-9 px-4 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium cursor-pointer shadow-2xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-9 px-5 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer disabled:opacity-50"
+                  className="h-9 px-5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
                 >
                   {submitting ? 'Saving...' : editingHospital ? 'Save Changes' : 'Create Hospital'}
                 </button>

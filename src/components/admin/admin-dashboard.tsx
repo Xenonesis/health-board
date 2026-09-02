@@ -143,7 +143,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
           <button
             onClick={fetchStats}
             disabled={loading}
-            className="h-9 px-3 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-3 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Sync Metrics</span>
@@ -151,7 +151,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
 
           <Link
             href="/admin/leads"
-            className="h-9 px-4 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium flex items-center gap-1.5 hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer shadow-xs"
+            className="h-9 px-4 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
           >
             <span>Open Leads CRM</span>
             <ArrowRight className="h-3.5 w-3.5" />

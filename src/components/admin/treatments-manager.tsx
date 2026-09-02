@@ -8,9 +8,6 @@ import {
   Edit2,
   Trash2,
   Clock,
-  MapPin,
-  IndianRupee,
-  DollarSign,
   X,
   RefreshCw,
 } from 'lucide-react'
@@ -193,7 +190,7 @@ export function TreatmentsManager() {
           <button
             onClick={fetchTreatments}
             disabled={loading}
-            className="h-9 px-3 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-3 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -201,7 +198,7 @@ export function TreatmentsManager() {
 
           <button
             onClick={openAddModal}
-            className="h-9 px-4 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium flex items-center gap-1.5 hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer shadow-xs"
+            className="h-9 px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Treatment</span>
@@ -219,14 +216,14 @@ export function TreatmentsManager() {
               placeholder="Search surgery name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-9 pl-9 pr-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
+              className="w-full h-9 pl-9 pr-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground transition-colors"
             />
           </div>
 
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none cursor-pointer"
+            className="h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none cursor-pointer transition-colors"
           >
             <option value="All">All Categories</option>
             {categories.map((cat) => (
@@ -243,7 +240,7 @@ export function TreatmentsManager() {
       </div>
 
       {/* Treatments Table */}
-      <div className="rounded-[8px] border border-border bg-card overflow-hidden">
+      <div className="rounded-xl border border-border/70 dark:border-border/60 bg-card shadow-xs overflow-hidden">
         {loading ? (
           <div className="py-12 text-center text-xs text-muted-foreground">
             <RefreshCw className="h-5 w-5 animate-spin mx-auto mb-2" />
@@ -324,9 +321,9 @@ export function TreatmentsManager() {
 
       {/* Add / Edit Treatment Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-xl bg-card border border-border rounded-[8px] shadow-layered overflow-hidden animate-in fade-in zoom-in-95 duration-100 max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-xl bg-card border border-border/80 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-100 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/80 shrink-0">
               <h2 className="text-sm font-semibold text-foreground">
                 {editingTreatment ? 'Edit Treatment Details' : 'Add New Procedure Band'}
               </h2>
@@ -347,7 +344,7 @@ export function TreatmentsManager() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Total Knee Replacement (Bilateral)"
-                  className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -360,7 +357,7 @@ export function TreatmentsManager() {
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     placeholder="e.g. Orthopedics & Joint"
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -371,7 +368,7 @@ export function TreatmentsManager() {
                     value={formData.startingPrice}
                     onChange={(e) => setFormData({ ...formData, startingPrice: parseInt(e.target.value, 10) })}
                     placeholder="350000"
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none font-mono"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none font-mono transition-colors"
                   />
                 </div>
               </div>
@@ -385,7 +382,7 @@ export function TreatmentsManager() {
                     value={formData.duration}
                     onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                     placeholder="e.g. 5-7 Days"
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none font-mono"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none font-mono transition-colors"
                   />
                 </div>
                 <div>
@@ -395,7 +392,7 @@ export function TreatmentsManager() {
                     value={formData.icon}
                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
                     placeholder="Heart, Bone, Brain, Activity"
-                    className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                    className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -407,7 +404,7 @@ export function TreatmentsManager() {
                   value={formData.destinationsText}
                   onChange={(e) => setFormData({ ...formData, destinationsText: e.target.value })}
                   placeholder="Delhi NCR, Mumbai, Chennai, Bengaluru"
-                  className="w-full h-9 px-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full h-9 px-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -418,7 +415,7 @@ export function TreatmentsManager() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Brief clinical description and package inclusions..."
-                  className="w-full p-3 text-xs rounded-[4px] bg-background border border-border focus:border-foreground focus:outline-none"
+                  className="w-full p-3 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none transition-colors"
                 />
               </div>
 
@@ -426,14 +423,14 @@ export function TreatmentsManager() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-9 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium cursor-pointer"
+                  className="h-9 px-4 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium cursor-pointer shadow-2xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-9 px-5 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer disabled:opacity-50"
+                  className="h-9 px-5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
                 >
                   {submitting ? 'Saving...' : editingTreatment ? 'Save Changes' : 'Create Treatment'}
                 </button>

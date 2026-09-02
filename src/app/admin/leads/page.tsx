@@ -60,10 +60,10 @@ export default async function AdminLeadsPage() {
         adminRole={session.role}
       />
 
-      <div className="p-4 sm:p-8">
-        <div className="max-w-7xl mx-auto space-y-6">
+      <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="max-w-[1720px] mx-auto space-y-6">
           {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#d8d8d8] dark:border-[#262626] pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 dark:border-border/60 pb-5">
             <div>
               <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">
                 Coordinator Workspace
@@ -79,7 +79,7 @@ export default async function AdminLeadsPage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/medical-inquiry"
-                className="h-10 px-4 rounded-[4px] bg-[#080808] dark:bg-white hover:bg-[#222222] dark:hover:bg-[#eaeaea] text-white dark:text-[#080808] text-xs font-medium flex items-center gap-2 transition-colors shadow-sm"
+                className="h-9 px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium flex items-center gap-2 transition-colors shadow-xs"
               >
                 <Plus className="h-4 w-4" />
                 <span>Create Patient Inquiry</span>

@@ -3,12 +3,8 @@
 import React, { useState } from 'react'
 import {
   Settings,
-  ShieldCheck,
   Building2,
-  Mail,
-  Phone,
   DollarSign,
-  IndianRupee,
   Bell,
   Lock,
   Database,
@@ -18,7 +14,6 @@ import {
   Download,
   KeyRound,
   AlertCircle,
-  Globe2,
 } from 'lucide-react'
 
 export function SettingsManager({ adminEmail }: { adminEmail: string }) {
@@ -166,7 +161,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="h-9 px-4 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium flex items-center gap-1.5 hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
+            className="h-9 px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
           >
             {saving ? (
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -195,7 +190,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 py-2.5 text-xs font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'border-foreground text-foreground font-semibold bg-muted/40 rounded-t-[4px]'
+                  ? 'border-foreground text-foreground font-semibold bg-muted/50 rounded-t-md'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted'
               }`}
             >
@@ -208,7 +203,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
 
       {/* Tab 1: General & Hospital Desk */}
       {activeTab === 'general' && (
-        <div className="p-6 rounded-[8px] bg-card border border-border space-y-6">
+        <div className="p-6 rounded-xl bg-card border border-border/70 dark:border-border/60 shadow-xs space-y-6">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Agency Brand &amp; Contact Desk</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
@@ -418,11 +413,11 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
 
       {/* Tab 4: Security & Access */}
       {activeTab === 'security' && (
-        <div className="p-6 rounded-[8px] bg-card border border-border space-y-6">
+        <div className="p-6 rounded-xl bg-card border border-border/70 dark:border-border/60 shadow-xs space-y-6">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Admin Credentials &amp; HIPAA Security</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Update password credentials and manage clinical data encryption settings.
+              Update password credentials for <span className="font-mono font-semibold text-foreground">{adminEmail}</span> and manage clinical data encryption settings.
             </p>
           </div>
 
@@ -480,7 +475,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
 
             <button
               type="submit"
-              className="h-8 px-4 rounded-[4px] bg-foreground text-background text-xs font-medium cursor-pointer"
+              className="h-8 px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium cursor-pointer shadow-xs"
             >
               Update Password
             </button>
@@ -502,7 +497,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
 
       {/* Tab 5: Data Export & Maintenance */}
       {activeTab === 'database' && (
-        <div className="p-6 rounded-[8px] bg-card border border-border space-y-6">
+        <div className="p-6 rounded-xl bg-card border border-border/70 dark:border-border/60 shadow-xs space-y-6">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Database Maintenance &amp; Exports</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
@@ -511,7 +506,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="p-5 rounded-[8px] bg-muted/40 border border-border space-y-3 flex flex-col justify-between">
+            <div className="p-5 rounded-xl bg-muted/40 border border-border/70 space-y-3 flex flex-col justify-between">
               <div>
                 <div className="text-xs font-semibold text-foreground">Export All Patient Inquiries (JSON)</div>
                 <div className="text-xs text-muted-foreground mt-1">
@@ -520,14 +515,14 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
               </div>
               <button
                 onClick={handleExportData}
-                className="h-9 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer w-fit"
+                className="h-9 px-4 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer w-fit shadow-2xs"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export Patient Inquiries</span>
               </button>
             </div>
 
-            <div className="p-5 rounded-[8px] bg-muted/40 border border-border space-y-3 flex flex-col justify-between">
+            <div className="p-5 rounded-xl bg-muted/40 border border-border/70 space-y-3 flex flex-col justify-between">
               <div>
                 <div className="text-xs font-semibold text-foreground">Trigger Cache Sync &amp; Sitemap Reindex</div>
                 <div className="text-xs text-muted-foreground mt-1">
@@ -536,7 +531,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
               </div>
               <button
                 onClick={() => alert('Sitemap reindexed and cache purged successfully!')}
-                className="h-9 px-4 rounded-[4px] border border-border bg-background hover:bg-accent text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer w-fit"
+                className="h-9 px-4 rounded-md border border-border/80 bg-background hover:bg-accent text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer w-fit shadow-2xs"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Purge Cache &amp; Reindex</span>
