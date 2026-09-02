@@ -258,6 +258,7 @@ const CITIES = [
     image: '/images/cities/kolkata-howrah.jpg',
     subtext1: 'Trusted care in cardiac,',
     subtext2: 'oncology & complex surgery',
+    hospitals: 'Apollo Multispeciality Hospitals, Medica Superspecialty, Fortis Anandapur',
     specialties: 'Cardiology, Radiation Oncology, Joint Replacement, Urology',
   },
   {
