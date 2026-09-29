@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Apollo Hospitals, Greams Road, Chennai",
+    "location": "Greams Road, Chennai, India",
+    "country": "India",
+    "image": "/images/hospitals/apollo-chennai.jpeg",
+    "description": "Founded in 1983 as the flagship hospital of the Apollo Group, Apollo Hospitals Greams Road is a world-renowned tertiary and quaternary care center with 600+ beds and over 60 clinical departments. Accredited by NABH and JCI, the institution pioneered advanced cardiac surgery, robotic oncology, and multi-organ transplants in India. Its dedicated International Patient Services team coordinates appointments, language support, and comprehensive care for patients visiting from across the globe.",
+    "rating": 4.8,
+    "reviews": 3120,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Organ Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Apollo Proton Cancer Centre, Chennai",
+    "location": "Tharamani, Chennai, India",
+    "country": "India",
+    "image": "/images/hospitals/apcc-bldg.jpeg",
+    "description": "Apollo Proton Cancer Centre is a 150-bed quaternary comprehensive cancer institute, recognized as South Asia's first proton therapy center and India's first JCI-accredited dedicated cancer hospital. The center combines pencil-beam proton radiation with robotic surgery, medical oncology, and organ-specific multidisciplinary tumor management teams. Serving patients from more than 30 countries, it delivers specialized international patient coordination, travel assistance, and advanced oncology care.",
+    "rating": 4.8,
+    "reviews": 850,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Radiation Oncology",
+      "Robotic Surgery",
+      "Neuro-Oncology",
+      "Pediatric Oncology",
+      "Hematology"
+    ]
+  },
+  {
+    "name": "Gleneagles Global Health City, Chennai",
+    "location": "Perumbakkam, Chennai, India",
+    "country": "India",
+    "image": "/images/hospitals/glen-maa-bldg.jpeg",
+    "description": "Gleneagles Global Health City is a 200-bed quaternary-care multispecialty hospital in South Chennai, operating under the international IHH Healthcare network. Accredited by NABH and NABL, the hospital is internationally acclaimed for pioneering multi-organ transplants—including liver, kidney, heart, and lung transplants—alongside advanced robotic surgery and cardiac care. Its dedicated international patient care division provides overseas patients with personalized medical coordination, visa facilitation, and post-discharge support.",
+    "rating": 4.7,
+    "reviews": 1420,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Organ Transplant",
+      "Cardiology",
+      "Oncology",
+      "Gastroenterology",
+      "Neurology",
+      "Orthopedics"
+    ]
+  },
+  {
+    "name": "MGM Healthcare, Chennai",
+    "location": "Aminjikarai, Chennai, India",
+    "country": "India",
+    "image": "/images/hospitals/mgm-health-.jpeg",
+    "description": "MGM Healthcare is a 400-bed quaternary-care hospital with 100 critical-care beds and LEED Platinum green certification, delivering advanced care across 30+ medical departments. Accredited by JCI and NABH, the institution is a global leader in cardiothoracic surgery and mechanical circulatory support, having performed over 365 heart and lung transplants. The hospital provides dedicated international patient services featuring multilingual interpreters, personalized travel logistics, and connected digital patient suites.",
+    "rating": 4.8,
+    "reviews": 1680,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Organ Transplant",
+      "Cardiology",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology",
+      "Oncology"
+    ]
+  },
+  {
+    "name": "MIOT International, Chennai",
+    "location": "Manapakkam, Chennai, India",
+    "country": "India",
+    "image": "/images/hospitals/miot-maa-bldg.jpeg",
+    "description": "MIOT International is a leading 1,000-bed quaternary-care hospital with 63 specialties and 21 state-of-the-art operating theatres, treating patients from more than 130 countries worldwide. Accredited by NABH, NABL, and IASIOS, the hospital is renowned for world-class orthopedics, joint replacement revision, multi-organ transplantation, and neurosciences. Located minutes from Chennai International Airport, its specialized International Patient Care wing delivers full concierge assistance, translation, and multidisciplinary treatment coordination.",
+    "rating": 4.7,
+    "reviews": 2150,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Orthopedics",
+      "Organ Transplant",
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Nephrology"
+    ]
+  }
+]

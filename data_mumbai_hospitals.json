@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Fortis Hospital, Mulund",
+    "location": "Mulund West, Mumbai, India",
+    "country": "India",
+    "image": "/images/hospitals/fortis-mulund.jpeg",
+    "description": "A premier 400-bed quaternary-care hospital with 108 ICU beds, distinguished by seven consecutive JCI accreditations and leading multiorgan transplant, cardiac, and oncology programmes. Features a 24x7 International Patient Unit offering comprehensive medical travel coordination, language interpretation, and advanced robotic surgery.",
+    "rating": 4.8,
+    "reviews": 1820,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Organ Transplant",
+      "Oncology",
+      "Neurology",
+      "Robotic Surgery",
+      "Orthopedics"
+    ]
+  },
+  {
+    "name": "Kokilaben Dhirubhai Ambani Hospital",
+    "location": "Andheri West, Mumbai, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=800&auto=format&fit=crop&q=80",
+    "description": "Western India's landmark 750+ bed quaternary-care institute featuring 180 critical-care beds, 22 modular operating theatres, and a Full-Time Specialist System. JCI and NABH accredited, it delivers world-class care in oncology, neurosciences, organ transplants, and robotic surgery to patients from over 120 countries.",
+    "rating": 4.9,
+    "reviews": 2260,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Neurology",
+      "Cardiology",
+      "Organ Transplant",
+      "Robotic Surgery",
+      "Orthopedics"
+    ]
+  },
+  {
+    "name": "Lilavati Hospital and Research Centre",
+    "location": "Bandra West, Mumbai, India",
+    "country": "India",
+    "image": "/images/hospitals/lilavati-bldg.jpeg",
+    "description": "A premier 323-bed tertiary-care and research institution in Bandra with over 300 specialist consultants and 12 advanced operating suites. Accredited by JCI, NABH, and NABL across 50 specialties, its dedicated International Patient Department offers seamless medical opinions, transparent estimates, and comprehensive travel coordination.",
+    "rating": 4.7,
+    "reviews": 1640,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Orthopedics",
+      "Neurology",
+      "Organ Transplant",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Nanavati Max Super Speciality Hospital",
+    "location": "Vile Parle West, Mumbai, India",
+    "country": "India",
+    "image": "/images/hospitals/nanavati-bldg.jpeg",
+    "description": "A renowned 350+ bed quaternary-care hospital with a clinical legacy dating to 1950, housing 55+ super-speciality departments under the Max Healthcare network. NABH and NABL accredited, it excels in cancer care, cardiac sciences, neurosciences, and liver-kidney transplants with end-to-end international patient assistance.",
+    "rating": 4.7,
+    "reviews": 1750,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Gastroenterology",
+      "Neurology",
+      "Orthopedics",
+      "Organ Transplant"
+    ]
+  },
+  {
+    "name": "P. D. Hinduja Hospital and Medical Research Centre",
+    "location": "Mahim, Mumbai, India",
+    "country": "India",
+    "image": "/images/hospitals/hinduja-bldg.png",
+    "description": "An esteemed 520-bed academic quaternary-care institution founded in 1951, featuring 300+ full-time specialist consultants, 15 state-of-the-art operating theatres, and DNB programmes in 26 specialties. Internationally accredited with patients from 59 countries, it provides advanced oncology, cardiac, neuro, and surgical care backed by clinical research.",
+    "rating": 4.8,
+    "reviews": 1910,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology",
+      "Nephrology"
+    ]
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Apollo Hospitals, Jubilee Hills, Hyderabad",
+    "location": "Jubilee Hills, Hyderabad, India",
+    "country": "India",
+    "image": "/images/hospitals/apolo-bldg.jpg",
+    "description": "Apollo Hospitals Jubilee Hills is a 350+ bed quaternary care facility in Hyderabad and one of India's premier JCI and NABH accredited hospitals. Renowned for excellence in cardiac sciences, oncology, neurosciences, and organ transplants, it offers state-of-the-art robotic surgery and dedicated international patient services including comprehensive travel and clinical coordination.",
+    "rating": 4.8,
+    "reviews": 1840,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Organ Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "CARE Hospitals, Banjara Hills, Hyderabad",
+    "location": "Banjara Hills, Hyderabad, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=800&auto=format&fit=crop&q=80",
+    "description": "CARE Hospitals Banjara Hills is a premier 435-bed multispecialty hospital with 120 critical-care beds and NABH accreditation. The hospital is acclaimed for high-volume cardiac surgery, gastro sciences, neurosciences, and organ transplantation. Its established International Patient Program delivers end-to-end support for overseas travelers, from pre-arrival clinical reviews to specialized post-operative care.",
+    "rating": 4.7,
+    "reviews": 1420,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Organ Transplant",
+      "Neurology",
+      "Oncology",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "KIMS Hospitals, Secunderabad",
+    "location": "Secunderabad, Hyderabad, India",
+    "country": "India",
+    "image": "/images/hospitals/kims-bldg.webp",
+    "description": "KIMS Hospitals Secunderabad is a flagship 1,000-bed multispecialty hospital accredited by NABH and NABL, providing comprehensive tertiary and quaternary medical care. It features advanced clinical centers in cardiac sciences, neurosciences, oncology, and multi-organ transplantation. A dedicated international desk coordinates medical opinions, travel logistics, and personalized treatment pathways for global patients.",
+    "rating": 4.6,
+    "reviews": 1280,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Organ Transplant",
+      "Neurology",
+      "Oncology",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Yashoda Hospitals, Hyderabad",
+    "location": "Somajiguda, Hyderabad, India",
+    "country": "India",
+    "image": "/images/hospitals/yashoda-bldg.webp",
+    "description": "Yashoda Hospitals is an expansive healthcare group in Hyderabad operating 2,756 beds with full NABH and NABL accreditations across its campuses. It houses dedicated institutes for cancer care, cardiology, robotic surgery, and multi-organ transplantation including bone marrow transplants. Its dedicated International Patients Services team assists overseas patients with customized treatment planning, airport transfers, and multilingual assistance.",
+    "rating": 4.8,
+    "reviews": 2150,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Organ Transplant",
+      "Cardiology",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery"
+    ]
+  },
+  {
+    "name": "Aster CMI Hospital, Bangalore",
+    "location": "Hebbal, Bangalore, India",
+    "country": "India",
+    "image": "/images/hospitals/aster-dm-bldg.jpeg",
+    "description": "Aster CMI Hospital is a 500-bed quaternary care hospital in Hebbal, Bangalore, accredited by both NABH and NABL. The facility houses premier Centres of Excellence in oncology, neurosciences, cardiac sciences, gastro-liver care, and multi-organ transplantation. Its dedicated international patient team provides comprehensive overseas patient support, from second opinions to post-discharge continuity of care.",
+    "rating": 4.7,
+    "reviews": 1120,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Neurology",
+      "Organ Transplant",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Manipal Hospitals, Bangalore",
+    "location": "Old Airport Road, Bangalore, India",
+    "country": "India",
+    "image": "/images/hospitals/manipal-bldg.avif",
+    "description": "Manipal Hospital Old Airport Road is a flagship 650-bed tertiary healthcare landmark in Bangalore, recognized with NABH and NABL accreditations. It delivers advanced multidisciplinary treatments across cardiology, oncology, organ transplantation, neurosciences, and orthopaedics. The hospital's specialized International Patient Care team offers personalized assistance including visa invitations, language interpreters, and seamless inpatient care.",
+    "rating": 4.8,
+    "reviews": 2480,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Organ Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Narayana Health City, Bangalore",
+    "location": "Bommasandra, Bangalore, India",
+    "country": "India",
+    "image": "/images/hospitals/narayana-bldg.jpeg",
+    "description": "Narayana Health City in Bangalore is an internationally acclaimed quaternary campus holding JCI, NABH, and NABL accreditations, featuring over 400 advanced-care beds at Mazumdar Shaw Medical Centre. It is renowned for groundbreaking work in complex cardiac surgery, oncology, bone marrow transplants, and CAR-T therapies. A dedicated International Wing serves patients from over 78 countries with personal care managers, airport transit, and cross-border continuity.",
+    "rating": 4.8,
+    "reviews": 2890,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Organ Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery"
+    ]
+  }
+]

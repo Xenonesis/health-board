@@ -1,0 +1,293 @@
+[
+  {
+    "name": "BLK-Max Super Speciality Hospital",
+    "location": "Pusa Road, New Delhi, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80",
+    "description": "A leading 650-bed quaternary-care hospital in Central Delhi with 162 critical-care beds and 22 modular operation theatres. Accredited by JCI and NABH, the institution is recognized for excellence in oncology, bone marrow transplantation, cardiac sciences, neurosciences, and robotic surgery. Dedicated international patient coordinators provide end-to-end support, from teleconsultations and medical visas to personalized post-discharge care.",
+    "rating": 4.7,
+    "reviews": 1980,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Bone Marrow Transplant",
+      "Organ Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Fortis Escorts Heart Institute",
+    "location": "Okhla Road, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/fehi-bldg.jpg",
+    "description": "An internationally acclaimed 310-bed cardiac and multispecialty institute equipped with 13 operation theatres and 5 cardiac catheterisation laboratories. With over 37 years of clinical excellence and NABH accreditation, it specializes in complex adult and pediatric cardiac surgeries, structural heart interventions, and organ transplants. Its dedicated international patient department offers tailored medical tourism support, interpreters, and concierge assistance.",
+    "rating": 4.8,
+    "reviews": 2150,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Cardiac Surgery",
+      "Organ Transplant",
+      "Gastroenterology",
+      "Nephrology",
+      "Urology",
+      "Orthopedics"
+    ]
+  },
+  {
+    "name": "Fortis Hospital, Vasant Kunj",
+    "location": "Vasant Kunj, New Delhi, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&auto=format&fit=crop&q=80",
+    "description": "A prominent NABH-accredited multispecialty hospital in South Delhi offering comprehensive tertiary care with 24x7 emergency and advanced critical-care services. It maintains specialized clinical programs across cardiology, oncology, neurosciences, orthopedics, and renal sciences. The hospital provides structured international patient support with convenient proximity to Indira Gandhi International Airport.",
+    "rating": 4.5,
+    "reviews": 1150,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Gastroenterology",
+      "Nephrology",
+      "Urology",
+      "Minimal Access Surgery"
+    ]
+  },
+  {
+    "name": "Fortis Memorial Research Institute",
+    "location": "Sector 44, Gurugram, India",
+    "country": "India",
+    "image": "/images/hospitals/fmri-bldg.jpg",
+    "description": "A prestigious 330-bed quaternary-care institute situated on an 11-acre campus in Gurugram, featuring 107 ICU beds and 15 state-of-the-art operation theatres. JCI and NABH accredited, it is renowned for cutting-edge Centers of Excellence in robotic surgery, oncology, cardiac sciences, organ transplants, and neurosciences. A dedicated international patient team facilitates seamless global concierge services, travel planning, and case management.",
+    "rating": 4.8,
+    "reviews": 2100,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Organ Transplant",
+      "Bone Marrow Transplant",
+      "Neurology",
+      "Robotic Surgery",
+      "Orthopedics",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Max Super Speciality Hospital, Gurugram",
+    "location": "Sushant Lok Phase I, Gurugram, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80",
+    "description": "A modern 104-bed super-speciality hospital in Gurugram delivering high-precision medical care across 36 clinical specialties. Accredited by NABH and NABL, the facility features advanced capabilities in oncology, cardiology, neurosciences, nephrology, and robotic surgery. The hospital's dedicated international desk assists overseas patients with customized treatment estimates, medical visa support, and local arrangements.",
+    "rating": 4.6,
+    "reviews": 1420,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Neurology",
+      "Nephrology",
+      "Orthopedics",
+      "Robotic Surgery",
+      "Urology",
+      "IVF & Fertility"
+    ]
+  },
+  {
+    "name": "Max Super Speciality Hospital, Saket",
+    "location": "Saket, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/max-smart.jpg",
+    "description": "A flagship 514-bed quaternary-care hospital in South Delhi operating across integrated East and West blocks with dual JCI and NABH accreditations. It is internationally renowned for advanced programs in cancer care, cardiac surgery, liver and kidney transplants, neurosciences, and robotic procedures. Overseas patients receive comprehensive care through specialized international lounges, interpreter services, and personal coordinators.",
+    "rating": 4.8,
+    "reviews": 2560,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Organ Transplant",
+      "Bone Marrow Transplant",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery",
+      "Nephrology"
+    ]
+  },
+  {
+    "name": "Max Super Speciality Hospital, Vaishali",
+    "location": "Vaishali, Ghaziabad, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop&q=80",
+    "description": "A major 387-bed tertiary-care hospital in Delhi-NCR equipped with 128 critical-care beds and 14 modular operation theatres. NABH and NABL accredited, it houses specialized institutes for cardiac sciences, cancer care, neurosciences, renal transplants, and orthopedics. Its International Patient Help Desk coordinates teleconsultations, treatment planning, airport transfers, and multilingual patient assistance.",
+    "rating": 4.6,
+    "reviews": 1380,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Oncology",
+      "Cardiology",
+      "Organ Transplant",
+      "Neurology",
+      "Nephrology",
+      "Orthopedics",
+      "Gastroenterology",
+      "Urology"
+    ]
+  },
+  {
+    "name": "Artemis Hospital, Gurugram",
+    "location": "Sector 51, Gurugram, India",
+    "country": "India",
+    "image": "/images/hospitals/artemis-bldg.jpg",
+    "description": "A premier 400-bed multispecialty institution spread across a 9-acre campus in Gurugram, operating 12 Centers of Excellence across 40 medical specialties. The hospital holds dual JCI and NABH accreditations and excels in cardiology, cancer surgery, neurosciences, joint replacements, and organ transplants. A dedicated international patient department ensures seamless global patient care, including airport transfers, interpreters, and travel coordination.",
+    "rating": 4.7,
+    "reviews": 1840,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Organ Transplant",
+      "Robotic Surgery",
+      "Gastroenterology",
+      "Urology"
+    ]
+  },
+  {
+    "name": "Batra Hospital & Medical Research Centre",
+    "location": "Tughlakabad, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/batra-bldg.webp",
+    "description": "A pioneer tertiary-care healthcare center in South Delhi established in 1987, providing extensive clinical services across 42 medical specialties. NABH accredited, the hospital features well-equipped departments in cardiology, cancer care, neurosciences, orthopedics, nephrology, and intensive care. Its international patient desk coordinates case evaluations, medical visas, and affordable comprehensive treatment packages.",
+    "rating": 4.4,
+    "reviews": 980,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Nephrology",
+      "Urology",
+      "Gastroenterology",
+      "Pulmonology"
+    ]
+  },
+  {
+    "name": "Fortis La Femme, Greater Kailash II",
+    "location": "Greater Kailash II, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/fortis-la-femme.jpg",
+    "description": "A bespoke 36-bed boutique hospital in South Delhi dedicated exclusively to women's and children's healthcare, accredited by NABH. It provides distinguished clinical care in obstetrics, fertility and IVF, Level III neonatology, minimally invasive gynecological surgery, and breast oncology. Backed by the Fortis Healthcare global network, overseas patients receive specialized, compassionate support and personal care management.",
+    "rating": 4.6,
+    "reviews": 920,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Gynecology & Obstetrics",
+      "IVF & Fertility",
+      "Neonatology",
+      "Breast Oncology",
+      "Minimal Access Surgery",
+      "Endocrinology"
+    ]
+  },
+  {
+    "name": "Indraprastha Apollo Hospitals",
+    "location": "Sarita Vihar, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/apolo-bldg.jpeg",
+    "description": "A landmark 700-bed multidisciplinary quaternary-care hospital in New Delhi, celebrated as India's first JCI-accredited healthcare facility. It offers world-class clinical expertise across 55+ specialties, leading the nation in liver and kidney transplants, complex cardiac surgeries, oncology, and robotic interventions. A dedicated international patient wing provides end-to-end concierge services, language interpreters, visa facilitation, and VIP lounges.",
+    "rating": 4.8,
+    "reviews": 3120,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Organ Transplant",
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery",
+      "Gastroenterology",
+      "Nephrology"
+    ]
+  },
+  {
+    "name": "Manipal Hospital, Dwarka",
+    "location": "Dwarka, New Delhi, India",
+    "country": "India",
+    "image": "/images/hospitals/manipal-bldg.jpeg",
+    "description": "A high-tech 380-bed tertiary-care hospital in West Delhi featuring 118 critical-care beds and 13 modular operating theatres. Accredited by NABH and NABL, the hospital offers comprehensive expertise in oncology, cardiology, neurosciences, orthopedics, and organ transplants. Strategically located near Indira Gandhi International Airport, it offers streamlined international patient services with airport pick-ups, telemedicine, and dedicated case coordinators.",
+    "rating": 4.7,
+    "reviews": 1650,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Organ Transplant",
+      "Robotic Surgery",
+      "Nephrology",
+      "Gastroenterology"
+    ]
+  },
+  {
+    "name": "Medanta – The Medicity",
+    "location": "Sector 38, Gurugram, India",
+    "country": "India",
+    "image": "/images/hospitals/medanta-bldg.jpg",
+    "description": "A world-renowned 1,440-bed multidisciplinary medical destination in Gurugram spanning 43 acres, with 316 ICU beds and 40 operating theatres across 30+ super-specialties. Holding five consecutive JCI accreditations alongside NABH and NABL, Medanta is a global leader in cardiac surgery, multi-organ transplants, oncology, and neurosciences. Its international patient pavilion provides exhaustive medical travel support, dedicated relationship managers, and multinational language assistance.",
+    "rating": 4.9,
+    "reviews": 2450,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Organ Transplant",
+      "Oncology",
+      "Neurology",
+      "Orthopedics",
+      "Robotic Surgery",
+      "Gastroenterology",
+      "Nephrology"
+    ]
+  },
+  {
+    "name": "Yatharth Super Speciality Hospital, Noida",
+    "location": "Sector 110, Noida, India",
+    "country": "India",
+    "image": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&auto=format&fit=crop&q=80",
+    "description": "A modern 250-bed super-speciality hospital in Noida equipped with 81 critical-care beds, 4 modular operation theatres, and advanced 128-slice CT and 1.5T MRI imaging. NABH and NABL accredited, it delivers high-standard clinical care across cardiology, neurosciences, orthopedics, nephrology, and oncology. A dedicated international department provides overseas patients with personalized medical coordination, visa facilitation, and private lounge amenities.",
+    "rating": 4.5,
+    "reviews": 1050,
+    "accredited": true,
+    "featured": true,
+    "specialities": [
+      "Cardiology",
+      "Neurology",
+      "Orthopedics",
+      "Nephrology",
+      "Oncology",
+      "Gastroenterology",
+      "Pulmonology",
+      "Organ Transplant"
+    ]
+  }
+]
