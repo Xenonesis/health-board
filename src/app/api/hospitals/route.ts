@@ -35,7 +35,14 @@ export async function GET(request: Request) {
       specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(h.specialities || '[]'),
     }))
 
-    return NextResponse.json({ hospitals: result })
+    return NextResponse.json(
+      { hospitals: result },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (error) {
     console.error('Failed to fetch hospitals:', error)
     return NextResponse.json({ error: 'Failed to fetch hospitals' }, { status: 500 })
