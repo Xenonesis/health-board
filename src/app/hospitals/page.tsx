@@ -9,12 +9,10 @@ import {
   MapPin,
   Star,
   CheckCircle2,
-  ShieldCheck,
   ArrowRight,
   RefreshCw,
   Phone,
   BedDouble,
-  Sparkles,
   Award,
   ExternalLink,
   Scale,
@@ -194,21 +192,6 @@ export default function HospitalsPage() {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                           
-                          {/* Top Badges */}
-                          <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-                            {hosp.accredited && (
-                              <span className="px-2.5 py-1 rounded-[4px] bg-[#080808]/85 backdrop-blur-md text-white text-[10px] font-mono font-medium flex items-center gap-1 shadow-sm border border-white/10">
-                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                                JCI &amp; NABH
-                              </span>
-                            )}
-                            {hosp.featured && (
-                              <span className="px-2.5 py-1 rounded-[4px] bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-mono font-bold shadow-sm flex items-center gap-1">
-                                <Sparkles className="h-3 w-3" />
-                                PREMIER
-                              </span>
-                            )}
-                          </div>
 
                           {/* Compare Quick Toggle */}
                           <button
