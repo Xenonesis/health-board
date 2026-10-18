@@ -1,14 +1,16 @@
 'use client'
 
-import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   Building2,
   Star,
-  Award,
   ArrowRight,
   Scale,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  GraduationCap,
 } from 'lucide-react'
 import { useComparisonStore } from '@/lib/comparison-store'
 import { cn } from '@/lib/utils'
@@ -17,87 +19,242 @@ import type { Doctor } from '@/lib/types'
 interface DoctorDirectoryCardProps {
   doctor: Doctor
   index: number
+  viewMode?: 'grid' | 'list'
 }
 
-export function DoctorDirectoryCard({ doctor: doc, index }: DoctorDirectoryCardProps) {
+export function DoctorDirectoryCard({
+  doctor: doc,
+  index,
+  viewMode = 'grid',
+}: DoctorDirectoryCardProps) {
   const { doctors: comparedDoctors, toggleDoctor } = useComparisonStore()
   const isCompared = comparedDoctors.some((d) => d.id === doc.id)
 
+  const handleToggleCompare = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    toggleDoctor({
+      id: doc.id,
+      name: doc.name,
+      speciality: doc.speciality,
+      hospital: doc.hospital,
+      experienceYears: doc.experience,
+      rating: doc.rating,
+      reviews: doc.reviews,
+      qualifications: doc.qualifications,
+      image: doc.image,
+    })
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // 1. LIST VIEW MODE
+  // ─────────────────────────────────────────────────────────────
+  if (viewMode === 'list') {
+    return (
+      <motion.div
+        layout
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.98 }}
+        transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.25) }}
+        className="group p-5 sm:p-6 rounded-xl border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative"
+      >
+        {/* Left: Avatar + Status */}
+        <div className="flex items-start gap-4 sm:gap-5 flex-1 min-w-0">
+          <Link href={`/doctors/${doc.id}`} className="relative shrink-0 block group/img">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border-2 border-border group-hover:border-primary transition-colors bg-muted">
+              <img
+                src={doc.image}
+                alt={doc.name}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <span
+              className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full bg-emerald-500 border-2 border-card ring-1 ring-emerald-500/30"
+              title="Online Case Review Available"
+            />
+          </Link>
+
+          {/* Details */}
+          <div className="space-y-1.5 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href={`/doctors/${doc.id}`} className="hover:text-primary transition-colors">
+                <h3 className="font-bold text-base sm:text-lg text-foreground tracking-tight hover:text-primary transition-colors truncate">
+                  {doc.name}
+                </h3>
+              </Link>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20 shrink-0">
+                {doc.speciality}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 shrink-0">
+                <ShieldCheck className="h-3 w-3" />
+                <span>Verified Lead</span>
+              </span>
+            </div>
+
+            {/* Qualifications */}
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <GraduationCap className="h-3.5 w-3.5 shrink-0 text-muted-foreground/80" />
+              <span className="truncate" title={doc.qualifications}>
+                {doc.qualifications}
+              </span>
+            </div>
+
+            {/* Hospital & Location */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground pt-0.5">
+              <div className="flex items-center gap-1 font-medium text-foreground/90">
+                <Building2 className="h-3.5 w-3.5 text-primary/70 shrink-0" />
+                <span className="truncate max-w-xs">{doc.hospital}</span>
+              </div>
+              <div className="flex items-center gap-1 text-muted-foreground">
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                <span>{doc.location}</span>
+              </div>
+            </div>
+
+            {/* Performance Strip */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold bg-accent/60 px-2.5 py-1 rounded-md border border-border/60">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                <span className="text-foreground">{doc.rating}</span>
+                <span className="text-muted-foreground text-[11px]">({doc.reviews} reviews)</span>
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-medium text-muted-foreground bg-accent/60 px-2.5 py-1 rounded-md border border-border/60">
+                <Clock className="h-3.5 w-3.5 text-primary/70" />
+                <span className="text-foreground font-semibold">{doc.experience}+</span>
+                <span>years experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Actions */}
+        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2.5 w-full md:w-auto shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-border/80">
+          <button
+            type="button"
+            onClick={handleToggleCompare}
+            className={cn(
+              'px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer',
+              isCompared
+                ? 'bg-primary text-primary-foreground border border-primary'
+                : 'bg-card hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
+            )}
+            aria-pressed={isCompared}
+          >
+            <Scale className="h-3 w-3" />
+            <span>{isCompared ? '✓ Comparing' : '+ Compare'}</span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/doctors/${doc.id}`}
+              className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline px-2 py-1 transition-colors"
+            >
+              Profile
+            </Link>
+
+            <Link
+              href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}&hospital=${encodeURIComponent(doc.hospital)}`}
+              className="h-9 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow cursor-pointer"
+            >
+              <span>Get Opinion</span>
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
+      </motion.div>
+    )
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // 2. GRID VIEW MODE (Default)
+  // ─────────────────────────────────────────────────────────────
   return (
     <motion.div
-      key={doc.id}
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.3) }}
-      className="group p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-center relative overflow-hidden"
+      transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.25) }}
+      className="group p-5 rounded-2xl border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_12px_32px_-8px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
     >
-      {/* Compare Button Badge (Top Right) */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          toggleDoctor({
-            id: doc.id,
-            name: doc.name,
-            speciality: doc.speciality,
-            hospital: doc.hospital,
-            experienceYears: doc.experience,
-            rating: doc.rating,
-            reviews: doc.reviews,
-            qualifications: doc.qualifications,
-            image: doc.image,
-          })
-        }}
-        className={cn(
-          'absolute top-3 right-3 px-2 py-0.5 rounded-[4px] text-[10px] font-semibold flex items-center gap-1 transition-all shadow-xs cursor-pointer z-10',
-          isCompared
-            ? 'bg-primary text-primary-foreground border border-primary'
-            : 'bg-muted/80 hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
-        )}
-      >
-        <Scale className="h-3 w-3" />
-        <span>{isCompared ? 'Comparing' : '+ Compare'}</span>
-      </button>
+      {/* Top Bar: Verified Badge + Compare Button */}
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+          <ShieldCheck className="h-3 w-3" />
+          <span>Verified Faculty</span>
+        </span>
 
-      {/* Top Accent Line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        <button
+          type="button"
+          onClick={handleToggleCompare}
+          className={cn(
+            'px-2 py-0.5 rounded-md text-[10px] font-semibold flex items-center gap-1 transition-all shadow-2xs cursor-pointer',
+            isCompared
+              ? 'bg-primary text-primary-foreground border border-primary'
+              : 'bg-muted/80 hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
+          )}
+          aria-pressed={isCompared}
+        >
+          <Scale className="h-3 w-3" />
+          <span>{isCompared ? '✓ Comparing' : '+ Compare'}</span>
+        </button>
+      </div>
 
-      <div>
-        {/* Photo & Verified Surgeon Badge */}
-        <Link href={`/doctors/${doc.id}`} className="block relative w-24 h-24 mx-auto mb-4 group/img">
+      {/* Main Content */}
+      <div className="text-center">
+        {/* Doctor Portrait */}
+        <Link href={`/doctors/${doc.id}`} className="block relative w-24 h-24 mx-auto mb-3.5 group/img">
           <div className="w-full h-full rounded-full p-1 border-2 border-border group-hover:border-primary transition-all duration-300 overflow-hidden bg-muted">
             <img
               src={doc.image}
               alt={doc.name}
-              className="w-full h-full rounded-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              className="w-full h-full rounded-full object-cover group-hover/img:scale-110 transition-transform duration-500"
             />
           </div>
-          <div className="absolute bottom-0 right-0 h-7 w-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-md border-2 border-card group-hover:scale-110 transition-transform">
-            <Award className="h-3.5 w-3.5" />
-          </div>
+          <span
+            className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full bg-emerald-500 border-2 border-card ring-1 ring-emerald-500/30"
+            title="Available for Case Review"
+          />
         </Link>
+
+        {/* Name & Speciality */}
         <Link href={`/doctors/${doc.id}`} className="block hover:text-primary transition-colors">
-          <h3 className="font-bold text-foreground text-sm line-clamp-1 group-hover:text-primary transition-colors">
+          <h3 className="font-bold text-base text-foreground group-hover:text-primary transition-colors line-clamp-1 tracking-tight">
             {doc.name}
           </h3>
         </Link>
-        <div className="text-xs text-primary font-semibold mt-1">
-          {doc.speciality}
+
+        <div className="mt-1">
+          <span className="inline-flex items-center text-xs font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
+            {doc.speciality}
+          </span>
         </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
+
+        {/* Qualifications */}
+        <div className="text-[11px] text-muted-foreground mt-1 line-clamp-1" title={doc.qualifications}>
           {doc.qualifications}
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground mt-3 pt-3 border-t border-border/80">
-          <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-          <span className="truncate max-w-[190px] font-medium">{doc.hospital}</span>
+        {/* Hospital & Location */}
+        <div className="mt-3 pt-3 border-t border-border/80 space-y-1">
+          <div className="flex items-center justify-center gap-1 text-xs text-foreground/90 font-medium">
+            <Building2 className="h-3.5 w-3.5 shrink-0 text-primary/70" />
+            <span className="truncate max-w-[210px]" title={doc.hospital}>
+              {doc.hospital}
+            </span>
+          </div>
+          <div className="flex items-center justify-center gap-1 text-[11px] text-muted-foreground">
+            <MapPin className="h-3 w-3 shrink-0" />
+            <span className="truncate max-w-[200px]">{doc.location}</span>
+          </div>
         </div>
 
-        {/* Experience & Rating Pill */}
-        <div className="flex items-center justify-center gap-2 mt-3 text-[11px] font-mono bg-accent/50 py-1 px-2.5 rounded-full border border-border/60">
+        {/* Performance Strip */}
+        <div className="flex items-center justify-center gap-2 mt-3 text-[11px] font-mono bg-accent/50 py-1.5 px-3 rounded-xl border border-border/60">
           <div className="flex items-center gap-1">
             <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
             <span className="font-bold text-foreground">{doc.rating}</span>
@@ -109,22 +266,21 @@ export function DoctorDirectoryCard({ doctor: doc, index }: DoctorDirectoryCardP
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="pt-4 mt-4 border-t border-border/80 flex flex-col gap-2">
+      {/* Action Footer */}
+      <div className="pt-4 mt-4 border-t border-border/80 space-y-2">
         <Link
-          href={`/doctors/${doc.id}`}
-          className="w-full h-8.5 rounded-[6px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-1.5 border border-border transition-colors cursor-pointer"
+          href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}&hospital=${encodeURIComponent(doc.hospital)}`}
+          className="group/btn w-full h-9 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow cursor-pointer"
         >
-          <span>View Doctor Profile</span>
-          <ArrowRight className="h-3 w-3" />
+          <span>Request Medical Review</span>
+          <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
 
         <Link
-          href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}&hospital=${encodeURIComponent(doc.hospital)}`}
-          className="group/btn w-full h-9 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer"
+          href={`/doctors/${doc.id}`}
+          className="w-full text-center text-xs font-medium text-muted-foreground hover:text-foreground transition-colors block py-1"
         >
-          <span>Request Medical Review</span>
-          <ArrowRight className="h-3 w-3 group-hover/btn:translate-x-1 transition-transform" />
+          View Full Clinical Profile →
         </Link>
       </div>
     </motion.div>
