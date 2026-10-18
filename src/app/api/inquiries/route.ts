@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { medicalInquirySubmissionSchema, generateInquiryReference } from '@/lib/inquiry-schema'
+import { getAdminSession } from '@/lib/auth'
 
 // POST /api/inquiries — Create new patient medical inquiry
 export async function POST(request: Request) {
@@ -95,6 +96,11 @@ export async function POST(request: Request) {
 
 // GET /api/inquiries — Admin leads list with search, filter, and pagination
 export async function GET(request: Request) {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized. Admin session required.' }, { status: 401 })
+  }
+
   try {
     const { searchParams } = new URL(request.url)
     const search = searchParams.get('search') || ''
@@ -103,7 +109,7 @@ export async function GET(request: Request) {
     const limit = parseInt(searchParams.get('limit') || '50', 10)
     const skip = (page - 1) * limit
 
-    const whereClause: any = {}
+    const whereClause: Record<string, unknown> = {}
 
     if (status && status !== 'all') {
       whereClause.status = status

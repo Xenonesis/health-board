@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from 'next/server'
+import { timingSafeEqual } from 'crypto'
 
 export const ADMIN_COOKIE_NAME = 'mediserve_admin_session'
 const DEFAULT_SECRET = 'mediserve-india-admin-jwt-secret-key-2026-secure-session'
@@ -146,8 +147,17 @@ export function validateAdminCredentials(identifier: string, pass: string): Admi
   const validPass = DEFAULT_ADMIN_CREDENTIALS.password
 
   const isIdentifierMatch = cleanIdentifier === validUsername || cleanIdentifier === validEmail
-  const isPasswordMatch = cleanPass === validPass
 
+  let isPasswordMatch = false
+  try {
+    const bufProvided = Buffer.from(cleanPass, 'utf-8')
+    const bufExpected = Buffer.from(validPass, 'utf-8')
+    if (bufProvided.length === bufExpected.length) {
+      isPasswordMatch = timingSafeEqual(bufProvided, bufExpected)
+    }
+  } catch {
+    isPasswordMatch = false
+  }
   if (isIdentifierMatch && isPasswordMatch) {
     return {
       id: 'admin-001',

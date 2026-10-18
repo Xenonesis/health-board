@@ -71,7 +71,7 @@ export const db = {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
         let sql = 'SELECT * FROM Hospital';
-        const params: any[] = [];
+        const params: (string | number | boolean | null)[] = [];
         const conditions: string[] = [];
         if (args?.where?.featured) {
           conditions.push('featured = 1');
@@ -83,6 +83,26 @@ export const db = {
         if (args?.where?.location && args?.where?.location !== 'All') {
           conditions.push('location LIKE ?');
           params.push(`%${args.where.location}%`);
+        }
+        if (args?.where?.OR && Array.isArray(args.where.OR)) {
+          const orParts: string[] = [];
+          for (const cond of args.where.OR) {
+            if (cond.name?.contains) {
+              orParts.push('name LIKE ?');
+              params.push(`%${cond.name.contains}%`);
+            }
+            if (cond.location?.contains) {
+              orParts.push('location LIKE ?');
+              params.push(`%${cond.location.contains}%`);
+            }
+            if (cond.country?.contains) {
+              orParts.push('country LIKE ?');
+              params.push(`%${cond.country.contains}%`);
+            }
+          }
+          if (orParts.length > 0) {
+            conditions.push(`(${orParts.join(' OR ')})`);
+          }
         }
         if (conditions.length > 0) {
           sql += ' WHERE ' + conditions.join(' AND ');
@@ -238,7 +258,7 @@ export const db = {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
         let sql = 'SELECT * FROM Doctor';
-        const params: any[] = [];
+        const params: (string | number | boolean | null)[] = [];
         const conditions: string[] = [];
         if (args?.where?.speciality && args?.where?.speciality !== 'All') {
           conditions.push('speciality = ?');
@@ -247,6 +267,26 @@ export const db = {
         if (args?.where?.hospital && args?.where?.hospital !== 'All') {
           conditions.push('hospital LIKE ?');
           params.push(`%${args.where.hospital}%`);
+        }
+        if (args?.where?.OR && Array.isArray(args.where.OR)) {
+          const orParts: string[] = [];
+          for (const cond of args.where.OR) {
+            if (cond.name?.contains) {
+              orParts.push('name LIKE ?');
+              params.push(`%${cond.name.contains}%`);
+            }
+            if (cond.speciality?.contains) {
+              orParts.push('speciality LIKE ?');
+              params.push(`%${cond.speciality.contains}%`);
+            }
+            if (cond.hospital?.contains) {
+              orParts.push('hospital LIKE ?');
+              params.push(`%${cond.hospital.contains}%`);
+            }
+          }
+          if (orParts.length > 0) {
+            conditions.push(`(${orParts.join(' OR ')})`);
+          }
         }
         if (conditions.length > 0) {
           sql += ' WHERE ' + conditions.join(' AND ');
@@ -382,10 +422,30 @@ export const db = {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
         let sql = 'SELECT * FROM Procedure';
-        const params: any[] = [];
+        const params: (string | number | boolean | null)[] = [];
+        const conditions: string[] = [];
         if (args?.where?.category && args?.where?.category !== 'All') {
-          sql += ' WHERE category = ?';
+          conditions.push('category = ?');
           params.push(args.where.category);
+        }
+        if (args?.where?.OR && Array.isArray(args.where.OR)) {
+          const orParts: string[] = [];
+          for (const cond of args.where.OR) {
+            if (cond.name?.contains) {
+              orParts.push('name LIKE ?');
+              params.push(`%${cond.name.contains}%`);
+            }
+            if (cond.description?.contains) {
+              orParts.push('description LIKE ?');
+              params.push(`%${cond.description.contains}%`);
+            }
+          }
+          if (orParts.length > 0) {
+            conditions.push(`(${orParts.join(' OR ')})`);
+          }
+        }
+        if (conditions.length > 0) {
+          sql += ' WHERE ' + conditions.join(' AND ');
         }
         sql += ' ORDER BY name ASC';
         if (args?.take) {
@@ -533,7 +593,7 @@ export const db = {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
         let sql = 'SELECT * FROM Article';
-        const params: any[] = [];
+        const params: (string | number | boolean | null)[] = [];
         if (args?.where?.category && args?.where?.category !== 'All') {
           sql += ' WHERE category = ?';
           params.push(args.where.category);
@@ -794,7 +854,29 @@ export const db = {
       try {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
-        return rawDb.prepare('SELECT * FROM PatientReview ORDER BY createdAt DESC').all();
+        let sql = 'SELECT * FROM PatientReview';
+        const conditions: string[] = [];
+        const params: (string | number | boolean | null)[] = [];
+        if (args?.where?.treatment?.contains) {
+          conditions.push('treatment LIKE ?');
+          params.push(`%${args.where.treatment.contains}%`);
+        }
+        if (args?.where?.hospital?.contains) {
+          conditions.push('hospital LIKE ?');
+          params.push(`%${args.where.hospital.contains}%`);
+        }
+        if (args?.where?.doctor?.contains) {
+          conditions.push('doctor LIKE ?');
+          params.push(`%${args.where.doctor.contains}%`);
+        }
+        if (conditions.length > 0) {
+          sql += ' WHERE ' + conditions.join(' AND ');
+        }
+        sql += ' ORDER BY createdAt DESC';
+        if (args?.take) {
+          sql += ` LIMIT ${args.take}`;
+        }
+        return rawDb.prepare(sql).all(...params);
       } catch {
         return [];
       }
@@ -866,6 +948,15 @@ export const db = {
         const { data, error } = await supabase.from('QuoteRequest').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
+      try {
+        const rawDb = getSqliteDb();
+        if (rawDb) {
+          rawDb.prepare(`
+            INSERT INTO QuoteRequest (id, name, email, phone, country, procedure, message, status, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+          `).run(record.id, record.name, record.email, record.phone, record.country, record.procedure, record.message, record.status);
+        }
+      } catch {}
       return record;
     },
     findMany: async (args?: { orderBy?: Record<string, 'asc' | 'desc'>; take?: number }) => {
@@ -873,9 +964,17 @@ export const db = {
         let query = supabase.from('QuoteRequest').select('*');
         if (args?.take) query = query.limit(args.take);
         const { data, error } = await query;
-        if (!error && data) return data;
+        if (!error && data && data.length > 0) return data;
       } catch {}
-      return [];
+      try {
+        const rawDb = getSqliteDb();
+        if (!rawDb) return [];
+        let sql = 'SELECT * FROM QuoteRequest ORDER BY createdAt DESC';
+        if (args?.take) sql += ` LIMIT ${args.take}`;
+        return rawDb.prepare(sql).all();
+      } catch {
+        return [];
+      }
     },
     deleteMany: async () => {
       try { await supabase.from('QuoteRequest').delete(); } catch {}
@@ -1061,7 +1160,7 @@ export const db = {
         const rawDb = getSqliteDb();
         if (!rawDb) return [];
         let sql = 'SELECT * FROM MedicalInquiry';
-        const params: any[] = [];
+        const params: (string | number | boolean | null)[] = [];
         if (args?.where?.status) {
           sql += ' WHERE status = ?';
           params.push(args.where.status);

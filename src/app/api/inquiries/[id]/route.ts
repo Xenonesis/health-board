@@ -1,12 +1,22 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-
+import { getAdminSession } from '@/lib/auth'
+import { getPatientSession } from '@/lib/patient-auth'
 interface RouteParams {
   params: Promise<{ id: string }>
 }
 
 // GET /api/inquiries/[id] — Retrieve single inquiry with all medical reports
 export async function GET(request: Request, { params }: RouteParams) {
+  const [adminSession, patientSession] = await Promise.all([
+    getAdminSession(),
+    getPatientSession(),
+  ])
+
+  if (!adminSession && !patientSession) {
+    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
+  }
+
   try {
     const { id } = await params
 
@@ -25,6 +35,15 @@ export async function GET(request: Request, { params }: RouteParams) {
         { status: 404 }
       )
     }
+    if (!adminSession && patientSession) {
+      const patientRef = patientSession.referenceNumber
+      const patientEmail = patientSession.email?.toLowerCase()
+      const matchesRef = patientRef && (inquiry.referenceNumber === patientRef || inquiry.id === patientRef)
+      const matchesEmail = patientEmail && inquiry.email?.toLowerCase() === patientEmail
+      if (!matchesRef && !matchesEmail) {
+        return NextResponse.json({ error: 'Access denied.' }, { status: 403 })
+      }
+    }
 
     return NextResponse.json({ inquiry })
   } catch (error) {
@@ -36,8 +55,13 @@ export async function GET(request: Request, { params }: RouteParams) {
   }
 }
 
-// PATCH /api/inquiries/[id] — Update lead status, notes, assignment, follow-up
+// PATCH /api/inquiries/[id] — Update lead status, notes, assignment, follow-up (Admin Only)
 export async function PATCH(request: Request, { params }: RouteParams) {
+  const adminSession = await getAdminSession()
+  if (!adminSession) {
+    return NextResponse.json({ error: 'Unauthorized. Admin session required.' }, { status: 401 })
+  }
+
   try {
     const { id } = await params
     const body = await request.json()
