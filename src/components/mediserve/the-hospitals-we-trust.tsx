@@ -23,85 +23,106 @@ import {
 const MVI_DIMENSIONS = [
   {
     id: 1,
+    title: 'Clinical Outcomes & Success Rates',
     line1: '1. Clinical Outcomes',
     line2: '& Success Rates',
     image: '/images/dimensions/clinical-outcomes.jpg',
-    shortDesc: 'Audited post-op survival, infection-control rates & minimal complication metrics.',
+    shortDesc: 'Audited post-op survival rates, 30-day readmissions, and surgical site infection (SSI) rates below international thresholds (<0.8%).',
     weight: '15%',
+    criteria: 'Audited SSI < 0.8% · 30-Day Survival Logs',
   },
   {
     id: 2,
+    title: 'Specialist & Surgeon Credentials',
     line1: '2. Specialist &',
     line2: 'Surgeon Credentials',
     image: '/images/dimensions/specialist-credentials.jpg',
-    shortDesc: 'NMC & international board certifications, 20+ years super-specialty surgical volume.',
+    shortDesc: 'NMC & international board certifications, fellowship training, and 20+ years super-specialty surgical case volume.',
     weight: '15%',
+    criteria: '15+ Yrs Super-Specialty · Fellowship Trained',
   },
   {
     id: 3,
+    title: 'International Patient Concierge',
     line1: '3. International',
     line2: 'Patient Services',
     image: '/images/dimensions/international-services.jpg',
-    shortDesc: 'Dedicated multilingual concierge desks, airport transit, and local embassy liaison teams.',
+    shortDesc: 'Dedicated multilingual concierge desks (Arabic, French, Russian), tarmac airport pickup, and embassy liaison support.',
     weight: '10%',
+    criteria: 'Multilingual Desks · Airport Transfers',
   },
   {
     id: 4,
+    title: 'JCI & NABH Accreditation Standing',
     line1: '4. Accreditation',
     line2: 'Standing',
     image: '/images/dimensions/accreditation-standing.jpg',
-    shortDesc: 'Continuous JCI (Joint Commission International) & NABH Level-5 clinical certifications.',
+    shortDesc: 'Continuous JCI (Joint Commission International USA) & NABH Digital Level-5 clinical certifications with zero citations.',
     weight: '10%',
+    criteria: 'JCI (USA) Gold Seal · NABH Level-5',
   },
   {
     id: 5,
+    title: 'Infrastructure & Advanced Technology',
     line1: '5. Infrastructure &',
     line2: 'Technology',
     image: '/images/dimensions/infrastructure-technology.jpg',
-    shortDesc: 'Da Vinci Xi robotics, Proton Beam therapy, 256-slice CT, and 3T intra-operative MRI.',
+    shortDesc: 'Fourth-generation Da Vinci Xi robotics, Proton Beam therapy, 256-slice dual-source CT, and 3T intra-operative MRI.',
     weight: '10%',
+    criteria: 'Da Vinci Xi Robotics · Class-100 OTs',
   },
   {
     id: 6,
+    title: 'Pricing Transparency & Stability',
     line1: '6. Pricing Transparency',
     line2: '& Stability',
     image: '/images/dimensions/pricing-transparency.jpg',
-    shortDesc: 'Transparent line-item pre-travel estimates with zero hidden hospital markups.',
+    shortDesc: 'Binding line-item pre-travel cost estimates with verified zero hospital markups and transparent implant certification.',
     weight: '10%',
+    criteria: 'Binding Package Invoices · 0 Markup',
   },
   {
     id: 7,
+    title: 'Location & Airport Accessibility',
     line1: '7. Location &',
     line2: 'Accessibility',
     image: '/images/dimensions/location-accessibility.jpg',
-    shortDesc: 'Proximity to international airports, 4-star recovery guest suites, and low-traffic zones.',
+    shortDesc: 'Direct proximity to international airports (20–35 min), verified partner recovery guest suites, and low-traffic transit.',
     weight: '10%',
+    criteria: '20-35m Airport Transit · Recovery Suites',
   },
   {
     id: 8,
+    title: 'Patient Reviews & Clinical Ratios',
     line1: '8. Patient Reviews',
     line2: '& Experience',
     image: '/images/dimensions/patient-reviews.jpg',
-    shortDesc: 'Verified international patient feedback, nurse-to-patient ratios, and prompt discharge.',
+    shortDesc: 'Empirically audited international patient satisfaction (>92% Net Promoter Score) and 1:1 dedicated ICU nurse-to-patient ratios.',
     weight: '10%',
+    criteria: '1:1 ICU Nurse Ratio · 92%+ Verified NPS',
   },
   {
     id: 9,
+    title: 'Aftercare & Long-Term Tele-Care',
     line1: '9. Aftercare &',
     line2: 'Rehabilitation',
     image: '/images/dimensions/aftercare-rehab.jpg',
-    shortDesc: 'In-house physiotherapy gyms, dietitians, and 12-month post-op tele-consultation portals.',
+    shortDesc: 'In-house robotic physiotherapy gyms, dedicated nutritionists, and 12-month post-op tele-consultation portals with surgical leads.',
     weight: '5%',
+    criteria: 'Robotic Physical Therapy · 12M Tele-Followup',
   },
   {
     id: 10,
+    title: 'Insurance & Cashless Support',
     line1: '10. Insurance &',
     line2: 'Payment Support',
     image: '/images/dimensions/insurance-payment.jpg',
-    shortDesc: 'Global cashless TPA network, direct wire transfers, and currency exchange facilities.',
+    shortDesc: 'Direct billing with major global TPAs (Allianz, Cigna, Bupa), international wire processing, and multi-currency exchange desks.',
     weight: '5%',
+    criteria: 'Global TPA Network (Cigna, Bupa, Allianz)',
   },
 ]
+
 
 // 7 City cards with authentic landmark photography
 const CITIES = [
@@ -631,65 +652,119 @@ export function TheHospitalsWeTrust() {
 
       {/* MVI Deep Dive Modal */}
       <Dialog open={isMviModalOpen} onOpenChange={setIsMviModalOpen}>
-        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto p-6 sm:p-8">
-          <DialogHeader>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono font-bold w-fit mb-2">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>THE MEDISERVE VERIFIED INDEX™ AUDIT</span>
+        <DialogContent className="sm:max-w-4xl md:max-w-5xl w-[95vw] max-h-[90vh] flex flex-col p-0 overflow-hidden rounded-2xl border-border bg-card shadow-2xl">
+          {/* Header with Empirical Audit Pillars */}
+          <div className="p-6 sm:p-7 border-b border-border/80 bg-muted/30 shrink-0">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>THE MEDISERVE VERIFIED INDEX™ (MVI)</span>
+              </div>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-serif font-bold text-slate-900 dark:text-white">
+
+            <DialogTitle className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               How the 100-Point MVI Hospital Audit Works
             </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Every hospital on MediserveIndia undergoes continuous, rigorous auditing across 10 medical dimensions before being recommended to international travelers.
+            <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">
+              Every partner hospital on MediserveIndia undergoes continuous, rigorous auditing across 10 empirical medical dimensions before receiving recommendation to international travelers.
             </DialogDescription>
-          </DialogHeader>
 
-          <div className="space-y-4 my-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* 4 Empirical Audit Metrics Banner */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+              <div className="p-2.5 rounded-xl border border-border/80 bg-card/80 text-center">
+                <div className="text-base font-bold font-mono text-primary">10</div>
+                <div className="text-[11px] text-muted-foreground font-medium">Empirical Domains</div>
+              </div>
+              <div className="p-2.5 rounded-xl border border-border/80 bg-card/80 text-center">
+                <div className="text-base font-bold font-mono text-foreground">100</div>
+                <div className="text-[11px] text-muted-foreground font-medium">Scored Points</div>
+              </div>
+              <div className="p-2.5 rounded-xl border border-border/80 bg-card/80 text-center">
+                <div className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400">90+</div>
+                <div className="text-[11px] text-muted-foreground font-medium">Approval Threshold</div>
+              </div>
+              <div className="p-2.5 rounded-xl border border-border/80 bg-card/80 text-center">
+                <div className="text-base font-bold font-mono text-sky-600 dark:text-sky-400">Quarterly</div>
+                <div className="text-[11px] text-muted-foreground font-medium">Independent Audits</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Body: 10 Dimensions in 2-Column Responsive Grid */}
+          <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-4 no-scrollbar">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {MVI_DIMENSIONS.map((dim) => (
-                <div key={dim.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-3 items-center">
-                  <div className="w-14 h-12 rounded-lg overflow-hidden relative shrink-0 border border-slate-200/80 dark:border-slate-800">
+                <div
+                  key={dim.id}
+                  className="p-4 rounded-xl border border-border/80 bg-background hover:bg-accent/40 hover:border-primary/40 transition-all flex items-start gap-3.5 shadow-2xs group"
+                >
+                  {/* Real Dimension Photo */}
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden relative shrink-0 border border-border/80 bg-muted">
                     <Image
                       src={dim.image}
-                      alt={`${dim.line1} ${dim.line2}`}
+                      alt={dim.title}
                       fill
-                      className="object-cover"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="64px"
                     />
                   </div>
-                  <div className="space-y-0.5 flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-xs text-slate-900 dark:text-white truncate">
-                        {dim.line1} {dim.line2}
-                      </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold shrink-0">
+
+                  {/* Dimension Content */}
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-xs font-mono font-bold text-primary shrink-0">
+                          #{dim.id < 10 ? `0${dim.id}` : dim.id}
+                        </span>
+                        <h4 className="font-bold text-xs sm:text-sm text-foreground leading-snug">
+                          {dim.title}
+                        </h4>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-bold shrink-0">
                         {dim.weight}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
+
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">
                       {dim.shortDesc}
                     </p>
+
+                    <div className="pt-1">
+                      <span className="inline-flex items-center text-[10px] font-mono font-medium text-foreground/80 bg-muted px-2 py-0.5 rounded border border-border/60">
+                        {dim.criteria}
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="text-xs text-slate-500 dark:text-slate-400">
-              Only hospitals scoring <strong className="text-emerald-600 dark:text-emerald-400 font-mono font-bold">90+/100</strong> are approved.
+          {/* Footer with Verification Note and CTAs */}
+          <div className="p-4 sm:p-5 bg-card border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+            <div className="text-xs text-muted-foreground text-center sm:text-left">
+              Only hospitals scoring <strong className="text-emerald-600 dark:text-emerald-400 font-mono font-bold">90+/100</strong> are approved for international patient admission.
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setIsMviModalOpen(false)
-                openModal('MVI Verified Hospital Inquiry')
-              }}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0052cc] text-white hover:bg-blue-700 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-            >
-              <span>Get MVI-Rated Hospital Recommendations</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setIsMviModalOpen(false)}
+                className="w-full sm:w-auto px-4 py-2 rounded-xl border border-border hover:bg-muted text-xs font-medium text-foreground transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMviModalOpen(false)
+                  openModal('MVI Verified Hospital Inquiry')
+                }}
+                className="w-full sm:w-auto px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all"
+              >
+                <span>Get MVI-Rated Hospital Recommendations</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
