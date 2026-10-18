@@ -38,6 +38,8 @@ export interface PulseFitHeroProps {
     label: string
     onClick: () => void
   }
+  title?: string
+  subtitle?: string
   primaryAction?: {
     label: string
     onClick: () => void
@@ -47,6 +49,10 @@ export interface PulseFitHeroProps {
     onClick: () => void
   }
   disclaimer?: string
+  socialProof?: {
+    avatars: string[]
+    text: string
+  }
   programs?: ProgramCard[]
   className?: string
   style?: React.CSSProperties
@@ -213,7 +219,8 @@ export function PulseFitHero({
             src="/hero.png"
             alt="30 Years of Helping Patients Access Treatment in India - MediserveIndia"
             className="w-full h-auto block select-none"
-            priority="true"
+            loading="eager"
+            fetchPriority="high"
           />
         </picture>
       </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Loader2, Send, ShieldCheck, Clock, BadgeCheck, FileText, ArrowRight } from 'lucide-react'
+import { Loader2, Send, ShieldCheck, Clock, BadgeCheck, Lock, FileText, ArrowRight } from 'lucide-react'
 
 const procedureOptions = [
   'Total Knee Replacement (Robotic)',
@@ -214,8 +214,9 @@ export function QuoteForm({ form, submitting, prefillProcedure, onFormChange, on
           )}
         </button>
 
-        <p className="text-[11px] text-center text-muted-foreground leading-relaxed pt-1">
-          🔒 100% confidential. Your records are evaluated strictly by licensed hospital medical boards.
+        <p className="inline-flex items-center justify-center gap-1.5 w-full text-[11px] text-center text-muted-foreground leading-relaxed pt-1">
+          <Lock className="h-3 w-3 text-emerald-500 shrink-0" />
+          <span>100% confidential. Your records are evaluated strictly by licensed hospital medical boards.</span>
         </p>
       </form>
     </div>

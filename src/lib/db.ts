@@ -17,24 +17,42 @@ function getSqliteDb(): any {
   }
   return sqliteInstance;
 }
-function parseSpecialities(val: unknown): string[] {
+function parseStringArray(val: unknown, fallback: string[] = []): string[] {
   if (Array.isArray(val)) return val as string[];
   if (typeof val === 'string') {
     try {
       return JSON.parse(val.replace(/\r?\n/g, ' '));
     } catch {
-      return val.split(',').map((s) => s.trim()).filter(Boolean);
+      const parts = val.split(',').map((s) => s.trim()).filter(Boolean);
+      return parts.length > 0 ? parts : fallback;
     }
   }
-  return [];
+  return fallback;
 }
+function parseSpecialities(val: unknown): string[] {
+  return parseStringArray(val);
+}
+export type ArticleRecord = {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  category: string;
+  author: string;
+  publishedAt: string;
+  readTime: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
 
 /**
  * Universal Database adapter using Supabase with automatic SQLite fallback
  */
 export const db = {
   $disconnect: async () => {
-    try { sqliteInstance?.close(); } catch {}
+    try { (sqliteInstance as { close?: () => void })?.close?.(); } catch {}
     sqliteInstance = null;
   },
   hospital: {
@@ -141,7 +159,7 @@ export const db = {
         if (!error && data) {
           return {
             ...data,
-            specialities: Array.isArray(data.specialities) ? data.specialities : JSON.parse(data.specialities || '[]')
+            specialities: parseSpecialities(data.specialities)
           };
         }
       } catch {}
@@ -154,7 +172,7 @@ export const db = {
           ...row,
           accredited: Boolean(row.accredited),
           featured: Boolean(row.featured),
-          specialities: Array.isArray(row.specialities) ? row.specialities : JSON.parse(row.specialities || '[]')
+          specialities: parseSpecialities(row.specialities)
         };
       } catch {
         return null;
@@ -479,7 +497,7 @@ export const db = {
         if (!error && data) {
           return {
             ...data,
-            destinations: Array.isArray(data.destinations) ? data.destinations : JSON.parse(data.destinations || '[]')
+            destinations: parseStringArray(data.destinations, ['India'])
           };
         }
       } catch {}
@@ -490,7 +508,7 @@ export const db = {
         if (!row) return null;
         return {
           ...row,
-          destinations: Array.isArray(row.destinations) ? row.destinations : JSON.parse(row.destinations || '[]')
+          destinations: parseStringArray(row.destinations, ['India'])
         };
       } catch {
         return null;
@@ -588,19 +606,6 @@ export const db = {
 
   article: {
     findMany: async (args?: { where?: { category?: string }; orderBy?: { publishedAt?: 'asc' | 'desc' }; take?: number }) => {
-      type ArticleRecord = {
-        id: string;
-        title: string;
-        excerpt: string;
-        content: string;
-        image: string;
-        category: string;
-        author: string;
-        publishedAt: string;
-        readTime: number;
-        createdAt?: string;
-        updatedAt?: string;
-      };
       let remoteArticles: ArticleRecord[] = [];
       try {
         let query = supabase.from('Article').select('*');
@@ -628,7 +633,7 @@ export const db = {
           localArticles = rawDb.prepare(sql).all(...params) as ArticleRecord[];
         }
         const combined = new Map<string, ArticleRecord>();
-        for (const item of fallbackArticles) combined.set((item.title || item.id).trim().toLowerCase(), item as unknown as ArticleRecord);
+        for (const item of (fallbackArticles as unknown as ArticleRecord[])) combined.set((item.title || item.id).trim().toLowerCase(), item);
         for (const item of localArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
         for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
         let list = Array.from(combined.values());
@@ -643,8 +648,9 @@ export const db = {
         return result;
       } catch {
         const combined = new Map<string, ArticleRecord>();
-        for (const item of fallbackArticles) combined.set((item.title || item.id).trim().toLowerCase(), item as unknown as ArticleRecord);
+        for (const item of (fallbackArticles as unknown as ArticleRecord[])) combined.set((item.title || item.id).trim().toLowerCase(), item);
         for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
+        let list = Array.from(combined.values());
         if (args?.where?.category && args?.where?.category !== 'All') {
           const cat = args.where.category.toLowerCase();
           list = list.filter((a) => a.category?.toLowerCase() === cat || a.category?.toLowerCase().includes(cat));
@@ -672,8 +678,8 @@ export const db = {
       } catch (err) {
         console.error('findUnique sqlite error:', err);
       }
-      const match = fallbackArticles.find((a) => a.id === args.where.id);
-      return match ? (match as unknown as ArticleRecord) : null;
+      const match = (fallbackArticles as unknown as ArticleRecord[]).find((a) => a.id === args.where.id);
+      return match || null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'art-' + Math.random().toString(36).substr(2, 9);

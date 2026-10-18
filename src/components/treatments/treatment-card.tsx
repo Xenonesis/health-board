@@ -15,7 +15,7 @@ import {
   DollarSign,
   IndianRupee,
 } from 'lucide-react'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, type CurrencyCode } from '@/lib/utils'
 
 export interface Procedure {
   id: string
@@ -41,7 +41,7 @@ const iconMap: Record<string, typeof Heart> = {
 
 interface TreatmentCardProps {
   procedure: Procedure
-  currency: string
+  currency: CurrencyCode
   index?: number
   onOpenDetails: (procedureName: string) => void
 }

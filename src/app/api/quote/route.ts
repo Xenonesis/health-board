@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-
+import { getAdminSession } from '@/lib/auth'
 export async function POST(request: Request) {
   try {
     const body = await request.json()
@@ -39,6 +39,10 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
   try {
     const quotes = await db.quoteRequest.findMany({
       orderBy: { createdAt: 'desc' },

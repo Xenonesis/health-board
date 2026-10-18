@@ -3,6 +3,7 @@ import { RefreshCw } from 'lucide-react'
 import { TreatmentCategoryPills } from './treatment-category-pills'
 import { TreatmentGrid } from './treatment-grid'
 import { Procedure } from './treatment-card'
+import type { CurrencyCode } from '@/lib/utils'
 
 interface TreatmentCatalogSectionProps {
   categories: string[]
@@ -11,7 +12,7 @@ interface TreatmentCatalogSectionProps {
   procedures: Procedure[]
   filteredProcedures: Procedure[]
   loading: boolean
-  currency: string
+  currency: CurrencyCode
   onResetFilters: () => void
   onOpenDetails: (name: string) => void
 }

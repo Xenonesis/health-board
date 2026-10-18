@@ -16,6 +16,7 @@ export interface HospitalComparisonItem {
   airportDistance?: string
   image?: string
   estCostMin?: number
+  description?: string
 }
 
 export interface DoctorComparisonItem {

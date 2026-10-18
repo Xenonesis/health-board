@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers'
-
+import { timingSafeEqual } from 'crypto'
 export const PATIENT_COOKIE_NAME = 'mediserve_patient_session'
 const DEFAULT_SECRET = 'mediserve-india-patient-jwt-secret-key-2026-secure-patient-session'
 
@@ -94,7 +94,9 @@ export async function verifyPatientSessionToken(
     const dataToSign = `${encodedHeader}.${encodedPayload}`
 
     const expectedSignature = await signData(dataToSign, secret)
-    if (signature !== expectedSignature) {
+    const bufSig = Buffer.from(signature, 'utf-8')
+    const bufExp = Buffer.from(expectedSignature, 'utf-8')
+    if (bufSig.length !== bufExp.length || !timingSafeEqual(bufSig, bufExp)) {
       return null
     }
 

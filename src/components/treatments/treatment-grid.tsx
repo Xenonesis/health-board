@@ -2,10 +2,11 @@ import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Activity } from 'lucide-react'
 import { TreatmentCard, Procedure } from './treatment-card'
+import type { CurrencyCode } from '@/lib/utils'
 
 interface TreatmentGridProps {
   procedures: Procedure[]
-  currency: string
+  currency: CurrencyCode
   onResetFilters: () => void
   onOpenDetails: (procedureName: string) => void
 }

@@ -223,7 +223,6 @@ export function HeroContactForm() {
               name="name"
               type="text"
               required
-              className="w-full pl-8 pr-3 py-1.5 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs rounded-xl placeholder:text-slate-500 transition-all outline-hidden"
               onChange={handleChange}
               placeholder="Patient Full Name *"
               className="w-full pl-9 pr-3 py-2 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs sm:text-[13px] rounded-xl placeholder:text-slate-500 transition-all outline-hidden"
@@ -245,7 +244,6 @@ export function HeroContactForm() {
                 id="hero-phone"
                 name="phone"
                 type="tel"
-                className="w-full pl-8 pr-3 py-1.5 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs rounded-xl placeholder:text-slate-500 transition-all outline-hidden"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Phone / WhatsApp *"
@@ -267,7 +265,6 @@ export function HeroContactForm() {
                 name="email"
                 type="email"
                 required
-                className="w-full pl-8 pr-3 py-1.5 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs rounded-xl placeholder:text-slate-500 transition-all outline-hidden"
                 onChange={handleChange}
                 placeholder="Email Address *"
                 className="w-full pl-9 pr-3 py-2 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs sm:text-[13px] rounded-xl placeholder:text-slate-500 transition-all outline-hidden"

@@ -114,7 +114,9 @@ export async function verifyAdminSessionToken(token: string | undefined | null):
     const dataToSign = `${encodedHeader}.${encodedPayload}`
 
     const expectedSignature = await signData(dataToSign, secret)
-    if (signature !== expectedSignature) {
+    const bufSig = Buffer.from(signature, 'utf-8')
+    const bufExp = Buffer.from(expectedSignature, 'utf-8')
+    if (bufSig.length !== bufExp.length || !timingSafeEqual(bufSig, bufExp)) {
       return null
     }
 

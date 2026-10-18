@@ -862,14 +862,17 @@ export function HowItWorks() {
                 </h3>
               </div>
               <div className="flex items-center gap-3 font-mono text-xs text-slate-600 dark:text-slate-300 shrink-0">
-                <span className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold">
-                  ⏱️ {currentItinerary.totalDays} Total
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold">
+                  <Clock className="w-3.5 h-3.5 text-sky-500" />
+                  <span>{currentItinerary.totalDays} Total</span>
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
-                  🏥 {currentItinerary.hospitalDays}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
+                  <Building2 className="w-3.5 h-3.5 text-slate-500" />
+                  <span>{currentItinerary.hospitalDays}</span>
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs hidden md:inline-block">
-                  🏨 {currentItinerary.rehabDays}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs hidden md:inline-flex">
+                  <Hotel className="w-3.5 h-3.5 text-slate-500" />
+                  <span>{currentItinerary.rehabDays}</span>
                 </span>
               </div>
             </div>
