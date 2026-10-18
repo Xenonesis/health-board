@@ -33,7 +33,7 @@ export function ComparisonTable() {
         <tbody>
           {/* Hospital header row */}
           <tr>
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3 w-32 align-top">
+            <td className="sticky left-0 bg-background z-10 p-3 w-32 align-top">
               <span className="text-xs font-bold uppercase text-slate-400">Hospital</span>
             </td>
             {selected.map((h) => (
@@ -65,7 +65,7 @@ export function ComparisonTable() {
 
           {/* Rating */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Star className="h-3.5 w-3.5 text-amber-500" /> Rating
               </span>
@@ -92,7 +92,7 @@ export function ComparisonTable() {
 
           {/* Reviews */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5 text-sky-500" /> Reviews
               </span>
@@ -112,7 +112,7 @@ export function ComparisonTable() {
 
           {/* Accreditation */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <BadgeCheck className="h-3.5 w-3.5 text-emerald-500" /> Accredited
               </span>
@@ -126,7 +126,7 @@ export function ComparisonTable() {
 
           {/* Country */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-rose-500" /> Country
               </span>
@@ -140,7 +140,7 @@ export function ComparisonTable() {
 
           {/* Specialities */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Plus className="h-3.5 w-3.5 text-violet-500" /> Specialities
               </span>
@@ -165,7 +165,7 @@ export function ComparisonTable() {
 
           {/* Quality score */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Star className="h-3.5 w-3.5 text-amber-500" /> Quality Score
               </span>
@@ -194,7 +194,7 @@ export function ComparisonTable() {
 
           {/* Description */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3">
+            <td className="sticky left-0 bg-background z-10 p-3">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">About</span>
             </td>
             {selected.map((h) => (
@@ -206,7 +206,7 @@ export function ComparisonTable() {
 
           {/* CTA row */}
           <tr className="border-t border-slate-100 dark:border-slate-800">
-            <td className="sticky left-0 bg-white dark:bg-slate-950 z-10 p-3"></td>
+            <td className="sticky left-0 bg-background z-10 p-3"></td>
             {selected.map((h) => (
               <td key={h.id} className="p-3">
                 <Button

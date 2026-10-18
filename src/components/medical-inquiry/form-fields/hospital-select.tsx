@@ -115,17 +115,17 @@ export function HospitalSelect({
         disabled={disabled}
         onClick={() => setOpen(!open)}
         className={cn(
-          'w-full h-11 px-3.5 rounded-lg border bg-white dark:bg-slate-900 text-left text-sm',
+          'w-full h-11 px-3.5 rounded-lg border bg-background text-foreground text-left text-sm',
           'flex items-center justify-between transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2',
           error
             ? 'border-red-500 focus-visible:ring-red-500'
-            : 'border-slate-300 dark:border-slate-700 hover:border-slate-400',
+            : 'border-border hover:border-foreground/40',
           disabled && 'opacity-50 cursor-not-allowed'
         )}
       >
         <span className="flex items-center gap-2.5 truncate">
           <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
-          <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
+          <span className="font-medium text-foreground truncate">
             {displayValue}
           </span>
         </span>
@@ -136,9 +136,9 @@ export function HospitalSelect({
         <div
           id={`${id}-listbox`}
           role="listbox"
-          className="absolute z-50 mt-1.5 w-full max-h-72 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl"
+          className="absolute z-50 mt-1.5 w-full max-h-72 overflow-hidden rounded-lg border border-border bg-card shadow-xl"
         >
-          <div className="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
+          <div className="p-2 border-b border-border bg-muted/60">
             <div className="relative flex items-center">
               <Search className="absolute left-2.5 h-3.5 w-3.5 text-slate-400 pointer-events-none" aria-hidden="true" />
               <input
@@ -147,7 +147,7 @@ export function HospitalSelect({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search hospital or city…"
-                className="w-full h-8 pl-8 pr-3 text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-600"
+                className="w-full h-8 pl-8 pr-3 text-xs rounded-md border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 spellCheck={false}
                 autoComplete="off"
               />
@@ -171,7 +171,7 @@ export function HospitalSelect({
                       'w-full px-3 py-2 rounded-md flex items-center justify-between text-xs text-left transition-colors',
                       isSelected
                         ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100 font-medium'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
+                        : 'hover:bg-accent text-foreground'
                     )}
                   >
                     <div className="flex flex-col truncate">

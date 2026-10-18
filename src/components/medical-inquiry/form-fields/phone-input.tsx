@@ -73,11 +73,11 @@ export function PhoneInput({
     <div className="relative w-full">
       <div
         className={cn(
-          'flex h-11 w-full rounded-lg border bg-white dark:bg-slate-900 transition-colors',
+          'flex h-11 w-full rounded-lg border bg-background text-foreground transition-colors',
           'focus-within:ring-2 focus-within:ring-sky-600 focus-within:ring-offset-2',
           error
             ? 'border-red-500 focus-within:ring-red-500'
-            : 'border-slate-300 dark:border-slate-700 focus-within:border-sky-600',
+            : 'border-border focus-within:border-foreground/40',
           disabled && 'opacity-50 cursor-not-allowed'
         )}
       >
@@ -88,7 +88,7 @@ export function PhoneInput({
             disabled={disabled}
             onClick={() => setOpen(!open)}
             aria-label="Select Country Dial Code"
-            className="flex h-full items-center gap-1 px-3 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 rounded-l-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-mono font-medium text-slate-800 dark:text-slate-200 focus-visible:outline-none"
+            className="flex h-full items-center gap-1 px-3 border-r border-border bg-muted/50 rounded-l-lg hover:bg-accent transition-colors text-xs font-mono font-medium text-foreground focus-visible:outline-none"
           >
             <span className="text-sm leading-none" aria-hidden="true">
               {activeCountry.flag}
@@ -99,8 +99,8 @@ export function PhoneInput({
 
           {/* Dial Code Dropdown */}
           {open && (
-            <div className="absolute top-12 left-0 z-50 w-64 max-h-64 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
-              <div className="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
+            <div className="absolute top-12 left-0 z-50 w-64 max-h-64 overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+              <div className="p-2 border-b border-border bg-muted/60">
                 <div className="relative flex items-center">
                   <Search className="absolute left-2 h-3 w-3 text-slate-400 pointer-events-none" aria-hidden="true" />
                   <input
@@ -109,7 +109,7 @@ export function PhoneInput({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search code or country…"
-                    className="w-full h-7 pl-6 pr-2 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-600"
+                    className="w-full h-7 pl-6 pr-2 text-xs rounded border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                     spellCheck={false}
                   />
                 </div>
@@ -124,7 +124,7 @@ export function PhoneInput({
                       'w-full px-2 py-1.5 rounded flex items-center justify-between text-xs text-left transition-colors',
                       country.dialCode === dialCode
                         ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100 font-medium'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        : 'hover:bg-accent text-foreground'
                     )}
                   >
                     <span className="flex items-center gap-1.5 truncate">
