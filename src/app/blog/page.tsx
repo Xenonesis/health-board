@@ -38,6 +38,10 @@ const categories = [
   'Surgery Recovery',
   'Hospital Accreditation',
   'Patient Stories',
+  'Cardiology',
+  'Pediatric Cardiology',
+  'Orthopedics',
+  'Transplants',
 ]
 
 export default function BlogPage() {

@@ -21,6 +21,43 @@ import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
 import { ScrollProgress } from '@/components/mediserve/scroll-progress'
+import ReactMarkdown from 'react-markdown'
+function TableBlock({ markdown }: { markdown: string }) {
+  const lines = markdown.trim().split(/\r?\n/).filter((l) => l.trim().startsWith('|'))
+  if (lines.length < 2) return null
+  const headers = lines[0].split('|').map((s) => s.trim()).filter((_, i, a) => i > 0 && i < a.length - 1)
+  const bodyLines = lines.slice(2)
+
+  return (
+    <div className="overflow-x-auto my-6 border border-border rounded-xl shadow-xs">
+      <table className="min-w-full divide-y divide-border text-xs sm:text-sm">
+        <thead>
+          <tr className="bg-muted">
+            {headers.map((h, i) => (
+              <th key={i} className="px-4 py-3 font-semibold text-foreground text-left whitespace-nowrap">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border/60">
+          {bodyLines.map((row, rIdx) => {
+            const cells = row.split('|').map((s) => s.trim()).filter((_, i, a) => i > 0 && i < a.length - 1)
+            return (
+              <tr key={rIdx} className="hover:bg-accent/40 transition-colors">
+                {cells.map((c, cIdx) => (
+                  <td key={cIdx} className="px-4 py-3 text-foreground/90 whitespace-nowrap">
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 interface ArticleItem {
   id: string
   title: string
@@ -134,12 +171,52 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
             </div>
 
             {/* Article Content */}
-            <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed space-y-6 text-foreground/90">
-              {article.content.split('\n\n').map((paragraph: string, idx: number) => (
-                <p key={idx} className="leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
+            <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-foreground/90 space-y-4">
+              {article.content.split(/\n\n+/).map((block: string, idx: number) => {
+                const trimmed = block.trim()
+                if (trimmed.startsWith('|') && trimmed.includes('\n|')) {
+                  return <TableBlock key={idx} markdown={trimmed} />
+                }
+                return (
+                  <ReactMarkdown
+                    key={idx}
+                    components={{
+                      h2: ({ children }) => (
+                        <h2 className="text-xl sm:text-2xl font-bold text-foreground mt-10 mb-4 tracking-tight border-b border-border/80 pb-2">
+                          {children}
+                        </h2>
+                      ),
+                      h3: ({ children }) => (
+                        <h3 className="text-base sm:text-lg font-semibold text-foreground mt-8 mb-3">
+                          {children}
+                        </h3>
+                      ),
+                      p: ({ children }) => (
+                        <p className="leading-relaxed my-3.5 text-foreground/90">
+                          {children}
+                        </p>
+                      ),
+                      ul: ({ children }) => (
+                        <ul className="list-disc pl-5 space-y-1.5 my-3.5 text-foreground/90">
+                          {children}
+                        </ul>
+                      ),
+                      ol: ({ children }) => (
+                        <ol className="list-decimal pl-5 space-y-1.5 my-3.5 text-foreground/90">
+                          {children}
+                        </ol>
+                      ),
+                      blockquote: ({ children }) => (
+                        <blockquote className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground">
+                          {children}
+                        </blockquote>
+                      ),
+                    }}
+                  >
+                    {trimmed}
+                  </ReactMarkdown>
+                )
+              })}
             </div>
 
             {/* Clinical Assistance Callout Box with Glowing Double Bezel */}
