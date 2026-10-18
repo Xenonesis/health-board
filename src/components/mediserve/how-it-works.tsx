@@ -933,27 +933,6 @@ export function HowItWorks() {
         )}
       </AnimatePresence>
 
-      {/* Clinical Trust & Compliance Strip */}
-      <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs">
-            <Lock className="h-4 w-4 text-sky-500 shrink-0" />
-            <span className="text-slate-700 dark:text-slate-300 font-medium">256-Bit HIPAA Data Security</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs">
-            <Building2 className="h-4 w-4 text-emerald-500 shrink-0" />
-            <span className="text-slate-700 dark:text-slate-300 font-medium">100% JCI & NABH Accredited</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs">
-            <Award className="h-4 w-4 text-amber-500 shrink-0" />
-            <span className="text-slate-700 dark:text-slate-300 font-medium">NMC Board-Certified Surgeons</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs">
-            <CreditCard className="h-4 w-4 text-rose-500 shrink-0" />
-            <span className="text-slate-700 dark:text-slate-300 font-medium">Direct Hospital Billing (0 Markup)</span>
-          </div>
-        </div>
-      </div>
 
       {/* Reassurance Dispatch Banner (Double-Bezel Architecture) */}
       <div className="mt-8 p-1.5 rounded-[18px] bg-muted/40 border border-border/80 ring-1 ring-black/5 dark:ring-white/10">
