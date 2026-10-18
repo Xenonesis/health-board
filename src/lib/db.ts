@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import path from 'path';
+import { fallbackArticles } from './articles-data';
 
 // Local SQLite fallback in case Supabase table is empty or offline (lazy loaded)
 let sqliteInstance: unknown = null;
@@ -627,15 +628,32 @@ export const db = {
           localArticles = rawDb.prepare(sql).all(...params) as ArticleRecord[];
         }
         const combined = new Map<string, ArticleRecord>();
-        for (const item of localArticles) combined.set(item.id, item);
-        for (const item of remoteArticles) combined.set(item.id, item);
-        let result = Array.from(combined.values()).sort(
+        for (const item of fallbackArticles) combined.set((item.title || item.id).trim().toLowerCase(), item as unknown as ArticleRecord);
+        for (const item of localArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
+        for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
+        let list = Array.from(combined.values());
+        if (args?.where?.category && args?.where?.category !== 'All') {
+          const cat = args.where.category.toLowerCase();
+          list = list.filter((a) => a.category?.toLowerCase() === cat || a.category?.toLowerCase().includes(cat));
+        }
+        let result = list.sort(
           (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
         );
         if (args?.take) result = result.slice(0, args.take);
         return result;
       } catch {
-        return remoteArticles;
+        const combined = new Map<string, ArticleRecord>();
+        for (const item of fallbackArticles) combined.set((item.title || item.id).trim().toLowerCase(), item as unknown as ArticleRecord);
+        for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
+        if (args?.where?.category && args?.where?.category !== 'All') {
+          const cat = args.where.category.toLowerCase();
+          list = list.filter((a) => a.category?.toLowerCase() === cat || a.category?.toLowerCase().includes(cat));
+        }
+        let result = list.sort(
+          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+        );
+        if (args?.take) result = result.slice(0, args.take);
+        return result;
       }
     },
     findUnique: async (args: { where: { id: string } }) => {
@@ -647,18 +665,15 @@ export const db = {
       }
       try {
         const rawDb = getSqliteDb();
-        if (!rawDb) {
-          console.warn('findUnique: rawDb is null');
-          return null;
+        if (rawDb) {
+          const res = rawDb.prepare('SELECT * FROM Article WHERE id = ?').get(args.where.id);
+          if (res) return res;
         }
-        const res = rawDb.prepare('SELECT * FROM Article WHERE id = ?').get(args.where.id);
-        const title = res && typeof res === 'object' && 'title' in res ? res.title : 'NOT_FOUND';
-        console.log('findUnique sqlite result for', args.where.id, ':', title);
-        return res || null;
       } catch (err) {
         console.error('findUnique sqlite error:', err);
-        return null;
       }
+      const match = fallbackArticles.find((a) => a.id === args.where.id);
+      return match ? (match as unknown as ArticleRecord) : null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'art-' + Math.random().toString(36).substr(2, 9);
