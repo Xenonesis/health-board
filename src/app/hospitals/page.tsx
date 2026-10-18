@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Building2,
@@ -41,6 +42,7 @@ interface Hospital {
 
 const cities = ['All', 'Delhi NCR', 'Gurgaon', 'Mumbai', 'Chennai', 'Bengaluru']
 export default function HospitalsPage() {
+  const router = useRouter()
   const [hospitals, setHospitals] = useState<Hospital[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
@@ -172,56 +174,75 @@ export default function HospitalsPage() {
                 className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 <AnimatePresence mode="popLayout">
-                  {filtered.map((hosp, index) => (
-                    <motion.div
-                      key={hosp.id}
-                      layout
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
-                      className="group rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
-                    >
-                      <div>
-                        {/* Image Header with Zoom & Badges */}
-                        <div className="relative h-52 w-full bg-muted overflow-hidden">
-                          <img
-                            src={hosp.image}
-                            alt={hosp.name}
-                            className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                          
+                  {filtered.map((hosp, index) => {
+                    const inquiryUrl = `/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`
+                    return (
+                      <motion.div
+                        key={hosp.id}
+                        layout
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
+                        role="link"
+                        tabIndex={0}
+                        aria-label={`Get Free Hospital Quote for ${hosp.name}`}
+                        onClick={(e) => {
+                          if ((e.target as HTMLElement).closest('[data-action="compare"]')) return
+                          if (e.metaKey || e.ctrlKey) {
+                            window.open(inquiryUrl, '_blank')
+                          } else {
+                            router.push(inquiryUrl)
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            router.push(inquiryUrl)
+                          }
+                        }}
+                        className="group rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
+                      >
+                        <div>
+                          {/* Image Header with Zoom & Badges */}
+                          <div className="relative h-52 w-full bg-muted overflow-hidden">
+                            <img
+                              src={hosp.image}
+                              alt={hosp.name}
+                              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                            
 
-                          {/* Compare Quick Toggle */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault()
-                              e.stopPropagation()
-                              toggleHospital({
-                                id: hosp.id,
-                                name: hosp.name,
-                                location: hosp.location,
-                                country: hosp.country,
-                                rating: hosp.rating,
-                                reviews: hosp.reviews,
-                                accreditations: 'JCI & NABH Accredited',
-                                image: hosp.image,
-                                specialities: Array.isArray(hosp.specialities) ? hosp.specialities : [],
-                              })
-                            }}
-                            className={cn(
-                              'absolute top-3 right-3 px-2.5 py-1 rounded-[4px] text-[11px] font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer backdrop-blur-md',
-                              comparedHospitals.some((h) => h.id === hosp.id)
-                                ? 'bg-primary text-primary-foreground border border-primary'
-                                : 'bg-black/75 hover:bg-black text-white hover:text-primary-foreground border border-white/15'
-                            )}
-                          >
-                            <Scale className="h-3.5 w-3.5" />
-                            <span>{comparedHospitals.some((h) => h.id === hosp.id) ? 'Comparing' : '+ Compare'}</span>
-                          </button>
-
+                            {/* Compare Quick Toggle */}
+                            <button
+                              type="button"
+                              data-action="compare"
+                              onClick={(e) => {
+                                e.preventDefault()
+                                e.stopPropagation()
+                                toggleHospital({
+                                  id: hosp.id,
+                                  name: hosp.name,
+                                  location: hosp.location,
+                                  country: hosp.country,
+                                  rating: hosp.rating,
+                                  reviews: hosp.reviews,
+                                  accreditations: 'JCI & NABH Accredited',
+                                  image: hosp.image,
+                                  specialities: Array.isArray(hosp.specialities) ? hosp.specialities : [],
+                                })
+                              }}
+                              className={cn(
+                                'absolute top-3 right-3 px-2.5 py-1 rounded-[4px] text-[11px] font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer backdrop-blur-md',
+                                comparedHospitals.some((h) => h.id === hosp.id)
+                                  ? 'bg-primary text-primary-foreground border border-primary'
+                                  : 'bg-black/75 hover:bg-black text-white hover:text-primary-foreground border border-white/15'
+                              )}
+                            >
+                              <Scale className="h-3.5 w-3.5" />
+                              <span>{comparedHospitals.some((h) => h.id === hosp.id) ? 'Comparing' : '+ Compare'}</span>
+                            </button>
                           {/* Rating & Review Counter */}
                           <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md text-white text-[11px] font-mono font-medium flex items-center gap-1.5 shadow-sm border border-white/10">
                           </div>
@@ -265,19 +286,19 @@ export default function HospitalsPage() {
                       {/* Card Footer & Interactive Action Button */}
                       <div className="p-6 pt-0">
                         <div className="pt-4 border-t border-border flex items-center gap-2">
-                          <Link
-                            href={`/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`}
-                            className="group/btn flex-1 h-10 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-all shadow-xs hover:shadow-md cursor-pointer"
+                          <div
+                            className="group/btn flex-1 h-10 rounded-[6px] bg-primary group-hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-all shadow-xs group-hover:shadow-md cursor-pointer"
                           >
                             <span>Get Free Hospital Quote</span>
-                            <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                          </Link>
+                            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                          </div>
                         </div>
                       </div>
                     </motion.div>
-                  ))}
-                </AnimatePresence>
-              </motion.div>
+                  )
+                })}
+              </AnimatePresence>
+            </motion.div>
             )}
           </div>
         </section>
