@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Calendar, Clock, ArrowRight, FileText, User } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -53,9 +54,11 @@ export function RecentArticles() {
               In-depth procedure breakdowns, surgical outcomes, and recovery guides curated by medical advisors.
             </p>
           </div>
-          <Button variant="outline" className="rounded-[4px] border-border text-foreground hover:bg-accent text-xs font-medium px-5 h-11">
-            View All Editorial
-            <ArrowRight className="ml-2 h-4 w-4" />
+          <Button asChild variant="outline" className="rounded-[6px] border-border text-foreground hover:bg-accent hover:border-primary/40 text-xs font-medium px-5 h-10 group/btn cursor-pointer transition-all active:scale-95 shadow-2xs">
+            <Link href="/blog" className="flex items-center">
+              <span>View All Editorial</span>
+              <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+            </Link>
           </Button>
         </div>
 
@@ -76,10 +79,10 @@ export function RecentArticles() {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {articles.map((article, idx) => (
-              <a
+              <Link
                 key={article.id}
                 href={`/blog/${article.id}`}
-                className={`group overflow-hidden rounded-[12px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between cursor-pointer block ${
+                className={`group overflow-hidden rounded-[12px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer block ${
                   idx === 0 ? 'lg:col-span-2 lg:row-span-2' : ''
                 }`}
               >
@@ -137,7 +140,7 @@ export function RecentArticles() {
                     )}
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         )}

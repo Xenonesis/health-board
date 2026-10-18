@@ -396,6 +396,10 @@ export function TheIndiaAdvantage() {
         </div>
 
         {/* 2. Main Comparison Matrix Table */}
+        <div className="flex sm:hidden items-center justify-end gap-1.5 text-[11px] font-mono text-muted-foreground mb-2">
+          <span>Scroll table sideways</span>
+          <span className="font-bold animate-pulse">↔</span>
+        </div>
         <div className="rounded-[24px] bg-white dark:bg-[#070e1b] border border-[#dce7f6] dark:border-slate-800 shadow-[0_8px_30px_rgba(0,82,204,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-4 sm:p-6 lg:p-7 transition-all overflow-hidden mb-6">
           <div className="overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
             <table className="w-full border-collapse text-left min-w-[980px]">

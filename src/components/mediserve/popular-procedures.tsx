@@ -126,10 +126,10 @@ export function PopularProcedures() {
                 return (
                   <div
                     key={item.title}
-                    className="group flex items-start gap-4 p-1 rounded-xl transition-all duration-200"
+                    className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
                   >
                     {/* Authentic Procedure Photo */}
-                    <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden relative shadow-xs border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 transition-transform duration-300 ease-out group-hover:scale-105">
+                    <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden relative shadow-xs border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 transition-all duration-300 ease-out group-hover:scale-108 group-hover:shadow-md">
                       <Image
                         src={item.image}
                         alt={item.title}

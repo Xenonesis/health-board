@@ -68,7 +68,10 @@ export function TreatmentCard({
 
       <div>
         <div className="flex items-start justify-between mb-4">
-          <div className="h-11 w-11 rounded-[8px] bg-primary/10 border border-primary/20 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-xs">
+          <div 
+            onClick={() => onOpenDetails(procedure.name)}
+            className="h-11 w-11 rounded-[8px] bg-primary/10 border border-primary/20 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-xs cursor-pointer"
+          >
             <Icon className="h-5 w-5" />
           </div>
           <div className="flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-semibold border border-emerald-500/25">
@@ -80,7 +83,10 @@ export function TreatmentCard({
         <span className="text-[10px] font-mono uppercase tracking-wider text-primary font-bold">
           {procedure.category}
         </span>
-        <h3 className="text-base font-bold text-foreground mt-0.5 mb-2 leading-snug group-hover:text-primary transition-colors">
+        <h3 
+          onClick={() => onOpenDetails(procedure.name)}
+          className="text-base font-bold text-foreground mt-0.5 mb-2 leading-snug group-hover:text-primary transition-colors cursor-pointer"
+        >
           {procedure.name}
         </h3>
         <p className="text-xs text-muted-foreground line-clamp-2 mb-5 leading-relaxed">

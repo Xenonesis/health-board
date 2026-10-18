@@ -59,7 +59,7 @@ export function ComparisonDrawer() {
     <>
       {/* 1. FLOATING COMPARISON PILL / BAR */}
       {totalSelected > 0 && !isModalOpen && (
-        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-16 right-3 sm:bottom-6 sm:right-6 z-40 animate-in slide-in-from-bottom-5 duration-300">
           <div className="bg-card/95 backdrop-blur-md border-2 border-primary/40 rounded-full shadow-[0_12px_40px_-10px_rgba(0,132,209,0.35)] dark:shadow-[0_12px_40px_-10px_rgba(0,0,0,0.8)] p-2 pl-4 flex items-center gap-3.5 max-w-md">
             {/* Pulsing Icon */}
             <div className="relative flex items-center justify-center h-9 w-9 rounded-full bg-primary text-primary-foreground shrink-0 font-bold">
