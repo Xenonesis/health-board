@@ -14,8 +14,8 @@ export function QuoteModal() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    phone: '+91 ',
-    country: 'India',
+    phone: '',
+    country: '',
     procedure: '',
     message: '',
   })
@@ -48,25 +48,26 @@ export function QuoteModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-[8px] bg-card border border-border p-6 shadow-modal">
-        <DialogHeader>
-          <div className="flex items-center justify-between pb-3 border-b border-border">
+      <DialogContent showCloseButton={false} className="sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 sm:p-7 shadow-2xl">
+        <DialogHeader className="space-y-0">
+          <div className="flex items-start justify-between pb-4 border-b border-border/80">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-[4px] bg-primary text-primary-foreground flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0 shadow-xs">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <DialogTitle className="text-base font-semibold text-foreground">
+                <DialogTitle className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                   Get a Free Hospital Quote
                 </DialogTitle>
-                <DialogDescription className="text-xs text-muted-foreground">
+                <DialogDescription className="text-xs text-muted-foreground mt-0.5">
                   Verified doctor opinions and transparent estimates in &lt; 24 hours.
                 </DialogDescription>
               </div>
             </div>
             <button
+              type="button"
               onClick={closeModal}
-              className="p-1 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/80 border border-transparent hover:border-border flex items-center justify-center transition-colors cursor-pointer shrink-0 -mr-1 -mt-1"
               aria-label="Close modal"
             >
               <X className="h-4 w-4" />

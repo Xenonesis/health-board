@@ -7,18 +7,24 @@ interface QuoteSuccessProps {
 
 export function QuoteSuccess({ onClose }: QuoteSuccessProps) {
   return (
-    <div className="text-center py-8">
-      <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-950/30 flex items-center justify-center mb-4">
+    <div className="text-center py-6 sm:py-8 space-y-4">
+      <div className="mx-auto h-16 w-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
         <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
       </div>
-      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Request Received!</h3>
-      <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
-        Thank you for reaching out. Our medical advisory team will contact you within 24 hours
-        with expert opinions and cost estimates.
-      </p>
-      <Button onClick={onClose} className="bg-gradient-to-r from-sky-500 to-sky-600 text-white">
-        Done
-      </Button>
+      <div>
+        <h3 className="text-xl font-bold text-foreground">Request Received!</h3>
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
+          Thank you for reaching out. Our surgical advisory panel will review your request and contact you within 24 hours with itemized hospital quotes.
+        </p>
+      </div>
+      <div className="pt-2">
+        <Button
+          onClick={onClose}
+          className="px-8 h-10 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs transition-all shadow-sm cursor-pointer"
+        >
+          Done
+        </Button>
+      </div>
     </div>
   )
 }
