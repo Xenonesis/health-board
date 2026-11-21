@@ -55,3 +55,6 @@ server.log
 .playwright-mcp/
 db/custom.db
 mediserve-india-page.png
+
+# local source asset intake (docx profiles + reference imagery)
+/mediserve/

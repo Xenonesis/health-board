@@ -4,6 +4,12 @@ const eslintConfig = [
 	...nextCoreWebVitals,
 	...nextTypescript,
 	{
+		files: ['scripts/**/*.js', 'src/lib/db.ts'],
+		rules: {
+			'@typescript-eslint/no-require-imports': 'off',
+		},
+	},
+	{
 		rules: {
 			// TypeScript rules
 			"@typescript-eslint/no-explicit-any": "off",
