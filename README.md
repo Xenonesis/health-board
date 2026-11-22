@@ -1,6 +1,6 @@
 # MediserveIndia — Medical Tourism Advisory Platform
 
-> **A Next.js-powered medical tourism platform** that helps patients find, compare, and connect with accredited hospitals and doctors in India and worldwide. Built with a focus on transparency, accessibility, and patient-centric design — supporting both English and Hindi.
+> **A Next.js 16 platform** that helps patients find, compare, and connect with accredited hospitals and doctors in India. Public intake, patient case tracking, and a staffed CRM back office — English and Hindi.
 
 ---
 
@@ -12,66 +12,76 @@
 - [Architecture](#architecture)
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
-- [Database Schema](#database-schema)
+- [Database & Storage](#database--storage)
 - [API Reference](#api-reference)
 - [Component Library](#component-library)
 - [State Management](#state-management)
-- [Internationalization (i18n)](#internationalization-i18n)
-- [Performance Optimizations](#performance-optimizations)
+- [Internationalization](#internationalization)
+- [Security Model](#security-model)
+- [Performance & Tooling](#performance--tooling)
 - [Deployment](#deployment)
 - [Contributing](#contributing)
-- [License](#license)
 
 ---
 
 ## Overview
 
-MediserveIndia is a medical advisory and discount platform operating primarily in the medical tourism space. The platform serves two primary user groups:
+MediserveIndia is a medical advisory and facilitation platform. It connects patients with verified, accredited hospitals and doctors at no cost to the patient; revenue comes from partner hospitals when a case converts.
 
-1. **International patients** seeking affordable, high-quality medical treatment abroad (primarily in India)
-2. **Indian patients** looking for accessible healthcare options with EMI facilities
+Two audiences:
 
-The platform functions as an intermediary — connecting patients with verified, accredited hospitals and doctors without charging the patient any fee. Revenue is generated through commissions from partner hospitals when patients proceed with treatment.
+1. **International patients** seeking affordable treatment in India
+2. **Indian patients** looking for accessible care with transparent pricing
 
-### Core Value Propositions
+### Core value propositions
 
-- **Price Transparency** — Compare treatment costs across hospitals and destinations with a detailed breakdown
-- **Quality Assurance** — All hospitals are NABH, JCI, or internationally accredited
-- **Zero Cost to Patients** — All advisory and comparison services are free
-- **24/7 Support** — Multilingual patient assistance available around the clock
-- **Quick Turnaround** — Expert medical opinions and cost estimates within 24 hours
+- **Price transparency** — itemized treatment costs across hospitals and destinations
+- **Quality assurance** — JCI/NABH-accredited hospital listings
+- **Zero cost to patients** — advisory and comparison are free
+- **24/7 coordination** — WhatsApp-desk patient support
+- **Fast turnaround** — surgeon opinions and cost estimates within 24 hours
 
 ---
 
 ## Features
 
-### Patient-Facing Features
+### Patient-facing
 
 | Feature | Description | Component |
 |---------|-------------|-----------|
-| **Smart Search** | Search across procedures, hospitals, and doctors with autocomplete suggestions | `HeroSearch` |
-| **Cost Calculator** | Interactive tool to estimate treatment costs with real-time breakdowns | `CostCalculator` |
-| **Hospital Comparison** | Side-by-side comparison of up to 3 hospitals with scoring | `CompareBar` / `ComparisonTable` |
-| **Patient Reviews** | Browse and filter reviews by treatment; submit new reviews | `PatientReviews` |
-| **Testimonials Carousel** | Auto-advancing patient success stories with navigation | `Testimonials` |
-| **Doctor Discovery** | Browse specialists by category with detailed profiles | `TopSpecialities` |
-| **FAQ with Search** | Filterable, searchable FAQ organized by category | `FAQSection` |
-| **Quote Request** | Multi-entry-point modal for submitting treatment inquiries | `QuoteModal` |
-| **Responsive Design** | Full mobile/desktop experience with collapsible navigation | `Header` / `Footer` |
-| **Dark Mode** | Theme toggle with system preference detection | `ThemeProvider` |
+| **Tabbed search** | Search procedures, hospitals, doctors with autocomplete | `hero-search.tsx` |
+| **Package comparison** | Dual-currency procedure benchmark cards with quote hand-off | `compare-packages-section.tsx` |
+| **Cost calculator** | Itemized treatment + stay + companion + logistics breakdown | `cost-calculator.tsx` |
+| **Cost comparison chart** | Recharts visualization across destinations | `cost-comparison-chart.tsx` |
+| **Hospital comparison** | Compare up to 3 hospitals via a global drawer | `comparison-drawer.tsx` |
+| **Doctor comparison** | Compare up to 3 doctors in the same drawer (tabbed) | `comparison-drawer.tsx` |
+| **Patient reviews** | Filter by treatment, submit reviews, upvote helpful | `patient-reviews.tsx` |
+| **Testimonials carousel** | Auto-advancing patient stories | `testimonials.tsx` |
+| **Doctor discovery** | Specialists by category with profiles | `top-specialities.tsx` |
+| **Treatments catalog** | Category-filtered procedure grid with search | `treatments/` |
+| **Hospitals directory** | Faceted hospital listing with compare toggles | `app/hospitals/page.tsx` |
+| **Doctors directory** | Pagination, grid/list views, multi-facet filters | `doctors/` |
+| **Searchable FAQ** | Accordion with search and category filters | `faq-section.tsx` |
+| **Quote modal** | Global lead-capture dialog, prefillable by procedure | `quote-modal.tsx` |
+| **Global command palette** | Cmd/Ctrl-K navigation and actions | `global-command-palette.tsx` |
+| **Medical inquiry intake** | 4-step intake (personal → clinical → reports → consent) | `medical-inquiry/` |
+| **Case status tracker** | Public reference-number lookup | `case-tracker-view.tsx` |
+| **Patient portal** | Authenticated dashboard with case history | `portal/` |
+| **Dark mode** | System-aware theme toggle | `theme-provider.tsx` |
+| **Currency switch** | USD/INR toggle persisted across sessions | `currency-store.ts` |
 
-### Business & Staff Features
+### Business & staff (protected)
 
-- **Patient Case CRM** — Protected admin portal (`/admin/leads`) to manage incoming inquiries, clinical reports, and hospital quotes
-- **Admin Authentication** — Secure HMAC-signed session cookies and protected routes (`/admin/login`)
-  - **Admin ID**: `admin` or `admin@mediserveindia.com`
-  - **Default Password**: `MediserveAdmin@2026`
-- Lead generation through quote requests stored in Supabase / SQLite
-- Patient review moderation with verification badges
-- Featured hospital and procedure listings
-- Multi-language support (English + Hindi)
-- SEO optimization with structured metadata
-- Performance tracking with analytics-ready architecture
+| Feature | Route |
+|---------|-------|
+| **Admin dashboard** — pipeline stats, funnel, top countries/specialties/hospitals, recent leads | `/admin` |
+| **Lead CRM** — searchable, status-filtered, paginated inquiry table + detail view with report downloads | `/admin/leads`, `/admin/leads/[id]` |
+| **Patients** — inquiries projected into patient records | `/admin/patients` |
+| **Treatments CMS** — create/edit/delete procedures | `/admin/treatments` |
+| **Hospitals CMS** — create/edit/delete hospital records | `/admin/hospitals` |
+| **Doctors CMS** — create/edit/delete doctor records | `/admin/doctors` |
+| **Article CMS** — create/edit/delete blog articles (MDX editor) | `/admin/cms` |
+| **Settings** — platform, currency, notification, security defaults | `/admin/settings` |
 
 ---
 
@@ -81,95 +91,87 @@ The platform functions as an intermediary — connecting patients with verified,
 
 | Technology | Purpose |
 |-----------|---------|
-| **Next.js 16** (App Router) | React framework with server components, streaming, and edge runtime |
-| **React 19** | UI component library |
-| **TypeScript 6** | Type safety across the entire codebase |
-| **Tailwind CSS 4** | Utility-first CSS with `@theme` directives |
-| **shadcn/ui** (Radix Primitives) | Accessible, unstyled UI components (40+ components) |
-| **Framer Motion** | Animation library for micro-interactions |
-| **Lucide React** | Consistent iconography throughout the UI |
-| **Recharts** | Charting for cost comparison visualizations |
-| **next-intl** | Internationalization framework |
-| **next-themes** | Dark/light theme management |
+| **Next.js 16** (App Router, Turbopack) | Server components, streaming, route handlers |
+| **React 19** | UI runtime |
+| **TypeScript 6** | Strict types across the codebase |
+| **Tailwind CSS 4** | Utility CSS with `@theme` and PostCSS plugin |
+| **shadcn/ui (new-york)** | 50+ Radix-based primitives, `neutral` base, CSS variables |
+| **Framer Motion 14** | Micro-interactions, page/section transitions |
+| **Recharts 3** | Cost comparison charts |
+| **next-intl 4** | English + Hindi messages |
+| **next-themes** | Dark/light mode |
+| **TanStack Table 9 / React Query 5** | Table primitives and server-state hooks |
+| **react-hook-form + Zod 4** | Forms and schema validation |
+| **MDXEditor** | Article authoring in the CMS |
+| **dnd-kit** | Drag-and-drop ordering |
+| **date-fns, embla-carousel, cmdk, sonner, vaul** | Dates, carousels, command palette, toasts, drawers |
 
-### Backend & Data
+### Backend & data
 
 | Technology | Purpose |
 |-----------|---------|
-| **Next.js API Routes** | Serverless API endpoints (RESTful) |
-| **Prisma 7** | Type-safe ORM with auto-generated client |
-| **SQLite** (better-sqlite3) | Embedded database — zero configuration, portable |
-| **Zustand** | Lightweight client-side state management |
-| **Zod** | Schema validation |
+| **Next.js Route Handlers** | REST endpoints under `src/app/api/**` |
+| **PostgreSQL** via **Supabase** | Primary data store (`@supabase/supabase-js`) |
+| **SQLite** (`better-sqlite3`) | Embedded fallback at `db/custom.db` |
+| **Prisma 8** | Schema source of truth; client generated to `src/generated/prisma` |
+| **Zustand 5** | Client state (quote, compare, currency) |
+| **Zod 4** | Intake validation (`src/lib/inquiry-schema.ts`) |
+| **HMAC-signed sessions** | Admin and patient cookies, `node:crypto` + Web Crypto |
 
-### Developer Experience
+### Developer experience
 
 | Tool | Purpose |
 |------|---------|
-| **Bun** | JavaScript runtime, package manager, and test runner |
-| **ESLint** | Code linting with Next.js config |
-| **TypeScript 6** | Strict mode type checking |
-| **tw-animate-css** | CSS animation utilities for Tailwind |
+| **Bun** | Runtime, package manager, lockfile (`bun.lock`) |
+| **Vitest 5 + Testing Library + jsdom** | Unit and component tests |
+| **ESLint 10** (`eslint-config-next`) | Linting |
+| **Turbopack** | Dev and build bundler (`turbopack.root` pinned in `next.config.ts`) |
 
 ---
 
 ## Architecture
 
-### Application Architecture
+### Request flow
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Client (Browser)                      │
-│─┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
-│  │  Next.js  │ │ Zustand  │ │ next-intl│ │next-themes│  │
-│  │App Router │ │ Stores   │ │ i18n     │ │ Theme     │  │
-│ ─┘ └──────────┘ └──────────┘ └──────────┘  │
-│        │                                                │
-│  ┌─────▼──────────────────────────────────────────┐     │
-│  │         React Server / Client Components        │     │
-│  │  ┌─────────┐ ┌──────────┐ ┌────────────────┐   │     │
-│  │  │ Sections│ │ UI (shadn│ │ Shared Hooks    │   │     │
-│  │  │ (mediserve)│ │  /radix) │ │ (useApi, etc.)  │   │     │
-│  │  └─────────┘ └──────────┘ └ │
-│  └────────────────────────────────────────────────┘     │
-└──────────────────────────┬──────────────────────────────┘
-                           │ HTTP / JSON
-┌──────────────────────────▼──────────────────────────────┐
-│                Next.js API Routes (serverless)           │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   │
-│  │/api/     │ │/api/     │ │/api/     │ │/api/     │   │
-│  │hospitals │ │doctors   │ │procedures│ │quote     │   │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘   │
-└──────────────────────────┬──────────────────────────────┘
-                           │ Prisma ORM
-┌──────────────────────────▼──────────────────────────────┐
-│                    SQLite Database                        │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   │
-│  │ Hospitals│ │ Doctors  │ │Procedures│ │Quotes    │   │
-│  │ Articles │ │Reviews   │ │Testimoni-│ │Destina-  │   │
-│  │          │ │          │ │als       │ │tions     │   │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘   │
-└─────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+  B[Browser] -->|HTTP JSON| H[Next.js Route Handlers src/app/api]
+  H --> D[db adapter src/lib/db.ts]
+  D -->|primary| S[Supabase PostgreSQL]
+  D -->|fallback / offline| Q[SQLite db/custom.db]
+  D -->|articles only| F[fallbackArticles src/lib/articles-data.ts]
+  B -->|HMAC cookie| A[Admin /auth]
+  B -->|HMAC cookie| P[Patient /portal]
 ```
 
-### Component Architecture
+### Database adapter
 
-Each landing page section follows a consistent pattern:
+`src/lib/db.ts` exports a single `db` object that mirrors the Prisma surface used by the app
+(`hospital`, `doctor`, `procedure`, `article`, `destination`, `testimonial`, `patientReview`,
+`quoteRequest`, `medicalInquiry`, `medicalReport`) with `findMany`, `findUnique`/`findFirst`,
+`create`, `update`, `delete`, `deleteMany`, `count`.
+
+Per call it tries Supabase first; on error or empty result it falls back to `better-sqlite3`
+(`db/custom.db`), lazily required. Articles additionally merge the static
+`fallbackArticles` catalog, deduplicated by normalized title.
+
+> JSON-string columns (`Hospital.specialities`, `Procedure.destinations`) are parsed on read by
+> `parseSpecialities` / `parseStringArray`.
+
+### Component architecture
 
 ```
-Section (parent component)
-├── SectionWrapper (shared boilerplate: bg, container, heading)
-│   ├── Sub-component 1 (extracted business logic)
-│   ├── Sub-component 2
-│   └── ...
-└── Data from useApi<T> hook or inline fetch
+Page (app/**/page.tsx)
+└── Section
+    ├── SectionWrapper (bg, container, badge, heading, decorative blobs)
+    │   ├── sub-components (pure presentational)
+    │   └── SkeletonCard while loading
+    └── useApi<T> for JSON fetches
 ```
 
-This architecture enforces:
-- **Separation of concerns**: Each file has a single responsibility
-- **Reusability**: SectionWrapper, SkeletonCard, and useApi are shared across sections
-- **Testability**: Pure presentational sub-components accept props only
-- **Maintainability**: Component files average under 150 lines
+- `SectionWrapper` — shared section chrome with `white | sky | dark | slate | slate-reverse | slate-solid` variants; used by landing sections.
+- `useApi<T>(url, deps)` — fetch + loading + error + unmount cancellation.
+- `SkeletonCard` — `card | doctor | list-item` placeholders with `count` / `gridCols`.
 
 ---
 
@@ -177,548 +179,380 @@ This architecture enforces:
 
 ### Prerequisites
 
-- **Bun** v1.3+ (recommended) or Node.js 20+
-- Git
+- **Bun** 1.3+ (Node 20+ works but Bun is the supported path)
+- A Supabase project (URL + anon/publishable key) **or** the checked-in SQLite file for local-only runs
 
 ### Installation
 
 ```bash
-# Clone the repository
 git clone https://github.com/Xenonesis/health-board.git
 cd health-board
-
-# Install dependencies
 bun install
 
-# Set up the database (creates SQLite file + generates Prisma client)
+# Prisma client → src/generated/prisma
 bun run db:generate
+
+# Optional: apply schema to the configured DATABASE_URL (Supabase)
 bun run db:push
 
-# Seed the database with sample data
+# Optional: seed hospitals, doctors, procedures, articles, destinations, testimonials
 bun prisma/seed.ts
+bun prisma/seed-reviews.ts
 
-# Start the development server
-bun run dev
+bun run dev        # http://localhost:3000
 ```
 
-The app will be available at `http://localhost:3000`.
-
-### Available Scripts
+### Scripts
 
 | Script | Description |
 |--------|-------------|
-| `bun run dev` | Start Next.js dev server (port 3000) with logging |
-| `bun run build` | Build optimized production bundle + standalone output |
-| `bun run start` | Start production server from standalone build |
-| `bun run lint` | Run ESLint across the project |
-| `bun run db:generate` | Regenerate Prisma client |
-| `bun run db:push` | Push schema to SQLite (accept data loss) |
-| `bun run db:migrate` | Run Prisma migrations in dev mode |
-| `bun run db:reset` | Reset database via migration reset |
+| `bun run dev` | `next dev -p 3000` |
+| `bun run build` | `next build` + `scripts/copy-standalone.js` (copies `public/` and `.next/static` into `.next/standalone`) |
+| `bun run start` | `node .next/standalone/server.js` |
+| `bun run lint` | `eslint .` |
+| `bun test` | `vitest run` |
+| `bun run test:watch` | `vitest` |
+| `bun run db:generate` | `prisma generate` |
+| `bun run db:push` | `prisma db push --accept-data-loss` |
+| `bun run db:migrate` | `prisma migrate dev` |
+| `bun run db:reset` | `prisma migrate reset` |
 
-### Environment Variables
+### Environment variables
 
-Create a `.env.local` file in the project root:
+`.env.example` is the reference; `.env.local` is git-ignored.
 
 ```env
-# Database (SQLite — defaults work out of the box)
-DATABASE_URL="file:./custom.db"
+# Primary Postgres (Supabase transaction pooler or direct connection)
+DATABASE_URL="postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres"
+DIRECT_URL="postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres"
 
-# Next.js
+# Supabase client
+NEXT_PUBLIC_SUPABASE_URL="https://[REF].supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="[ANON_KEY]"
+SUPABASE_SERVICE_ROLE_KEY="[SERVICE_ROLE_KEY]"
+
+# Admin
+ADMIN_USERNAME=admin
+ADMIN_EMAIL=admin@mediserveindia.com
+ADMIN_PASSWORD=MediserveAdmin@2026
+ADMIN_SESSION_SECRET="[random-32b]"
+
+# Patient portal
+PATIENT_SESSION_SECRET="[random-32b]"
+
+# App
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
-No external services are required for local development — the entire application runs with SQLite.
+Without Supabase env vars the app falls back to `db/custom.db` for all reads. Demo patient login
+(`patient@mediserveindia.com` / `MSI-2026-100001`) is synthesized when no matching inquiry exists.
 
 ---
 
 ## Project Structure
 
 ```
-mediserve/
-├── db/                          # SQLite database files
-│   └── custom.db
-├── download/                    # Generated/build artifacts directory
-│   └── README.md
-├── examples/                    # Reference implementations
-│   └── websocket/               # WebSocket chat server example
-│       ├── server.ts            # Socket.IO server
-│       └── frontend.tsx         # Chat client component
-├── messages/                    # i18n message files
-│   ├── en.json                  # English translations
-│   └── hi.json                  # Hindi translationsी)
-├── prisma/                      # Database schema and seeds.prisma            # 7 models: Hospital, Doctor, Procedure, etc.
-│   ├── seed.ts                  # Full database seed script
-│   ├── seed-reviews.ts          # Additional review seeding
-│   └── fix-images.ts            # Image URL migration utility
-├── public/                      # Static assets
-│   ├── images/                  # Hero background, doctor portraits, CTAs
-│   ├── logo.svg                 # Brand logo
-│   └── favicon.ico
+health-board/
+├── bun.lock / package.json
+├── next.config.ts            # standalone (non-Vercel), next-intl plugin, security headers, sharp
+├── proxy.ts                  # edge proxy: HSTS, CSP (enforced in prod), frame/referrer policies
+├── Caddyfile                 # :81 reverse proxy → :3000 with X-TransformPort routing
+├── components.json           # shadcn new-york / neutral / lucide
+├── prisma/
+│   ├── schema.prisma         # 10 models, postgresql datasource, prisma-client generator
+│   ├── seed.ts               # hospitals, doctors, procedures, articles, destinations, testimonials
+│   ├── seed-reviews.ts       # patient reviews
+│   └── fix-images.ts         # image URL migration
+├── db/
+│   ├── custom.db             # SQLite fallback (git-ignored)
+│   └── system-settings.json  # admin settings store
+├── storage/medical-reports/  # private uploads (outside public/)
+├── messages/                 # en.json, hi.json
+├── scripts/                  # copy-standalone.js, seed helpers, e2e-suite.js
+├── public/                   # hero imagery, logos, favicons, site.webmanifest, robots.txt
 ├── src/
-│   ├── app/                     # Next.js App Router
-│   │   ├── globals.css          # Tailwind + custom medical theme
-│   │   ├── layout.tsx           # Root layout: fonts, providers, metadata
-│   │   ├── page.tsx             # Landing page (composes all sections)
-│   │   └── api/                 # REST API endpoints
-│   │       ├── route.ts         # Health check (GET /api)
-│   │       ├── articles/route.ts
-│   │       ├── cost-calculator/route.ts
-│   │       ├── destinations/route.ts
-│   │       ├── doctors/route.ts
-│   │       ├── hospitals/route.ts
-│   │       ├── procedures/route.ts
-│   │       ├── quote/route.ts
-│   │       ├── reviews/route.ts
-│   │       ├── search/route.ts
-│   │       └── testimonials/route.ts
+│   ├── app/
+│   │   ├── layout.tsx        # fonts (Inter / Inconsolata / Playfair Display), providers, metadata
+│   │   ├── page.tsx          # landing composition
+│   │   ├── sitemap.ts        # static pages + article URLs
+│   │   ├── api/              # route handlers (below)
+│   │   ├── admin/            # dashboard, leads, patients, treatments, hospitals, doctors, cms, settings, login
+│   │   ├── portal/           # patient dashboard, login, signup → /medical-inquiry, status
+│   │   ├── medical-inquiry/  # 4-step intake
+│   │   ├── hospitals/ doctors/ treatments/ blog/ about/ contact/ cost-calculator/
+│   │   └── pulse-fit/        # secondary demo surface
 │   ├── components/
-│   │   ├── mediserve/             # Domain-specific section components
-│   │   │   ├── section-wrapper.tsx   # Shared section boilerplate
-│   │   │   ├── skeleton-card.tsx     # Reusable loading skeletons
-│   │   │   ├── header.tsx            # Responsive nav with mega-menu
-│   │   │   ├── footer.tsx            # 6-column footer + newsletter CTA
-│   │   │   ├── hero.tsx              # Hero section (composes sub-components)
-│   │   │   ├── hero-search.tsx       # Tabbed search with autocomplete
-│   │   │   ├── hero-trust-badges.tsx # Trust indicator badges
-│   │   │   ├── hero-stats.tsx        # Animated counter stats
-│   │   │   ├── popular-procedures.tsx# Category-filtered procedure grid
-│   │   │   ├── how-it-works.tsx      # 5-step journey visualization
-│   │   │   ├── featured-in.tsx       # Media logos bar
-│   │   │   ├── testimonials.tsx      # Auto-advancing testimonial carousel
-│   │   │   ├── featured-hospitals.tsx# Horizontally scrollable hospital cards
-│   │   │   ├── cost-calculator.tsx   # Treatment cost estimator
-│   │   │   ├── calculator-form.tsx   # Cost calculator input controls
-│   │   │   ├── cost-result-panel.tsx # Cost breakdown display
-│   │   │   ├── patient-reviews.tsx   # Review listing + submission
-│   │   │   ├── review-card.tsx       # Individual review display
-│   │   │   ├── review-form.tsx       # Review submission form
-│   │   │   ├── review-sidebar.tsx    # Summary stats + filter
-│   │   │   ├── accreditations.tsx    # Accreditation badges grid
-│   │   │   ├── popular-destinations.tsx # Destination cards
-│   │   │   ├── teleconsultation-cta.tsx  # Telemedicine CTA section
-│   │   │   ├── why-use-mediserve.tsx   # Value proposition grid
-│   │   │   ├── top-specialities.tsx  # Doctors + treatments tabbed section
-│   │   │   ├── faq-section.tsx       # Searchable FAQ accordion
-│   │   │   ├── recent-articles.tsx   # Blog article grid
-│   │   │   ├── newsletter.tsx        # Email subscription form
-│   │   │   ├── quote-modal.tsx       # Lead generation dialog
-│   │   │   ├── quote-form.tsx        # Quote request form fields
-│   │   │   ├── quote-success.tsx     # Post-submission success screen
-│   │   │   ├── compare-hospitals.tsx # Compare button + floating bar
-│   │   │   ├── comparison-table.tsx  # Side-by-side comparison table
-│   │   │   ├── sticky-contact.tsx    # Fixed mobile contact button
-│   │   │   ├── scroll-progress.tsx   # Reading progress indicator
-│   │   │   ├── animated-counter.tsx  # Number animation utility
-│   │   │   └── top-bar.tsx           # Top notification bar
-│   │   ├── ui/                  # shadcn/ui primitives (40+ components)
-│   │   └── theme-provider.tsx   # Dark mode provider wrapper
-│   └── lib/                     # Shared utilities
-│       ├── types.ts             # Canonical TypeScript interfaces
-│       ├── utils.ts             # cn(), formatPrice(), formatPriceShort()
-│       ├── db.ts                # Prisma client singleton
-│       ├── quote-store.ts       # Zustand store for quote modal
-│       ├── compare-store.ts     # Zustand store for hospital comparison
-│       └── hooks/
-│           └── use-api.ts       # Generic data-fetching hook
-├── next.config.ts              # Next.js configuration
-├── postcss.config.mjs          # PostCSS + Tailwind config
-├── tsconfig.json               # TypeScript strict mode config
-├── package.json                # Dependencies and scripts
-└── README.md                   # This file
+│   │   ├── mediserve/        # landing sections, header/footer, quote modal, comparison drawer, charts
+│   │   ├── admin/            # dashboard, navbar, leads table/detail, managers (cms/doctors/hospitals/patients/settings/treatments)
+│   │   ├── portal/           # patient navbar, dashboard, case tracker
+│   │   ├── medical-inquiry/  # 4 steps, form fields, progress, trust sidebar, container
+│   │   ├── treatments/ doctors/ doctor-profile/ contact/
+│   │   ├── ui/               # 50+ shadcn primitives + brand-logo, pulse-fit hero, demo
+│   │   └── theme-provider.tsx
+│   ├── lib/
+│   │   ├── db.ts             # Supabase → SQLite → static fallback adapter
+│   │   ├── supabase.ts       # anon + service-role clients
+│   │   ├── auth.ts           # admin HMAC sessions + credential check
+│   │   ├── patient-auth.ts   # patient HMAC sessions
+│   │   ├── inquiry-schema.ts # Zod steps, file limits, reference generator, WhatsApp link
+│   │   ├── compare-store.ts / comparison-store.ts / currency-store.ts / quote-store.ts
+│   │   ├── articles-data.ts / country-data.ts / types.ts / utils.ts
+│   │   └── hooks/use-api.ts
+│   ├── i18n/                 # routing.ts (en, hi, as-needed), request.ts
+│   ├── hooks/                # use-mobile, use-toast
+│   └── generated/prisma/     # generated client
+├── messages/{en,hi}.json
+├── supabase/                 # supabase-schema.sql, backup SQL
+└── *.md                      # README, PRD, DESIGN, PLAN, worklog, designplan
 ```
 
 ---
 
-## Database Schema
+## Database & Storage
 
-The application uses **SQLite** via **Prisma 7** with 7 models:
+Prisma schema: `prisma/schema.prisma` (datasource `postgresql`, generator output
+`src/generated/prisma`). Ten models:
 
 ### Hospital
-Stores hospital profiles with accreditation status and specialities stored as a JSON string array.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| name | String | Hospital name |
-| location | String | City/region |
-| country | String | Country |
-| rating | Float (default 4.5) | Average patient rating |
-| reviews | Int | Review count |
-| accredited | Boolean | JCI/NABH accreditation status |
-| featured | Boolean | Featured listing flag |
-| specialities | String (JSON) | Array of medical specialities |
-| image | String | Photo URL |
+`id`, `name`, `location`, `country`, `image`, `description`, `rating` (4.5), `reviews`,
+`accredited` (true), `featured` (false), `specialities` (JSON string array), timestamps.
 
 ### Doctor
-Individual doctor profiles linked to hospitals.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| name | String | Doctor name |
-| speciality | String | Medical speciality |
-| hospital | String | Affiliated hospital name |
-| location | String | Practice location |
-| experience | Int (default 10) | Years of experience |
-| rating | Float (default 4.5) | Patient rating |
-| reviews | Int | Review count |
-| qualifications | String | Degrees and certifications |
-| about | String | Professional bio |
-| image | String | Profile photo URL |
+`id`, `name`, `speciality`, `hospital`, `location`, `image`, `experience` (10), `rating`,
+`reviews`, `qualifications`, `about`, timestamps.
 
 ### Procedure
-Medical procedures with pricing and destination availability.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| name | String | Procedure name |
-| category | String | Medical category (Cardiology, Orthopedics, etc.) |
-| startingPrice | Int | Base price in configured currency |
-| inrPrice | Int? | Price in INR (optional override) |
-| priceCurrency | String (default "INR") | Currency code |
-| destinations | String (JSON) | Available destination countries |
-| duration | String | Typical treatment duration |
-| icon | String | Icon identifier for UI rendering |
-| image | String | Procedure image |
-
-### PatientReview
-Patient-submitted reviews with helpfulness voting.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| patientName | String | Display name |
-| country | String | Patient's home country |
-| treatment | String | Treatment received |
-| hospital | String | Hospital name |
-| rating | Int (1-5) | Star rating |
-| title | String | Review headline |
-| content | String | Detailed review text |
-| helpful | Int (default 0) | Helpfulness vote count |
-| verified | Boolean (default false) | Verification status |
-
-### Testimonial
-Curated success stories displayed in the carousel.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| patientName | String | Display name |
-| country | String | Home country |
-| flag | String | Emoji flag |
-| treatment | String | Treatment received |
-| hospital | String | Hospital name |
-| rating | Int (1-5) | Star rating |
-| content | String | Testimonial text |
-| image | String | Patient photo |
+`id`, `name`, `category`, `description`, `image`, `icon`, `startingPrice`, `inrPrice?`,
+`priceCurrency` ("INR"), `destinations` (JSON string array), `duration`, timestamps.
 
 ### Article
-Knowledge center / blog content.
+`id`, `title`, `excerpt`, `content`, `image`, `category`, `author`, `publishedAt`, `readTime` (5), timestamps.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| title | String | Article headline |
-| excerpt | String | Short summary |
-| content | String | Full article body |
-| category | String | Article category |
-| author | String | Author name |
-| publishedAt | DateTime | Publication date |
-| readTime | Int (default 5) | Estimated reading time (minutes) |
-| image | String | Featured image |
+### Testimonial
+`id`, `patientName`, `country`, `flag`, `treatment`, `hospital`, `image`, `rating` (5), `content`, timestamps.
+
+### PatientReview
+`id`, `patientName`, `country`, `treatment`, `hospital`, `rating` (5), `title`, `content`,
+`helpful` (0), `verified` (false), timestamps.
 
 ### QuoteRequest
-Lead generation records from the quote modal.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| name | String | Patient name |
-| email | String | Email address |
-| phone | String | Phone number |
-| country | String | Home country |
-| procedure | String | Treatment of interest |
-| message | String | Additional details |
-| status | String (default "new") | Lead status (new, contacted, converted) |
+`id`, `name`, `email`, `phone`, `country`, `procedure`, `message`, `status` ("new"), timestamps.
 
 ### Destination
-Medical tourism destination profiles.
+`id`, `name`, `country`, `currency` ("INR"), `image`, `description`, `hospitals`, `treatments`, timestamps.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| id | String (cuid) | Primary key |
-| name | String | Destination name |
-| country | String | Country |
-| currency | String (default "INR") | Local currency |
-| image | String | Photo URL |
-| description | String | Brief overview |
-| hospitals | Int | Number of partner hospitals |
-| treatments | Int | Number of available treatments |
+### MedicalInquiry
+Rich intake record with unique `referenceNumber` (`MSI-YYYY-XXXXXX`), patient demographics
+(`patientName`, `email`, `phone`, `whatsapp`, `country`, `city?`, `age`, `gender`), clinical
+section (`treatmentId?`, `treatmentName`, `treatmentOther?`, `diagnosis`, `medicalHistory?`,
+`currentCondition?`), preferences (`preferredHospitalId?`, `preferredHospitalName?`,
+`preferredCity?`, `travelTimeline?`, `additionalNotes?`), workflow (`status` = "New",
+`assignedTo?`, `staffNotes?`, `nextFollowUpAt?`), relation `reports MedicalReport[]`, timestamps.
+
+`InquiryStatus` (in `src/lib/types.ts`): `New`, `Contacted`, `Reports Pending`, `Reports Received`,
+`Under Review`, `Hospital Coordination`, `Treatment Proposal Shared`, `Follow-up`, `Converted`,
+`Lost`, `Closed`.
+
+### MedicalReport
+`id`, `inquiryId` (cascade delete), `fileName`, `storagePath`, `fileType`, `fileSize`, `createdAt`.
+
+### Uploads
+
+`POST /api/upload` accepts multipart `file`, enforces 10 MB and
+`application/pdf | image/jpeg | image/png`, renames to `Date.now()_<uuid>.<ext>`, and writes to
+`storage/medical-reports/` (never `public/`). Downloads are streamed only through
+`GET /api/inquiries/[id]/reports/[reportId]` to authenticated staff or the owning patient.
 
 ---
 
 ## API Reference
 
-All API routes are server-rendered (dynamic) and return JSON responses.
+All handlers live in `src/app/api/**/route.ts`. Dynamic params are `Promise`-wrapped (Next 16).
 
-### `GET /api/hospitals`
-Fetch hospitals with optional filters.
+### Public
 
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| featured | `"true"` | Filter to featured hospitals only |
-| country | string | Filter by country |
-| q | string | Search by name, location, or description |
-| limit | number | Maximum results |
+| Method | Path | Notes |
+|--------|------|-------|
+| GET | `/api` | Health ping (`{ message: "Hello, world!" }`) |
+| GET | `/api/hospitals` | `featured`, `country`, `q`, `limit` → `{ hospitals }` |
+| GET | `/api/doctors` | `speciality`, `q`, `limit` → `{ doctors }` |
+| GET | `/api/doctors/[id]` | Single doctor or 404 |
+| GET | `/api/procedures` | `category`, `featured`, `q`, `limit` → `{ procedures }` |
+| GET | `/api/articles` | `category`, `limit` → `{ articles }` |
+| GET | `/api/articles/[id]` | `{ article }` or 404 |
+| GET | `/api/destinations` | `{ destinations }` |
+| GET | `/api/testimonials` | `{ testimonials }` |
+| GET | `/api/reviews` | `treatment`, `hospital`, `limit` → `{ reviews, summary }` |
+| POST | `/api/reviews` | `{ patientName, country, treatment, hospital, rating, title, content }` |
+| PATCH | `/api/reviews?id=<id>` | Increment `helpful` |
+| GET/POST | `/api/cost-calculator` | GET params `procedureId, destination, roomType, companions, days, currency`; POST same as JSON body → itemized `{ breakdown, total, currency, procedure, destination, ... }` |
+| POST | `/api/quote` | `{ name, email, phone, country, procedure, message }` → `{ success, id, message }` |
+| GET | `/api/quote` | Recent quotes (**admin session required**) |
+| GET | `/api/search` | `q`, `type` = `all | procedure | hospital | doctor` |
+| POST | `/api/newsletter` | `{ email }` |
+| POST | `/api/upload` | Multipart `file` (10 MB, PDF/JPG/PNG) → `{ success, file }` |
+| POST | `/api/inquiries` | Validated 4-step intake → `{ inquiry: { id, referenceNumber, ... }, message }` |
+| GET | `/api/patient/inquiry/[reference]` | Public case lookup by reference / id / email → sanitized `case` |
+| POST | `/api/patient/auth/login` | `{ identifier }` (reference or email) → patient cookie |
+| POST | `/api/patient/auth/logout` | Clears patient cookie |
+| GET | `/api/patient/dashboard` | Inquiries for the patient session |
 
-**Response:** `{ hospitals: Hospital[] }`
+### Admin (session required)
 
-**Example:** `/api/hospitals?featured=true&limit=4`
-
-### `GET /api/doctors`
-Fetch doctors filtered by speciality.
-
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| speciality | string | Medical speciality filter |
-| limit | number | Maximum results |
-
-**Response:** `{ doctors: Doctor[] }`
-
-### `GET /api/procedures`
-Fetch procedures with optional filters.
-
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| category | string | Filter by medical category |
-| limit | number | Maximum results |
-
-**Response:** `{ procedures: Procedure[] }`
-
-### `GET /api/reviews`
-Fetch patient reviews.
-
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| treatment | string | Filter by treatment type |
-
-**Response:** `{ reviews: Review[], summary: ReviewSummary }`
-
-The response includes a `summary` object with `avgRating`, `total`, and `distribution` (percentage breakdown by star rating).
-
-### `POST /api/reviews`
-Submit a new patient review.
-**Body:** `{ patientName, country, treatment, hospital, rating, title, content }`
-
-### `PATCH /api/reviews?id=<id>`
-Upvote a review as helpful (increments the helpful count).
-
-### `GET /api/testimonials`
-Fetch curated patient testimonials.
-
-**Response:** `{ testimonials: Testimonial[] }`
-
-### `GET /api/articles`
-Fetch blog articles.
-
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| category | string | Filter by category |
-| limit | number | Maximum results |
-
-### `GET /api/destinations`
-Fetch medical tourism destinations.
-
-**Response:** `{ destinations: Destination[] }`
-
-### `GET /api/search`
-Unified search across procedures, hospitals, and doctors.
-
-**Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| q | string | Search query |
-| type | `"procedure"` \| `"hospital"` \| `"doctor"` | Search domain |
-
-**Response:** `{ procedures?, hospitals?, doctors? }`
-
-### `POST /api/cost-calculator`
-Calculate estimated treatment cost based on parameters.
-
-**Body:** `{ procedureId, destination, roomType, companions, days, currency }`
-
-**Response:** `{ breakdown: { medical, accommodation, companions, logistics, discount }, total, currency, procedure, destination, ... }`
-
-### `POST /api/quote`
-Submit a new quote request (lead generation).
-
-**Body:** `{ name, email, phone, country, procedure, message }`
-
-**Response:** `{ success: true, id, message }`
-
-### `GET /api/quote`
-Fetch recent quote requests (admin).
+| Method | Path | Notes |
+|--------|------|-------|
+| POST | `/api/admin/auth/login` | `{ identifier, password, rememberMe }` → admin cookie |
+| POST | `/api/admin/auth/logout` | Clears admin cookie |
+| GET | `/api/admin/auth/me` | Current session payload |
+| GET | `/api/admin/stats` | Dashboard: counts, status funnel, countries, specialties, hospitals, monthly trends, recent leads |
+| GET/POST | `/api/admin/treatments` · `/api/admin/treatments/[id]` (GET/PUT/DELETE) | Procedures |
+| GET/POST | `/api/admin/hospitals` · `/api/admin/hospitals/[id]` (GET/PUT/DELETE) | Hospitals |
+| GET/POST | `/api/admin/doctors` · `/api/admin/doctors/[id]` (GET/PUT/DELETE) | Doctors |
+| GET/POST | `/api/admin/cms` · `/api/admin/cms/[id]` (GET/PUT/DELETE) | Articles |
+| GET | `/api/admin/patients` | `status` filter → patient records |
+| GET/POST | `/api/admin/settings` | `db/system-settings.json` (defaults: platform, currency, notifications, security) |
+| GET | `/api/inquiries` | `search`, `status`, `page`, `limit` (50) → `{ inquiries, pagination }` |
+| GET | `/api/inquiries/[id]` | Single inquiry + reports (admin or owning patient) |
+| PATCH | `/api/inquiries/[id]` | `{ status?, assignedTo?, staffNotes?, nextFollowUpAt? }` |
+| GET | `/api/inquiries/[id]/reports/[reportId]` | Private report download |
 
 ---
 
 ## Component Library
 
-### Shared Infrastructure Components
+### Shared infrastructure
 
-These components were created to eliminate boilerplate duplication across the landing page:
-
-#### `SectionWrapper`
-Provides consistent section layout (backgrounds, containers, headings) with 6 visual variants. Used by 9+ sections.
+**`SectionWrapper`** — section chrome (`variant`: `white | sky | dark | slate | slate-reverse | slate-solid`, `decorated` blobs, `badge`, `badgeIcon`, `title`, `description`).
 
 ```tsx
-<SectionWrapper
-  id="section-id"
-  badge="SECTION BADGE"
-  badgeIcon={<Icon />}
-  title="Section Heading"
-  description="Section description text"
-  variant="white"        // white | sky | dark | slate | slate-reverse | slate-solid
-  decorated              // show decorative background blobs
->
+<SectionWrapper id="faq" badge="FAQ" badgeIcon={<HelpCircle />} title="Questions?" variant="white">
   {children}
 </SectionWrapper>
 ```
 
-#### `useApi<T>` Hook
-Generic data-fetching hook that centralizes the fetch/loading/error pattern. Automatically handles component unmount cancellation.
+**`useApi<T>(url, deps)`**
 
 ```tsx
-const { data, loading, error } = useApi<{ items: Item[] }>('/api/items', [dependency])
+const { data, loading, error } = useApi<{ hospitals: Hospital[] }>('/api/hospitals?limit=4')
 ```
 
-#### `SkeletonCard`
-Reusable loading placeholder with 3 visual variants. Accepts `count` and `gridCols` for layout.
+**`SkeletonCard`** — `<SkeletonCard count={4} variant="card" gridCols="grid-cols-4" />`
+(`card | doctor | list-item`).
 
-```tsx
-<SkeletonCard count={4} variant="card" gridCols="grid-cols-4" />
-// variant: 'card' | 'doctor' | 'list-item'
-```
+### shadcn/ui (50+)
 
-### UI Primitives (shadcn/ui)
-
-The project includes **40+ shadcn/ui components** built on Radix UI primitives, all accessible and theme-aware:
-
-`Accordion`, `AlertDialog`, `Alert`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `Calendar`, `Card`, `Carousel`, `Chart`, `Checkbox`, `Collapsible`, `Command`, `ContextMenu`, `Dialog`, `Drawer`, `DropdownMenu`, `Form`, `HoverCard`, `InputOTP`, `Input`, `Label`, `Menubar`, `NavigationMenu`, `Pagination`, `Popover`, `Progress`, `RadioGroup`, `Resizable`, `ScrollArea`, `Select`, `Separator`, `Sheet`, `Sidebar`, `Skeleton`, `Slider`, `Sonner`, `Switch`, `Table`, `Tabs`, `Textarea`, `Toaster`, `Toast`, `ToggleGroup`, `Toggle`, `Tooltip`
+`Accordion`, `AlertDialog`, `Alert`, `AspectRatio`, `Avatar`, `Badge`, `Breadcrumb`, `Button`,
+`Calendar`, `Card`, `Carousel`, `Chart`, `Checkbox`, `Collapsible`, `Command`, `ContextMenu`,
+`Dialog`, `Drawer`, `DropdownMenu`, `Form`, `HoverCard`, `InputOTP`, `Input`, `Label`, `Menubar`,
+`NavigationMenu`, `Pagination`, `Popover`, `Progress`, `RadioGroup`, `Resizable`, `ScrollArea`,
+`Select`, `Separator`, `Sheet`, `Sidebar`, `Skeleton`, `Slider`, `Sonner`, `Switch`, `Table`,
+`Tabs`, `Textarea`, `Toast`, `Toaster`, `Toggle`, `ToggleGroup`, `Tooltip` — plus project-specific
+`BrandLogo` / `BrandWordmark`, `PulseFitHero`, and demo surfaces.
 
 ---
 
 ## State Management
 
-The application uses **Zustand** for client-side state management with two stores:
+All client stores are Zustand (`src/lib/`):
 
-### `useQuoteStore`
-Controls the global quote request modal — any component across the app can open the modal with an optional pre-filled procedure name.
+### `useQuoteStore` (`quote-store.ts`)
 
-```tsx
-const { openModal, closeModal, isOpen, prefillProcedure } = useQuoteStore()
-openModal('Knee Replacement') // Opens modal with procedure pre-selected
+```ts
+const { isOpen, prefillProcedure, openModal, closeModal } = useQuoteStore()
+openModal('Knee Replacement')
 ```
 
-### `useCompareStore`
-Manages the hospital comparison feature — users can select up to 3 hospitals and view a side-by-side comparison sheet.
+### `useComparisonStore` (`comparison-store.ts`)
 
-```tsx
-const { selected, toggle, clear, isPanelOpen, openPanel, closePanel } = useCompareStore()
-toggle({ id, name, location, ... }) // Add/remove hospital from comparison
+Hospitals and doctors, max 3 each, persisted, with a global drawer (`isModalOpen`, `activeType`).
+
+```ts
+const { hospitals, doctors, toggleHospital, toggleDoctor, openComparison, closeComparison } =
+  useComparisonStore()
+toggleHospital({ id, name, location, country, ... })
 ```
+
+> `compare-store.ts` + `comparison-table.tsx` remain for the featured-hospital card grid; the
+> directory and drawer flows use `comparison-store.ts`. Both cap selection at 3.
+
+### `useCurrencyStore` (`currency-store.ts`)
+
+Persisted `USD | INR` toggle (default `USD`), consumed by pricing components and the admin/portal bars.
+
+### `useCompareStore` (`compare-store.ts`)
+
+Legacy panel store still wired into `comparison-table.tsx`.
 
 ---
 
-## Internationalization (i18n)
+## Internationalization
 
-The application supports **English** and **Hindi** using the `next-intl` framework.
+- Routes: `src/i18n/routing.ts` — `locales: ['en', 'hi']`, `defaultLocale: 'en'`, `localePrefix: 'as-needed'`.
+- Request config: `src/i18n/request.ts` (auto-discovered by `createNextIntlPlugin()`).
+- Provider: `NextIntlClientProvider` in `src/app/layout.tsx`; `<html lang>` follows `getLocale()`.
+- Messages: `messages/en.json`, `messages/hi.json` — grouped by `nav`, `hero`, `quote`, `cost`,
+  `howItWorks`, `faq`, `footer`, `common`.
 
-### Architecture
-
-```
-messages/
-├── en.json     # English translations
-└── hi.json     # Hindi translations (हिन्दी)
-
-src/app/layout.tsx
-  └── NextIntlClientProvider  # Wraps app with locale-aware provider
-```
-
-### Translation Structure
-
-Messages are organized by feature domain:
-- `nav` — Navigation labels
-- `hero` — Hero section text
-- `quote` — Quote modal labels and validation
-- `cost` — Cost calculator labels
-- `howItWorks` — Step labels
-- `faq` — FAQ content
-- `footer` — Footer content
-- `common` — Shared strings (language toggle, contact)
-
-### Adding a New Language
-
-1. Create `messages/{locale}.json` with the same key structure
-2. The locale is auto-detected via `next-intl`'s `getLocale()`
-3. Language switcher in the footer toggles between available locales
+There is no middleware-based locale negotiation; locale comes from next-intl's request config.
+Adding a language = add `messages/{locale}.json` + register in `routing.ts`.
 
 ---
 
-## Performance Optimizations
+## Security model
 
-### Build-Time Optimizations
+### Admin sessions
 
-- **Static Page Generation** — API routes are server-rendered on demand; landing page is statically generated where possible
-- **Standalone Output** — `next build` produces a `.next/standalone/` directory with only necessary files for production
-- **Image Uses `sharp` for automatic image resizing and format conversion
+- Credential check against `ADMIN_USERNAME` / `ADMIN_EMAIL` + `ADMIN_PASSWORD`
+  (default `admin` / `admin@mediserveindia.com` / `MediserveAdmin@2026` — **override in production**).
+- Token: `base64url(header).base64url(payload).base64url(HMAC-SHA256)` with
+  `ADMIN_SESSION_SECRET`; verified with `crypto.timingSafeEqual`; expiry enforced (`exp`).
+- Cookie `mediserve_admin_session`: `httpOnly`, `sameSite: lax`, `secure` in production,
+  `maxAge` = 30 days with "remember me" else 24 hours.
+- Pages under `/admin/**` redirect to `/admin/login`; APIs return 401 without a valid session.
 
-### Component-Level Optimizations
+### Patient sessions
 
-- **Code Splitting** — Each landing section is a separate component, enabling efficient chunk splitting
-- **Lazy Loading** — Components below the fold load naturally via React's streaming SSR
-- **useApi Hook** — Prevents memory leaks by canceling stale requests on unmount
-- **Skeleton Loading** — Consistent loading states prevent layout shift (CLS)
-- **Memoization** — `useMemo` for computed values (filtered lists, available destinations)
-- **Callback Stability** — `useCallback` for event handlers passed to child components
+- Login by case reference (`MSI-...`) or email against `medicalInquiry`.
+- Token signed with `PATIENT_SESSION_SECRET`; cookie `mediserve_patient_session`
+  (httpOnly, 30 days). `/portal` guards on `getPatientSession()`.
 
-### Asset Optimizations
+### Transport & browser hardening
 
-- **Font Loading** — Geist font with `swap` display strategy prevents invisible text (FOIT)
-- **CSS** — Tailwind's JIT compiler generates only used utility classes
-- **SVG Icons** — Lucide icons are tree-shaken, importing only used icons
-- **Background Images** — CSS gradients and decorative blobs use `blur-3xl` for performant visual effects
+- `next.config.ts` headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic off).
+- `proxy.ts` adds HSTS, stricter `X-Frame-Options: DENY`, and CSP (enforced in production,
+  report-only in dev).
+- Uploads: MIME + size allow-list, UUID names, private storage outside `public/`.
 
-### Data-Fetching Optimizations
+---
 
-- **Server Components** — Layout and metadata are server-rendered where possible
-- **API Routes** — Lightweight JSON responses without serialization overhead
-- **Prisma Client** — Singleton pattern prevents multiple database connections
+## Performance & tooling
+
+- **Turbopack** with pinned `turbopack.root`; standalone output except on Vercel
+  (`VERCEL` / `NEXT_PUBLIC_VERCEL_ENV` detection).
+- **Fonts** — `next/font/google` Inter (sans), Inconsolata (mono), Playfair Display (serif),
+  `display: swap`, CSS variables `--font-inter` / `--font-mono` / `--font-serif`.
+- **Images** — `next/image` with `sharp`; remote patterns open to `https://**`.
+- **Data** — client components fetch via `useApi`; server components render shells and metadata.
+  Prisma/Supabase clients are singletons; the SQLite handle is lazily created and reused.
+- **Static generation** — `sitemap.ts` emits static pages plus article URLs; landing sections are
+  code-split per component.
+- **Tests** — `src/lib/auth.test.ts`, `src/lib/inquiry-schema.test.ts`, `src/lib/utils.test.ts`,
+  `src/components/mediserve/section-wrapper.test.tsx`,
+  `src/components/medical-inquiry/medical-inquiry-container.test.tsx` (`bun test`).
 
 ---
 
 ## Deployment
 
-### Build for Production
+### Local / Node / Docker (standalone)
 
 ```bash
-bun run build
+bun run build      # next build + copy public/ and static/ into .next/standalone
+bun run start      # node .next/standalone/server.js
 ```
 
-This produces a standalone deployment in `.next/standalone/`:
-- Copy `public/` into `.next/standalone/`
-- Copy `.next/static/` into `.next/standalone/.next/static/`
-- Start with `bun .next/standalone/server.js`
-
-### Docker Deployment
-
-A minimal Dockerfile:
+Docker sketch:
 
 ```dockerfile
 FROM oven/bun:1 AS builder
@@ -737,59 +571,28 @@ EXPOSE 3000
 CMD ["bun", "server.js"]
 ```
 
-### Environment Variables for Production
+### Vercel
 
-```env
-# Database (SQLite file path)
-DATABASE_URL="file:./custom.db"
+Set `DATABASE_URL`, `DIRECT_URL`, Supabase keys, `ADMIN_*`, `PATIENT_SESSION_SECRET`.
+`next.config.ts` drops `output: "standalone"` automatically on Vercel.
 
-# Application URL
-NEXT_PUBLIC_APP_URL="https://your-domain.com"
+### Reverse proxy
 
-# Optional: Prisma debug logging
-# PRISMA_LOG_LEVEL="info"
-```
+`Caddyfile` terminates on `:81`, forwards to `:3000`, and honors `?XTransformPort=` for
+multi-port local routing. In production place behind TLS with HSTS at the edge.
 
 ---
 
 ## Contributing
 
-### Code Style
-
-- **TypeScript strict mode** is enabled — avoid `any` types
-- **Functional components** with hooks — no class components
-- **Named exports** — prefer `export function ComponentName` over default exports
-- **Co-located sub-components** — extracted pieces live in separate files within `src/components/mediserve/`
-- **CSS** uses Tailwind utility classes — custom CSS only in `globals.css` for animations and medical theme
-
-### Pull Request Process
-
-1. Create a feature branch from `main`
-2. Make changes with descriptive commit messages
-3. Run `bun run build` to verify compilation
-4. Run `bun run lint` to check for linting issues
-5. Submit a pull request with a clear description of changes
-
-### Adding a New Section
-
-1. Create a new component file in `src/components/mediserve/`
-2. Use `SectionWrapper` for consistent layout
-3. Use `useApi<T>` for data fetching
-4. Use `SkeletonCard` for loading states
-5. Import shared types from `@/lib/types`
-6. Add the component to `src/app/page.tsx`
-7. Wire up any API routes in `src/app/api/`
+- **TypeScript strict** — avoid `any` in new code (existing `db.ts` uses narrow `any` at the
+  adapter boundary).
+- **Functional components + hooks**, named exports for sections, co-located sub-components.
+- **Tailwind utilities** — custom CSS confined to `globals.css` (theme tokens, animations).
+- **New section**: add under `src/components/mediserve/`, compose with `SectionWrapper`, load with
+  `useApi`, placeholder with `SkeletonCard`, then wire into `src/app/page.tsx`.
+- **Before PR**: `bun run lint`, `bun test`, `bun run build`.
 
 ---
 
-## License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  Built with ❤️ for patients worldwide | MediserveIndia Technologies Pvt. Ltd.
-  <br>
-  New Delhi, India
-</p>
+Built for patients worldwide · MediserveIndia, New Delhi, India
