@@ -112,7 +112,7 @@ export function QuoteForm({ form, submitting, prefillProcedure, onFormChange, on
               value={form.name}
               onChange={e => set('name', e.target.value)}
               className="w-full h-10 px-3.5 rounded-lg border border-border/80 bg-background text-xs font-normal text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all shadow-2xs"
-              placeholder="e.g. John Doe or Fatima Ali"
+              placeholder="e.g. John Doe or Jane Smith"
             />
           </div>
           <div className="space-y-1.5">

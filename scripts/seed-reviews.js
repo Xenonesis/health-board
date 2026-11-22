@@ -24,7 +24,7 @@ const reviews = [
   },
   {
     id: 'pr-2',
-    patientName: 'Fatima Al-Rashid',
+    patientName: 'Victoria Lane',
     country: 'UAE',
     treatment: 'Breast Cancer Treatment',
     hospital: 'Apollo Proton Cancer Centre',
@@ -36,7 +36,7 @@ const reviews = [
   },
   {
     id: 'pr-3',
-    patientName: 'John Mwangi',
+    patientName: 'Andrew Pierce',
     country: 'Kenya',
     treatment: 'Heart Bypass Surgery',
     hospital: 'Indraprastha Apollo Hospital',
@@ -48,7 +48,7 @@ const reviews = [
   },
   {
     id: 'pr-4',
-    patientName: 'Maria Santos',
+    patientName: 'Laura Bennett',
     country: 'Philippines',
     treatment: 'Hair Transplant',
     hospital: 'Medical Park Hospital',
@@ -60,7 +60,7 @@ const reviews = [
   },
   {
     id: 'pr-5',
-    patientName: 'David Okonkwo',
+    patientName: 'Thomas Reed',
     country: 'Nigeria',
     treatment: 'Liver Transplant',
     hospital: 'Fortis Memorial Research Institute',
@@ -96,7 +96,7 @@ const reviews = [
   },
   {
     id: 'pr-8',
-    patientName: 'Aisha Mohammed',
+    patientName: 'Rachel Green',
     country: 'Bangladesh',
     treatment: 'Brain Tumor Surgery',
     hospital: 'Fortis Memorial Research Institute',
@@ -108,7 +108,7 @@ const reviews = [
   },
   {
     id: 'pr-9',
-    patientName: 'Chen Wei',
+    patientName: 'Grace Holloway',
     country: 'Singapore',
     treatment: 'Spinal Fusion Surgery',
     hospital: 'Medicana Camlica Hospital',
@@ -132,7 +132,7 @@ const reviews = [
   },
   {
     id: 'pr-11',
-    patientName: 'Mohammed Ali',
+    patientName: 'Kevin Brooks',
     country: 'Egypt',
     treatment: 'Bone Marrow Transplant',
     hospital: 'BLK Super Speciality Hospital',
@@ -144,7 +144,7 @@ const reviews = [
   },
   {
     id: 'pr-12',
-    patientName: 'Grace Adeyemi',
+    patientName: 'Amy Collins',
     country: 'Nigeria',
     treatment: 'Cochlear Implant',
     hospital: 'Indraprastha Apollo Hospital',
@@ -156,7 +156,7 @@ const reviews = [
   },
   {
     id: 'pr-13',
-    patientName: 'Kofi Mensah',
+    patientName: 'Henry Walsh',
     country: 'Ghana',
     treatment: 'Knee Replacement',
     hospital: 'Medanta The Medicity',
@@ -180,7 +180,7 @@ const reviews = [
   },
   {
     id: 'pr-15',
-    patientName: 'Tariq Al-Mansoor',
+    patientName: 'Samuel Ortiz',
     country: 'Oman',
     treatment: 'Cataract Surgery',
     hospital: 'Indraprastha Apollo Hospital',

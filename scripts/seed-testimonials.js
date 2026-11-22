@@ -40,7 +40,7 @@ const testimonials = [
   },
   {
     id: 'test-2',
-    patientName: 'Aisha Mohammed',
+    patientName: 'Rachel Green',
     country: 'Dhaka, Bangladesh',
     flag: '🇧🇩',
     treatment: 'CABG Cardiac Bypass Surgery',
@@ -51,7 +51,7 @@ const testimonials = [
   },
   {
     id: 'test-3',
-    patientName: 'Daniel Bekele',
+    patientName: 'Jack Turner',
     country: 'Addis Ababa, Ethiopia',
     flag: '🇪🇹',
     treatment: 'Living Donor Kidney Transplant',
@@ -62,7 +62,7 @@ const testimonials = [
   },
   {
     id: 'test-4',
-    patientName: 'Grace Wanjiku',
+    patientName: 'Chloe Martin',
     country: 'Nairobi, Kenya',
     flag: '🇰🇪',
     treatment: 'Robotic Knee Replacement',
@@ -73,7 +73,7 @@ const testimonials = [
   },
   {
     id: 'test-5',
-    patientName: 'Emeka Obi',
+    patientName: 'Adam Clarke',
     country: 'Lagos, Nigeria',
     flag: '🇳🇬',
     treatment: 'Bone Marrow Transplant',
@@ -84,7 +84,7 @@ const testimonials = [
   },
   {
     id: 'test-6',
-    patientName: 'Fatima Al-Rashid',
+    patientName: 'Victoria Lane',
     country: 'Dubai, UAE',
     flag: '🇦🇪',
     treatment: 'Proton Beam Cancer Therapy',
@@ -95,7 +95,7 @@ const testimonials = [
   },
   {
     id: 'test-7',
-    patientName: 'Ahmed Hassan',
+    patientName: 'Daniel Foster',
     country: 'Muscat, Oman',
     flag: '🇴🇲',
     treatment: 'Living Donor Liver Transplant',
@@ -106,7 +106,7 @@ const testimonials = [
   },
   {
     id: 'test-8',
-    patientName: 'Fatuma Said',
+    patientName: 'Hannah Pierce',
     country: 'Dar es Salaam, Tanzania',
     flag: '🇹🇿',
     treatment: 'Gamma Knife Brain Surgery',
@@ -139,7 +139,7 @@ const testimonials = [
   },
   {
     id: 'test-11',
-    patientName: 'Sarah Nakato',
+    patientName: 'Laura Simmons',
     country: 'Kampala, Uganda',
     flag: '🇺🇬',
     treatment: 'Pediatric Heart Surgery',
@@ -150,7 +150,7 @@ const testimonials = [
   },
   {
     id: 'test-12',
-    patientName: 'Mwansa Banda',
+    patientName: 'Sophie Turner',
     country: 'Lusaka, Zambia',
     flag: '🇿🇲',
     treatment: 'Spinal Fusion & Disc Surgery',

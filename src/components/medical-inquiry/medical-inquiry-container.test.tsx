@@ -42,8 +42,8 @@ describe('MedicalInquiryContainer', () => {
     const ageInput = container.querySelector('#age') as HTMLInputElement
     const maleGenderBtn = screen.getByRole('button', { name: /^Male$/i })
 
-    fireEvent.change(nameInput, { target: { value: 'Ahmed Al-Mansoor' } })
-    fireEvent.change(emailInput, { target: { value: 'ahmed@example.com' } })
+    fireEvent.change(nameInput, { target: { value: 'James Carter' } })
+    fireEvent.change(emailInput, { target: { value: 'james@example.com' } })
     fireEvent.change(phoneInput, { target: { value: '501234567' } })
     fireEvent.change(whatsappInput, { target: { value: '501234567' } })
     fireEvent.change(ageInput, { target: { value: '45' } })

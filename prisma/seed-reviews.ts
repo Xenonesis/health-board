@@ -13,7 +13,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Fatima Al-Rashid',
+    patientName: 'Victoria Lane',
     country: 'UAE',
     treatment: 'Breast Cancer Treatment',
     hospital: 'Apollo Proton Cancer Centre',
@@ -35,7 +35,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Elena Petrova',
+    patientName: 'Anna Schmidt',
     country: 'Philippines',
     treatment: 'Hair Transplant',
     hospital: 'Medical Park Hospital',
@@ -46,7 +46,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Yuki Sato',
+    patientName: 'Jack Morrison',
     country: 'Nigeria',
     treatment: 'Liver Transplant',
     hospital: 'Fortis Memorial Research Institute',
@@ -79,7 +79,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Amara Okafor',
+    patientName: 'Charlotte Reid',
     country: 'Bangladesh',
     treatment: 'Brain Tumor Surgery',
     hospital: 'Fortis Memorial Research Institute',
@@ -90,7 +90,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Wei Chen',
+    patientName: 'Emma Laurent',
     country: 'Singapore',
     treatment: 'Spinal Fusion Surgery',
     hospital: 'Medicana Camlica Hospital',
@@ -112,7 +112,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Ravi Menon',
+    patientName: 'Ryan Foster',
     country: 'Egypt',
     treatment: 'Bone Marrow Transplant',
     hospital: 'BLK Super Speciality Hospital',
@@ -123,7 +123,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Chiamaka Nwosu',
+    patientName: 'Zoe Patterson',
     country: 'Nigeria',
     treatment: 'Cochlear Implant',
     hospital: 'Indraprastha Apollo Hospital',
@@ -137,7 +137,7 @@ const reviews = [
 
 const additionalInternationalReviews = [
   {
-    patientName: 'Kofi Mensah',
+    patientName: 'Henry Walsh',
     country: 'Ghana',
     treatment: 'Knee Replacement',
     hospital: 'Medanta The Medicity',
@@ -159,7 +159,7 @@ const additionalInternationalReviews = [
     verified: true,
   },
   {
-    patientName: 'Tariq Al-Mansoor',
+    patientName: 'Samuel Ortiz',
     country: 'Oman',
     treatment: 'Cataract Surgery',
     hospital: 'Indraprastha Apollo Hospital',

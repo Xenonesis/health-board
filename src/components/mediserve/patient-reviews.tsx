@@ -7,7 +7,7 @@ import { Testimonial2, type Testimonial } from '@/components/ui/testimonial-sect
 export const patientStories: Testimonial[] = [
   {
     id: "1",
-    name: "Amara Okafor",
+    name: "Charlotte Reid",
     role: "Dhaka, Bangladesh",
     country: "Bangladesh",
     flag: "🇧🇩",
@@ -43,7 +43,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "4",
-    name: "Noah Kim",
+    name: "Benjamin Hayes",
     role: "Lagos, Nigeria",
     country: "Nigeria",
     flag: "🇳🇬",
@@ -91,7 +91,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "8",
-    name: "Hana Tanaka",
+    name: "Olivia Grant",
     role: "Kampala, Uganda",
     country: "Uganda",
     flag: "🇺🇬",
@@ -103,7 +103,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "9",
-    name: "Omar Haddad",
+    name: "Nathan Cole",
     role: "Lusaka, Zambia",
     country: "Zambia",
     flag: "🇿🇲",

@@ -44,8 +44,8 @@ describe('createWhatsAppChatUrl', () => {
 describe('step1PersonalSchema', () => {
   it('validates a complete, correct Step 1 input', () => {
     const validData = {
-      patientName: 'Ahmed Al-Mansoor',
-      email: 'ahmed@example.com',
+      patientName: 'James Carter',
+      email: 'james@example.com',
       countryDialCode: '+971',
       phone: '50 123 4567',
       whatsappDialCode: '+971',

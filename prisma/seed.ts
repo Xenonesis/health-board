@@ -381,7 +381,7 @@ async function main() {
       content: 'Saved over £14,000 avoiding long NHS wait times. The hospital standard and modern robotic orthopedics suite were comparable to the top private clinics in London.',
     },
     {
-      patientName: 'Amara Okafor',
+      patientName: 'Charlotte Reid',
       country: 'Dhaka, Bangladesh',
       flag: '🇧🇩',
       treatment: 'CABG Cardiac Bypass Surgery',
@@ -411,7 +411,7 @@ async function main() {
       content: 'After my bilateral robotic knee replacement at Max Hospital, I was walking pain-free within 48 hours. Airport reception, accommodation, and translator support were all arranged seamlessly.',
     },
     {
-      patientName: 'Noah Kim',
+      patientName: 'Benjamin Hayes',
       country: 'Lagos, Nigeria',
       flag: '🇳🇬',
       treatment: 'Bone Marrow Transplant',
@@ -421,7 +421,7 @@ async function main() {
       content: 'Our medical advisor was available 24/7 on WhatsApp. The pediatric BMT team at BLK was world-class and the transparent cost estimate saved our family from unexpected hospital bills.',
     },
     {
-      patientName: 'Fatima Al-Rashid',
+      patientName: 'Victoria Lane',
       country: 'Dubai, UAE',
       flag: '🇦🇪',
       treatment: 'Proton Beam Cancer Therapy',

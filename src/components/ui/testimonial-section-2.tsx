@@ -33,7 +33,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "2",
-    name: "Amara Okafor",
+    name: "Charlotte Reid",
     role: "Dhaka, Bangladesh",
     country: "Bangladesh",
     flag: "🇧🇩",
@@ -69,7 +69,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "5",
-    name: "Noah Kim",
+    name: "Benjamin Hayes",
     role: "Lagos, Nigeria",
     country: "Nigeria",
     flag: "🇳🇬",
@@ -105,7 +105,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "8",
-    name: "Hana Tanaka",
+    name: "Olivia Grant",
     role: "Dar es Salaam, Tanzania",
     country: "Tanzania",
     flag: "🇹🇿",
