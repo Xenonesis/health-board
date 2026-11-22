@@ -24,7 +24,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'John Mwangi',
+    patientName: 'Marco Bianchi',
     country: 'Kenya',
     treatment: 'Heart Bypass Surgery',
     hospital: 'Indraprastha Apollo Hospital',
@@ -35,7 +35,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Maria Santos',
+    patientName: 'Elena Petrova',
     country: 'Philippines',
     treatment: 'Hair Transplant',
     hospital: 'Medical Park Hospital',
@@ -46,7 +46,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'David Okonkwo',
+    patientName: 'Yuki Sato',
     country: 'Nigeria',
     treatment: 'Liver Transplant',
     hospital: 'Fortis Memorial Research Institute',
@@ -79,7 +79,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Aisha Mohammed',
+    patientName: 'Amara Okafor',
     country: 'Bangladesh',
     treatment: 'Brain Tumor Surgery',
     hospital: 'Fortis Memorial Research Institute',
@@ -90,7 +90,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Chen Wei',
+    patientName: 'Wei Chen',
     country: 'Singapore',
     treatment: 'Spinal Fusion Surgery',
     hospital: 'Medicana Camlica Hospital',
@@ -112,7 +112,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Mohammed Ali',
+    patientName: 'Ravi Menon',
     country: 'Egypt',
     treatment: 'Bone Marrow Transplant',
     hospital: 'BLK Super Speciality Hospital',
@@ -123,7 +123,7 @@ const reviews = [
     verified: true,
   },
   {
-    patientName: 'Grace Adeyemi',
+    patientName: 'Chiamaka Nwosu',
     country: 'Nigeria',
     treatment: 'Cochlear Implant',
     hospital: 'Indraprastha Apollo Hospital',

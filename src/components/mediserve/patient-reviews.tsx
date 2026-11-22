@@ -7,7 +7,7 @@ import { Testimonial2, type Testimonial } from '@/components/ui/testimonial-sect
 export const patientStories: Testimonial[] = [
   {
     id: "1",
-    name: "Aisha Mohammed",
+    name: "Amara Okafor",
     role: "Dhaka, Bangladesh",
     country: "Bangladesh",
     flag: "🇧🇩",
@@ -19,7 +19,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "2",
-    name: "Daniel Bekele",
+    name: "Liam O'Connor",
     role: "Addis Ababa, Ethiopia",
     country: "Ethiopia",
     flag: "🇪🇹",
@@ -31,7 +31,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "3",
-    name: "Grace Wanjiku",
+    name: "Sofia Rossi",
     role: "Nairobi, Kenya",
     country: "Kenya",
     flag: "🇰🇪",
@@ -43,7 +43,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "4",
-    name: "Emeka Obi",
+    name: "Noah Kim",
     role: "Lagos, Nigeria",
     country: "Nigeria",
     flag: "🇳🇬",
@@ -55,7 +55,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "5",
-    name: "Ahmed Hassan",
+    name: "Isabella Fontaine",
     role: "Khartoum, Sudan",
     country: "Sudan",
     flag: "🇸🇩",
@@ -67,7 +67,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "6",
-    name: "Fatuma Said",
+    name: "Lucas Meyer",
     role: "Dar es Salaam, Tanzania",
     country: "Tanzania",
     flag: "🇹🇿",
@@ -91,7 +91,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "8",
-    name: "Sarah Nakato",
+    name: "Hana Tanaka",
     role: "Kampala, Uganda",
     country: "Uganda",
     flag: "🇺🇬",
@@ -103,7 +103,7 @@ export const patientStories: Testimonial[] = [
   },
   {
     id: "9",
-    name: "Mwansa Banda",
+    name: "Omar Haddad",
     role: "Lusaka, Zambia",
     country: "Zambia",
     flag: "🇿🇲",

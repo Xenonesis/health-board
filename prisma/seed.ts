@@ -381,7 +381,7 @@ async function main() {
       content: 'Saved over £14,000 avoiding long NHS wait times. The hospital standard and modern robotic orthopedics suite were comparable to the top private clinics in London.',
     },
     {
-      patientName: 'Aisha Mohammed',
+      patientName: 'Amara Okafor',
       country: 'Dhaka, Bangladesh',
       flag: '🇧🇩',
       treatment: 'CABG Cardiac Bypass Surgery',
@@ -391,7 +391,7 @@ async function main() {
       content: 'MediserveIndia made my father\'s cardiac surgery journey completely stress-free. From coordinating doctor opinions to hospital admission under Dr. Trehan, everything was smooth and transparent.',
     },
     {
-      patientName: 'Daniel Bekele',
+      patientName: 'Liam O\'Connor',
       country: 'Addis Ababa, Ethiopia',
       flag: '🇪🇹',
       treatment: 'Living Donor Kidney Transplant',
@@ -401,7 +401,7 @@ async function main() {
       content: 'I was guided at every step for my kidney transplant in India. Total cost was 60% lower than options in Europe with internationally certified clinical quality and zero stress.',
     },
     {
-      patientName: 'Grace Wanjiku',
+      patientName: 'Sofia Rossi',
       country: 'Nairobi, Kenya',
       flag: '🇰🇪',
       treatment: 'Robotic Knee Replacement',
@@ -411,7 +411,7 @@ async function main() {
       content: 'After my bilateral robotic knee replacement at Max Hospital, I was walking pain-free within 48 hours. Airport reception, accommodation, and translator support were all arranged seamlessly.',
     },
     {
-      patientName: 'Emeka Obi',
+      patientName: 'Noah Kim',
       country: 'Lagos, Nigeria',
       flag: '🇳🇬',
       treatment: 'Bone Marrow Transplant',
@@ -431,7 +431,7 @@ async function main() {
       content: 'The dedicated coordinator guided us step-by-step through our oncology consultations. Advanced precision proton therapy cured the tumor with minimal side effects. Forever grateful.',
     },
     {
-      patientName: 'Ahmed Hassan',
+      patientName: 'Isabella Fontaine',
       country: 'Muscat, Oman',
       flag: '🇴🇲',
       treatment: 'Living Donor Liver Transplant',
@@ -441,7 +441,7 @@ async function main() {
       content: 'The liver transplant journey was daunting, but having verified doctor opinions within 24 hours gave us clarity and confidence. The surgical team at Artemis saved my life.',
     },
     {
-      patientName: 'Fatuma Said',
+      patientName: 'Lucas Meyer',
       country: 'Dar es Salaam, Tanzania',
       flag: '🇹🇿',
       treatment: 'Gamma Knife Brain Surgery',

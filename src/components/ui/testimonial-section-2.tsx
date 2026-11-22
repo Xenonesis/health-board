@@ -33,7 +33,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "2",
-    name: "Aisha Mohammed",
+    name: "Amara Okafor",
     role: "Dhaka, Bangladesh",
     country: "Bangladesh",
     flag: "🇧🇩",
@@ -45,7 +45,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "3",
-    name: "Daniel Bekele",
+    name: "Liam O'Connor",
     role: "Addis Ababa, Ethiopia",
     country: "Ethiopia",
     flag: "🇪🇹",
@@ -57,7 +57,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "4",
-    name: "Grace Wanjiku",
+    name: "Sofia Rossi",
     role: "Nairobi, Kenya",
     country: "Kenya",
     flag: "🇰🇪",
@@ -69,7 +69,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "5",
-    name: "Emeka Obi",
+    name: "Noah Kim",
     role: "Lagos, Nigeria",
     country: "Nigeria",
     flag: "🇳🇬",
@@ -81,7 +81,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "6",
-    name: "Fatima Al-Rashid",
+    name: "Isabella Fontaine",
     role: "Dubai, UAE",
     country: "United Arab Emirates",
     flag: "🇦🇪",
@@ -93,7 +93,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "7",
-    name: "Ahmed Hassan",
+    name: "Lucas Meyer",
     role: "Muscat, Oman",
     country: "Oman",
     flag: "🇴🇲",
@@ -105,7 +105,7 @@ export const defaultTestimonials: Testimonial[] = [
   },
   {
     id: "8",
-    name: "Fatuma Said",
+    name: "Hana Tanaka",
     role: "Dar es Salaam, Tanzania",
     country: "Tanzania",
     flag: "🇹🇿",
