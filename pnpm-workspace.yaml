@@ -3,8 +3,10 @@ allowBuilds:
   '@prisma/engines': true
   '@swc/core': true
   better-sqlite3: true
+  esbuild: true
   prisma: true
   unrs-resolver: true
+  workerd: set this to true or false
 minimumReleaseAgeExclude:
   - '@reactuses/core@6.5.9'
   - lucide-react@1.47.0
