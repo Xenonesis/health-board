@@ -67,7 +67,7 @@ export function CinematicTrustHero() {
 
             {/* Hard Fact Subtitle */}
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-5">
-              Compare <strong className="text-white font-semibold">40+ JCI &amp; NABH accredited hospitals</strong> and{' '}
+              Compare <strong className="text-white font-semibold">35+ JCI &amp; NABH accredited hospitals</strong> and{' '}
               <strong className="text-white font-semibold">730+ verified specialists</strong>. Receive clear cost estimates and direct doctor opinions within 48 hours.
             </p>
 
@@ -87,7 +87,7 @@ export function CinematicTrustHero() {
               >
                 <Link href="/hospitals">
                   <Building2 className="w-4 h-4 text-[#22d3ee]" />
-                  <span>Explore 40+ Hospitals</span>
+                  <span>Explore 35+ Hospitals</span>
                 </Link>
               </Button>
             </div>

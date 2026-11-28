@@ -105,11 +105,11 @@ const columns = [
 
 export function PopularProcedures() {
   return (
-    <section id="procedures" className="py-16 md:py-20 lg:py-24 bg-white dark:bg-[#0c0c0c] border-b border-border transition-colors">
+    <section id="procedures" className="py-16 md:py-20 lg:py-24 bg-background border-b border-border transition-colors">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* Main Title — Distinctive Medical Cyan/Sky Blue Header */}
+        {/* Main Title */}
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-[34px] font-bold text-[#0084d1] dark:text-[#38bdf8] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-[34px] font-bold text-[#0891b2] dark:text-[#22d3ee] tracking-tight">
             Popular Procedures
           </h2>
         </div>
@@ -126,10 +126,10 @@ export function PopularProcedures() {
                 return (
                   <div
                     key={item.title}
-                    className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
+                    className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-[10px] hover:bg-muted/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
                   >
                     {/* Authentic Procedure Photo */}
-                    <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden relative shadow-xs border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 transition-all duration-300 ease-out group-hover:scale-108 group-hover:shadow-md">
+                    <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-[10px] overflow-hidden relative shadow-xs border border-border bg-muted transition-all duration-300 ease-out group-hover:scale-105 group-hover:shadow-md">
                       <Image
                         src={item.image}
                         alt={item.title}
@@ -143,7 +143,7 @@ export function PopularProcedures() {
                     <div className="flex flex-col items-start leading-snug pt-0.5 min-w-0">
                       <Link
                         href={treatmentHref}
-                        className="text-[17px] font-bold text-[#1f2937] dark:text-[#f1f5f9] group-hover:text-[#0084d1] dark:group-hover:text-sky-400 transition-colors truncate max-w-full"
+                        className="text-[17px] font-bold text-foreground group-hover:text-[#0891b2] dark:group-hover:text-[#22d3ee] transition-colors truncate max-w-full"
                       >
                         {item.title}
                       </Link>
@@ -151,13 +151,13 @@ export function PopularProcedures() {
                       <div className="flex flex-col items-start gap-0.5 mt-1">
                         <Link
                           href={doctorsHref}
-                          className="text-[13px] text-[#0084d1] dark:text-sky-400 hover:text-[#005f96] dark:hover:text-sky-300 hover:underline transition-colors"
+                          className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
                         >
                           Top Doctors
                         </Link>
                         <Link
                           href={hospitalsHref}
-                          className="text-[13px] text-[#0084d1] dark:text-sky-400 hover:text-[#005f96] dark:hover:text-sky-300 hover:underline transition-colors"
+                          className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
                         >
                           Top Hospitals
                         </Link>
@@ -170,11 +170,11 @@ export function PopularProcedures() {
           ))}
         </div>
 
-        {/* Red Centered CTA Button: View All Procedures */}
+        {/* Centered CTA Button: View All Procedures */}
         <div className="mt-14 md:mt-16 flex justify-center">
           <Link
             href="/treatments"
-            className="inline-flex items-center justify-center bg-[#d32f2f] hover:bg-[#b71c1c] text-white text-sm font-semibold px-8 py-3 rounded-[3px] shadow-sm hover:shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center justify-center min-h-[44px] bg-[#0891b2] hover:bg-[#0e7490] text-white text-sm font-semibold px-8 py-3 rounded-[6px] shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.97] cursor-pointer"
           >
             View All Procedures
           </Link>

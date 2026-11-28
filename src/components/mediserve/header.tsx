@@ -572,7 +572,7 @@ export function Header() {
                         </span>
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          40+ Verified Centers
+                          35+ Verified Centers
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground">
@@ -680,7 +680,7 @@ export function Header() {
                       onClick={() => setActiveMenu(null)}
                       className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer shrink-0"
                     >
-                      <span>Explore All 40+ Accredited Hospitals</span>
+                      <span>Explore All 35+ Accredited Hospitals</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -926,7 +926,7 @@ export function Header() {
                       onClick={() => setMobileOpen(false)}
                       className="block text-center text-xs font-semibold text-primary hover:underline pt-1 cursor-pointer"
                     >
-                      View All 40+ Partner Hospitals →
+                      View All 35+ Partner Hospitals →
                     </Link>
                   </div>
                 )}

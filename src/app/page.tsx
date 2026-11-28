@@ -2,6 +2,7 @@ import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Hero } from '@/components/mediserve/hero'
 import { TopSpecialities } from '@/components/mediserve/top-specialities'
+import { PopularProcedures } from '@/components/mediserve/popular-procedures'
 import { FeaturedHospitals } from '@/components/mediserve/featured-hospitals'
 import { HowItWorks } from '@/components/mediserve/how-it-works'
 import { CostCalculator } from '@/components/mediserve/cost-calculator'
@@ -31,6 +32,7 @@ export default function Home() {
       <main id="main-content" className="flex-1">
         <Hero />
         <TopSpecialities />
+        <PopularProcedures />
         <FeaturedHospitals />
         <HowItWorks />
         <CostCalculator />

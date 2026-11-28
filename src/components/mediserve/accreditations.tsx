@@ -81,7 +81,7 @@ export function Accreditations() {
               <Globe2 className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-foreground text-base">40+ Verified Multi-Speciality Centers</h3>
+              <h3 className="font-semibold text-foreground text-base">35+ Verified Multi-Speciality Centers</h3>
               <p className="text-xs text-muted-foreground">Every medical center in our database is certified with transparent physician profiles.</p>
             </div>
           </div>

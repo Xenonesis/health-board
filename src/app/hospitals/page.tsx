@@ -33,6 +33,7 @@ interface Hospital {
   location: string
   country: string
   image: string
+  logo?: string | null
   description: string
   rating: number
   reviews: number
@@ -103,7 +104,7 @@ export default function HospitalsPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-muted border border-border text-xs font-mono font-medium text-foreground">
               <Building2 className="h-3.5 w-3.5 text-foreground" />
-              <span>{hospitals.length > 0 ? `${hospitals.length}+` : '40+'} NABH &amp; JCI ACCREDITED INSTITUTIONS</span>
+              <span>{hospitals.length > 0 ? `${hospitals.length}` : '35+'} NABH &amp; JCI ACCREDITED INSTITUTIONS</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">
@@ -153,8 +154,8 @@ export default function HospitalsPage() {
                   >
                     <span>{city}</span>
                     <span className={cn(
-                      'px-1.5 py-0.5 rounded-full text-[10px] font-mono',
-                      isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
+                      'px-1.5 py-0.5 rounded-full text-[11px] font-mono font-semibold',
+                      isSelected ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-muted text-muted-foreground'
                     )}>
                       {count}
                     </span>
@@ -279,8 +280,15 @@ export default function HospitalsPage() {
                               <span>{comparedHospitals.some((h) => h.id === hosp.id) ? 'Comparing' : '+ Compare'}</span>
                             </button>
                           {/* Rating & Review Counter */}
-                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md text-white text-[11px] font-mono font-medium flex items-center gap-1.5 shadow-sm border border-white/10">
-                          </div>
+                          {hosp.rating > 0 && (
+                            <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[4px] bg-black/80 backdrop-blur-md text-white text-xs font-mono font-medium flex items-center gap-1 shadow-sm border border-white/10">
+                              <Star className="h-3 w-3 fill-amber-400 text-amber-400 shrink-0" />
+                              <span>{hosp.rating.toFixed(1)}</span>
+                              {hosp.reviews > 0 && (
+                                <span className="text-slate-300">({hosp.reviews})</span>
+                              )}
+                            </div>
+                          )}
 
                           <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white text-xs font-medium">
                             <MapPin className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
@@ -290,9 +298,18 @@ export default function HospitalsPage() {
 
                         {/* Content Body */}
                         <div className="p-6 space-y-3.5">
-                          <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
-                            {hosp.name}
-                          </h3>
+                          <div className="flex items-start gap-3">
+                            {hosp.logo && (
+                              <img
+                                src={hosp.logo}
+                                alt={`${hosp.name} logo`}
+                                className="h-10 w-10 rounded-[6px] bg-white p-1 border border-border/60 object-contain shrink-0"
+                              />
+                            )}
+                            <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                              {hosp.name}
+                            </h3>
+                          </div>
 
                           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                             {hosp.description}

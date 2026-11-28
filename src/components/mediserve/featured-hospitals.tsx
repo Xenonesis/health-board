@@ -16,6 +16,7 @@ interface Hospital {
   location: string
   country: string
   image: string
+  logo?: string | null
   description: string
   rating: number
   reviews: number
@@ -114,13 +115,22 @@ export function FeaturedHospitals() {
                   </div>
 
                   {/* Name overlay */}
-                  <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                    <Link href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}>
-                      <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition-colors cursor-pointer">{h.name}</h3>
-                    </Link>
-                    <div className="flex items-center gap-1.5 text-xs text-white/80 mt-1">
-                      <MapPin className="h-3 w-3" />
-                      <span>{h.location}</span>
+                  <div className="absolute bottom-3.5 left-4 right-4 text-white flex items-end gap-2.5">
+                    {h.logo && (
+                      <img
+                        src={h.logo}
+                        alt={`${h.name} logo`}
+                        className="h-9 w-9 rounded-[6px] bg-white p-1 border border-white/25 object-contain shrink-0 shadow-xs"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <Link href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}>
+                        <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition-colors cursor-pointer truncate">{h.name}</h3>
+                      </Link>
+                      <div className="flex items-center gap-1.5 text-xs text-white/80 mt-0.5">
+                        <MapPin className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{h.location}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
