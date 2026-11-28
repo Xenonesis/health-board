@@ -9,6 +9,7 @@ import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { formatPrice } from '@/lib/utils'
+import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 
 interface Doctor {
   id: string
@@ -110,11 +111,12 @@ export function TopSpecialities() {
       <div className="flex flex-wrap justify-center gap-2 mb-10 pb-2">
         {specialityTabs.map((s) => {
           const isActive = activeSpeciality === s
+          const iconPath = getSpecialtyIconPath(s)
           return (
             <button
               key={s}
               onClick={() => handleSpecialityChange(s)}
-              className={`relative px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer select-none active:scale-[0.97] ${
+              className={`relative px-4 py-2 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer select-none active:scale-[0.97] inline-flex items-center gap-2 ${
                 isActive
                   ? 'text-primary-foreground border-primary'
                   : 'bg-background text-muted-foreground border-border hover:text-foreground hover:bg-accent/60'
@@ -126,6 +128,9 @@ export function TopSpecialities() {
                   className="absolute inset-0 bg-primary rounded-[3px] -z-10"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
+              )}
+              {iconPath && (
+                <img src={iconPath} alt="" className="h-4 w-4 object-contain relative z-10 shrink-0" />
               )}
               <span className="relative z-10">{s}</span>
             </button>

@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
+import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 
 interface TreatmentCategoryPillsProps {
   categories: string[]
@@ -19,6 +20,7 @@ export function TreatmentCategoryPills({
       {categories.map((cat) => {
         const isSelected = activeCategory === cat
         const count = getCategoryCount(cat)
+        const iconPath = cat === 'All' ? null : getSpecialtyIconPath(cat)
 
         return (
           <button
@@ -31,6 +33,9 @@ export function TreatmentCategoryPills({
                 : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
             )}
           >
+            {iconPath && (
+              <img src={iconPath} alt="" className="h-4 w-4 object-contain shrink-0" />
+            )}
             <span>{cat}</span>
             <span
               className={cn(

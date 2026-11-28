@@ -15,6 +15,7 @@ import {
   Headphones,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 import type { Doctor } from '@/lib/types'
 
 export interface SpecialtyGroup {
@@ -195,6 +196,7 @@ export function DoctorFilterBar({
                       return group.keywords.some((kw) => spec.includes(kw))
                     }).length
 
+              const iconPath = group.id === 'all' ? null : getSpecialtyIconPath(group.label)
               return (
                 <button
                   key={group.id}
@@ -207,6 +209,9 @@ export function DoctorFilterBar({
                   )}
                   aria-pressed={isSelected}
                 >
+                  {iconPath && (
+                    <img src={iconPath} alt="" className="h-4 w-4 object-contain shrink-0" />
+                  )}
                   <span>{group.shortLabel}</span>
                   <span
                     className={cn(
