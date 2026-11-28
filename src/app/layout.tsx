@@ -30,7 +30,7 @@ import { MotionProvider } from "@/components/motion-provider";
 export const metadata: Metadata = {
   title: "MediserveIndia | World-Class Medical Care in India — Patients, Not Paperwork",
   description:
-    "Compare accredited JCI & NABH tertiary hospitals in India, receive verified surgeon opinions within 24 hours, and get transparent price estimates with zero paperwork stress.",
+    "Compare accredited JCI & NABH tertiary hospitals in India, receive verified doctor opinions within 48 hours, and get transparent price estimates with zero paperwork stress.",
   keywords: [
     "medical tourism India",
     "hospitals in India",

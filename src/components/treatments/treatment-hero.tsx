@@ -21,8 +21,8 @@ export function TreatmentHero({
     <section className="py-14 md:py-20 border-b border-border bg-[#fafafa] dark:bg-[#0c0c0c]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-muted border border-border text-xs font-mono font-medium text-foreground">
-          <Activity className="h-3.5 w-3.5 text-foreground" />
-          <span>150+ ACCREDITED CLINICAL TREATMENTS</span>
+          <Activity className="h-3.5 w-3.5 text-[#0891b2]" />
+          <span>55+ VERIFIED CLINICAL PROCEDURES</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">
           Specialized Medical Treatments &amp; Surgeries in India

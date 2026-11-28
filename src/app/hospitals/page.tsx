@@ -49,7 +49,23 @@ export default function HospitalsPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [selectedCity, setSelectedCity] = useState('All')
+  const [selectedSpeciality, setSelectedSpeciality] = useState('All')
+  const [visibleCount, setVisibleCount] = useState(12)
   const { hospitals: comparedHospitals, toggleHospital } = useComparisonStore()
+
+  // Read ?speciality= and ?city= query params on mount for deep-linking from Header / Procedures
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const spec = params.get('speciality')
+    const cityParam = params.get('city')
+    if (spec) setSelectedSpeciality(spec)
+    if (cityParam) setSelectedCity(cityParam)
+  }, [])
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(12)
+  }, [search, selectedCity, selectedSpeciality])
 
   // Derive main city list dynamically from loaded hospitals (no sub-locality clutter)
   const cities = React.useMemo(() => {
@@ -81,14 +97,31 @@ export default function HospitalsPage() {
   }, [])
 
   const filtered = hospitals.filter((h) => {
+    const specs = Array.isArray(h.specialities) ? h.specialities : []
     const matchesSearch =
       h.name.toLowerCase().includes(search.toLowerCase()) ||
-      h.location.toLowerCase().includes(search.toLowerCase())
+      h.location.toLowerCase().includes(search.toLowerCase()) ||
+      specs.some((s) => s.toLowerCase().includes(search.toLowerCase()))
+    const locLower = h.location.toLowerCase()
     const matchesCity =
       selectedCity === 'All' ||
-      h.location.toLowerCase().includes(selectedCity.toLowerCase())
-    return matchesSearch && matchesCity
+      (selectedCity === 'Delhi NCR'
+        ? locLower.includes('delhi') ||
+          locLower.includes('gurugram') ||
+          locLower.includes('gurgaon') ||
+          locLower.includes('noida') ||
+          locLower.includes('faridabad') ||
+          locLower.includes('saket')
+        : locLower.includes(selectedCity.toLowerCase()))
+    const matchesSpec =
+      selectedSpeciality === 'All' ||
+      specs.some((s) => s.toLowerCase().includes(selectedSpeciality.toLowerCase())) ||
+      h.description.toLowerCase().includes(selectedSpeciality.toLowerCase())
+    return matchesSearch && matchesCity && matchesSpec
   })
+
+  const visibleHospitals = filtered.slice(0, visibleCount)
+  const remainingCount = Math.max(0, filtered.length - visibleHospitals.length)
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
@@ -108,11 +141,11 @@ export default function HospitalsPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">
-              Accredited Tertiary Hospital Network in India
+              Accredited Hospital Network in India
             </h1>
 
             <p className="text-muted-foreground text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
-              Explore premier super-specialty hospital facilities equipped with cutting-edge robotic surgery suites, hybrid catheterization labs, and dedicated international patient lounges.
+              Compare JCI &amp; NABH accredited Indian hospitals with experienced specialist teams, transparent treatment estimates, and dedicated international patient support.
             </p>
 
             {/* Quick Search */}
@@ -148,14 +181,14 @@ export default function HospitalsPage() {
                     className={cn(
                       'relative min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-150 active:scale-[0.97] cursor-pointer flex items-center gap-2',
                       isSelected
-                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-sm'
+                        ? 'bg-[#0891b2] text-white border-[#0891b2] font-semibold shadow-sm'
                         : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80'
                     )}
                   >
                     <span>{city}</span>
                     <span className={cn(
-                      'px-1.5 py-0.5 rounded-full text-[11px] font-mono font-semibold',
-                      isSelected ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-muted text-muted-foreground'
+                      'px-1.5 py-0.5 rounded-full text-xs font-mono font-semibold',
+                      isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
                     )}>
                       {count}
                     </span>
@@ -163,6 +196,26 @@ export default function HospitalsPage() {
                 )
               })}
             </div>
+
+            {/* Result Counter & Active Speciality Filter Pill */}
+            {!loading && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  Showing <strong className="text-foreground">{visibleHospitals.length}</strong> of{' '}
+                  <strong className="text-foreground">{filtered.length}</strong> hospitals
+                </span>
+                {selectedSpeciality !== 'All' && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSpeciality('All')}
+                    className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-[#0891b2]/15 text-[#22d3ee] border border-[#0891b2]/40 font-medium hover:bg-[#0891b2]/25 transition-colors cursor-pointer"
+                  >
+                    <span>Speciality: {selectedSpeciality}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+              </div>
+            )}
 
             {/* Hospitals Grid with Fast Shimmer Skeletons */}
             {loading ? (
@@ -210,7 +263,7 @@ export default function HospitalsPage() {
                 className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 <AnimatePresence mode="popLayout">
-                  {filtered.map((hosp, index) => {
+                  {visibleHospitals.map((hosp, index) => {
                     const inquiryUrl = `/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`
                     return (
                       <motion.div
@@ -247,7 +300,18 @@ export default function HospitalsPage() {
                               alt={hosp.name}
                               className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+
+                            {/* Official Hospital Logo (Top-Left, wide container for crisp wordmark readability) */}
+                            {hosp.logo && (
+                              <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm rounded-[6px] px-2 py-1 shadow-md border border-black/10 flex items-center justify-center">
+                                <img
+                                  src={hosp.logo}
+                                  alt={`${hosp.name} logo`}
+                                  className="h-9 w-auto max-w-[130px] object-contain"
+                                />
+                              </div>
+                            )}
                             
 
                             {/* Compare Quick Toggle */}
@@ -270,10 +334,10 @@ export default function HospitalsPage() {
                                 })
                               }}
                               className={cn(
-                                'absolute top-3 right-3 px-2.5 py-1 rounded-[4px] text-[11px] font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer backdrop-blur-md',
+                                'absolute top-3 right-3 min-h-[36px] px-3 py-1.5 rounded-[6px] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer backdrop-blur-md active:scale-[0.97]',
                                 comparedHospitals.some((h) => h.id === hosp.id)
-                                  ? 'bg-primary text-primary-foreground border border-primary'
-                                  : 'bg-black/75 hover:bg-black text-white hover:text-primary-foreground border border-white/15'
+                                  ? 'bg-[#0891b2] text-white border border-[#0891b2]'
+                                  : 'bg-black/75 hover:bg-black text-white border border-white/15'
                               )}
                             >
                               <Scale className="h-3.5 w-3.5" />
@@ -298,18 +362,9 @@ export default function HospitalsPage() {
 
                         {/* Content Body */}
                         <div className="p-6 space-y-3.5">
-                          <div className="flex items-start gap-3">
-                            {hosp.logo && (
-                              <img
-                                src={hosp.logo}
-                                alt={`${hosp.name} logo`}
-                                className="h-10 w-10 rounded-[6px] bg-white p-1 border border-border/60 object-contain shrink-0"
-                              />
-                            )}
-                            <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
-                              {hosp.name}
-                            </h3>
-                          </div>
+                          <h3 className="text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                            {hosp.name}
+                          </h3>
 
                           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                             {hosp.description}
@@ -317,15 +372,15 @@ export default function HospitalsPage() {
 
                           {/* Specialties Matrix */}
                           <div className="pt-2">
-                            <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1">
-                              <Award className="h-3 w-3 text-primary" />
-                              <span>Key Centers of Excellence</span>
+                            <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1">
+                              <Award className="h-3.5 w-3.5 text-[#0891b2]" />
+                              <span>Key Specialties</span>
                             </div>
                             <div className="flex flex-wrap gap-1.5">
-                              {(Array.isArray(hosp.specialities) ? hosp.specialities : []).slice(0, 4).map((s) => (
+                              {(Array.isArray(hosp.specialities) ? hosp.specialities : []).slice(0, 3).map((s) => (
                                 <span
                                   key={s}
-                                  className="text-[10px] px-2.5 py-1 rounded-[4px] bg-accent/60 dark:bg-accent/40 border border-border text-foreground font-medium group-hover:border-primary/20 transition-colors"
+                                  className="text-xs px-2.5 py-1 rounded-[4px] bg-accent/60 dark:bg-accent/40 border border-border text-foreground font-medium truncate max-w-full"
                                 >
                                   {s}
                                 </span>
@@ -339,7 +394,7 @@ export default function HospitalsPage() {
                       <div className="p-6 pt-0">
                         <div className="pt-4 border-t border-border flex items-center gap-2">
                           <div
-                            className="group/btn flex-1 h-10 rounded-[6px] bg-primary group-hover:bg-primary/90 text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-all shadow-xs group-hover:shadow-md cursor-pointer"
+                            className="group/btn flex-1 min-h-[44px] rounded-[6px] bg-[#0891b2] group-hover:bg-[#0e7490] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs group-hover:shadow-md cursor-pointer"
                           >
                             <span>Get Free Hospital Quote</span>
                             <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -351,6 +406,20 @@ export default function HospitalsPage() {
                 })}
               </AnimatePresence>
             </motion.div>
+            )}
+
+            {/* Load More Button */}
+            {!loading && remainingCount > 0 && (
+              <div className="flex justify-center pt-4">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 12)}
+                  className="min-h-[44px] px-7 py-2.5 rounded-[6px] border border-border bg-card hover:bg-accent text-foreground font-semibold text-xs flex items-center gap-2 transition-all active:scale-[0.97] cursor-pointer shadow-xs"
+                >
+                  <span>Load More Hospitals ({remainingCount} remaining)</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#22d3ee]" />
+                </button>
+              </div>
             )}
           </div>
         </section>

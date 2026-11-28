@@ -41,10 +41,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const [activeMenu, setActiveMenu] = useState<'treatments' | 'hospitals' | null>(null)
-  const [selectedHubCity, setSelectedHubCity] = useState<string>('All')
+  const [activeMenu, setActiveMenu] = useState<string | null>(null)
   const [mobileAccordion, setMobileAccordion] = useState<string | null>('treatments')
-  const [megaSearch, setMegaSearch] = useState('')
   const [mobileSearch, setMobileSearch] = useState('')
   const navRef = useRef<HTMLElement>(null)
   const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -89,21 +87,8 @@ export function Header() {
   }, [dbHospitalsData])
 
   const filteredHospitals = useMemo(() => {
-    if (selectedHubCity === 'All') {
-      return hospitalsList.slice(0, 6)
-    }
-    const target = selectedHubCity.toLowerCase()
-    const matches = hospitalsList.filter((h) => {
-      const city = h.city.toLowerCase()
-      const state = h.state.toLowerCase()
-      const name = h.name.toLowerCase()
-      if (target === 'delhi ncr') {
-        return city.includes('delhi') || city.includes('gurugram') || city.includes('gurgaon') || city.includes('noida') || city.includes('saket') || state.includes('delhi') || state.includes('gurugram')
-      }
-      return city.includes(target) || state.includes(target) || name.includes(target)
-    })
-    return (matches.length > 0 ? matches : hospitalsList).slice(0, 6)
-  }, [hospitalsList, selectedHubCity])
+    return hospitalsList.slice(0, 4)
+  }, [hospitalsList])
 
   useEffect(() => {
     setMounted(true)
@@ -157,8 +142,8 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Hover menu helpers with slight delay to prevent jitter
-  const handleMouseEnter = (menu: 'treatments' | 'hospitals') => {
+  // Hover menu helpers with fast, jitter-free switching
+  const handleMouseEnter = (menu: string) => {
     if (megaMenuTimeoutRef.current) clearTimeout(megaMenuTimeoutRef.current)
     setActiveMenu(menu)
   }
@@ -167,7 +152,7 @@ export function Header() {
     if (megaMenuTimeoutRef.current) clearTimeout(megaMenuTimeoutRef.current)
     megaMenuTimeoutRef.current = setTimeout(() => {
       setActiveMenu(null)
-    }, 220)
+    }, 110)
   }
 
   // Smooth scroll handler that prevents page freeze and accounts for sticky navbar offset
@@ -191,29 +176,6 @@ export function Header() {
     }
   }
 
-  // Filter clinical categories based on live search
-  const filteredCategories = useMemo(() => {
-    if (!megaSearch.trim()) return treatmentCategories
-    const query = megaSearch.toLowerCase()
-    return treatmentCategories
-      .map((cat) => {
-        const matchingLinks = cat.links.filter(
-          (link) =>
-            link.name.toLowerCase().includes(query) ||
-            link.tag?.toLowerCase().includes(query)
-        )
-        const matchesCategory = cat.title.toLowerCase().includes(query)
-        if (matchesCategory || matchingLinks.length > 0) {
-          return {
-            ...cat,
-            links: matchingLinks.length > 0 ? matchingLinks : cat.links,
-          }
-        }
-        return null
-      })
-      .filter((cat): cat is (typeof treatmentCategories)[0] => cat !== null)
-  }, [megaSearch])
-
   return (
     <>
       {/* Main Canonical Sticky Navbar */}
@@ -233,63 +195,110 @@ export function Header() {
               <BrandLogo size="md" priority />
             </Link>
 
-            {/* 2. Desktop Navigation Nodes */}
+            {/* 2. Desktop Primary Navigation (Clean Direct Links + Compact Hospitals Flyout) */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Main Navigation">
-              {/* Treatments Mega Trigger */}
+              {/* Hospitals with Compact Single-Column Flyout */}
               <div
-                onMouseEnter={() => handleMouseEnter('treatments')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveMenu((prev) => (prev === 'treatments' ? null : 'treatments'))}
-                  className={cn(
-                    'flex items-center gap-1 px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium tracking-normal transition-colors cursor-pointer border whitespace-nowrap',
-                    activeMenu === 'treatments'
-                      ? 'bg-accent text-foreground border-border'
-                      : 'text-muted-foreground border-transparent hover:text-foreground hover:bg-accent/60'
-                  )}
-                  aria-expanded={activeMenu === 'treatments'}
-                >
-                  <span className="whitespace-nowrap">Treatments</span>
-                  <ChevronDown
-                    className={cn(
-                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 shrink-0',
-                      activeMenu === 'treatments' && 'rotate-180 text-foreground'
-                    )}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-
-              {/* Accredited Hospitals Mega Trigger */}
-              <div
+                className="relative"
                 onMouseEnter={() => handleMouseEnter('hospitals')}
                 onMouseLeave={handleMouseLeave}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveMenu((prev) => (prev === 'hospitals' ? null : 'hospitals'))}
+                <Link
+                  href="/hospitals"
+                  onClick={() => setActiveMenu(null)}
                   className={cn(
-                    'flex items-center gap-1 px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium tracking-normal transition-colors cursor-pointer border whitespace-nowrap',
+                    'flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium tracking-normal transition-colors cursor-pointer whitespace-nowrap',
                     activeMenu === 'hospitals'
-                      ? 'bg-accent text-foreground border-border'
-                      : 'text-muted-foreground border-transparent hover:text-foreground hover:bg-accent/60'
+                      ? 'text-foreground bg-accent/70'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
                   )}
                   aria-expanded={activeMenu === 'hospitals'}
                 >
                   <span className="whitespace-nowrap">Hospitals</span>
                   <ChevronDown
                     className={cn(
-                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 shrink-0',
-                      activeMenu === 'hospitals' && 'rotate-180 text-foreground'
+                      'h-3.5 w-3.5 text-muted-foreground transition-transform duration-150 shrink-0',
+                      activeMenu === 'hospitals' && 'rotate-180 text-[#0891b2]'
                     )}
                     aria-hidden="true"
                   />
-                </button>
+                </Link>
+
+                {/* Compact Smooth Flyout (Zero Backdrop Dim, Stays Mounted for Zero Flicker) */}
+                <div
+                  className={cn(
+                    'absolute left-0 top-full pt-1.5 w-[310px] z-50 transition-all duration-150 ease-out origin-top',
+                    activeMenu === 'hospitals'
+                      ? 'opacity-100 translate-y-0 pointer-events-auto'
+                      : 'opacity-0 -translate-y-1 pointer-events-none'
+                  )}
+                >
+                  <div className="bg-card dark:bg-[#0f172a] rounded-[8px] shadow-2xl border border-border overflow-hidden py-1.5">
+                    <div className="px-3.5 py-2 border-b border-border/60 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Partner Hospitals (35+)
+                      </span>
+                      <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                        JCI &amp; NABH
+                      </span>
+                    </div>
+
+                    <ul className="py-1">
+                      <li>
+                        <Link
+                          href="/hospitals"
+                          onClick={() => setActiveMenu(null)}
+                          className="flex items-center justify-between px-3.5 h-9 text-xs font-medium text-foreground hover:bg-accent/80 hover:text-[#0891b2] transition-colors whitespace-nowrap"
+                        >
+                          <span>All Accredited Hospitals</span>
+                          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
+                        </Link>
+                      </li>
+                      {(['Delhi NCR', 'Chennai', 'Hyderabad', 'Mumbai', 'Bengaluru'] as const).map((city) => (
+                        <li key={city}>
+                          <Link
+                            href={`/hospitals?city=${encodeURIComponent(city)}`}
+                            onClick={() => setActiveMenu(null)}
+                            className="flex items-center justify-between px-3.5 h-9 text-xs text-muted-foreground hover:bg-accent/80 hover:text-foreground transition-colors whitespace-nowrap"
+                          >
+                            <span className="flex items-center gap-2">
+                              <MapPin className="h-3.5 w-3.5 text-[#0891b2] shrink-0" />
+                              <span>Hospitals in {city}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {filteredHospitals.length > 0 && (
+                      <div className="border-t border-border/60 pt-1.5 pb-1">
+                        <div className="px-3.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          Featured Centers
+                        </div>
+                        {filteredHospitals.slice(0, 3).map((hosp) => (
+                          <Link
+                            key={hosp.id || hosp.name}
+                            href="/hospitals"
+                            onClick={() => setActiveMenu(null)}
+                            className="flex items-center justify-between px-3.5 h-8 text-xs text-foreground/85 hover:bg-accent/80 hover:text-[#0891b2] transition-colors"
+                          >
+                            <span className="truncate pr-2">{hosp.name}</span>
+                            <span className="text-[11px] text-amber-500 font-medium shrink-0">★ {hosp.rating}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
 
-              {/* Direct Links to Dedicated Pages */}
+              <Link
+                href="/treatments"
+                className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
+              >
+                Treatments
+              </Link>
+
               <Link
                 href="/doctors"
                 className="px-2.5 xl:px-3 py-1.5 rounded-[4px] text-xs xl:text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors whitespace-nowrap"
@@ -415,103 +424,85 @@ export function Header() {
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Backdrop Overlay for Desktop Mega Menus to prevent underlying content bleed */}
-          {activeMenu && (
-            <div
-              className="fixed inset-0 top-[64px] lg:top-[72px] bg-black/45 backdrop-blur-[2px] z-40 animate-in fade-in duration-150 cursor-pointer"
-              onClick={() => setActiveMenu(null)}
-              aria-hidden="true"
-            />
-          )}
-
-          {/* Desktop Mega Menus */}
-          {activeMenu === 'treatments' && (
-            <div
-              className="absolute left-0 right-0 top-full pt-2 mx-auto max-w-[960px] animate-in fade-in zoom-in-95 duration-150 z-50"
-              onMouseEnter={() => handleMouseEnter('treatments')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <div className="bg-card rounded-xl shadow-layered border border-border/70 dark:border-border/60 overflow-hidden p-6 space-y-4">
-                {/* Header Row with Search */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-border/70 gap-4">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                      <Stethoscope className="h-3.5 w-3.5 text-[#080808] dark:text-white" />
-                      Clinical Specialty Directory
-                    </span>
-                    <span className="text-muted-foreground/40">•</span>
-                    <span className="text-xs text-muted-foreground">55+ Verified Procedures</span>
-                  </div>
-
-                  {/* Quick Filter Search */}
-                  <div className="relative w-64">
-                    <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-                    <input
-                      type="text"
-                      placeholder="Filter procedures..."
-                      value={megaSearch}
-                      onChange={(e) => setMegaSearch(e.target.value)}
-                      className="w-full h-8 pl-8 pr-3 text-xs rounded-md bg-muted/40 border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground text-foreground transition-colors"
-                    />
-                    {megaSearch && (
-                      <button
-                        type="button"
-                        onClick={() => setMegaSearch('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* 6 Specialties Grid */}
-                <div className="grid grid-cols-3 gap-3.5">
-                  {filteredCategories.map((cat) => {
-                    const Icon = cat.icon
-                    return (
-                      <div
-                        key={cat.title}
+        {/* Lyfboat-Style Slim Secondary Specialty Bar (Desktop lg+) */}
+        <div className="hidden lg:block border-t border-border/60 bg-muted/20 dark:bg-[#0b1120]/60">
+          <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between h-10">
+            <nav className="flex items-center gap-1 xl:gap-2" aria-label="Medical Specialties">
+              {treatmentCategories.map((cat) => {
+                const isOpen = activeMenu === cat.id
+                const Icon = cat.icon
+                return (
+                  <div
+                    key={cat.id}
+                    className="relative"
+                    onMouseEnter={() => handleMouseEnter(cat.id)}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveMenu((prev) => (prev === cat.id ? null : cat.id))}
+                      aria-expanded={isOpen}
+                      className={cn(
+                        'h-10 px-2.5 xl:px-3 flex items-center gap-1.5 text-xs font-medium whitespace-nowrap border-b-2 transition-colors duration-150 cursor-pointer',
+                        isOpen
+                          ? 'border-[#0891b2] text-foreground bg-accent/40'
+                          : 'border-transparent text-muted-foreground hover:text-foreground hover:border-[#0891b2]/50'
+                      )}
+                    >
+                      <span>{cat.title}</span>
+                      <ChevronDown
                         className={cn(
-                          'rounded-[8px] p-4 border border-[#e8e8e8] dark:border-[#222222] bg-[#fafafa] dark:bg-[#171717] hover:bg-white dark:hover:bg-[#1c1c1c] transition-all space-y-2.5',
-                          cat.accentBorder
+                          'h-3 w-3 transition-transform duration-150 shrink-0',
+                          isOpen ? 'rotate-180 text-[#0891b2]' : 'text-muted-foreground/70'
                         )}
-                      >
-                        {/* Card Header with Chromatic Icon */}
-                        <div className="flex items-center gap-2.5">
-                          <div
-                            className={cn(
-                              'h-8 w-8 rounded-[4px] flex items-center justify-center shrink-0 border border-current/20',
-                              cat.accentBg
-                            )}
-                          >
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <h4 className="text-xs font-semibold text-foreground leading-tight truncate">
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {/* Crisp Single-Column Vertical Flyout (Zero Backdrop Dim, Stays Mounted) */}
+                    <div
+                      className={cn(
+                        'absolute left-0 top-full pt-1 min-w-[265px] z-50 transition-all duration-150 ease-out origin-top',
+                        isOpen
+                          ? 'opacity-100 translate-y-0 pointer-events-auto'
+                          : 'opacity-0 -translate-y-1 pointer-events-none'
+                      )}
+                    >
+                      <div className="bg-card dark:bg-[#0f172a] rounded-[8px] shadow-2xl border border-border overflow-hidden">
+                        {/* Specialty Price Header */}
+                        <div className="px-3.5 py-2.5 border-b border-border/60 flex items-center justify-between gap-3 bg-muted/30">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span
+                              className={cn(
+                                'h-6 w-6 rounded-[4px] flex items-center justify-center shrink-0',
+                                cat.accentBg
+                              )}
+                            >
+                              <Icon className="h-3.5 w-3.5" />
+                            </span>
+                            <span className="text-xs font-semibold text-foreground truncate">
                               {cat.title}
-                            </h4>
-                            <span className="font-mono text-[10px] text-muted-foreground">
-                              From {currency === 'USD' ? `${cat.startingPriceUsd} (${cat.startingPrice})` : `${cat.startingPrice} (${cat.startingPriceUsd})`}
                             </span>
                           </div>
+                          <span className="text-[11px] font-mono text-muted-foreground shrink-0">
+                            From {currency === 'USD' ? cat.startingPriceUsd : cat.startingPrice}
+                          </span>
                         </div>
 
-                        {/* Procedure Links */}
-                        <ul className="space-y-1 pt-1.5 border-t border-[#ececec] dark:border-[#262626]">
+                        {/* Clean Single-Column Procedure Rows */}
+                        <ul className="py-1">
                           {cat.links.map((link) => (
                             <li key={link.name}>
                               <a
                                 href="/#procedures"
                                 onClick={(e) => scrollToSection(e, 'procedures')}
-                                className="flex items-center justify-between py-0.5 text-xs text-[#5a5a5a] dark:text-[#a3a3a3] hover:text-[#080808] dark:hover:text-white transition-colors group/item cursor-pointer"
+                                className="flex items-center justify-between gap-2 px-3.5 h-9 text-xs text-muted-foreground hover:text-foreground hover:bg-accent/80 transition-colors whitespace-nowrap cursor-pointer"
                               >
-                                <span className="truncate group-hover/item:underline underline-offset-2">
-                                  {link.name}
-                                </span>
+                                <span>{link.name}</span>
                                 {link.tag && (
-                                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-xs bg-muted border border-border/70 text-muted-foreground shrink-0 ml-1">
+                                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-[4px] bg-[#0891b2]/10 text-[#0891b2] dark:text-[#22d3ee] shrink-0">
                                     {link.tag}
                                   </span>
                                 )}
@@ -519,175 +510,40 @@ export function Header() {
                             </li>
                           ))}
                         </ul>
+
+                        {/* Flyout Footer Link */}
+                        <div className="border-t border-border/60 bg-muted/20 px-3.5 py-2 flex items-center justify-between gap-3">
+                          <Link
+                            href="/treatments"
+                            onClick={() => setActiveMenu(null)}
+                            className="text-xs font-semibold text-[#0891b2] dark:text-[#22d3ee] hover:underline whitespace-nowrap"
+                          >
+                            All Treatments →
+                          </Link>
+                          <Link
+                            href="/medical-inquiry"
+                            onClick={() => setActiveMenu(null)}
+                            className="text-xs font-medium text-muted-foreground hover:text-foreground whitespace-nowrap"
+                          >
+                            Free Opinion
+                          </Link>
+                        </div>
                       </div>
-                    )
-                  })}
-                </div>
-
-                {/* Bottom Dispatch Ribbon */}
-                <div className="bg-muted/30 -mx-6 -mb-4 px-6 py-3 flex items-center justify-between border-t border-border/70">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <ShieldCheck className="h-4 w-4 text-[#080808] dark:text-white shrink-0" />
-                    <span>Seeking custom surgeon second opinions or unlisted procedures?</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Link
-                      href="/treatments"
-                      onClick={() => setActiveMenu(null)}
-                      className="text-xs font-semibold text-foreground hover:underline transition-colors cursor-pointer"
-                    >
-                      View All 55+ Treatments →
-                    </Link>
-                    <Link
-                      href="/medical-inquiry"
-                      onClick={() => setActiveMenu(null)}
-                      className="px-4 py-2 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] text-xs font-medium hover:bg-[#222222] dark:hover:bg-[#eaeaea] transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
-                    >
-                      <span>Submit Medical Case</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+                )
+              })}
+            </nav>
 
-          {activeMenu === 'hospitals' && (
-            <div
-              className="absolute left-0 right-0 top-full pt-2 mx-auto max-w-[880px] xl:max-w-[940px] animate-in fade-in zoom-in-95 duration-150 z-50 px-2 sm:px-0"
-              onMouseEnter={() => handleMouseEnter('hospitals')}
-              onMouseLeave={handleMouseLeave}
+            <Link
+              href="/treatments"
+              onClick={() => setActiveMenu(null)}
+              className="text-xs font-medium text-[#0891b2] dark:text-[#22d3ee] hover:underline flex items-center gap-1 whitespace-nowrap shrink-0"
             >
-              <div className="bg-card/98 dark:bg-[#0c121e]/98 backdrop-blur-2xl rounded-[12px] shadow-2xl border border-border/85 max-h-[calc(100vh-110px)] overflow-y-auto p-4 sm:p-5 space-y-3.5">
-                {/* Header Strip with Live Active Badge and Interactive Top Hub Cities */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-border/70">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-[6px] bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
-                      <Building2 className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                          Top Partner Hospitals
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          35+ Verified Centers
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        Direct doctor reviews &amp; medical visa support
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground flex-wrap">
-                    {(['All', 'Delhi NCR', 'Chennai', 'Hyderabad', 'Mumbai', 'Bengaluru'] as const).map((city) => (
-                      <button
-                        key={city}
-                        type="button"
-                        onClick={() => setSelectedHubCity(city)}
-                        className={cn(
-                          'px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border',
-                          selectedHubCity === city
-                            ? 'bg-foreground text-background font-semibold border-foreground shadow-xs'
-                            : 'bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border-border/60'
-                        )}
-                      >
-                        {city === 'All' ? 'All Hubs' : city}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Hospital Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {filteredHospitals.map((hosp) => (
-                    <Link
-                      key={hosp.id || hosp.name}
-                      href="/hospitals"
-                      onClick={() => setActiveMenu(null)}
-                      className="p-3.5 rounded-[10px] bg-card/75 dark:bg-[#131b29]/75 hover:bg-card dark:hover:bg-[#172234] transition-all duration-200 border border-border/80 hover:border-primary/50 hover:shadow-md relative overflow-hidden flex flex-col justify-between group/hosp cursor-pointer"
-                    >
-                      <div className="space-y-2">
-                        {/* Title & Accreditation */}
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-sm font-semibold text-foreground leading-snug group-hover/hosp:text-primary transition-colors">
-                            {hosp.name}
-                          </h4>
-                          <span className="inline-flex items-center gap-1 font-medium text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/15 px-2 py-0.5 rounded-[4px] text-xs shrink-0">
-                            <ShieldCheck className="h-3.5 w-3.5" />
-                            {hosp.accreditation}
-                          </span>
-                        </div>
-
-                        {/* Location & Beds */}
-                        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1 font-medium text-foreground/80">
-                            <MapPin className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                            {hosp.city}, {hosp.state}
-                          </span>
-                          <span className="font-mono text-xs text-muted-foreground shrink-0">
-                            {hosp.beds}
-                          </span>
-                        </div>
-
-                        {/* Specialty Tags (Max 2 to avoid pill clutter) */}
-                        {hosp.specialityTags && hosp.specialityTags.length > 0 ? (
-                          <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                            {hosp.specialityTags.slice(0, 2).map((tag) => (
-                              <span
-                                key={tag}
-                                className="text-xs font-medium px-2 py-0.5 rounded-[4px] bg-muted/60 dark:bg-muted/40 text-foreground/80 border border-border/60"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <div className="text-xs text-muted-foreground truncate pt-0.5">
-                            {hosp.speciality}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Rating & Action Strip */}
-                      <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-border/50 text-xs">
-                        <div className="flex items-center gap-1 text-amber-500 font-semibold">
-                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                          <span>{hosp.rating}</span>
-                          <span className="text-xs text-muted-foreground font-normal">
-                            ({hosp.reviewCount.toLocaleString()}+ reviews)
-                          </span>
-                        </div>
-                        <span className="text-xs font-semibold text-primary/85 group-hover/hosp:text-primary transition-all flex items-center gap-1 shrink-0">
-                          <span>View Hospital</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/hosp:translate-x-0.5" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-
-                {/* Footer Strip */}
-                <div className="bg-accent/40 dark:bg-accent/20 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-border/80 text-xs">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>All partner hospitals offer international patient desks &amp; airport pick-up.</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Link
-                      href="/hospitals"
-                      onClick={() => setActiveMenu(null)}
-                      className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer shrink-0"
-                    >
-                      <span>Explore All 35+ Accredited Hospitals</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+              <span>All 55+ Procedures</span>
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </header>
 

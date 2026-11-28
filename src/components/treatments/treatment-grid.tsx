@@ -1,11 +1,14 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Activity } from 'lucide-react'
+import { Activity, ChevronDown } from 'lucide-react'
 import { TreatmentCard, Procedure } from './treatment-card'
 import type { CurrencyCode } from '@/lib/utils'
 
 interface TreatmentGridProps {
   procedures: Procedure[]
+  totalCount: number
+  remainingCount: number
+  onLoadMore: () => void
   currency: CurrencyCode
   onResetFilters: () => void
   onOpenDetails: (procedureName: string) => void
@@ -13,11 +16,14 @@ interface TreatmentGridProps {
 
 export function TreatmentGrid({
   procedures,
+  totalCount,
+  remainingCount,
+  onLoadMore,
   currency,
   onResetFilters,
   onOpenDetails,
 }: TreatmentGridProps) {
-  if (procedures.length === 0) {
+  if (totalCount === 0) {
     return (
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -26,10 +32,11 @@ export function TreatmentGrid({
       >
         <Activity className="h-10 w-10 mx-auto text-muted-foreground/50" />
         <p className="text-sm font-medium text-foreground">No medical procedures found matching your query.</p>
-        <p className="text-xs text-muted-foreground">Try clearing your search query or choosing another treatment department.</p>
+        <p className="text-[13px] text-muted-foreground">Try clearing your search query or choosing another treatment department.</p>
         <button
+          type="button"
           onClick={onResetFilters}
-          className="h-9 px-5 rounded-[6px] border border-border bg-card hover:bg-accent text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+          className="min-h-[44px] px-5 rounded-[6px] border border-border bg-card hover:bg-accent text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           Reset Filters
         </button>
@@ -38,18 +45,40 @@ export function TreatmentGrid({
   }
 
   return (
-    <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <AnimatePresence mode="popLayout">
-        {procedures.map((proc, index) => (
-          <TreatmentCard
-            key={proc.id}
-            procedure={proc}
-            currency={currency}
-            index={index}
-            onOpenDetails={onOpenDetails}
-          />
-        ))}
-      </AnimatePresence>
-    </motion.div>
+    <div className="space-y-8">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <span>
+          Showing <strong className="text-foreground">{procedures.length}</strong> of{' '}
+          <strong className="text-foreground">{totalCount}</strong> verified procedures
+        </span>
+      </div>
+
+      <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <AnimatePresence mode="popLayout">
+          {procedures.map((proc, index) => (
+            <TreatmentCard
+              key={proc.id}
+              procedure={proc}
+              currency={currency}
+              index={index}
+              onOpenDetails={onOpenDetails}
+            />
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      {remainingCount > 0 && (
+        <div className="flex justify-center pt-4">
+          <button
+            type="button"
+            onClick={onLoadMore}
+            className="min-h-[44px] px-6 rounded-[8px] border border-border bg-card hover:bg-accent hover:border-[#0891b2]/50 text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
+          >
+            <span>Load More Procedures ({remainingCount} remaining)</span>
+            <ChevronDown className="h-4 w-4 text-[#0891b2]" />
+          </button>
+        </div>
+      )}
+    </div>
   )
 }

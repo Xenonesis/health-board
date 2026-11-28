@@ -2,108 +2,30 @@
 
 import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { useApi } from '@/lib/hooks/use-api'
+import { Skeleton } from '@/components/ui/skeleton'
+import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 
-// 4 Columns × 4 Items with Authentic Clinical Photography
-const columns = [
-  // Column 1: Orthopedics
-  [
-    {
-      title: 'Orthopedics',
-      speciality: 'Orthopedics',
-      image: '/images/procedures/orthopedics.jpg',
-    },
-    {
-      title: 'Knee Replacement',
-      speciality: 'Orthopedics',
-      image: '/images/procedures/knee-replacement.jpg',
-    },
-    {
-      title: 'Hip Replacement',
-      speciality: 'Orthopedics',
-      image: '/images/procedures/hip-replacement.jpg',
-    },
-    {
-      title: 'Spinal Surgery',
-      speciality: 'Orthopedics',
-      image: '/images/procedures/spinal-surgery.jpg',
-    },
-  ],
-
-  // Column 2: Oncology
-  [
-    {
-      title: 'Oncology',
-      speciality: 'Oncology',
-      image: '/images/procedures/oncology.jpg',
-    },
-    {
-      title: 'Lung Cancer',
-      speciality: 'Oncology',
-      image: '/images/procedures/lung-cancer.jpg',
-    },
-    {
-      title: 'Breast Cancer',
-      speciality: 'Oncology',
-      image: '/images/procedures/breast-cancer.jpg',
-    },
-    {
-      title: 'Prostate Cancer',
-      speciality: 'Oncology',
-      image: '/images/procedures/prostate-cancer.jpg',
-    },
-  ],
-
-  // Column 3: Cardiology
-  [
-    {
-      title: 'Cardiology',
-      speciality: 'Cardiology',
-      image: '/images/procedures/cardiology.jpg',
-    },
-    {
-      title: 'Angioplasty',
-      speciality: 'Cardiology',
-      image: '/images/procedures/angioplasty.jpg',
-    },
-    {
-      title: 'CABG',
-      speciality: 'Cardiology',
-      image: '/images/procedures/cabg.jpg',
-    },
-    {
-      title: 'VSD Closure',
-      speciality: 'Cardiology',
-      image: '/images/procedures/vsd-closure.jpg',
-    },
-  ],
-
-  // Column 4: Neurology
-  [
-    {
-      title: 'Neurology',
-      speciality: 'Neurology',
-      image: '/images/procedures/neurology.jpg',
-    },
-    {
-      title: 'Brain Tumor',
-      speciality: 'Neurology',
-      image: '/images/procedures/brain-tumor.jpg',
-    },
-    {
-      title: 'Cerebral Aneurysm',
-      speciality: 'Neurology',
-      image: '/images/procedures/cerebral-aneurysm.jpg',
-    },
-    {
-      title: 'Gamma Knife',
-      speciality: 'Neurology',
-      image: '/images/procedures/gamma-knife.jpg',
-    },
-  ],
-]
+interface DbProcedure {
+  id: string
+  name: string
+  category: string
+  image?: string | null
+}
 
 export function PopularProcedures() {
+  const { data, loading } = useApi<{ procedures: DbProcedure[] }>('/api/procedures?limit=16')
+  const procedures = data?.procedures ?? []
+
+  // Group into 4 columns × 4 items dynamically from DB
+  const columns = React.useMemo(() => {
+    const cols: DbProcedure[][] = [[], [], [], []]
+    procedures.forEach((proc, idx) => {
+      cols[idx % 4].push(proc)
+    })
+    return cols
+  }, [procedures])
+
   return (
     <section id="procedures" className="py-16 md:py-20 lg:py-24 bg-background border-b border-border transition-colors">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
@@ -114,61 +36,76 @@ export function PopularProcedures() {
           </h2>
         </div>
 
-        {/* 4-Column Grid × 4 Rows of Medical Procedures */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 lg:gap-y-12">
-          {columns.map((column, colIdx) => (
-            <div key={colIdx} className="flex flex-col space-y-9">
-              {column.map((item) => {
-                const doctorsHref = `/doctors?speciality=${encodeURIComponent(item.speciality)}`
-                const hospitalsHref = `/hospitals?speciality=${encodeURIComponent(item.speciality)}`
-                const treatmentHref = `/treatments?search=${encodeURIComponent(item.title)}`
+        {/* 4-Column Grid × 4 Rows of Medical Procedures (Live from Supabase DB) */}
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 lg:gap-y-12" aria-busy="true" aria-label="Loading procedures">
+            {Array.from({ length: 16 }).map((_, i) => (
+              <div key={i} className="flex items-start gap-3.5 p-2.5 -m-1">
+                <Skeleton className="h-14 w-14 rounded-[10px] shrink-0" />
+                <div className="space-y-2 flex-1 pt-0.5">
+                  <Skeleton className="h-5 w-4/5" />
+                  <Skeleton className="h-3.5 w-24" />
+                  <Skeleton className="h-3.5 w-24" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 lg:gap-y-12">
+            {columns.map((column, colIdx) => (
+              <div key={colIdx} className="flex flex-col space-y-9">
+                {column.map((item) => {
+                  const speciality = item.category || 'Multi-Specialty'
+                  const doctorsHref = `/doctors?speciality=${encodeURIComponent(speciality)}`
+                  const hospitalsHref = `/hospitals?speciality=${encodeURIComponent(speciality)}`
+                  const treatmentHref = `/treatments?search=${encodeURIComponent(item.name)}`
+                  const imgSrc = item.image || getSpecialtyIconPath(speciality) || '/images/icons/ortho.png'
 
-                return (
-                  <div
-                    key={item.title}
-                    className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-[10px] hover:bg-muted/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
-                  >
-                    {/* Authentic Procedure Photo */}
-                    <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-[10px] overflow-hidden relative shadow-xs border border-border bg-muted transition-all duration-300 ease-out group-hover:scale-105 group-hover:shadow-md">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        sizes="56px"
-                      />
-                    </div>
+                  return (
+                    <div
+                      key={item.id}
+                      className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-[10px] hover:bg-muted/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
+                    >
+                      {/* Procedure Photo / Specialty Icon */}
+                      <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-[10px] overflow-hidden relative shadow-xs border border-border bg-muted transition-all duration-300 ease-out group-hover:scale-105 group-hover:shadow-md">
+                        <img
+                          src={imgSrc}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
 
-                    {/* Content: Title and Doctor/Hospital Links */}
-                    <div className="flex flex-col items-start leading-snug pt-0.5 min-w-0">
-                      <Link
-                        href={treatmentHref}
-                        className="text-[17px] font-bold text-foreground group-hover:text-[#0891b2] dark:group-hover:text-[#22d3ee] transition-colors truncate max-w-full"
-                      >
-                        {item.title}
-                      </Link>
-
-                      <div className="flex flex-col items-start gap-0.5 mt-1">
+                      {/* Content: Title and Doctor/Hospital Links */}
+                      <div className="flex flex-col items-start leading-snug pt-0.5 min-w-0">
                         <Link
-                          href={doctorsHref}
-                          className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
+                          href={treatmentHref}
+                          className="text-[17px] font-bold text-foreground group-hover:text-[#0891b2] dark:group-hover:text-[#22d3ee] transition-colors truncate max-w-full"
                         >
-                          Top Doctors
+                          {item.name}
                         </Link>
-                        <Link
-                          href={hospitalsHref}
-                          className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
-                        >
-                          Top Hospitals
-                        </Link>
+
+                        <div className="flex flex-col items-start gap-0.5 mt-1">
+                          <Link
+                            href={doctorsHref}
+                            className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
+                          >
+                            Top Doctors
+                          </Link>
+                          <Link
+                            href={hospitalsHref}
+                            className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
+                          >
+                            Top Hospitals
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )
-              })}
-            </div>
-          ))}
-        </div>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Centered CTA Button: View All Procedures */}
         <div className="mt-14 md:mt-16 flex justify-center">

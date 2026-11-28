@@ -117,11 +117,13 @@ export function FeaturedHospitals() {
                   {/* Name overlay */}
                   <div className="absolute bottom-3.5 left-4 right-4 text-white flex items-end gap-2.5">
                     {h.logo && (
-                      <img
-                        src={h.logo}
-                        alt={`${h.name} logo`}
-                        className="h-9 w-9 rounded-[6px] bg-white p-1 border border-white/25 object-contain shrink-0 shadow-xs"
-                      />
+                      <div className="bg-white/95 rounded-[6px] px-2 py-1 border border-white/25 shrink-0 shadow-xs flex items-center justify-center">
+                        <img
+                          src={h.logo}
+                          alt={`${h.name} logo`}
+                          className="h-8 w-auto max-w-[100px] object-contain"
+                        />
+                      </div>
                     )}
                     <div className="min-w-0">
                       <Link href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}>

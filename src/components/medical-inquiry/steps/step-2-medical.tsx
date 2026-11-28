@@ -256,7 +256,7 @@ export function Step2Medical({
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[180px] h-11 px-7 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto min-w-[180px] min-h-[44px] px-7 rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Next: Medical Reports</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -59,12 +59,45 @@ export function getSpecialityProcedures(spec: string): string[] {
         'Breast Augmentation, Reduction & Lift',
         'Post-Bariatric Body Lift & Skin Resection',
       ]
+    case 'bone marrow transplant & hematology':
+      return [
+        'Autologous & Allogeneic Bone Marrow Transplant',
+        'Haploidentical Stem Cell Transplantation',
+        'Leukemia, Lymphoma & Multiple Myeloma Care',
+        'Aplastic Anemia & Thalassemia Treatment',
+        'Targeted Immunotherapy & Hematologic Evaluation',
+      ]
+    case 'ent':
+      return [
+        'Cochlear Implant & Hearing Restoration',
+        'Endoscopic Sinus & Skull Base Surgery',
+        'Head & Neck Tumor Resection',
+        'Microscopic Ear & Tympanoplasty Procedures',
+        'Sleep Apnea & Airway Reconstruction',
+      ]
+    case 'kidney transplant':
+    case 'urology':
+      return [
+        'Living Donor & ABO-Incompatible Kidney Transplant',
+        'Robotic Urological & Prostate Surgery',
+        'Laparoscopic Donor Nephrectomy',
+        'Complex Kidney Stone & Endourology Care',
+        'Post-Transplant Renal Follow-Up',
+      ]
+    case 'liver transplant':
+      return [
+        'Living Donor Liver Transplantation',
+        'Pediatric Liver Transplantation',
+        'Hepatobiliary & Pancreatic Surgery',
+        'Pre-Transplant Liver Evaluation',
+        'Post-Transplant Recovery & Care',
+      ]
     default:
       return [
-        'Advanced Surgical Interventions',
-        'Comprehensive Diagnostic Assessment',
-        'Minimally Invasive & Laparoscopic Techniques',
-        'Second Opinion & Clinical Management Plans',
+        'Specialist Clinical Evaluation & Second Opinion',
+        'Comprehensive Diagnostic Workup',
+        'Evidence-Based Treatment Planning',
+        'Post-Treatment Recovery & Follow-Up Care',
       ]
   }
 }

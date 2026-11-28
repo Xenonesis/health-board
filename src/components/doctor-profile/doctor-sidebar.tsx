@@ -9,29 +9,29 @@ interface DoctorSidebarProps {
 
 export function DoctorSidebar({ doctor, relatedDoctors }: DoctorSidebarProps) {
   return (
-    <div className="lg:col-span-4 space-y-6">
+    <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 lg:self-start">
       {/* Hospital Affiliation Card */}
       <div className="p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-300 space-y-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <Building2 className="h-4 w-4 text-primary" />
+          <Building2 className="h-4 w-4 text-[#0891b2]" />
           <h3 className="text-sm font-bold text-foreground">Operating Hospital</h3>
         </div>
 
         <div className="space-y-2">
           <div className="text-sm font-bold text-foreground">{doctor.hospital}</div>
           <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-primary" />
+            <MapPin className="h-3.5 w-3.5 text-[#0891b2]" />
             <span className="font-medium text-foreground/80">{doctor.location}</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed pt-1">
-            Premier multi-specialty institution equipped with next-generation robotic surgical suites, hybrid catheterization labs, and specialized international patient lounges.
+            Accredited multi-specialty hospital with dedicated international patient support, visa assistance, and transparent billing.
           </p>
         </div>
 
         <div className="pt-2">
           <Link
             href={`/hospitals?search=${encodeURIComponent(doctor.hospital)}`}
-            className="group/link text-xs text-primary font-semibold hover:underline flex items-center gap-1.5"
+            className="group/link text-xs text-[#22d3ee] font-semibold hover:underline flex items-center gap-1.5"
           >
             <span>View Hospital Profile &amp; Facilities</span>
             <ArrowRight className="h-3.5 w-3.5 group-hover/link:translate-x-1 transition-transform" />
@@ -39,7 +39,7 @@ export function DoctorSidebar({ doctor, relatedDoctors }: DoctorSidebarProps) {
         </div>
       </div>
 
-      {/* Patient Reviews Breakdown */}
+      {/* Patient Reviews Summary */}
       <div className="p-6 rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-md transition-all duration-300 space-y-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
           <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
@@ -54,24 +54,9 @@ export function DoctorSidebar({ doctor, relatedDoctors }: DoctorSidebarProps) {
                 <Star key={i} className="h-3.5 w-3.5 fill-amber-500" />
               ))}
             </div>
-            <div className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-              {doctor.reviews} Verified International Reviews
+            <div className="text-xs text-muted-foreground mt-0.5 font-medium">
+              {doctor.reviews} Patient Reviews
             </div>
-          </div>
-        </div>
-
-        <div className="space-y-2 text-xs text-muted-foreground border-t border-border pt-3">
-          <div className="flex justify-between">
-            <span>Clinical Explanation:</span>
-            <strong className="text-emerald-600 dark:text-emerald-400 font-mono">99%</strong>
-          </div>
-          <div className="flex justify-between">
-            <span>Hospital Cleanliness &amp; Care:</span>
-            <strong className="text-emerald-600 dark:text-emerald-400 font-mono">98%</strong>
-          </div>
-          <div className="flex justify-between">
-            <span>Post-Operative Recovery:</span>
-            <strong className="text-emerald-600 dark:text-emerald-400 font-mono">97%</strong>
           </div>
         </div>
       </div>

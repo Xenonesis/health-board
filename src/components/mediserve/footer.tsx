@@ -27,7 +27,7 @@ export function Footer() {
               </span>
             </div>
             <h3 className="font-display-lg text-white mb-3">
-              Get an Expert Medical Opinion in 24 Hours
+              Get an Expert Medical Opinion in 48 Hours
             </h3>
             <p className="text-[#d4d4d4] text-base leading-relaxed">
               Upload your diagnosis securely. Our medical board evaluates your case and returns itemized quotes from 2–3 accredited Indian hospitals.

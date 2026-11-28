@@ -107,7 +107,7 @@ export function StepSuccess({
         <div className="space-y-2 text-xs text-muted-foreground pt-2 border-t border-border">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-foreground shrink-0" />
-            <span>Guaranteed coordinator response within <strong>24 hours</strong>.</span>
+            <span>Guaranteed coordinator response within <strong>48 hours</strong>.</span>
           </div>
           <div className="flex items-center gap-2">
             <Building2 className="h-4 w-4 text-foreground shrink-0" />
@@ -135,7 +135,7 @@ export function StepSuccess({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full h-11 px-6 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="w-full min-h-[44px] px-6 rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <MessageCircle className="h-4 w-4" />
           <span>Connect with Coordinator on WhatsApp Now</span>

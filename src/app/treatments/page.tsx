@@ -13,14 +13,33 @@ import { TreatmentCatalogSection } from '@/components/treatments/treatment-catal
 import { Procedure } from '@/components/treatments/treatment-card'
 
 const categories = ['All', 'Cardiology', 'Orthopedics', 'Oncology', 'Transplants', 'Neurology', 'Bariatric Surgery']
+const PAGE_SIZE = 12
 
 export default function TreatmentsPage() {
   const [procedures, setProcedures] = useState<Procedure[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const { currency } = useCurrencyStore()
   const { openModal } = useQuoteStore()
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const catParam = params.get('category')
+    const qParam = params.get('q') || params.get('search')
+    if (catParam) {
+      const matched = categories.find((c) => c.toLowerCase() === catParam.toLowerCase() || catParam.toLowerCase().includes(c.toLowerCase()))
+      if (matched) setActiveCategory(matched)
+    }
+    if (qParam) {
+      setSearch(qParam)
+    }
+  }, [])
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [search, activeCategory])
 
   useEffect(() => {
     fetch('/api/procedures')
@@ -63,6 +82,8 @@ export default function TreatmentsPage() {
           onSelectCategory={setActiveCategory}
           procedures={procedures}
           filteredProcedures={filtered}
+          visibleCount={visibleCount}
+          onLoadMore={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
           loading={loading}
           currency={currency}
           onResetFilters={() => {

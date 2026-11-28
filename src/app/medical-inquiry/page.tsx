@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Get Medical Assistance in India | MediserveIndia',
     description:
-      'Submit your medical requirements and reports. Receive personalized hospital opinions and WhatsApp coordination within 24 hours.',
+      'Submit your medical requirements and reports. Receive personalized hospital opinions and WhatsApp coordination within 48 hours.',
     type: 'website',
   },
 }

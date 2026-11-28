@@ -33,7 +33,7 @@ export function TrustSidebar() {
           href={whatsappSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full h-11 px-4 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="w-full min-h-[44px] px-4 rounded-[6px] bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Chat on WhatsApp (+91 981 014 7453)</span>
@@ -56,7 +56,7 @@ export function TrustSidebar() {
         <div className="pt-3 border-t border-border grid grid-cols-2 gap-3 text-[11px] text-foreground font-medium font-mono">
           <div className="flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-            <span>&lt; 24h Review</span>
+            <span>&lt; 48h Review</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Award className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />

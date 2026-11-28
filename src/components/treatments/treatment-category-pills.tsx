@@ -16,7 +16,7 @@ export function TreatmentCategoryPills({
   getCategoryCount,
 }: TreatmentCategoryPillsProps) {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-border no-scrollbar">
+    <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-3 border-b border-border no-scrollbar">
       {categories.map((cat) => {
         const isSelected = activeCategory === cat
         const count = getCategoryCount(cat)
@@ -24,22 +24,23 @@ export function TreatmentCategoryPills({
 
         return (
           <button
+            type="button"
             key={cat}
             onClick={() => onSelectCategory(cat)}
             className={cn(
-              'relative px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2',
+              'relative min-h-[44px] px-4 py-2 rounded-[8px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]',
               isSelected
-                ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-md scale-[1.02]'
+                ? 'bg-[#0891b2] text-white border-[#0891b2] font-semibold shadow-sm'
                 : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
             )}
           >
             {iconPath && (
-              <img src={iconPath} alt="" className="h-4 w-4 object-contain shrink-0" />
+              <img src={iconPath} alt="" aria-hidden="true" className="h-4 w-4 object-contain shrink-0" />
             )}
             <span>{cat}</span>
             <span
               className={cn(
-                'px-1.5 py-0.5 rounded-full text-[10px] font-mono',
+                'px-1.5 py-0.5 rounded-full text-[11px] font-mono',
                 isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
               )}
             >

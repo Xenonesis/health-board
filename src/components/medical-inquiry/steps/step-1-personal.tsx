@@ -92,10 +92,10 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               onChange={(e) => onUpdate({ patientName: e.target.value })}
               placeholder="Enter patient's full name..."
               className={cn(
-                'w-full h-11 px-3.5 pl-10 rounded-[4px] border bg-background text-xs text-foreground placeholder:text-muted-foreground transition-colors',
-                'focus:outline-none focus:ring-1 focus:ring-foreground',
+                'w-full min-h-[44px] px-3.5 pl-10 rounded-[4px] border bg-background text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]',
                 errors.patientName
-                  ? 'border-destructive focus:ring-destructive'
+                  ? 'border-destructive focus-visible:ring-destructive'
                   : 'border-border hover:border-foreground'
               )}
             />
@@ -129,10 +129,10 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
               onChange={(e) => onUpdate({ email: e.target.value })}
               placeholder="patient@example.com"
               className={cn(
-                'w-full h-11 px-3.5 pl-10 rounded-[4px] border bg-background text-xs text-foreground placeholder:text-muted-foreground transition-colors',
-                'focus:outline-none focus:ring-1 focus:ring-foreground',
+                'w-full min-h-[44px] px-3.5 pl-10 rounded-[4px] border bg-background text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]',
                 errors.email
-                  ? 'border-destructive focus:ring-destructive'
+                  ? 'border-destructive focus-visible:ring-destructive'
                   : 'border-border hover:border-foreground'
               )}
             />
@@ -255,7 +255,7 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
                 value={formData.city}
                 onChange={(e) => onUpdate({ city: e.target.value })}
                 placeholder="e.g. Dubai, Nairobi, London..."
-                className="w-full h-11 px-3.5 pl-10 rounded-[4px] border border-border bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-colors"
+                className="w-full min-h-[44px] px-3.5 pl-10 rounded-[4px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2] transition-colors"
               />
               <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
             </div>
@@ -287,10 +287,10 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
                 }
                 placeholder="e.g. 45"
                 className={cn(
-                  'w-full h-11 px-3.5 pl-10 rounded-[4px] border bg-background text-xs text-foreground placeholder:text-muted-foreground transition-colors',
-                  'focus:outline-none focus:ring-1 focus:ring-foreground',
+                  'w-full min-h-[44px] px-3.5 pl-10 rounded-[4px] border bg-background text-sm text-foreground placeholder:text-muted-foreground transition-colors',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]',
                   errors.age
-                    ? 'border-destructive focus:ring-destructive'
+                    ? 'border-destructive focus-visible:ring-destructive'
                     : 'border-border hover:border-foreground'
                 )}
               />
@@ -311,21 +311,21 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
             >
               Gender
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {GENDER_OPTIONS.map((g) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => onUpdate({ gender: g })}
                   className={cn(
-                    'h-11 px-2 rounded-[4px] text-xs font-medium border transition-colors flex items-center justify-center gap-1 cursor-pointer',
+                    'min-h-[44px] px-3 rounded-[4px] text-xs font-medium border transition-colors flex items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]',
                     formData.gender === g
-                      ? 'bg-primary text-primary-foreground border-primary'
+                      ? 'bg-[#0891b2] text-white border-[#0891b2]'
                       : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-accent'
                   )}
                 >
-                  {formData.gender === g && <Check className="h-3 w-3" />}
-                  <span className="truncate">{g}</span>
+                  {formData.gender === g && <Check className="h-3 w-3 shrink-0" />}
+                  <span className="whitespace-nowrap">{g}</span>
                 </button>
               ))}
             </div>
@@ -338,7 +338,7 @@ export function Step1Personal({ formData, errors, onUpdate, onNext }: Step1Perso
         <button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto min-w-[180px] h-11 px-7 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto min-w-[180px] min-h-[44px] px-7 rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0891b2]"
         >
           <span>Next: Medical Information</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

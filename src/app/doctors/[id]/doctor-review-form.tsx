@@ -439,25 +439,25 @@ export function DoctorReviewForm({ doctor }: DoctorReviewFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto h-11 px-8 rounded-[4px] bg-primary hover:bg-[#222222] text-primary-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
+            className="w-full sm:w-auto min-h-[44px] px-8 rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 shadow-xs"
           >
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Submitting for {doctor.name.split(' ')[1] || doctor.name}'s Review...</span>
+                <span>Submitting Case for Review...</span>
               </>
             ) : (
               <>
                 <Stethoscope className="h-4 w-4" />
-                <span>Submit Case for Dr. {doctor.name.split(' ').slice(1).join(' ') || doctor.name}'s Review</span>
+                <span>Submit Case for Doctor Review</span>
                 <ArrowRight className="h-4 w-4" />
               </>
             )}
           </button>
 
-          <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 font-mono">
+          <div className="text-xs text-muted-foreground flex items-center gap-1.5 font-mono">
             <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" />
-            <span>Zero obligation · 100% HIPAA/NABH Compliant</span>
+            <span>Zero obligation · 100% Free &amp; Confidential</span>
           </div>
         </div>
       </form>

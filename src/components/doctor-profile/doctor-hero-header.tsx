@@ -35,7 +35,7 @@ export function DoctorHeroHeader({ doctor }: DoctorHeroHeaderProps) {
                     className="w-full h-full object-cover group-hover/avatar:scale-108 transition-transform duration-500"
                   />
                 </div>
-                <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-1 rounded-[6px] shadow-md flex items-center gap-1.5 border-2 border-card">
+                <div className="absolute -bottom-2 -right-2 bg-[#0891b2] text-white text-xs font-bold px-3 py-1 rounded-[6px] shadow-md flex items-center gap-1.5 border-2 border-card">
                   <Award className="h-3.5 w-3.5" />
                   <span>{doctor.experience}+ Yrs Exp</span>
                 </div>
@@ -74,7 +74,7 @@ export function DoctorHeroHeader({ doctor }: DoctorHeroHeaderProps) {
                     <span>{doctor.rating.toFixed(1)} / 5.0</span>
                   </div>
                   <span className="text-muted-foreground">
-                    Based on <strong className="text-foreground">{doctor.reviews}</strong> verified international patient reviews
+                    Based on <strong className="text-foreground">{doctor.reviews}</strong> patient reviews
                   </span>
                 </div>
               </div>
@@ -83,57 +83,57 @@ export function DoctorHeroHeader({ doctor }: DoctorHeroHeaderProps) {
             {/* Trust Badges Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-border">
               <div className="p-3 rounded-[6px] bg-muted/50 border border-border flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <ShieldCheck className="h-4 w-4 text-[#0891b2] shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-semibold text-foreground">JCI / NABH Facility</div>
-                  <div className="text-[11px] text-muted-foreground">Affiliated with India's top hospital</div>
+                  <div className="text-xs text-muted-foreground">Accredited partner hospital</div>
                 </div>
               </div>
 
               <div className="p-3 rounded-[6px] bg-muted/50 border border-border flex items-start gap-2.5">
-                <HeartPulse className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <HeartPulse className="h-4 w-4 text-[#0891b2] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-semibold text-foreground">High Success Rate</div>
-                  <div className="text-[11px] text-muted-foreground">Fellowship-trained surgical lead</div>
+                  <div className="text-xs font-semibold text-foreground">Verified Specialist</div>
+                  <div className="text-xs text-muted-foreground">{doctor.experience}+ years clinical experience</div>
                 </div>
               </div>
 
               <div className="p-3 rounded-[6px] bg-muted/50 border border-border col-span-2 sm:col-span-1 flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <Clock className="h-4 w-4 text-[#0891b2] shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-semibold text-foreground">48h Doctor Opinion</div>
-                  <div className="text-[11px] text-muted-foreground">Rapid case evaluation guarantee</div>
+                  <div className="text-xs text-muted-foreground">Direct case review within 48 hours</div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Action Callout Box with Glowing Double Bezel */}
+          {/* Action Callout Box */}
           <div className="lg:col-span-4 p-6 sm:p-7 rounded-[12px] border border-border bg-background shadow-layered space-y-4 relative overflow-hidden group/cta">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0084d1] via-[#10b981] to-[#0084d1] animate-pulse" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#0891b2]" />
             
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">
-                  Official Case Assessment
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-mono font-bold text-[#22d3ee] uppercase tracking-wider">
+                  Free Case Review
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Accepting Patients
                 </span>
               </div>
               <h2 className="text-lg font-bold text-foreground leading-snug">
-                Request Review by {doctor.name.split(' ')[1] || doctor.name}
+                Request Case Review
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Submit your medical history and test reports for a zero-cost clinical opinion and hospital cost estimate.
+                Submit your medical history and test reports for a free doctor opinion and hospital cost estimate.
               </p>
             </div>
 
             <div className="space-y-2.5 pt-2">
               <a
                 href="#request-review"
-                className="group/btn w-full h-11 rounded-[6px] bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg cursor-pointer"
+                className="group/btn w-full min-h-[44px] rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg cursor-pointer active:scale-[0.98]"
               >
                 <FileText className="h-4 w-4" />
                 <span>Request Doctor Review</span>
@@ -142,14 +142,14 @@ export function DoctorHeroHeader({ doctor }: DoctorHeroHeaderProps) {
 
               <Link
                 href={`/medical-inquiry?speciality=${encodeURIComponent(doctor.speciality)}&doctor=${encodeURIComponent(doctor.name)}&hospital=${encodeURIComponent(doctor.hospital)}`}
-                className="w-full h-10 rounded-[6px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-2 border border-border transition-colors cursor-pointer"
+                className="w-full min-h-[44px] rounded-[6px] bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs flex items-center justify-center gap-2 border border-border transition-colors cursor-pointer"
               >
-                <span>Open Multi-Step Intake Wizard</span>
+                <span>Open Guided Inquiry Form</span>
               </Link>
             </div>
 
-            <div className="pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground font-mono">
-              <span className="flex items-center gap-1">
+            <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-mono">
+              <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                 100% Free &amp; Confidential
               </span>
