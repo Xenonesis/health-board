@@ -85,9 +85,9 @@ export function TopBar() {
               <span className="font-bold text-emerald-400 tracking-wide">Online</span>
               <span className="text-slate-700 select-none">•</span>
               
-              <span className="font-mono text-[10px] font-medium text-slate-300 flex items-center gap-1">
+              <span className="font-mono text-[11px] font-medium text-slate-300 flex items-center gap-1">
                 <Clock className="w-3 h-3 text-slate-400" />
-                <span>&lt; 24h Turnaround SLA</span>
+                <span>&lt; 48h Doctor Review</span>
               </span>
             </motion.div>
 
@@ -99,10 +99,10 @@ export function TopBar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[10.5px] text-slate-200 shadow-xl whitespace-nowrap z-50 flex items-center gap-2 pointer-events-none"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 shadow-xl whitespace-nowrap z-50 flex items-center gap-2 pointer-events-none"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>14 Senior Specialists on active digital review shift</span>
+                  <span>Verified specialists reviewing patient reports daily</span>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -36,40 +36,15 @@ export function StickyContact() {
           href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20a%20medical%20inquiry."
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative h-11 w-11 rounded-full bg-[#00d722] hover:bg-[#00be1e] text-[#080808] shadow-layered flex items-center justify-center hover:scale-115 hover:shadow-[0_0_24px_rgba(0,215,34,0.6)] active:scale-90 transition-all duration-200 cursor-pointer"
+          className="group relative h-11 w-11 rounded-full bg-[#00d722] hover:bg-[#00be1e] text-[#080808] shadow-layered flex items-center justify-center hover:scale-110 hover:shadow-[0_0_24px_rgba(0,215,34,0.6)] active:scale-95 transition-all duration-200 cursor-pointer"
           aria-label="WhatsApp Medical Desk"
         >
           <MessageCircle className="h-5 w-5" />
-          {/* Tooltip (4px geometry) */}
+          {/* Tooltip */}
           <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-foreground text-background text-xs font-medium px-3 py-1.5 rounded-[4px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-layered">
             24/7 WhatsApp Desk
           </span>
         </a>
-
-        {/* Call Desk Bubble */}
-        {showCallBubble && (
-          <a
-            href="tel:+919810147453"
-            className="group relative h-11 w-11 rounded-full bg-primary hover:bg-[#222222] text-primary-foreground shadow-layered flex items-center justify-center hover:scale-115 hover:shadow-[0_0_20px_rgba(0,0,0,0.35)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.35)] active:scale-90 transition-all duration-200 cursor-pointer"
-            aria-label="Call Hospital Coordinator"
-          >
-            <Phone className="h-4 w-4" />
-            {/* Tooltip */}
-            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-card text-foreground text-xs font-mono font-medium px-3 py-1.5 rounded-[4px] shadow-layered whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-border">
-              +91 981 014 7453
-            </span>
-            <button
-              onClick={(e) => {
-                e.preventDefault()
-                setShowCallBubble(false)
-              }}
-              className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-foreground text-background flex items-center justify-center hover:opacity-80 cursor-pointer"
-              aria-label="Dismiss"
-            >
-              <X className="h-2.5 w-2.5" />
-            </button>
-          </a>
-        )}
       </div>
 
       {/* Mobile sticky bottom bar */}
