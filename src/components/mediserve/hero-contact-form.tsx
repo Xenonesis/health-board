@@ -140,7 +140,7 @@ export function HeroContactForm() {
           </h3>
 
           <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed max-w-sm">
-            Thank you! Our senior medical coordinator and doctor panel will review your requirements and share an itemized treatment estimate on WhatsApp within 24 hours.
+            Thank you! Our medical team and specialist doctors will review your reports and send a clear treatment cost estimate on WhatsApp within 48 hours.
           </p>
 
           {inquiryId && (
@@ -273,8 +273,8 @@ export function HeroContactForm() {
           </div>
         </div>
 
-        {/* Procedure Speciality & Country Selection Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {/* Procedure Speciality & Country Selection Stack (full-width so labels never truncate) */}
+        <div className="grid grid-cols-1 gap-2.5">
           <div>
             <label htmlFor="hero-procedure" className="sr-only">
               Speciality / Treatment
@@ -288,7 +288,7 @@ export function HeroContactForm() {
                 name="procedure"
                 value={formData.procedure}
                 onChange={handleChange}
-                className="w-full pl-8 pr-2 py-1.5 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-[11.5px] rounded-xl transition-all outline-hidden truncate"
+                className="w-full pl-9 pr-3 py-2 bg-[#091426]/90 border border-slate-700/80 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white text-xs sm:text-[13px] rounded-xl transition-all outline-hidden"
               >
                 {SPECIALITIES.map((spec) => (
                   <option key={spec} value={spec} className="bg-[#050c18] text-white text-xs py-1">
@@ -369,7 +369,7 @@ export function HeroContactForm() {
           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
         </div>
         <div className="flex items-center gap-2 text-[10.5px] text-slate-400">
-          <span className="text-[#fae498] font-semibold">12,500+ Patients</span>
+          <span className="text-[#fae498] font-semibold">Direct Hospital Billing</span>
           <span>·</span>
           <span>45+ Countries</span>
         </div>

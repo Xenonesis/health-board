@@ -441,7 +441,7 @@ export function Header() {
                       Clinical Specialty Directory
                     </span>
                     <span className="text-muted-foreground/40">•</span>
-                    <span className="text-xs text-muted-foreground">150+ Verified Procedures</span>
+                    <span className="text-xs text-muted-foreground">55+ Verified Procedures</span>
                   </div>
 
                   {/* Quick Filter Search */}
@@ -536,7 +536,7 @@ export function Header() {
                       onClick={() => setActiveMenu(null)}
                       className="text-xs font-semibold text-foreground hover:underline transition-colors cursor-pointer"
                     >
-                      View All 150+ Treatments →
+                      View All 55+ Treatments →
                     </Link>
                     <Link
                       href="/medical-inquiry"
@@ -572,7 +572,7 @@ export function Header() {
                         </span>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          50+ Verified Centers
+                          40+ Verified Centers
                         </span>
                       </div>
                       <p className="text-[11px] text-muted-foreground">
@@ -691,7 +691,7 @@ export function Header() {
                       onClick={() => setActiveMenu(null)}
                       className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer shrink-0"
                     >
-                      <span>Explore All 50+ Accredited Hospitals</span>
+                      <span>Explore All 40+ Accredited Hospitals</span>
                       <ArrowRight className="h-3 w-3" />
                     </Link>
                   </div>
@@ -737,7 +737,7 @@ export function Header() {
                 <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search 150+ surgeries &amp; partner hospitals..."
+                  placeholder="Search 55+ surgeries &amp; partner hospitals..."
                   value={mobileSearch}
                   onChange={(e) => setMobileSearch(e.target.value)}
                   className="w-full h-11 pl-10 pr-9 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
@@ -937,7 +937,7 @@ export function Header() {
                       onClick={() => setMobileOpen(false)}
                       className="block text-center text-xs font-semibold text-primary hover:underline pt-1 cursor-pointer"
                     >
-                      View All 50+ Partner Hospitals →
+                      View All 40+ Partner Hospitals →
                     </Link>
                   </div>
                 )}
@@ -1018,7 +1018,7 @@ export function Header() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <div className="text-[10px] text-center text-muted-foreground font-mono">
-                100% Confidential • 24h Medical Panel SLA • No Obligation
+                100% Confidential • Doctor Review in 48h • No Obligation
               </div>
             </div>
           </div>,

@@ -60,7 +60,7 @@ export function QuoteModal() {
                   Get a Free Hospital Quote
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                  Verified doctor opinions and transparent estimates in &lt; 24 hours.
+                  Verified doctor opinions and clear cost estimates in &lt; 48 hours.
                 </DialogDescription>
               </div>
             </div>

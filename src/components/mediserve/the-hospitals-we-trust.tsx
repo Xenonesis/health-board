@@ -637,7 +637,7 @@ export function TheHospitalsWeTrust() {
             {/* Pillar 4 */}
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg overflow-hidden relative border border-blue-200 dark:border-blue-900 shrink-0 shadow-2xs">
-                <Image src="/images/concierge/step-travel.jpg" alt="Trusted by Patients from 30+ Countries" fill className="object-cover" sizes="32px" />
+                <Image src="/images/concierge/step-travel.jpg" alt="Trusted by International Patients" fill className="object-cover" sizes="32px" />
               </div>
               <div className="leading-tight">
                 <div className="font-bold text-[#0a1c3b] dark:text-white">Trusted by Patients</div>

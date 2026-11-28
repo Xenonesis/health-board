@@ -47,7 +47,7 @@ const careSteps = [
     image: '/images/concierge/step-intake.jpg',
     title: 'Secure Report Intake',
     subtitle: 'Encrypted Digital Dossier',
-    description: 'Submit your recent MRI scans, biopsy reports, or diagnostic history through our HIPAA-compliant intake portal. Zero upfront fees.',
+    description: 'Submit your recent MRI scans, biopsy reports, or medical history through our private, secure form. Zero upfront fees.',
     turnaround: 'Immediate (< 15 min)',
     accentColor: '#0284c7', // Sky Blue
     accentBar: 'bg-[#0284c7]',
@@ -70,7 +70,7 @@ const careSteps = [
     title: 'Doctor Panel Review',
     subtitle: '3 Multi-Hospital Quotes',
     description: 'Chief surgeons across 2–3 accredited Indian hospitals (Apollo, Fortis, Max, Medanta) evaluate your case and provide itemized pricing.',
-    turnaround: '< 24 hours SLA',
+    turnaround: 'Within 48 hours',
     accentColor: '#059669', // Emerald Green
     accentBar: 'bg-[#059669]',
     glowColor: 'rgba(5, 150, 105, 0.25)',
@@ -722,7 +722,7 @@ export function HowItWorks() {
                           <span>Fast-Track Indian Medical Visa (e-Med Visa) & Travel Setup</span>
                         </h5>
                         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                          We secure official Government Medical Visa Invitation Letters from accredited hospital registrars within 24 hours. We assist both the patient and up to 2 medical attendants for expedited embassy clearance.
+                          We arrange official Medical Visa Invitation Letters from accredited hospitals within 48 hours, supporting both the patient and up to 2 family attendants.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -751,7 +751,7 @@ export function HowItWorks() {
                         <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                           <li className="flex items-center gap-2">
                             <BadgeCheck className="h-4 w-4 text-amber-500 shrink-0" />
-                            <span>Visa letter generated within 24 hours of decision</span>
+                            <span>Visa letter generated within 48 hours of decision</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <BadgeCheck className="h-4 w-4 text-amber-500 shrink-0" />

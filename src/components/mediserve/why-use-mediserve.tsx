@@ -71,7 +71,7 @@ export function WhyUseMediserve() {
               Rapid Surgeon Opinions &amp; Itemized Estimates
             </h3>
             <p className="text-sm text-white/85 leading-relaxed">
-              Upload your medical reports once. Our medical board triages them across 2–3 hospital departments and delivers verified doctor opinions within 24 hours.
+              Upload your medical reports once. Our medical team shares them with 2–3 hospital departments and delivers verified doctor opinions within 48 hours.
             </p>
           </div>
 

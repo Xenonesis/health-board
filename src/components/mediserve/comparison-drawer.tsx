@@ -506,7 +506,7 @@ export function ComparisonDrawer() {
             <div className="px-6 py-3 border-t border-border bg-muted/20 flex items-center justify-between text-xs text-muted-foreground flex-wrap gap-2">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                <span>All comparisons use official hospital registry data. Zero bias guarantee.</span>
+                <span>All comparisons use verified hospital data. Side-by-side, transparent comparison.</span>
               </div>
               <a
                 href="https://wa.me/919810147453?text=Hi%20Mediserve%20team%2C%20please%20help%20me%20compare%20these%20hospitals%20and%20doctors."

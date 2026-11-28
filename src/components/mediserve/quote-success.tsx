@@ -14,7 +14,7 @@ export function QuoteSuccess({ onClose }: QuoteSuccessProps) {
       <div>
         <h3 className="text-xl font-bold text-foreground">Request Received!</h3>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
-          Thank you for reaching out. Our surgical advisory panel will review your request and contact you within 24 hours with itemized hospital quotes.
+          Thank you for reaching out. Our medical team will review your request and contact you within 48 hours with clear hospital cost estimates.
         </p>
       </div>
       <div className="pt-2">

@@ -68,14 +68,14 @@ export function CinematicTrustHero() {
             {/* Hard Fact Subtitle */}
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-5">
               Compare <strong className="text-white font-semibold">40+ JCI &amp; NABH accredited hospitals</strong> and{' '}
-              <strong className="text-white font-semibold">730+ verified specialists</strong>. Receive itemized quotes and direct surgeon opinions within 24 hours.
+              <strong className="text-white font-semibold">730+ verified specialists</strong>. Receive clear cost estimates and direct doctor opinions within 48 hours.
             </p>
 
             {/* Primary & Secondary CTAs (Mobile-first 44px+ targets) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-6">
               <Button asChild variant="brand" size="lg" className="w-full sm:w-auto font-semibold">
                 <Link href="/medical-inquiry">
-                  <span>Get Free 24h Opinion</span>
+                  <span>Get Free 48h Opinion</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
@@ -103,18 +103,8 @@ export function CinematicTrustHero() {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Open space over doctor-patient photo + subtle verified card on desktop */}
-          <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-end items-end z-20 min-h-[420px] pointer-events-none">
-            <div className="bg-slate-950/80 backdrop-blur-md border border-slate-800/90 rounded-[10px] p-4 max-w-xs space-y-2 shadow-layered">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#22d3ee]">
-                <CheckCircle2 className="w-4 h-4 text-[#059669]" />
-                <span>Direct Hospital Pricing Guarantee</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Zero markup on hospital bills. Pay directly at the hospital desk with full visa &amp; airport concierge support.
-              </p>
-            </div>
-          </div>
+          {/* RIGHT COLUMN: Open space over doctor-patient photo */}
+          <div className="lg:col-span-5 relative hidden lg:block z-20 min-h-[420px] pointer-events-none" />
         </div>
       </div>
 

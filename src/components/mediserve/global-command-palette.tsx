@@ -89,7 +89,7 @@ const QUICK_PAGES: QuickPage[] = [
   },
   {
     title: 'Medical Surgeries & Treatments',
-    description: 'Explore 150+ clinical procedures and transparent package rates',
+    description: 'Explore 55+ clinical procedures and transparent package rates',
     href: '/treatments',
     icon: FileText,
     category: 'Directory',

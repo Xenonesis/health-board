@@ -40,7 +40,7 @@ export function HeroStats() {
             Zero Advisory Fees
           </div>
           <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-            100% Free Consultation Triage
+            100% Free Initial Case Review
           </div>
         </div>
       </div>
