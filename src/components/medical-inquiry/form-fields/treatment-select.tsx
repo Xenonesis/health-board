@@ -4,21 +4,7 @@ import * as React from 'react'
 import { Activity, Check, ChevronsUpDown, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export const FALLBACK_TREATMENTS = [
-  { id: 't-cancer', name: 'Cancer Treatment (Oncology)' },
-  { id: 't-heart', name: 'Heart Surgery / Bypass / Angioplasty (Cardiology)' },
-  { id: 't-liver', name: 'Liver Transplant' },
-  { id: 't-kidney', name: 'Kidney Transplant' },
-  { id: 't-bmt', name: 'Bone Marrow Transplant' },
-  { id: 't-knee', name: 'Knee Replacement (Orthopedics)' },
-  { id: 't-hip', name: 'Hip Replacement (Orthopedics)' },
-  { id: 't-neuro', name: 'Brain & Spine Surgery (Neurosurgery)' },
-  { id: 't-ivf', name: 'IVF & Fertility Treatment' },
-  { id: 't-cosmetic', name: 'Cosmetic & Plastic Surgery' },
-  { id: 't-dental', name: 'Dental Treatment & Implants' },
-  { id: 't-bariatric', name: 'Bariatric / Weight Loss Surgery' },
-  { id: 't-other', name: 'Other / Not Sure' },
-]
+// No hardcoded fallback — always load from /api/procedures
 
 interface TreatmentSelectProps {
   value: string
@@ -39,7 +25,7 @@ export function TreatmentSelect({
 }: TreatmentSelectProps) {
   const [open, setOpen] = React.useState(false)
   const [search, setSearch] = React.useState('')
-  const [treatments, setTreatments] = React.useState<Array<{ id: string; name: string }>>(FALLBACK_TREATMENTS)
+  const [treatments, setTreatments] = React.useState<Array<{ id: string; name: string }>>([])
   const [loading, setLoading] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)

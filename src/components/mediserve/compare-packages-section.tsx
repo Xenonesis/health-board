@@ -18,16 +18,13 @@ import { useQuoteStore } from '@/lib/quote-store'
 import { useCurrencyStore } from '@/lib/currency-store'
 import { formatPrice } from '@/lib/utils'
 
-// Verified procedures with realistic dual-currency benchmark pricing
-const FEATURED_PROCEDURES = [
-  { name: 'Coronary Artery Bypass (CABG)', category: 'Cardiology', inr: 375000, usd: '$4,500', hospital: 'Apollo & Fortis Network' },
-  { name: 'Robotic Total Knee Replacement', category: 'Orthopedics', inr: 250000, usd: '$3,000', hospital: 'Max Super Speciality & Manipal' },
-  { name: 'Living Donor Liver Transplant', category: 'Organ Transplants', inr: 2000000, usd: '$24,000', hospital: 'Medanta The Medicity & Gleneagles' },
-  { name: 'Proton Beam Therapy & Oncology', category: 'Oncology', inr: 150000, usd: '$1,950', hospital: 'Tata Memorial & Apollo Proton' },
-  { name: 'Minimally Invasive Spine Fusion', category: 'Neurosurgery', inr: 300000, usd: '$3,600', hospital: 'Medanta & Artemis Hospitals' },
-  { name: 'IVF with ICSI & PGT-A Genetics', category: 'Fertility Care', inr: 125000, usd: '$1,500', hospital: 'Nova IVF & Cloudnine Fertility' },
-  { name: 'All-on-4 Dental Implant Rehabilitation', category: 'Dental Care', inr: 80000, usd: '$950', hospital: 'Apollo White Dental & FMS' },
-]
+interface ProcedureBenchmark {
+  name: string
+  category: string
+  inr: number
+  usd: string
+  hospital: string
+}
 
 const QUICK_SPECIALTY_CHIPS = [
   { label: 'Cardiology', query: 'CABG Bypass' },
@@ -45,18 +42,46 @@ export function ComparePackagesSection() {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [isSearchFocused, setIsSearchFocused] = useState(false)
+  const [procedures, setProcedures] = useState<ProcedureBenchmark[]>([])
   const searchRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/procedures?limit=50')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data?.procedures) return
+        const mapped: ProcedureBenchmark[] = data.procedures.map((p: any) => {
+          const inr = Number(p.inrPrice || p.startingPrice || 150000)
+          const usdNum = Math.round(inr / 84)
+          const dests = Array.isArray(p.destinations) ? p.destinations.join(', ') : 'India'
+          return {
+            name: p.name,
+            category: p.category || 'Multi-Specialty',
+            inr,
+            usd: `$${usdNum.toLocaleString('en-US')}`,
+            hospital: `JCI & NABH Centers (${dests})`,
+          }
+        })
+        setProcedures(mapped)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Filter recommendations based on active search query
   const filteredProcedures = useMemo(() => {
-    if (!searchQuery.trim()) return FEATURED_PROCEDURES.slice(0, 5)
-    return FEATURED_PROCEDURES.filter(
+    if (!searchQuery.trim()) return procedures.slice(0, 6)
+    const q = searchQuery.toLowerCase()
+    return procedures.filter(
       item =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.hospital.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  }, [searchQuery])
+        item.name.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.hospital.toLowerCase().includes(q)
+    ).slice(0, 8)
+  }, [searchQuery, procedures])
 
   // Handle outside click dismissal of search suggestions
   useEffect(() => {

@@ -40,7 +40,7 @@ interface Hospital {
   specialities: string[]
 }
 
-const cities = ['All', 'Delhi NCR', 'Gurgaon', 'Mumbai', 'Chennai', 'Bengaluru']
+const KNOWN_CITIES = ['All', 'Delhi NCR', 'Gurgaon', 'New Delhi', 'Noida', 'Mumbai', 'Chennai', 'Bengaluru', 'Hyderabad']
 export default function HospitalsPage() {
   const router = useRouter()
   const [hospitals, setHospitals] = useState<Hospital[]>([])
@@ -49,8 +49,26 @@ export default function HospitalsPage() {
   const [selectedCity, setSelectedCity] = useState('All')
   const { hospitals: comparedHospitals, toggleHospital } = useComparisonStore()
 
+  // Derive city list dynamically from loaded hospitals
+  const cities = React.useMemo(() => {
+    if (hospitals.length === 0) return KNOWN_CITIES
+    const locs = new Set<string>(['All'])
+    hospitals.forEach((h) => {
+      // Extract city-level token from location string e.g. "Sarita Vihar, New Delhi, India"
+      const parts = h.location.split(',').map((s) => s.trim())
+      // last part is typically country, second-to-last is city/state
+      if (parts.length >= 2) {
+        const city = parts[parts.length - 2]
+        if (city && city !== 'India' && city.length < 40) locs.add(city)
+      }
+      // Also add first part (neighbourhood)
+      if (parts[0] && parts[0].length < 40) locs.add(parts[0])
+    })
+    return ['All', ...Array.from(locs).filter((c) => c !== 'All')]
+  }, [hospitals])
+
   useEffect(() => {
-    fetch('/api/hospitals')
+    fetch('/api/hospitals?limit=200')
       .then((r) => r.json())
       .then((data) => {
         setHospitals(data.hospitals || [])
@@ -83,7 +101,7 @@ export default function HospitalsPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-muted border border-border text-xs font-mono font-medium text-foreground">
               <Building2 className="h-3.5 w-3.5 text-foreground" />
-              <span>50+ NABH &amp; JCI ACCREDITED INSTITUTIONS</span>
+              <span>{hospitals.length > 0 ? `${hospitals.length}+` : '40+'} NABH &amp; JCI ACCREDITED INSTITUTIONS</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">

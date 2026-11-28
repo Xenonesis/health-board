@@ -4,16 +4,7 @@ import * as React from 'react'
 import { Building2, Check, ChevronsUpDown, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export const FALLBACK_HOSPITALS = [
-  { id: 'h-none', name: 'No preference', location: 'Assisted Recommendation' },
-  { id: 'h-apollo', name: 'Apollo Hospitals', location: 'Delhi, Chennai, Hyderabad' },
-  { id: 'h-fortis', name: 'Fortis Memorial Research Institute', location: 'Gurugram, Delhi NCR' },
-  { id: 'h-max', name: 'Max Super Speciality Hospital', location: 'Saket, New Delhi' },
-  { id: 'h-medanta', name: 'Medanta - The Medicity', location: 'Gurugram' },
-  { id: 'h-manipal', name: 'Manipal Hospital', location: 'Bengaluru, Delhi' },
-  { id: 'h-artemis', name: 'Artemis Hospital', location: 'Gurugram' },
-  { id: 'h-narayana', name: 'Narayana Health', location: 'Bengaluru, Kolkata' },
-]
+const NO_PREF = { id: 'h-none', name: 'No preference', location: 'MediserveIndia Curated Selection' }
 
 interface HospitalSelectProps {
   value: string
@@ -34,7 +25,7 @@ export function HospitalSelect({
 }: HospitalSelectProps) {
   const [open, setOpen] = React.useState(false)
   const [search, setSearch] = React.useState('')
-  const [hospitals, setHospitals] = React.useState<Array<{ id: string; name: string; location?: string }>>(FALLBACK_HOSPITALS)
+  const [hospitals, setHospitals] = React.useState<Array<{ id: string; name: string; location?: string }>>([NO_PREF])
   const [loading, setLoading] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
@@ -44,12 +35,12 @@ export function HospitalSelect({
     async function fetchHospitals() {
       try {
         setLoading(true)
-        const res = await fetch('/api/hospitals?limit=50')
+        const res = await fetch('/api/hospitals?limit=200')
         if (res.ok) {
           const data = await res.json()
           if (data.hospitals && Array.isArray(data.hospitals) && data.hospitals.length > 0) {
             const list = [
-              { id: 'h-none', name: 'No preference', location: 'MediserveIndia Curated Selection' },
+              NO_PREF,
               ...data.hospitals.map((h: any) => ({
                 id: h.id,
                 name: h.name,

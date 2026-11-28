@@ -1,22 +1,4 @@
 import { supabase } from './supabase';
-import path from 'path';
-import { fallbackArticles } from './articles-data';
-
-// Local SQLite fallback in case Supabase table is empty or offline (lazy loaded)
-let sqliteInstance: unknown = null;
-function getSqliteDb(): any {
-  if (!sqliteInstance) {
-    try {
-      const Database = require('better-sqlite3');
-      const dbPath = path.resolve(process.cwd(), 'db/custom.db');
-      sqliteInstance = new Database(dbPath);
-    } catch (err) {
-      console.warn('SQLite fallback unavailable in this runtime:', err);
-      return null;
-    }
-  }
-  return sqliteInstance;
-}
 function parseStringArray(val: unknown, fallback: string[] = []): string[] {
   if (Array.isArray(val)) return val as string[];
   if (typeof val === 'string') {
@@ -46,15 +28,11 @@ export type ArticleRecord = {
   updatedAt?: string;
 };
 
-
 /**
  * Universal Database adapter using Supabase with automatic SQLite fallback
  */
 export const db = {
-  $disconnect: async () => {
-    try { (sqliteInstance as { close?: () => void })?.close?.(); } catch {}
-    sqliteInstance = null;
-  },
+  $disconnect: async () => {},
   hospital: {
     findMany: async (args?: { where?: any; orderBy?: any; take?: number; skip?: number }) => {
       try {
@@ -93,65 +71,9 @@ export const db = {
           console.error('Supabase query error:', error);
         }
       } catch (err) {
-        console.warn('Supabase Hospital query error, using local fallback:', err);
+        console.warn('Supabase Hospital query error:', err);
       }
-
-      // SQLite Fallback
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM Hospital';
-        const params: (string | number | boolean | null)[] = [];
-        const conditions: string[] = [];
-        if (args?.where?.featured) {
-          conditions.push('featured = 1');
-        }
-        if (args?.where?.country && args?.where?.country !== 'All') {
-          conditions.push('country = ?');
-          params.push(args.where.country);
-        }
-        if (args?.where?.location && args?.where?.location !== 'All') {
-          conditions.push('location LIKE ?');
-          params.push(`%${args.where.location}%`);
-        }
-        if (args?.where?.OR && Array.isArray(args.where.OR)) {
-          const orParts: string[] = [];
-          for (const cond of args.where.OR) {
-            if (cond.name?.contains) {
-              orParts.push('name LIKE ?');
-              params.push(`%${cond.name.contains}%`);
-            }
-            if (cond.location?.contains) {
-              orParts.push('location LIKE ?');
-              params.push(`%${cond.location.contains}%`);
-            }
-            if (cond.country?.contains) {
-              orParts.push('country LIKE ?');
-              params.push(`%${cond.country.contains}%`);
-            }
-          }
-          if (orParts.length > 0) {
-            conditions.push(`(${orParts.join(' OR ')})`);
-          }
-        }
-        if (conditions.length > 0) {
-          sql += ' WHERE ' + conditions.join(' AND ');
-        }
-        sql += ' ORDER BY rating DESC';
-        if (args?.take) {
-          sql += ' LIMIT ?';
-          params.push(args.take);
-        }
-        const rows = rawDb.prepare(sql).all(...params);
-        return rows.map((r: any) => ({
-          ...r,
-          accredited: Boolean(r.accredited),
-          featured: Boolean(r.featured),
-          specialities: parseSpecialities(r.specialities)
-        }));
-      } catch {
-        return [];
-      }
+      return [];
     },
     findUnique: async (args: { where: { id: string } }) => {
       try {
@@ -163,20 +85,7 @@ export const db = {
           };
         }
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        const row = rawDb.prepare('SELECT * FROM Hospital WHERE id = ?').get(args.where.id);
-        if (!row) return null;
-        return {
-          ...row,
-          accredited: Boolean(row.accredited),
-          featured: Boolean(row.featured),
-          specialities: parseSpecialities(row.specialities)
-        };
-      } catch {
-        return null;
-      }
+      return null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'hosp-' + Math.random().toString(36).substr(2, 9);
@@ -186,7 +95,7 @@ export const db = {
         name: args.data.name,
         location: args.data.location,
         country: args.data.country || 'India',
-        image: args.data.image || 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=800&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         description: args.data.description || '',
         rating: Number(args.data.rating) || 4.8,
         reviews: Number(args.data.reviews) || 0,
@@ -200,15 +109,6 @@ export const db = {
         const { data, error } = await supabase.from('Hospital').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Hospital (id, name, location, country, image, description, rating, reviews, accredited, featured, specialities, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.location, record.country, record.image, record.description, record.rating, record.reviews, record.accredited ? 1 : 0, record.featured ? 1 : 0, record.specialities);
-        }
-      } catch {}
       return record;
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -220,26 +120,11 @@ export const db = {
         const { data, error } = await supabase.from('Hospital').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Hospital SET ${fields} WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Hospital WHERE id = ?').get(args.where.id);
-        }
-      } catch {}
       return updateData;
     },
     delete: async (args: { where: { id: string } }) => {
       try {
         await supabase.from('Hospital').delete().eq('id', args.where.id);
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare('DELETE FROM Hospital WHERE id = ?').run(args.where.id);
-        }
       } catch {}
       return { success: true, id: args.where.id };
     },
@@ -248,24 +133,16 @@ export const db = {
         const { count, error } = await supabase.from('Hospital').select('*', { count: 'exact', head: true });
         if (!error && count !== null) return count;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const res: any = rawDb.prepare('SELECT COUNT(*) as count FROM Hospital').get();
-          return res?.count || 0;
-        }
-      } catch {}
       return 0;
     },
     deleteMany: async () => {
       try { await supabase.from('Hospital').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Hospital').run(); } catch {}
       return { count: 0 };
     }
   },
 
   doctor: {
-    findMany: async (args?: { where?: any; orderBy?: any; take?: number }) => {
+    findMany: async (args?: { where?: any; orderBy?: any; take?: number; skip?: number }) => {
       try {
         let query = supabase.from('Doctor').select('*');
         if (args?.where?.speciality && args?.where?.speciality !== 'All') {
@@ -274,75 +151,36 @@ export const db = {
         if (args?.where?.hospital && args?.where?.hospital !== 'All') {
           query = query.ilike('hospital', `%${args.where.hospital}%`);
         }
-        query = query.order('rating', { ascending: false });
-        if (args?.take) {
-          query = query.limit(args.take);
-        }
-        const { data, error } = await query;
-        if (!error && data && data.length > 0) return data;
-      } catch (err) {
-        console.warn('Supabase Doctor query error, using local fallback:', err);
-      }
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM Doctor';
-        const params: (string | number | boolean | null)[] = [];
-        const conditions: string[] = [];
-        if (args?.where?.speciality && args?.where?.speciality !== 'All') {
-          conditions.push('speciality = ?');
-          params.push(args.where.speciality);
-        }
-        if (args?.where?.hospital && args?.where?.hospital !== 'All') {
-          conditions.push('hospital LIKE ?');
-          params.push(`%${args.where.hospital}%`);
+        if (args?.where?.location && args?.where?.location !== 'All') {
+          query = query.ilike('location', `%${args.where.location}%`);
         }
         if (args?.where?.OR && Array.isArray(args.where.OR)) {
-          const orParts: string[] = [];
-          for (const cond of args.where.OR) {
-            if (cond.name?.contains) {
-              orParts.push('name LIKE ?');
-              params.push(`%${cond.name.contains}%`);
-            }
-            if (cond.speciality?.contains) {
-              orParts.push('speciality LIKE ?');
-              params.push(`%${cond.speciality.contains}%`);
-            }
-            if (cond.hospital?.contains) {
-              orParts.push('hospital LIKE ?');
-              params.push(`%${cond.hospital.contains}%`);
-            }
-          }
-          if (orParts.length > 0) {
-            conditions.push(`(${orParts.join(' OR ')})`);
+          const searchVal = args.where.OR[0]?.name?.contains || args.where.OR[0]?.hospital?.contains || args.where.OR[0]?.qualifications?.contains || args.where.OR[0]?.speciality?.contains;
+          if (searchVal) {
+            query = query.or(`name.ilike.%${searchVal}%,hospital.ilike.%${searchVal}%,qualifications.ilike.%${searchVal}%,speciality.ilike.%${searchVal}%`);
           }
         }
-        if (conditions.length > 0) {
-          sql += ' WHERE ' + conditions.join(' AND ');
+        query = query.order('rating', { ascending: false });
+        if (args?.skip !== undefined && args?.take !== undefined) {
+          query = query.range(args.skip, args.skip + args.take - 1);
+        } else if (args?.take) {
+          query = query.limit(args.take);
+        } else {
+          query = query.limit(2000);
         }
-        sql += ' ORDER BY rating DESC';
-        if (args?.take) {
-          sql += ' LIMIT ?';
-          params.push(args.take);
-        }
-        return rawDb.prepare(sql).all(...params);
-      } catch {
-        return [];
+        const { data, error } = await query;
+        if (!error && data) return data;
+      } catch (err) {
+        console.warn('Supabase Doctor query error:', err);
       }
+      return [];
     },
     findUnique: async (args: { where: { id: string } }) => {
       try {
         const { data, error } = await supabase.from('Doctor').select('*').eq('id', args.where.id).maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        return rawDb.prepare('SELECT * FROM Doctor WHERE id = ?').get(args.where.id);
-      } catch {
-        return null;
-      }
+      return null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'doc-' + Math.random().toString(36).substr(2, 9);
@@ -352,7 +190,7 @@ export const db = {
         speciality: args.data.speciality,
         hospital: args.data.hospital,
         location: args.data.location || 'Delhi NCR, India',
-        image: args.data.image || 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         experience: Number(args.data.experience) || 12,
         rating: Number(args.data.rating) || 4.9,
         reviews: Number(args.data.reviews) || 0,
@@ -365,15 +203,6 @@ export const db = {
         const { data, error } = await supabase.from('Doctor').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Doctor (id, name, speciality, hospital, location, image, experience, rating, reviews, qualifications, about, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.speciality, record.hospital, record.location, record.image, record.experience, record.rating, record.reviews, record.qualifications, record.about);
-        }
-      } catch {}
       return record;
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -382,26 +211,11 @@ export const db = {
         const { data, error } = await supabase.from('Doctor').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Doctor SET ${fields} WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Doctor WHERE id = ?').get(args.where.id);
-        }
-      } catch {}
       return updateData;
     },
     delete: async (args: { where: { id: string } }) => {
       try {
         await supabase.from('Doctor').delete().eq('id', args.where.id);
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare('DELETE FROM Doctor WHERE id = ?').run(args.where.id);
-        }
       } catch {}
       return { success: true, id: args.where.id };
     },
@@ -410,18 +224,10 @@ export const db = {
         const { count, error } = await supabase.from('Doctor').select('*', { count: 'exact', head: true });
         if (!error && count !== null) return count;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const res: any = rawDb.prepare('SELECT COUNT(*) as count FROM Doctor').get();
-          return res?.count || 0;
-        }
-      } catch {}
       return 0;
     },
     deleteMany: async () => {
       try { await supabase.from('Doctor').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Doctor').run(); } catch {}
       return { count: 0 };
     }
   },
@@ -445,51 +251,9 @@ export const db = {
           }));
         }
       } catch (err) {
-        console.warn('Supabase Procedure query error, using local fallback:', err);
+        console.warn('Supabase Procedure query error:', err);
       }
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM Procedure';
-        const params: (string | number | boolean | null)[] = [];
-        const conditions: string[] = [];
-        if (args?.where?.category && args?.where?.category !== 'All') {
-          conditions.push('category = ?');
-          params.push(args.where.category);
-        }
-        if (args?.where?.OR && Array.isArray(args.where.OR)) {
-          const orParts: string[] = [];
-          for (const cond of args.where.OR) {
-            if (cond.name?.contains) {
-              orParts.push('name LIKE ?');
-              params.push(`%${cond.name.contains}%`);
-            }
-            if (cond.description?.contains) {
-              orParts.push('description LIKE ?');
-              params.push(`%${cond.description.contains}%`);
-            }
-          }
-          if (orParts.length > 0) {
-            conditions.push(`(${orParts.join(' OR ')})`);
-          }
-        }
-        if (conditions.length > 0) {
-          sql += ' WHERE ' + conditions.join(' AND ');
-        }
-        sql += ' ORDER BY name ASC';
-        if (args?.take) {
-          sql += ' LIMIT ?';
-          params.push(args.take);
-        }
-        const rows = rawDb.prepare(sql).all(...params);
-        return rows.map((p: any) => ({
-          ...p,
-          destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations || '[]')
-        }));
-      } catch {
-        return [];
-      }
+      return [];
     },
     findUnique: async (args: { where: { id: string } }) => {
       try {
@@ -501,18 +265,7 @@ export const db = {
           };
         }
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        const row = rawDb.prepare('SELECT * FROM Procedure WHERE id = ?').get(args.where.id);
-        if (!row) return null;
-        return {
-          ...row,
-          destinations: parseStringArray(row.destinations, ['India'])
-        };
-      } catch {
-        return null;
-      }
+      return null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'proc-' + Math.random().toString(36).substr(2, 9);
@@ -523,7 +276,7 @@ export const db = {
         name: args.data.name,
         category: args.data.category || 'General Surgery',
         description: args.data.description || '',
-        image: args.data.image || 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         icon: args.data.icon || 'Heart',
         startingPrice,
         inrPrice: startingPrice,
@@ -536,15 +289,6 @@ export const db = {
       try {
         const { data, error } = await supabase.from('Procedure').insert(record).select().maybeSingle();
         if (!error && data) return data;
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Procedure (id, name, category, description, image, icon, startingPrice, inrPrice, priceCurrency, destinations, duration, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.category, record.description, record.image, record.icon, record.startingPrice, record.inrPrice, record.priceCurrency, record.destinations, record.duration);
-        }
       } catch {}
       return record;
     },
@@ -560,26 +304,11 @@ export const db = {
         const { data, error } = await supabase.from('Procedure').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Procedure SET ${fields} WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Procedure WHERE id = ?').get(args.where.id);
-        }
-      } catch {}
       return updateData;
     },
     delete: async (args: { where: { id: string } }) => {
       try {
         await supabase.from('Procedure').delete().eq('id', args.where.id);
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare('DELETE FROM Procedure WHERE id = ?').run(args.where.id);
-        }
       } catch {}
       return { success: true, id: args.where.id };
     },
@@ -588,79 +317,29 @@ export const db = {
         const { count, error } = await supabase.from('Procedure').select('*', { count: 'exact', head: true });
         if (!error && count !== null) return count;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const res: any = rawDb.prepare('SELECT COUNT(*) as count FROM Procedure').get();
-          return res?.count || 0;
-        }
-      } catch {}
       return 0;
     },
     deleteMany: async () => {
       try { await supabase.from('Procedure').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Procedure').run(); } catch {}
       return { count: 0 };
     }
   },
 
   article: {
     findMany: async (args?: { where?: { category?: string }; orderBy?: { publishedAt?: 'asc' | 'desc' }; take?: number }) => {
-      let remoteArticles: ArticleRecord[] = [];
       try {
         let query = supabase.from('Article').select('*');
         if (args?.where?.category && args?.where?.category !== 'All') {
           query = query.eq('category', args.where.category);
         }
         query = query.order('publishedAt', { ascending: false });
+        if (args?.take) query = query.limit(args.take);
         const { data, error } = await query;
-        if (!error && data) remoteArticles = data as unknown as ArticleRecord[];
+        if (!error && data) return data as unknown as ArticleRecord[];
       } catch (err) {
         console.warn('Supabase Article query error:', err);
       }
-
-      try {
-        const rawDb = getSqliteDb();
-        let localArticles: ArticleRecord[] = [];
-        if (rawDb) {
-          let sql = 'SELECT * FROM Article';
-          const params: (string | number | boolean | null)[] = [];
-          if (args?.where?.category && args?.where?.category !== 'All') {
-            sql += ' WHERE category = ?';
-            params.push(args.where.category);
-          }
-          sql += ' ORDER BY publishedAt DESC';
-          localArticles = rawDb.prepare(sql).all(...params) as ArticleRecord[];
-        }
-        const combined = new Map<string, ArticleRecord>();
-        for (const item of (fallbackArticles as unknown as ArticleRecord[])) combined.set((item.title || item.id).trim().toLowerCase(), item);
-        for (const item of localArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
-        for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
-        let list = Array.from(combined.values());
-        if (args?.where?.category && args?.where?.category !== 'All') {
-          const cat = args.where.category.toLowerCase();
-          list = list.filter((a) => a.category?.toLowerCase() === cat || a.category?.toLowerCase().includes(cat));
-        }
-        let result = list.sort(
-          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-        );
-        if (args?.take) result = result.slice(0, args.take);
-        return result;
-      } catch {
-        const combined = new Map<string, ArticleRecord>();
-        for (const item of (fallbackArticles as unknown as ArticleRecord[])) combined.set((item.title || item.id).trim().toLowerCase(), item);
-        for (const item of remoteArticles) combined.set((item.title || item.id).trim().toLowerCase(), item);
-        let list = Array.from(combined.values());
-        if (args?.where?.category && args?.where?.category !== 'All') {
-          const cat = args.where.category.toLowerCase();
-          list = list.filter((a) => a.category?.toLowerCase() === cat || a.category?.toLowerCase().includes(cat));
-        }
-        let result = list.sort(
-          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-        );
-        if (args?.take) result = result.slice(0, args.take);
-        return result;
-      }
+      return [];
     },
     findUnique: async (args: { where: { id: string } }) => {
       try {
@@ -669,17 +348,7 @@ export const db = {
       } catch (err) {
         console.warn('findUnique supabase error:', err);
       }
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const res = rawDb.prepare('SELECT * FROM Article WHERE id = ?').get(args.where.id);
-          if (res) return res;
-        }
-      } catch (err) {
-        console.error('findUnique sqlite error:', err);
-      }
-      const match = (fallbackArticles as unknown as ArticleRecord[]).find((a) => a.id === args.where.id);
-      return match || null;
+      return null;
     },
     create: async (args: { data: any }) => {
       const id = args.data.id || 'art-' + Math.random().toString(36).substr(2, 9);
@@ -688,7 +357,7 @@ export const db = {
         title: args.data.title,
         excerpt: args.data.excerpt || '',
         content: args.data.content || '',
-        image: args.data.image || 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         category: args.data.category || 'Medical Tourism Guide',
         author: args.data.author || 'Mediserve Editorial Board',
         publishedAt: args.data.publishedAt || new Date().toISOString(),
@@ -700,15 +369,6 @@ export const db = {
         const { data, error } = await supabase.from('Article').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Article (id, title, excerpt, content, image, category, author, publishedAt, readTime, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.title, record.excerpt, record.content, record.image, record.category, record.author, record.publishedAt, record.readTime);
-        }
-      } catch {}
       return record;
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -717,26 +377,11 @@ export const db = {
         const { data, error } = await supabase.from('Article').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Article SET ${fields} WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Article WHERE id = ?').get(args.where.id);
-        }
-      } catch {}
       return updateData;
     },
     delete: async (args: { where: { id: string } }) => {
       try {
         await supabase.from('Article').delete().eq('id', args.where.id);
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare('DELETE FROM Article WHERE id = ?').run(args.where.id);
-        }
       } catch {}
       return { success: true, id: args.where.id };
     },
@@ -745,18 +390,10 @@ export const db = {
         const { count, error } = await supabase.from('Article').select('*', { count: 'exact', head: true });
         if (!error && count !== null) return count;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const res: any = rawDb.prepare('SELECT COUNT(*) as count FROM Article').get();
-          return res?.count || 0;
-        }
-      } catch {}
       return 0;
     },
     deleteMany: async () => {
       try { await supabase.from('Article').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Article').run(); } catch {}
       return { count: 0 };
     }
   },
@@ -769,20 +406,12 @@ export const db = {
         const { data, error } = await query;
         if (!error && data && data.length > 0) return data;
       } catch (err) {
-        console.warn('Supabase Destination query error, using local fallback:', err);
+        console.warn('Supabase Destination query error:', err);
       }
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        return rawDb.prepare('SELECT * FROM Destination ORDER BY hospitals DESC').all();
-      } catch {
-        return [];
-      }
+      return [];
     },
     deleteMany: async () => {
       try { await supabase.from('Destination').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Destination').run(); } catch {}
       return { count: 0 };
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -790,15 +419,6 @@ export const db = {
       try {
         const { data, error } = await supabase.from('Destination').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Destination SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Destination WHERE id = ?').get(args.where.id);
-        }
       } catch {}
       return updateData;
     },
@@ -809,7 +429,7 @@ export const db = {
         name: args.data.name,
         country: args.data.country || 'India',
         currency: args.data.currency || 'INR',
-        image: args.data.image || 'https://images.unsplash.com/photo-1521295121783-8a321d551ad9?w=800&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         description: args.data.description || '',
         hospitals: Number(args.data.hospitals) || 0,
         treatments: Number(args.data.treatments) || 0,
@@ -819,15 +439,6 @@ export const db = {
       try {
         const { data, error } = await supabase.from('Destination').insert(record).select().maybeSingle();
         if (!error && data) return data;
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Destination (id, name, country, currency, image, description, hospitals, treatments, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.country, record.currency, record.image, record.description, record.hospitals, record.treatments);
-        }
       } catch {}
       return record;
     }
@@ -841,20 +452,12 @@ export const db = {
         const { data, error } = await query;
         if (!error && data && data.length > 0) return data;
       } catch (err) {
-        console.warn('Supabase Testimonial query error, using local fallback:', err);
+        console.warn('Supabase Testimonial query error:', err);
       }
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        return rawDb.prepare('SELECT * FROM Testimonial ORDER BY createdAt DESC').all();
-      } catch {
-        return [];
-      }
+      return [];
     },
     deleteMany: async () => {
       try { await supabase.from('Testimonial').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM Testimonial').run(); } catch {}
       return { count: 0 };
     },
     create: async (args: { data: any }) => {
@@ -866,7 +469,7 @@ export const db = {
         flag: args.data.flag || '🌐',
         treatment: args.data.treatment,
         hospital: args.data.hospital,
-        image: args.data.image || 'https://images.unsplash.com/photo-1573497019940-1c10d5278f95?w=400&auto=format&fit=crop&q=80',
+        image: args.data.image || '',
         rating: Number(args.data.rating) || 5,
         content: args.data.content || '',
         createdAt: new Date().toISOString(),
@@ -876,15 +479,6 @@ export const db = {
         const { data, error } = await supabase.from('Testimonial').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO Testimonial (id, patientName, country, flag, treatment, hospital, image, rating, content, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.patientName, record.country, record.flag, record.treatment, record.hospital, record.image, record.rating, record.content);
-        }
-      } catch {}
       return record;
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -892,15 +486,6 @@ export const db = {
       try {
         const { data, error } = await supabase.from('Testimonial').update(updateData).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
-      } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          const fields = Object.keys(updateData).map((k) => `${k} = ?`).join(', ');
-          const values = Object.values(updateData);
-          rawDb.prepare(`UPDATE Testimonial SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
-          return rawDb.prepare('SELECT * FROM Testimonial WHERE id = ?').get(args.where.id);
-        }
       } catch {}
       return updateData;
     }
@@ -914,35 +499,7 @@ export const db = {
         const { data, error } = await query;
         if (!error && data && data.length > 0) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM PatientReview';
-        const conditions: string[] = [];
-        const params: (string | number | boolean | null)[] = [];
-        if (args?.where?.treatment?.contains) {
-          conditions.push('treatment LIKE ?');
-          params.push(`%${args.where.treatment.contains}%`);
-        }
-        if (args?.where?.hospital?.contains) {
-          conditions.push('hospital LIKE ?');
-          params.push(`%${args.where.hospital.contains}%`);
-        }
-        if (args?.where?.doctor?.contains) {
-          conditions.push('doctor LIKE ?');
-          params.push(`%${args.where.doctor.contains}%`);
-        }
-        if (conditions.length > 0) {
-          sql += ' WHERE ' + conditions.join(' AND ');
-        }
-        sql += ' ORDER BY createdAt DESC';
-        if (args?.take) {
-          sql += ` LIMIT ${args.take}`;
-        }
-        return rawDb.prepare(sql).all(...params);
-      } catch {
-        return [];
-      }
+      return [];
     },
     create: async (args: { data: any }) => {
       const id = 'pr-' + Math.random().toString(36).substr(2, 9);
@@ -951,15 +508,6 @@ export const db = {
         const { data, error } = await supabase.from('PatientReview').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO PatientReview (id, patientName, country, hospital, doctor, treatment, rating, comment, verified, helpful, createdAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
-          `).run(record.id, record.patientName, record.country, record.hospital, record.doctor || '', record.treatment, record.rating, record.comment, record.verified ? 1 : 0, record.helpful);
-        }
-      } catch {}
       return record;
     },
     update: async (args: { where: { id: string }; data: any }) => {
@@ -967,17 +515,10 @@ export const db = {
         const { data, error } = await supabase.from('PatientReview').update(args.data).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb && args.data.helpful !== undefined) {
-          rawDb.prepare('UPDATE PatientReview SET helpful = ? WHERE id = ?').run(args.data.helpful, args.where.id);
-        }
-      } catch {}
       return { id: args.where.id, ...args.data };
     },
     deleteMany: async () => {
       try { await supabase.from('PatientReview').delete(); } catch {}
-      try { getSqliteDb()?.prepare('DELETE FROM PatientReview').run(); } catch {}
       return { count: 0 };
     }
   },
@@ -1011,15 +552,6 @@ export const db = {
         const { data, error } = await supabase.from('QuoteRequest').insert(record).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO QuoteRequest (id, name, email, phone, country, procedure, message, status, createdAt, updatedAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(record.id, record.name, record.email, record.phone, record.country, record.procedure, record.message, record.status);
-        }
-      } catch {}
       return record;
     },
     findMany: async (args?: { orderBy?: Record<string, 'asc' | 'desc'>; take?: number }) => {
@@ -1029,15 +561,7 @@ export const db = {
         const { data, error } = await query;
         if (!error && data && data.length > 0) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM QuoteRequest ORDER BY createdAt DESC';
-        if (args?.take) sql += ` LIMIT ${args.take}`;
-        return rawDb.prepare(sql).all();
-      } catch {
-        return [];
-      }
+      return [];
     },
     deleteMany: async () => {
       try { await supabase.from('QuoteRequest').delete(); } catch {}
@@ -1080,82 +604,10 @@ export const db = {
         console.warn('Supabase MedicalInquiry create error, falling back to SQLite:', err);
       }
 
-      // SQLite Fallback
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          rawDb.prepare(`
-            INSERT INTO MedicalInquiry (
-              id, referenceNumber, patientName, email, phone, whatsapp, country, city,
-              age, gender, treatmentId, treatmentName, treatmentOther, diagnosis,
-              medicalHistory, currentCondition, preferredHospitalId, preferredHospitalName,
-              preferredCity, travelTimeline, additionalNotes, status, createdAt, updatedAt
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-          `).run(
-            record.id,
-            record.referenceNumber,
-            record.patientName,
-            record.email,
-            record.phone,
-            record.whatsapp,
-            record.country,
-            record.city || null,
-            record.age,
-            record.gender,
-            record.treatmentId || null,
-            record.treatmentName,
-            record.treatmentOther || null,
-            record.diagnosis,
-            record.medicalHistory || null,
-            record.currentCondition || null,
-            record.preferredHospitalId || null,
-            record.preferredHospitalName || null,
-            record.preferredCity || null,
-            record.travelTimeline || null,
-            record.additionalNotes || null,
-            record.status || 'New'
-          );
-
-          for (const r of reports) {
-            const repId = 'rep-' + Math.random().toString(36).substr(2, 9);
-            rawDb.prepare(`
-              INSERT INTO MedicalReport (id, inquiryId, fileName, storagePath, fileType, fileSize, createdAt)
-              VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-            `).run(repId, record.id, r.fileName, r.storagePath, r.fileType, r.fileSize);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to create inquiry in local database:', err);
-      }
-
       return { ...record, reports };
     },
 
     findFirst: async (args: { where: { OR?: Array<{ id?: string; referenceNumber?: string; email?: string }>; id?: string; referenceNumber?: string; email?: string }; include?: any }) => {
-      try {
-        const rawDb = getSqliteDb();
-        if (rawDb) {
-          let inq: unknown = null;
-          if (args.where.id) {
-            inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(args.where.id);
-          } else if (args.where.referenceNumber) {
-            inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE referenceNumber = ?').get(args.where.referenceNumber);
-          } else if (args.where.email) {
-            inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE email = ?').get(args.where.email);
-          } else if (args.where.OR && args.where.OR.length > 0) {
-            for (const item of args.where.OR) {
-              if (item.id) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(item.id);
-              else if (item.referenceNumber) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE referenceNumber = ?').get(item.referenceNumber);
-              else if (item.email) inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE email = ?').get(item.email);
-              if (inq) break;
-            }
-          }
-          if (inq && typeof inq === 'object' && 'id' in inq) {
-            const reports = rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(inq.id);
-            return { ...inq, reports };
-          }
-        }
-      } catch {}
 
       try {
         let query = supabase.from('MedicalInquiry').select('*, reports:MedicalReport(*)');
@@ -1191,20 +643,6 @@ export const db = {
         if (!error && data) return data;
       } catch {}
 
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        let inq: any = null;
-        if (args.where.id) {
-          inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(args.where.id);
-        } else if (args.where.referenceNumber) {
-          inq = rawDb.prepare('SELECT * FROM MedicalInquiry WHERE referenceNumber = ?').get(args.where.referenceNumber);
-        }
-        if (inq) {
-          const reports = rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(inq.id);
-          return { ...inq, reports };
-        }
-      } catch {}
       return null;
     },
 
@@ -1217,31 +655,9 @@ export const db = {
         const { data, error } = await query;
         if (!error && data && data.length > 0) return data;
       } catch (err) {
-        console.warn('Supabase inquiry findMany error, using local fallback:', err);
+        console.warn('Supabase inquiry findMany error:', err);
       }
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        let sql = 'SELECT * FROM MedicalInquiry';
-        const params: (string | number | boolean | null)[] = [];
-        if (args?.where?.status) {
-          sql += ' WHERE status = ?';
-          params.push(args.where.status);
-        }
-        sql += ' ORDER BY createdAt DESC';
-        if (args?.take) {
-          sql += ' LIMIT ?';
-          params.push(args.take);
-        }
-        const inquiries: any[] = rawDb.prepare(sql).all(...params);
-        return inquiries.map((inq) => {
-          const reports = rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(inq.id);
-          return { ...inq, reports };
-        });
-      } catch {
-        return [];
-      }
+      return [];
     },
 
     count: async (args?: { where?: any }) => {
@@ -1251,20 +667,7 @@ export const db = {
         const { count, error } = await query;
         if (!error && count !== null) return count;
       } catch {}
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return 0;
-        let sql = 'SELECT COUNT(*) as count FROM MedicalInquiry';
-        if (args?.where?.status) {
-          const res: any = rawDb.prepare(sql + ' WHERE status = ?').get(args.where.status);
-          return res?.count || 0;
-        }
-        const res: any = rawDb.prepare(sql).get();
-        return res?.count || 0;
-      } catch {
-        return 0;
-      }
+      return 0;
     },
 
     update: async (args: { where: { id: string }; data: any }) => {
@@ -1275,17 +678,7 @@ export const db = {
         }).eq('id', args.where.id).select().maybeSingle();
         if (!error && data) return data;
       } catch {}
-
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        const fields = Object.keys(args.data).map((k) => `${k} = ?`).join(', ');
-        const values = Object.values(args.data);
-        rawDb.prepare(`UPDATE MedicalInquiry SET ${fields}, updatedAt = datetime('now') WHERE id = ?`).run(...values, args.where.id);
-        return rawDb.prepare('SELECT * FROM MedicalInquiry WHERE id = ?').get(args.where.id);
-      } catch {
-        return null;
-      }
+      return null;
     },
   },
 
@@ -1295,13 +688,7 @@ export const db = {
         const { data, error } = await supabase.from('MedicalReport').select('*').eq('id', args.where.id).maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        return rawDb.prepare('SELECT * FROM MedicalReport WHERE id = ?').get(args.where.id);
-      } catch {
-        return null;
-      }
+      return null;
     },
     findFirst: async (args: { where: any }) => {
       try {
@@ -1310,16 +697,7 @@ export const db = {
         const { data, error } = await query.maybeSingle();
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return null;
-        if (args.where?.id) {
-          return rawDb.prepare('SELECT * FROM MedicalReport WHERE id = ?').get(args.where.id);
-        }
-        return rawDb.prepare('SELECT * FROM MedicalReport LIMIT 1').get();
-      } catch {
-        return null;
-      }
+      return null;
     },
     findMany: async (args?: { where?: any }) => {
       try {
@@ -1328,16 +706,7 @@ export const db = {
         const { data, error } = await query;
         if (!error && data) return data;
       } catch {}
-      try {
-        const rawDb = getSqliteDb();
-        if (!rawDb) return [];
-        if (args?.where?.inquiryId) {
-          return rawDb.prepare('SELECT * FROM MedicalReport WHERE inquiryId = ?').all(args.where.inquiryId);
-        }
-        return rawDb.prepare('SELECT * FROM MedicalReport').all();
-      } catch {
-        return [];
-      }
+      return [];
     }
   },
 };

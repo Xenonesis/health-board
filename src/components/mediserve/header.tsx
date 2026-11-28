@@ -34,7 +34,7 @@ import { useCurrencyStore } from '@/lib/currency-store'
 import { cn } from '@/lib/utils'
 import {
   treatmentCategories,
-  hospitalHighlights,
+  type HospitalHighlight,
 } from '@/components/mediserve/data/navigation'
 
 export function Header() {
@@ -50,67 +50,42 @@ export function Header() {
   const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const { currency } = useCurrencyStore()
 
-  // Dynamic Database Query for Partner Hospitals (with instant static fallback)
+  // Dynamic Database Query for Partner Hospitals
   const { data: dbHospitalsData } = useApi<{
     hospitals: Array<{
       id: string
       name: string
       location: string
+      country?: string
       rating: number
       reviews: number
       specialities: string[]
       accredited: boolean
+      featured?: boolean
     }>
-  }>('/api/hospitals?featured=true&limit=20')
+  }>('/api/hospitals?limit=200')
 
-  const hospitalsList = useMemo(() => {
-    if (dbHospitalsData?.hospitals && dbHospitalsData.hospitals.length > 0) {
-      return hospitalHighlights.map((curated) => {
-        const curatedNameLower = curated.name.toLowerCase()
-        const curatedCityLower = curated.city.toLowerCase()
-
-        // High-precision matching preventing cross-mapping chains (e.g. Apollo Delhi vs Apollo Chennai)
-        const match = dbHospitalsData.hospitals.find((h) => {
-          const hNameLower = h.name.toLowerCase()
-          const hLocLower = (h.location || '').toLowerCase()
-
-          if (hNameLower === curatedNameLower) return true
-
-          if (curatedNameLower.includes('apollo') || hNameLower.includes('apollo')) {
-            const hasApollo = hNameLower.includes('apollo')
-            const cityMatch = hLocLower.includes(curatedCityLower) || hNameLower.includes(curatedCityLower)
-            if (curatedNameLower.includes('indraprastha')) {
-              return hasApollo && (hNameLower.includes('indraprastha') || cityMatch)
-            }
-            if (curatedCityLower.includes('chennai') || curatedNameLower.includes('greams')) {
-              return hasApollo && (cityMatch || hNameLower.includes('proton') || hNameLower.includes('greams'))
-            }
-            return hasApollo && cityMatch
-          }
-
-          const distinctive = curatedNameLower
-            .split(/[\s—-]+/)
-            .filter((w) => w.length > 4 && w !== 'hospital' && w !== 'hospitals' && w !== 'super' && w !== 'speciality')
-
-          return distinctive.some((w) => hNameLower.includes(w))
-        })
-
-        if (match) {
-          return {
-            ...curated,
-            rating: String(match.rating || curated.rating),
-            reviewCount: match.reviews || curated.reviewCount,
-            // Preserve rich curated 3 tags unless database provides 3+ verified tags
-            specialityTags:
-              match.specialities && match.specialities.length >= 3
-                ? match.specialities.slice(0, 3)
-                : curated.specialityTags,
-          }
-        }
-        return curated
-      })
-    }
-    return hospitalHighlights
+  const hospitalsList: HospitalHighlight[] = useMemo(() => {
+    const raw = dbHospitalsData?.hospitals || []
+    return raw.map((h) => {
+      const parts = (h.location || '').split(',').map((s) => s.trim()).filter(Boolean)
+      const city = parts[0] || 'India'
+      const state = parts.length >= 2 ? parts[parts.length - 2] : (h.country || 'India')
+      const specs = Array.isArray(h.specialities) ? h.specialities : []
+      return {
+        id: h.id,
+        name: h.name,
+        city,
+        state,
+        accreditation: h.accredited ? 'JCI & NABH Certified' : 'Accredited Partner',
+        beds: 'Tertiary Care',
+        speciality: specs.slice(0, 3).join(', ') || 'Multi-Specialty',
+        specialityTags: specs.slice(0, 3),
+        rating: String(h.rating || 4.8),
+        reviewCount: h.reviews || 0,
+        badge: h.featured ? 'Featured Partner' : undefined,
+      }
+    })
   }, [dbHospitalsData])
 
   const filteredHospitals = useMemo(() => {
@@ -121,12 +96,13 @@ export function Header() {
     const matches = hospitalsList.filter((h) => {
       const city = h.city.toLowerCase()
       const state = h.state.toLowerCase()
+      const name = h.name.toLowerCase()
       if (target === 'delhi ncr') {
-        return city.includes('delhi') || city.includes('gurugram') || city.includes('saket') || state.includes('delhi')
+        return city.includes('delhi') || city.includes('gurugram') || city.includes('gurgaon') || city.includes('noida') || city.includes('saket') || state.includes('delhi') || state.includes('gurugram')
       }
-      return city.includes(target) || state.includes(target)
+      return city.includes(target) || state.includes(target) || name.includes(target)
     })
-    return matches.length > 0 ? matches : hospitalsList.slice(0, 6)
+    return (matches.length > 0 ? matches : hospitalsList).slice(0, 6)
   }, [hospitalsList, selectedHubCity])
 
   useEffect(() => {
@@ -605,7 +581,7 @@ export function Header() {
                     </div>
                   </div>
                   <div className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground flex-wrap">
-                    {(['All', 'Delhi NCR', 'Mumbai', 'Chennai', 'Bengaluru'] as const).map((city) => (
+                    {(['All', 'Delhi NCR', 'Chennai', 'Hyderabad', 'Mumbai', 'Bengaluru'] as const).map((city) => (
                       <button
                         key={city}
                         type="button"

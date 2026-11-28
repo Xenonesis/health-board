@@ -87,24 +87,40 @@ export async function GET() {
       .sort((a, b) => b.count - a.count)
       .slice(0, 5)
 
-    // Monthly Inflow Trend (Mocked + Real aggregation for comprehensive chart)
-    const monthlyTrends = [
-      { month: 'Mar', inquiries: 28, quoted: 19, scheduled: 12 },
-      { month: 'Apr', inquiries: 42, quoted: 31, scheduled: 18 },
-      { month: 'May', inquiries: 56, quoted: 44, scheduled: 27 },
-      { month: 'Jun', inquiries: 68, quoted: 52, scheduled: 34 },
-      { month: 'Jul', inquiries: 84, quoted: 69, scheduled: 48 },
-      { month: 'Aug', inquiries: Math.max(92, totalLeads), quoted: Math.max(76, statusCounts['Quoted'] + statusCounts['Scheduled']), scheduled: Math.max(45, statusCounts['Scheduled']) },
-    ]
+    // Monthly Inflow Trend (Real aggregation from MedicalInquiry.createdAt)
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    const monthlyMap = new Map<string, { month: string; inquiries: number; quoted: number; scheduled: number }>()
+    const now = new Date()
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
+      const key = `${d.getFullYear()}-${d.getMonth()}`
+      monthlyMap.set(key, { month: monthNames[d.getMonth()], inquiries: 0, quoted: 0, scheduled: 0 })
+    }
+    for (const inq of allInquiries) {
+      const created = inq.createdAt ? new Date(inq.createdAt) : now
+      const key = `${created.getFullYear()}-${created.getMonth()}`
+      const bucket = monthlyMap.get(key)
+      if (bucket) {
+        bucket.inquiries += 1
+        if (inq.status === 'Quoted' || inq.status === 'Scheduled') bucket.quoted += 1
+        if (inq.status === 'Scheduled') bucket.scheduled += 1
+      }
+    }
+    const monthlyTrends = Array.from(monthlyMap.values())
 
-    // Funnel conversion steps
+    // Funnel conversion steps (100% live counts from DB)
+    const verifiedCount = allInquiries.filter((i: any) => i.status && i.status !== 'New').length
+    const quotedCount = statusCounts['Quoted'] + statusCounts['Scheduled']
+    const scheduledCount = statusCounts['Scheduled']
+    const pct = (n: number) => (totalLeads > 0 ? Math.round((n / totalLeads) * 100) : 0)
+
     const funnel = [
-      { stage: '1. Inquiries Received', count: Math.max(totalLeads, 120), percentage: 100 },
-      { stage: '2. Triage & Docs Verified', count: Math.max(totalLeads - 12, 108), percentage: 90 },
-      { stage: '3. Doctor Review Complete', count: Math.max(totalLeads - 24, 94), percentage: 78 },
-      { stage: '4. Formal Hospital Quote', count: Math.max(statusCounts['Quoted'] + statusCounts['Scheduled'] + 30, 76), percentage: 63 },
-      { stage: '5. Visa Invitation Issued', count: Math.max(statusCounts['Scheduled'] + 20, 52), percentage: 43 },
-      { stage: '6. Travel & Admission', count: Math.max(statusCounts['Scheduled'] + 10, 38), percentage: 32 },
+      { stage: '1. Inquiries Received', count: totalLeads, percentage: totalLeads > 0 ? 100 : 0 },
+      { stage: '2. Triage & Docs Verified', count: verifiedCount, percentage: pct(verifiedCount) },
+      { stage: '3. Doctor Review Complete', count: statusCounts['In Review'] + quotedCount, percentage: pct(statusCounts['In Review'] + quotedCount) },
+      { stage: '4. Formal Hospital Quote', count: quotedCount, percentage: pct(quotedCount) },
+      { stage: '5. Visa Invitation Issued', count: scheduledCount, percentage: pct(scheduledCount) },
+      { stage: '6. Travel & Admission', count: statusCounts['Closed'] || scheduledCount, percentage: pct(statusCounts['Closed'] || scheduledCount) },
     ]
 
     // Estimated Pipeline Value (e.g. average case ~$5,500 / ₹4,50,000)

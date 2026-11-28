@@ -45,7 +45,11 @@ export const CITY_HUBS = [
   { id: 'delhi-ncr', label: 'Delhi NCR (Gurgaon / Delhi / Noida)' },
   { id: 'gurgaon', label: 'Gurgaon' },
   { id: 'new-delhi', label: 'New Delhi' },
+  { id: 'noida', label: 'Noida' },
   { id: 'chennai', label: 'Chennai' },
+  { id: 'hyderabad', label: 'Hyderabad' },
+  { id: 'mumbai', label: 'Mumbai' },
+  { id: 'bengaluru', label: 'Bengaluru' },
   { id: 'istanbul', label: 'Istanbul (Turkey)' },
 ]
 
@@ -133,7 +137,7 @@ export function DoctorFilterBar({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
             <div className="p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-xs flex items-center justify-center gap-2 text-xs">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-              <span className="font-semibold text-foreground">60+ Specialists</span>
+              <span className="font-semibold text-foreground">{doctors.length > 0 ? `${doctors.length}+` : '700+'} Specialists</span>
             </div>
             <div className="p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-xs flex items-center justify-center gap-2 text-xs">
               <Building2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />

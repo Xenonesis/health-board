@@ -97,9 +97,17 @@ export default function DoctorsPage() {
             matchesCity =
               locLower.includes('delhi') ||
               locLower.includes('gurgaon') ||
-              locLower.includes('noida')
+              locLower.includes('gurugram') ||
+              locLower.includes('noida') ||
+              locLower.includes('ghaziabad')
+          } else if (selectedCity === 'gurgaon') {
+            matchesCity = locLower.includes('gurgaon') || locLower.includes('gurugram')
+          } else if (selectedCity === 'new-delhi') {
+            matchesCity = locLower.includes('new delhi')
+          } else if (selectedCity === 'bengaluru') {
+            matchesCity = locLower.includes('bengaluru') || locLower.includes('bangalore')
           } else {
-            matchesCity = locLower.includes(selectedCity.toLowerCase())
+            matchesCity = locLower.includes(selectedCity.replace(/-/g, ' ').toLowerCase())
           }
         }
 

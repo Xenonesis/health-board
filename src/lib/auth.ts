@@ -3,7 +3,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { timingSafeEqual } from 'crypto'
 
 export const ADMIN_COOKIE_NAME = 'mediserve_admin_session'
-const DEFAULT_SECRET = 'mediserve-india-admin-jwt-secret-key-2026-secure-session'
+const isProd = process.env.NODE_ENV === 'production'
+const DEFAULT_SECRET = isProd
+  ? ''
+  : 'mediserve-india-admin-jwt-secret-key-2026-secure-session'
 
 export interface AdminUser {
   id: string
@@ -18,11 +21,11 @@ export interface AdminSessionPayload extends AdminUser {
   exp: number
 }
 
-// Configured credentials (can be overridden via environment variables)
+// Configured credentials (must be set via environment variables in production)
 export const DEFAULT_ADMIN_CREDENTIALS = {
   username: process.env.ADMIN_USERNAME || 'admin',
   email: process.env.ADMIN_EMAIL || 'admin@mediserveindia.com',
-  password: process.env.ADMIN_PASSWORD || 'MediserveAdmin@2026',
+  password: process.env.ADMIN_PASSWORD || (isProd ? '' : 'MediserveAdmin@2026'),
   name: 'Hospital Case Director',
   role: 'Super Administrator',
 }
