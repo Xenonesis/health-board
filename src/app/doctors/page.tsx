@@ -18,6 +18,7 @@ import {
   SPECIALTY_GROUPS,
 } from '@/components/doctors/doctor-filter-bar'
 import { DoctorDirectoryCard } from '@/components/doctors/doctor-directory-card'
+import { Skeleton } from '@/components/ui/skeleton'
 import type { Doctor } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -195,11 +196,27 @@ export default function DoctorsPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-8">
             {/* Loading State */}
             {loading ? (
-              <div className="py-24 text-center text-xs text-muted-foreground space-y-3">
-                <RefreshCw className="h-7 w-7 animate-spin mx-auto text-primary" />
-                <div className="font-mono uppercase tracking-wider text-[11px]">
-                  Loading specialist faculty credentials from database...
-                </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label="Loading specialists">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="rounded-[10px] border border-border bg-card p-5 space-y-4">
+                    <div className="flex items-start gap-4">
+                      <Skeleton className="h-16 w-16 rounded-full shrink-0" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-5 w-4/5" />
+                        <Skeleton className="h-4 w-3/5" />
+                        <Skeleton className="h-3.5 w-2/3" />
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Skeleton className="h-6 w-24 rounded-full" />
+                      <Skeleton className="h-6 w-20 rounded-full" />
+                    </div>
+                    <div className="flex gap-2 pt-2 border-t border-border">
+                      <Skeleton className="h-10 flex-1 rounded-[6px]" />
+                      <Skeleton className="h-10 flex-1 rounded-[6px]" />
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : totalCount === 0 ? (
               /* Empty Search / Filter State with Suggestions */

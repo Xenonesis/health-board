@@ -5,7 +5,7 @@ import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { MedicalInquiryContainer } from '@/components/medical-inquiry/medical-inquiry-container'
-import { Loader2 } from 'lucide-react'
+import { Skeleton } from '@/components/ui/skeleton'
 export const metadata: Metadata = {
   title: 'Get Medical Assistance in India | MediserveIndia Patient Intake',
   description:
@@ -33,12 +33,25 @@ export default function MedicalInquiryPage() {
         <Header />
       </div>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Suspense
           fallback={
-            <div className="py-20 text-center flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              <span>Loading medical inquiry portal...</span>
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6" aria-busy="true" aria-label="Loading medical inquiry form">
+              <Skeleton className="h-8 w-64" />
+              <Skeleton className="h-3 w-full max-w-md" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="lg:col-span-8 rounded-[10px] border border-border bg-card p-6 space-y-4">
+                  <Skeleton className="h-11 w-full" />
+                  <Skeleton className="h-11 w-full" />
+                  <Skeleton className="h-24 w-full" />
+                  <Skeleton className="h-11 w-44" />
+                </div>
+                <div className="lg:col-span-4 rounded-[10px] border border-border bg-card p-6 space-y-3">
+                  <Skeleton className="h-5 w-40" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-5/6" />
+                </div>
+              </div>
             </div>
           }
         >

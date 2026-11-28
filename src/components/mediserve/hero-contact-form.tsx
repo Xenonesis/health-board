@@ -185,7 +185,7 @@ export function HeroContactForm() {
         </span>
         <span className="text-[11px] text-slate-300 flex items-center gap-1">
           <Clock className="w-3 h-3 text-[#e5a83b]" />
-          &lt; 24h Doctor Opinion
+          &lt; 48h Doctor Opinion
         </span>
       </div>
 

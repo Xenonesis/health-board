@@ -50,7 +50,6 @@ Two audiences:
 | Feature | Description | Component |
 |---------|-------------|-----------|
 | **Tabbed search** | Search procedures, hospitals, doctors with autocomplete | `hero-search.tsx` |
-| **Package comparison** | Dual-currency procedure benchmark cards with quote hand-off | `compare-packages-section.tsx` |
 | **Cost calculator** | Itemized treatment + stay + companion + logistics breakdown | `cost-calculator.tsx` |
 | **Cost comparison chart** | Recharts visualization across destinations | `cost-comparison-chart.tsx` |
 | **Hospital comparison** | Compare up to 3 hospitals via a global drawer | `comparison-drawer.tsx` |

@@ -1,109 +1,57 @@
 /* MediserveIndia · tokens.css
- * Implements the complete Design Specification from DESIGN.md
- * Platform Surface: Crisp White Canvas (#ffffff), Ink Black (#080808), Hairline (#d8d8d8)
- * 5-Stop Chromatic Category Palette: Purple (#7a3dff), Pink (#ed52cb), Blue (#3b89ff), Orange (#ff6b00), Green (#00d722)
- * Geometry: 4px button / badge radius, 8px card radius, 9999px icon circular radius
- * Typography: Inter (ss01) / Inconsolata, Weight ceiling 600, Display XXL 80px, Eyebrows 15px uppercase
+ * Unified Clinical Trust Design System
+ * Canvas: #ffffff (Light) / #090d16 (Dark)
+ * Primary Brand: Clinical Teal #0891b2 / Deep Cyan #0e7490
+ * Health Accent: Emerald #059669
+ * Ink: #0f172a (Slate 900)
+ * Geometry: 6px button/input radius, 10px card radius, 9999px pill/icon radius
  */
 
 :root {
-  /* -------------------------------------------------------------------------
-   * 1. Core Palette Tokens (DESIGN.md)
-   * ------------------------------------------------------------------------- */
+  /* 1. Core Palette Tokens */
   --colors-canvas: #ffffff;
-  --colors-hairline: #d8d8d8;
-  --colors-hairline-subtle: #eaeaea;
+  --colors-surface: #f8fafc;
+  --colors-hairline: #e2e8f0;
+  --colors-hairline-subtle: #f1f5f9;
 
-  /* Primary Conversion CTA & Headings */
-  --colors-primary: #080808;
-  --colors-primary-hover: #222222;
-  --colors-primary-active: #000000;
+  /* Primary Brand & Conversion CTA */
+  --colors-primary: #0f172a;
+  --colors-primary-hover: #1e293b;
+  --colors-primary-active: #020617;
   --colors-on-primary: #ffffff;
 
-  /* 5-Stop Chromatic Category Accents (Surface Fills & Category Badges) */
-  --colors-accent-purple: #7a3dff;
-  --colors-accent-pink: #ed52cb;
-  --colors-accent-blue: #3b89ff;
-  --colors-accent-orange: #ff6b00;
-  --colors-accent-green: #00d722;
-
-  /* Functional Accents */
-  --colors-accent-blue-deep: #006acc;
-  --colors-accent-blue-info: #146ef5;
-  --colors-accent-yellow: #ffae13;
-  --colors-accent-red: #ee1d36;
+  /* Clinical Trust Accents */
+  --colors-brand-teal: #0891b2;
+  --colors-brand-teal-deep: #0e7490;
+  --colors-brand-emerald: #059669;
+  --colors-accent-blue: #0284c7;
+  --colors-accent-blue-deep: #0369a1;
+  --colors-accent-blue-info: #0891b2;
+  --colors-accent-amber: #d97706;
+  --colors-accent-red: #dc2626;
+  --colors-accent-green: #059669;
 
   /* Text Roles */
-  --colors-ink: #080808;
-  --colors-ink-strong: #222222;
-  --colors-body: #363636;
-  --colors-body-mid: #5a5a5a;
-  --colors-mute: #898989;
-  --colors-mute-soft: #ababab;
+  --colors-ink: #0f172a;
+  --colors-ink-strong: #1e293b;
+  --colors-body: #334155;
+  --colors-body-mid: #475569;
+  --colors-mute: #64748b;
+  --colors-mute-soft: #94a3b8;
 
-  /* -------------------------------------------------------------------------
-   * 2. Typography Tokens (DESIGN.md)
-   * ------------------------------------------------------------------------- */
+  /* 2. Typography Tokens */
   --font-sans: var(--font-inter, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
-  --font-mono: var(--font-mono, 'Inconsolata', 'DM Mono', ui-monospace, monospace);
+  --font-mono: var(--font-mono, 'Inconsolata', ui-monospace, SFMono-Regular, monospace);
 
-  /* Display & Body Font Scales */
-  --type-display-xxl-size: 80px;
-  --type-display-xxl-lh: 83.2px;
-  --type-display-xxl-ls: -0.8px;
+  --type-eyebrow-size: 13px;
+  --type-eyebrow-lh: 18px;
+  --type-eyebrow-ls: 1.4px;
 
-  --type-display-xl-size: 56px;
-  --type-display-xl-lh: 58.24px;
-  --type-display-xl-ls: 0px;
+  --type-eyebrow-sm-size: 11px;
+  --type-eyebrow-sm-lh: 14px;
+  --type-eyebrow-sm-ls: 0.8px;
 
-  --type-display-lg-size: 44.8px;
-  --type-display-lg-lh: 46.6px;
-  --type-display-lg-ls: 0px;
-
-  --type-display-md-size: 32px;
-  --type-display-md-lh: 41.6px;
-  --type-display-md-ls: 0px;
-
-  --type-display-sm-size: 24px;
-  --type-display-sm-lh: 31.2px;
-  --type-display-sm-ls: 0px;
-
-  --type-display-xs-size: 20px;
-  --type-display-xs-lh: 28px;
-  --type-display-xs-ls: 0px;
-
-  --type-eyebrow-size: 15px;
-  --type-eyebrow-lh: 19.5px;
-  --type-eyebrow-ls: 1.5px;
-
-  --type-eyebrow-sm-size: 12px;
-  --type-eyebrow-sm-lh: 12px;
-  --type-eyebrow-sm-ls: 0.6px;
-
-  --type-body-lg-size: 28.8px;
-  --type-body-lg-lh: 46.08px;
-  --type-body-lg-ls: -0.288px;
-
-  --type-body-md-size: 16px;
-  --type-body-md-lh: 25.6px;
-  --type-body-md-ls: -0.16px;
-
-  --type-body-sm-size: 14px;
-  --type-body-sm-lh: 22.4px;
-  --type-body-sm-ls: 0px;
-
-  --type-caption-size: 12.8px;
-  --type-caption-lh: 15.36px;
-  --type-caption-weight: 550;
-
-  --type-button-size: 16px;
-  --type-button-lh: 25.6px;
-  --type-button-ls: -0.16px;
-
-  /* -------------------------------------------------------------------------
-   * 3. Spacing Scale (DESIGN.md)
-   * Base unit: 4px
-   * ------------------------------------------------------------------------- */
+  /* 3. Spacing Scale (4px base) */
   --spacing-xxs: 2px;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -116,47 +64,42 @@
   --spacing-5xl: 64px;
   --spacing-6xl: 96px;
 
-  /* -------------------------------------------------------------------------
-   * 4. Radii Scale (DESIGN.md)
-   * Buttons: 4px, Cards: 8px, Icons: 9999px
-   * ------------------------------------------------------------------------- */
+  /* 4. Radii Scale */
   --radius-none: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;    /* The canonical button + input + badge radius */
-  --radius-md: 8px;    /* The canonical card + container radius */
-  --radius-lg: 12px;
-  --radius-full: 9999px; /* Circular icon containers only */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
 
-  /* -------------------------------------------------------------------------
-   * 5. Elevation & Multi-Stop Layered Shadows (DESIGN.md)
-   * ------------------------------------------------------------------------- */
+  /* 5. Elevation */
   --shadow-level-0: none;
-  --shadow-level-1: 0 0 0 1px var(--colors-hairline);
-  --shadow-level-2: 0 84px 24px rgba(0, 0, 0, 0), 0 54px 22px rgba(0, 0, 0, 0.01), 0 30px 18px rgba(0, 0, 0, 0.04), 0 13px 13px rgba(0, 0, 0, 0.08), 0 3px 7px rgba(0, 0, 0, 0.09);
-  --shadow-level-3: 0 84px 24px rgba(0, 0, 0, 0), 0 54px 22px rgba(0, 0, 0, 0.02), 0 30px 18px rgba(0, 0, 0, 0.06), 0 13px 13px rgba(0, 0, 0, 0.10), 0 3px 7px rgba(0, 0, 0, 0.12);
-  --shadow-level-4: 0 24px 24px rgba(0, 0, 0, 0.26), 0 6px 13px rgba(0, 0, 0, 0.29);
+  --shadow-level-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-level-2: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-level-3: 0 20px 35px -8px rgba(15, 23, 42, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+  --shadow-level-4: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
 }
 
-/* Dark Mode Alignment (Maintains high-contrast near-black hierarchy) */
 .dark {
-  --colors-canvas: #080808;
-  --colors-hairline: #262626;
-  --colors-hairline-subtle: #1c1c1c;
+  --colors-canvas: #090d16;
+  --colors-surface: #111827;
+  --colors-hairline: #1e293b;
+  --colors-hairline-subtle: #172033;
 
-  --colors-primary: #ffffff;
-  --colors-primary-hover: #eaeaea;
+  --colors-primary: #f8fafc;
+  --colors-primary-hover: #e2e8f0;
   --colors-primary-active: #ffffff;
-  --colors-on-primary: #080808;
+  --colors-on-primary: #090d16;
 
-  --colors-ink: #ffffff;
-  --colors-ink-strong: #f0f0f0;
-  --colors-body: #d4d4d4;
-  --colors-body-mid: #a3a3a3;
-  --colors-mute: #737373;
-  --colors-mute-soft: #525252;
+  --colors-ink: #f8fafc;
+  --colors-ink-strong: #e2e8f0;
+  --colors-body: #cbd5e1;
+  --colors-body-mid: #94a3b8;
+  --colors-mute: #64748b;
+  --colors-mute-soft: #475569;
 
-  --shadow-level-1: 0 0 0 1px var(--colors-hairline);
-  --shadow-level-2: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-  --shadow-level-3: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-  --shadow-level-4: 0 24px 30px rgba(0, 0, 0, 0.9);
+  --shadow-level-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-level-2: 0 12px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-level-3: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-level-4: 0 24px 48px rgba(0, 0, 0, 0.85);
 }

@@ -22,7 +22,7 @@ export function TopBar() {
   const [isHoveredSla, setIsHoveredSla] = useState(false)
 
   return (
-    <div className="w-full bg-[#0a1220] dark:bg-[#040810] text-slate-300 text-xs border-b border-slate-800/80 transition-colors relative z-40 select-none">
+    <div className="hidden md:block w-full bg-[#090d16] text-slate-300 text-xs border-b border-slate-800/80 transition-colors relative z-40 select-none">
       
       {/* 1. Desktop & Tablet View (md and above) */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,8 +39,8 @@ export function TopBar() {
               whileHover={{ x: 1 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
             >
-              <div className="w-5 h-5 rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:border-blue-500 transition-colors">
-                <Phone className="h-2.8 w-2.8 text-blue-400 group-hover:text-white transition-colors" aria-hidden="true" />
+              <div className="w-5 h-5 rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center group-hover:bg-[#0891b2] group-hover:border-[#0891b2] transition-colors">
+                <Phone className="h-2.8 w-2.8 text-[#22d3ee] group-hover:text-white transition-colors" aria-hidden="true" />
               </div>
               <span className="font-mono tabular-nums tracking-tight font-semibold">+91 981 014 7453</span>
               <span className="text-[10px] text-slate-400 font-normal hidden xl:inline-block ml-0.5">

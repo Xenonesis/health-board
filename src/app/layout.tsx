@@ -26,6 +26,7 @@ const playfair = Playfair_Display({
 });
 import { GlobalCommandPalette } from "@/components/mediserve/global-command-palette";
 import { ComparisonDrawer } from "@/components/mediserve/comparison-drawer";
+import { MotionProvider } from "@/components/motion-provider";
 export const metadata: Metadata = {
   title: "MediserveIndia | World-Class Medical Care in India — Patients, Not Paperwork",
   description:
@@ -91,8 +92,14 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body
-        className={`${inter.variable} ${inconsolata.variable} ${playfair.variable} antialiased min-h-screen bg-[#ffffff] dark:bg-[#080808] text-[#080808] dark:text-[#ffffff] font-sans`}
+        className={`${inter.variable} ${inconsolata.variable} ${playfair.variable} antialiased min-h-screen bg-background text-foreground font-sans pb-16 md:pb-0`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[6px] focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium focus:shadow-layered"
+        >
+          Skip to main content
+        </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider
             attribute="class"
@@ -100,10 +107,12 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            {children}
-            <GlobalCommandPalette />
-            <ComparisonDrawer />
-            <Toaster />
+            <MotionProvider>
+              {children}
+              <GlobalCommandPalette />
+              <ComparisonDrawer />
+              <Toaster />
+            </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

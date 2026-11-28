@@ -382,7 +382,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-                className="h-9 w-9 rounded-[4px] bg-muted/60 hover:bg-muted text-foreground flex items-center justify-center border border-border transition-colors cursor-pointer"
+                className="h-11 w-11 rounded-[6px] bg-muted/60 hover:bg-muted text-foreground flex items-center justify-center border border-border transition-all active:scale-95 cursor-pointer"
                 title="Search"
                 aria-label="Open Search"
               >
@@ -391,7 +391,7 @@ export function Header() {
 
               <Link
                 href="/medical-inquiry"
-                className="hidden sm:flex h-9 px-3 rounded-[4px] bg-foreground text-background font-medium text-xs items-center gap-1.5 whitespace-nowrap shadow-2xs"
+                className="hidden sm:flex h-11 px-4 rounded-[6px] bg-primary text-primary-foreground font-medium text-xs items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-[0.97] transition-transform"
               >
                 <span>Free Opinion</span>
               </Link>
@@ -402,7 +402,7 @@ export function Header() {
               <button
                 type="button"
                 className={cn(
-                  'h-9 w-9 rounded-[4px] flex items-center justify-center text-foreground transition-colors border cursor-pointer',
+                  'h-11 w-11 rounded-[6px] flex items-center justify-center text-foreground transition-all active:scale-95 border cursor-pointer',
                   mobileOpen
                     ? 'bg-primary text-primary-foreground border-primary'
                     : 'bg-background hover:bg-accent border border-border/80'

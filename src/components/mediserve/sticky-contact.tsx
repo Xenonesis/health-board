@@ -73,26 +73,26 @@ export function StickyContact() {
       </div>
 
       {/* Mobile sticky bottom bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-background/95 backdrop-blur-lg border-t border-border grid grid-cols-3 divide-x divide-border shadow-layered">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-background/95 backdrop-blur-xl border-t border-border grid grid-cols-3 divide-x divide-border shadow-layered pb-[env(safe-area-inset-bottom,0px)]">
         <a
           href="tel:+919810147453"
-          className="flex flex-col items-center justify-center py-2.5 text-foreground hover:bg-accent transition-colors"
+          className="flex flex-col items-center justify-center min-h-[52px] py-2 text-foreground hover:bg-accent active:scale-95 transition-all"
         >
-          <Phone className="h-4 w-4" />
-          <span className="text-[10px] font-medium mt-0.5">Call Desk</span>
+          <Phone className="h-4 w-4 text-[#0891b2]" />
+          <span className="text-[11px] font-medium mt-0.5">Call Desk</span>
         </a>
         <a
           href="https://wa.me/919810147453"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-foreground hover:bg-accent transition-colors"
+          className="flex flex-col items-center justify-center min-h-[52px] py-2 text-foreground hover:bg-accent active:scale-95 transition-all"
         >
-          <MessageCircle className="h-4 w-4" />
-          <span className="text-[10px] font-medium mt-0.5">WhatsApp</span>
+          <MessageCircle className="h-4 w-4 text-[#059669]" />
+          <span className="text-[11px] font-medium mt-0.5">WhatsApp</span>
         </a>
         <Link
           href="/medical-inquiry"
-          className="flex flex-col items-center justify-center py-2.5 bg-primary text-primary-foreground font-medium transition-colors"
+          className="flex flex-col items-center justify-center min-h-[52px] py-2 bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold active:scale-95 transition-all"
         >
           <span className="text-xs">Submit Case</span>
         </Link>

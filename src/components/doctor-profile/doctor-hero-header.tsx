@@ -101,7 +101,7 @@ export function DoctorHeroHeader({ doctor }: DoctorHeroHeaderProps) {
               <div className="p-3 rounded-[6px] bg-muted/50 border border-border col-span-2 sm:col-span-1 flex items-start gap-2.5">
                 <Clock className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-semibold text-foreground">24-48h Opinion</div>
+                  <div className="text-xs font-semibold text-foreground">48h Doctor Opinion</div>
                   <div className="text-[11px] text-muted-foreground">Rapid case evaluation guarantee</div>
                 </div>
               </div>

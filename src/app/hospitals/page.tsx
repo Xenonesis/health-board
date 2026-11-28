@@ -20,6 +20,7 @@ import {
   Check,
 } from 'lucide-react'
 import { useComparisonStore } from '@/lib/comparison-store'
+import { Skeleton } from '@/components/ui/skeleton'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
@@ -49,20 +50,21 @@ export default function HospitalsPage() {
   const [selectedCity, setSelectedCity] = useState('All')
   const { hospitals: comparedHospitals, toggleHospital } = useComparisonStore()
 
-  // Derive city list dynamically from loaded hospitals
+  // Derive main city list dynamically from loaded hospitals (no sub-locality clutter)
   const cities = React.useMemo(() => {
     if (hospitals.length === 0) return KNOWN_CITIES
     const locs = new Set<string>(['All'])
     hospitals.forEach((h) => {
-      // Extract city-level token from location string e.g. "Sarita Vihar, New Delhi, India"
       const parts = h.location.split(',').map((s) => s.trim())
-      // last part is typically country, second-to-last is city/state
       if (parts.length >= 2) {
         const city = parts[parts.length - 2]
-        if (city && city !== 'India' && city.length < 40) locs.add(city)
+        if (city && city !== 'India' && city.length < 32) {
+          // Normalize "Delhi NCR" / "New Delhi" / "Gurgaon" / "Noida" etc.
+          locs.add(city)
+        }
+      } else if (parts[0] && parts[0].length < 32) {
+        locs.add(parts[0])
       }
-      // Also add first part (neighbourhood)
-      if (parts[0] && parts[0].length < 40) locs.add(parts[0])
     })
     return ['All', ...Array.from(locs).filter((c) => c !== 'All')]
   }, [hospitals])
@@ -95,7 +97,7 @@ export default function HospitalsPage() {
         <Header />
       </div>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Header Hero */}
         <section className="py-14 md:py-20 border-b border-border bg-[#fafafa] dark:bg-[#0c0c0c]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center space-y-4">
@@ -143,10 +145,10 @@ export default function HospitalsPage() {
                     key={city}
                     onClick={() => setSelectedCity(city)}
                     className={cn(
-                      'relative px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2',
+                      'relative min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium tracking-wide whitespace-nowrap border transition-all duration-150 active:scale-[0.97] cursor-pointer flex items-center gap-2',
                       isSelected
-                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-md scale-[1.02]'
-                        : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
+                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-sm'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80'
                     )}
                   >
                     <span>{city}</span>
@@ -161,11 +163,26 @@ export default function HospitalsPage() {
               })}
             </div>
 
-            {/* Hospitals Grid with Stagger Entrance */}
+            {/* Hospitals Grid with Fast Shimmer Skeletons */}
             {loading ? (
-              <div className="py-20 text-center text-xs text-muted-foreground space-y-3">
-                <RefreshCw className="h-7 w-7 animate-spin mx-auto text-primary" />
-                <div className="font-mono uppercase tracking-wider text-[11px]">Syncing live accredited hospitals from database...</div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label="Loading hospitals">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="rounded-[10px] border border-border bg-card overflow-hidden">
+                    <Skeleton className="h-52 w-full rounded-none" />
+                    <div className="p-5 space-y-3">
+                      <Skeleton className="h-5 w-3/4" />
+                      <Skeleton className="h-4 w-1/2" />
+                      <div className="flex gap-2 pt-1">
+                        <Skeleton className="h-6 w-20 rounded-full" />
+                        <Skeleton className="h-6 w-24 rounded-full" />
+                      </div>
+                      <div className="flex items-center justify-between pt-3 border-t border-border">
+                        <Skeleton className="h-9 w-24 rounded-[6px]" />
+                        <Skeleton className="h-9 w-28 rounded-[6px]" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : filtered.length === 0 ? (
               <motion.div 

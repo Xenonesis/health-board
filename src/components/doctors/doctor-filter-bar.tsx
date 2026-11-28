@@ -146,7 +146,7 @@ export function DoctorFilterBar({
             </div>
             <div className="p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-xs flex items-center justify-center gap-2 text-xs">
               <Clock className="h-4 w-4 text-amber-500 shrink-0" />
-              <span className="font-semibold text-foreground">24-48h Opinion</span>
+              <span className="font-semibold text-foreground">48h Doctor Opinion</span>
             </div>
             <div className="p-2.5 rounded-lg border border-border/80 bg-card/60 backdrop-blur-xs flex items-center justify-center gap-2 text-xs">
               <Headphones className="h-4 w-4 text-sky-500 shrink-0" />
@@ -202,10 +202,10 @@ export function DoctorFilterBar({
                   key={group.id}
                   onClick={() => onSelectSpeciality(group.id)}
                   className={cn(
-                    'relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-normal whitespace-nowrap border transition-all duration-200 cursor-pointer flex items-center gap-2 shrink-0',
+                    'relative min-h-[44px] px-4 py-2 rounded-full text-xs font-medium tracking-normal whitespace-nowrap border transition-all duration-150 active:scale-[0.97] cursor-pointer flex items-center gap-2 shrink-0',
                     isSelected
                       ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-sm'
-                      : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80 hover:border-border/80'
+                      : 'bg-card text-muted-foreground hover:text-foreground border-border hover:bg-accent/80'
                   )}
                   aria-pressed={isSelected}
                 >
@@ -240,7 +240,7 @@ export function DoctorFilterBar({
                 <select
                   value={selectedCity}
                   onChange={(e) => onSelectCity(e.target.value)}
-                  className="h-8.5 pl-8 pr-8 text-xs font-medium rounded-lg bg-card border border-border hover:border-primary/50 focus:border-primary focus:outline-none cursor-pointer appearance-none text-foreground shadow-2xs"
+                  className="h-11 sm:h-10 pl-8 pr-8 text-xs font-medium rounded-[6px] bg-card border border-border hover:border-primary/50 focus:border-primary focus:outline-none cursor-pointer appearance-none text-foreground shadow-2xs"
                   aria-label="Filter by City or Medical Hub"
                 >
                   {CITY_HUBS.map((hub) => (

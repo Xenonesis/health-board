@@ -15,7 +15,7 @@ import { BrandLogo, BrandWordmark } from '@/components/ui/brand-logo'
 
 export function Footer() {
   return (
-    <footer className="bg-[#080808] text-[#a3a3a3] pt-16 lg:pt-20 pb-12 mt-auto border-t border-white/10">
+    <footer className="bg-[#090d16] text-[#a3a3a3] pt-16 lg:pt-20 pb-24 md:pb-12 mt-auto border-t border-white/10">
       {/* 1. Pre-footer Callout / Statement Masthead */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="bg-[#121212] rounded-[8px] p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/15 relative overflow-hidden">
