@@ -1,0 +1,7 @@
+export { HospitalHeroHeader } from './hospital-hero-header'
+export { HospitalOverviewSection } from './hospital-overview-section'
+export { HospitalSpecialtiesSection } from './hospital-specialties-section'
+export { HospitalFacilitiesSection } from './hospital-facilities-section'
+export { HospitalMviSection } from './hospital-mvi-section'
+export { HospitalDoctorsSection } from './hospital-doctors-section'
+export { HospitalSidebar } from './hospital-sidebar'

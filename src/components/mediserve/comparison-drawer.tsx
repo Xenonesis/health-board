@@ -274,7 +274,7 @@ export function ComparisonDrawer() {
                           <Link
                             href={
                               activeType === 'hospitals'
-                                ? `/hospitals`
+                                ? `/hospitals/${item.id}`
                                 : `/doctors/${item.id}`
                             }
                             onClick={() => closeComparison()}

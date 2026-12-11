@@ -276,7 +276,7 @@ export function GlobalCommandPalette() {
       router.push(`/treatments?search=${encodeURIComponent(item.data.name)}`)
     } else if (item.type === 'hospital') {
       addRecentSearch(item.data.name)
-      router.push(`/hospitals?search=${encodeURIComponent(item.data.name)}`)
+      router.push(`/hospitals/${item.data.id}`)
     } else if (item.type === 'doctor') {
       addRecentSearch(item.data.name)
       router.push(`/doctors/${item.data.id}`)

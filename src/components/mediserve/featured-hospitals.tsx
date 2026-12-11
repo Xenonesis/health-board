@@ -126,7 +126,7 @@ export function FeaturedHospitals() {
                       </div>
                     )}
                     <div className="min-w-0">
-                      <Link href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}>
+                      <Link href={`/hospitals/${h.id}`}>
                         <h3 className="font-semibold text-lg leading-snug group-hover:text-primary transition-colors cursor-pointer truncate">{h.name}</h3>
                       </Link>
                       <div className="flex items-center gap-1.5 text-xs text-white/80 mt-0.5">
@@ -179,10 +179,10 @@ export function FeaturedHospitals() {
 
                   <div className="flex gap-2 pt-2">
                     <Link
-                      href={`/medical-inquiry?hospital=${encodeURIComponent(h.name)}`}
+                      href={`/hospitals/${h.id}`}
                       className="flex-1 h-10 rounded-[6px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs hover:shadow-md"
                     >
-                      <span>Get Hospital Quote</span>
+                      <span>View Profile</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                     <CompareButton hospital={h} />

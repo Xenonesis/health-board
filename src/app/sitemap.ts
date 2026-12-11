@@ -16,15 +16,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   let articlePages: MetadataRoute.Sitemap = []
+  let hospitalPages: MetadataRoute.Sitemap = []
+  let doctorPages: MetadataRoute.Sitemap = []
   try {
-    const articles = await db.article.findMany()
+    const [articles, hospitals, doctors] = await Promise.all([
+      db.article.findMany(),
+      db.hospital.findMany(),
+      db.doctor.findMany(),
+    ])
     articlePages = articles.map((art: any) => ({
       url: `${BASE_URL}/blog/${art.id}`,
       lastModified: new Date(art.updatedAt || art.publishedAt || Date.now()),
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     }))
+    hospitalPages = hospitals.map((h: any) => ({
+      url: `${BASE_URL}/hospitals/${h.id}`,
+      lastModified: new Date(h.updatedAt || Date.now()),
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    }))
+    doctorPages = doctors.map((d: any) => ({
+      url: `${BASE_URL}/doctors/${d.id}`,
+      lastModified: new Date(d.updatedAt || Date.now()),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
   } catch {}
 
-  return [...staticPages, ...articlePages]
+  return [...staticPages, ...hospitalPages, ...doctorPages, ...articlePages]
 }

@@ -53,13 +53,15 @@ export default function HospitalsPage() {
   const [visibleCount, setVisibleCount] = useState(12)
   const { hospitals: comparedHospitals, toggleHospital } = useComparisonStore()
 
-  // Read ?speciality= and ?city= query params on mount for deep-linking from Header / Procedures
+  // Read ?speciality=, ?city=, and ?search= query params on mount for deep-linking from Header / Procedures
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const spec = params.get('speciality')
     const cityParam = params.get('city')
+    const searchParam = params.get('search')
     if (spec) setSelectedSpeciality(spec)
     if (cityParam) setSelectedCity(cityParam)
+    if (searchParam) setSearch(searchParam)
   }, [])
 
   // Reset pagination when filters change
@@ -264,6 +266,7 @@ export default function HospitalsPage() {
               >
                 <AnimatePresence mode="popLayout">
                   {visibleHospitals.map((hosp, index) => {
+                    const profileUrl = `/hospitals/${hosp.id}`
                     const inquiryUrl = `/medical-inquiry?hospital=${encodeURIComponent(hosp.name)}`
                     return (
                       <motion.div
@@ -275,19 +278,19 @@ export default function HospitalsPage() {
                         transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
                         role="link"
                         tabIndex={0}
-                        aria-label={`Get Free Hospital Quote for ${hosp.name}`}
+                        aria-label={`View Hospital Profile for ${hosp.name}`}
                         onClick={(e) => {
-                          if ((e.target as HTMLElement).closest('[data-action="compare"]')) return
+                          if ((e.target as HTMLElement).closest('[data-action="compare"], [data-action="quote"]')) return
                           if (e.metaKey || e.ctrlKey) {
-                            window.open(inquiryUrl, '_blank')
+                            window.open(profileUrl, '_blank')
                           } else {
-                            router.push(inquiryUrl)
+                            router.push(profileUrl)
                           }
                         }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
-                            router.push(inquiryUrl)
+                            router.push(profileUrl)
                           }
                         }}
                         className="group rounded-[10px] border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_16px_36px_-10px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
@@ -390,15 +393,24 @@ export default function HospitalsPage() {
                         </div>
                       </div>
 
-                      {/* Card Footer & Interactive Action Button */}
+                      {/* Card Footer & Interactive Action Buttons */}
                       <div className="p-6 pt-0">
                         <div className="pt-4 border-t border-border flex items-center gap-2">
-                          <div
-                            className="group/btn flex-1 min-h-[44px] rounded-[6px] bg-[#0891b2] group-hover:bg-[#0e7490] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs group-hover:shadow-md cursor-pointer"
+                          <Link
+                            href={profileUrl}
+                            className="group/btn flex-1 min-h-[44px] rounded-[6px] bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs hover:shadow-md cursor-pointer"
                           >
-                            <span>Get Free Hospital Quote</span>
-                            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                          </div>
+                            <span>View Profile</span>
+                            <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                          </Link>
+                          <Link
+                            href={inquiryUrl}
+                            data-action="quote"
+                            onClick={(e) => e.stopPropagation()}
+                            className="min-h-[44px] px-3.5 rounded-[6px] border border-border bg-secondary hover:bg-accent text-secondary-foreground font-semibold text-xs flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            Get Quote
+                          </Link>
                         </div>
                       </div>
                     </motion.div>

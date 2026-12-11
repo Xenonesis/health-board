@@ -17,10 +17,12 @@ export interface Hospital {
   location: string
   country: string
   image: string
+  logo?: string | null
   description: string
   rating: number
   reviews: number
   accredited: boolean
+  featured?: boolean
   specialities: string[]
 }
 
