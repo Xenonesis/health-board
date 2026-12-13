@@ -8,16 +8,7 @@ import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
 import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
-import {
-  HospitalHeroHeader,
-  HospitalOverviewSection,
-  HospitalSpecialtiesSection,
-  HospitalFacilitiesSection,
-  HospitalMviSection,
-  HospitalDoctorsSection,
-  HospitalSidebar,
-} from '@/components/hospital-profile'
-import { HospitalInquiryForm } from './hospital-inquiry-form'
+import { HospitalExecutiveBento } from '@/components/hospital-profile/hospital-executive-bento'
 
 export async function generateMetadata({
   params,
@@ -74,75 +65,40 @@ export default async function HospitalProfilePage({
         <Header />
       </div>
 
-      <main className="flex-1 pb-16">
-        {/* Breadcrumb */}
-        <div className="border-b border-border bg-[#fafafa] dark:bg-[#0c0c0c] py-3">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            <nav className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Link href="/" className="hover:text-foreground transition-colors">
+      <main className="flex-1">
+        <div className="bg-[#0f172a] border-b border-white/10">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-3">
+            <nav className="flex items-center gap-2 text-xs text-slate-400" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
-              <ChevronRight className="h-3 w-3 shrink-0" />
-              <Link href="/hospitals" className="hover:text-foreground transition-colors">
+              <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <Link href="/hospitals" className="hover:text-white transition-colors">
                 Hospitals
               </Link>
-              <ChevronRight className="h-3 w-3 shrink-0" />
+              <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
               <Link
                 href={`/hospitals?city=${encodeURIComponent(cityLabel)}`}
-                className="hover:text-foreground transition-colors truncate max-w-[140px]"
+                className="hover:text-white transition-colors truncate max-w-[120px]"
               >
                 {cityLabel}
               </Link>
-              <ChevronRight className="h-3 w-3 shrink-0" />
-              <span className="font-medium text-foreground truncate max-w-[220px] sm:max-w-none">
+              <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span className="font-medium text-slate-200 truncate max-w-[200px] sm:max-w-none">
                 {hospital.name}
               </span>
             </nav>
           </div>
         </div>
 
-        <HospitalHeroHeader
+        <HospitalExecutiveBento
           hospital={hospital}
           profileExtra={profileExtra}
-          doctorCount={doctors.length}
+          doctors={doctors}
+          reviews={reviews}
+          relatedHospitals={relatedHospitals}
+          cityLabel={cityLabel}
         />
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl mt-10">
-          <div className="grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8 space-y-10">
-              <HospitalOverviewSection
-                hospital={hospital}
-                profileExtra={profileExtra}
-              />
-              <HospitalSpecialtiesSection
-                hospital={hospital}
-                profileExtra={profileExtra}
-              />
-              <HospitalFacilitiesSection
-                hospital={hospital}
-                profileExtra={profileExtra}
-              />
-              <HospitalMviSection
-                hospital={hospital}
-                profileExtra={profileExtra}
-              />
-              <HospitalDoctorsSection
-                hospital={hospital}
-                doctors={doctors}
-              />
-              <div id="request-hospital-quote">
-                <HospitalInquiryForm hospital={hospital} />
-              </div>
-            </div>
-
-            <HospitalSidebar
-              hospital={hospital}
-              profileExtra={profileExtra}
-              reviews={reviews}
-              relatedHospitals={relatedHospitals}
-            />
-          </div>
-        </div>
       </main>
 
       <Footer />
