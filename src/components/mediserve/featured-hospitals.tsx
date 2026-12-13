@@ -9,6 +9,7 @@ import { SkeletonCard } from '@/components/mediserve/skeleton-card'
 import { useApi } from '@/lib/hooks/use-api'
 import { useQuoteStore } from '@/lib/quote-store'
 import { CompareButton } from '@/components/mediserve/compare-hospitals'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface Hospital {
   id: string
@@ -162,9 +163,9 @@ export function FeaturedHospitals() {
                     </div>
 
                     {/* Reviews */}
-                    <div className="flex items-center justify-between text-xs mb-5 pt-3 border-t border-border">
+                    <div className="flex items-center justify-between text-xs mb-1 pt-3 border-t border-border">
                       <span className="text-muted-foreground font-mono text-xs">
-                        {h.reviews.toLocaleString()} verified cases
+                        {h.reviews.toLocaleString()} patient reviews
                       </span>
                       <div className="flex items-center gap-0.5 text-amber-500">
                         {Array.from({ length: 5 }).map((_, i) => (
@@ -175,6 +176,7 @@ export function FeaturedHospitals() {
                         ))}
                       </div>
                     </div>
+                    <p className="text-[10px] text-muted-foreground mb-3">{PATIENT_FEEDBACK_NOTE}</p>
                   </div>
 
                   <div className="flex gap-2 pt-2">

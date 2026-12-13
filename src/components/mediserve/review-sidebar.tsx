@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { ReviewSummary } from '@/lib/types'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 const TREATMENTS = ['All', 'Knee Replacement', 'Heart Bypass', 'Cancer Treatment', 'Liver Transplant', 'Hair Transplant', 'Dental Implants', 'Bariatric Surgery', 'Spine Surgery', 'IVF Treatment']
 
@@ -29,7 +30,8 @@ export function ReviewSidebar({ summary, filterTreatment, onFilterChange, showFo
                 <Star key={i} className={cn('h-4 w-4', i < Math.round(summary.avgRating) ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700')} />
               ))}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{summary.total.toLocaleString()} verified reviews</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{summary.total.toLocaleString()} reviews</p>
+            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">{PATIENT_FEEDBACK_NOTE}</p>
           </div>
 
           {/* Distribution bars */}

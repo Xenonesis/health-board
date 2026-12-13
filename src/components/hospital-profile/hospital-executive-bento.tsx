@@ -26,6 +26,7 @@ import type { Doctor, Hospital, Review } from '@/lib/types'
 import type { HospitalProfileExtra } from '@/lib/hospital-profiles-data'
 import { CompareButton } from '@/components/mediserve/compare-hospitals'
 import { HospitalInquiryForm } from '@/app/hospitals/[id]/hospital-inquiry-form'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface HospitalExecutiveBentoProps {
   hospital: Hospital
@@ -181,7 +182,7 @@ export function HospitalExecutiveBento({
                   <span className="inline-flex items-center gap-1.5">
                     <Star className="h-4 w-4 text-[#fbbf24] fill-[#fbbf24]" aria-hidden="true" />
                     {hospital.rating.toFixed(1)} / 5
-                    <span className="text-cyan-100/60">({hospital.reviews.toLocaleString()} cases)</span>
+                    <span className="text-cyan-100/60">({hospital.reviews.toLocaleString()} reviews)</span>
                   </span>
                   {doctors.length > 0 && (
                     <span className="inline-flex items-center gap-1.5">
@@ -190,6 +191,7 @@ export function HospitalExecutiveBento({
                     </span>
                   )}
                 </div>
+                <p className="text-[11px] text-cyan-100/60">{PATIENT_FEEDBACK_NOTE}</p>
               </div>
             </div>
 

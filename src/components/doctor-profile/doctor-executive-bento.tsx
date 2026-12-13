@@ -22,6 +22,7 @@ import {
 import type { Doctor } from '@/lib/types'
 import type { DoctorProfileExtra } from '@/lib/doctor-profiles-data'
 import { DoctorReviewForm } from '@/app/doctors/[id]/doctor-review-form'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface DoctorExecutiveBentoProps {
   doctor: Doctor
@@ -80,7 +81,7 @@ export function DoctorExecutiveBento({
   const ratingMatch = rawRating.match(/^(\d+(?:\.\d+)?)\s*\/\s*5/)
   const ratingValue = ratingMatch ? `${ratingMatch[1]} / 5` : rawRating
   const ratingSuffix = ratingMatch ? rawRating.slice(ratingMatch[0].length).trim() : ''
-  const ratingNote = profileExtra?.patientRatingNote || 'Based on available patient feedback'
+  const ratingNote = profileExtra?.patientRatingNote || PATIENT_FEEDBACK_NOTE
   const hasSuitability = Boolean(
     profileExtra?.bestSuitedFor.length || profileExtra?.internationalSuitability.length
   )
@@ -186,6 +187,7 @@ export function DoctorExecutiveBento({
                     <span className="text-cyan-100/60">({doctor.reviews} reviews)</span>
                   </span>
                 </div>
+                <p className="text-[11px] text-cyan-100/60">{PATIENT_FEEDBACK_NOTE}</p>
               </div>
             </div>
 
@@ -330,6 +332,7 @@ export function DoctorExecutiveBento({
                     {doctor.rating.toFixed(1)} / 5
                     <span className="text-muted-foreground font-normal"> ({doctor.reviews} reviews)</span>
                   </dd>
+                  <p className="text-[10px] text-muted-foreground">{PATIENT_FEEDBACK_NOTE}</p>
                 </div>
               </dl>
               <p className="text-xs text-muted-foreground leading-relaxed pt-1">

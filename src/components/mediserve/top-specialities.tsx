@@ -8,8 +8,9 @@ import { Card } from '@/components/ui/card'
 import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useCurrencyStore } from '@/lib/currency-store'
-import { formatPrice } from '@/lib/utils'
+import { formatProcedurePrice } from '@/lib/procedure-price'
 import { getSpecialtyIconPath } from '@/lib/specialty-icons'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface Doctor {
   id: string
@@ -192,8 +193,9 @@ export function TopSpecialities() {
                     <div className="text-muted-foreground">·</div>
                     <div className="text-muted-foreground">{doc.experience}+ yrs</div>
                     <div className="text-muted-foreground">·</div>
-                    <div className="text-muted-foreground">{doc.reviews} cases</div>
+                    <div className="text-muted-foreground">{doc.reviews} reviews</div>
                   </div>
+                  <p className="text-[10px] text-muted-foreground text-center mt-1">{PATIENT_FEEDBACK_NOTE}</p>
                 </div>
 
                 <Link
@@ -234,7 +236,7 @@ export function TopSpecialities() {
                     </span>
                     <span className="flex items-center gap-2">
                       <span className="text-xs font-mono font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {formatPrice(t.startingPrice, currency)}
+                        {formatProcedurePrice(t, currency)}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-200" />
                     </span>

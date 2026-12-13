@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { useComparisonStore } from '@/lib/comparison-store'
 import { Skeleton } from '@/components/ui/skeleton'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
@@ -392,6 +393,8 @@ export default function HospitalsPage() {
                           </div>
                         </div>
                       </div>
+
+                      <p className="px-6 pb-3 text-[10px] text-muted-foreground">{PATIENT_FEEDBACK_NOTE}</p>
 
                       {/* Card Footer & Interactive Action Buttons */}
                       <div className="p-6 pt-0">

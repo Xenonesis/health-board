@@ -35,7 +35,7 @@ export async function generateMetadata({
     description: `${hospital.name} in ${hospital.location}. ${hospital.description}${mviText} Request a free treatment plan and itemized hospital estimate.`,
     openGraph: {
       title: `${hospital.name} | ${hospital.location}`,
-      description: `Rating: ${hospital.rating}/5.0 (${hospital.reviews} verified cases).${mviText}`,
+      description: `Rating: ${hospital.rating}/5.0 based on online available patient feedbacks (${hospital.reviews} reviews).${mviText}`,
       images: hospital.image ? [hospital.image] : [],
       type: 'website',
     },

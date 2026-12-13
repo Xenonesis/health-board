@@ -15,6 +15,7 @@ import {
 import { useComparisonStore } from '@/lib/comparison-store'
 import { cn } from '@/lib/utils'
 import type { Doctor } from '@/lib/types'
+import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface DoctorDirectoryCardProps {
   doctor: Doctor
@@ -127,6 +128,7 @@ export function DoctorDirectoryCard({
                 <span>years experience</span>
               </div>
             </div>
+            <p className="text-[10px] text-muted-foreground pt-1">{PATIENT_FEEDBACK_NOTE}</p>
           </div>
         </div>
 
@@ -264,6 +266,7 @@ export function DoctorDirectoryCard({
           <div className="text-muted-foreground">·</div>
           <div className="text-muted-foreground">({doc.reviews})</div>
         </div>
+        <p className="text-[10px] text-muted-foreground text-center mt-1">{PATIENT_FEEDBACK_NOTE}</p>
       </div>
 
       {/* Action Footer */}

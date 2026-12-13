@@ -104,7 +104,7 @@ export function ComparisonTable() {
                   <span className={cn('text-sm font-semibold', h.reviews === maxReviews ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200')}>
                     {h.reviews.toLocaleString()}
                   </span>
-                  <span className="text-xs text-slate-400 ml-1">patient reviews</span>
+                  <span className="text-xs text-slate-400 ml-1">online patient feedbacks</span>
                 </td>
               )
             })}
