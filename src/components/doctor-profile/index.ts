@@ -1,8 +1,0 @@
-export { DoctorHeroHeader } from './doctor-hero-header'
-export { DoctorBioSection } from './doctor-bio-section'
-export { DoctorProceduresSection, getSpecialityProcedures } from './doctor-procedures-section'
-export { DoctorEditorialSection } from './doctor-editorial-section'
-export { DoctorClinicalSection } from './doctor-clinical-section'
-export { DoctorMssmSection } from './doctor-mssm-section'
-export { DoctorReviewWorkflow } from './doctor-review-workflow'
-export { DoctorSidebar } from './doctor-sidebar'
