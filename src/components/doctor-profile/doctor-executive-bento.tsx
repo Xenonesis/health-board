@@ -55,15 +55,70 @@ export function DoctorExecutiveBento({
 
   const hasScore = profileExtra?.mssmScore !== null && profileExtra?.mssmScore !== undefined
 
-  const jumpLinks = [
-    profileExtra?.mediserveView.length ? { href: '#mediserve-view', label: 'Overview' } : null,
-    profileExtra?.whyStandsOut.length ? { href: '#why-stands-out', label: 'Why This Doctor' } : null,
-    profileExtra?.areasOfSpecialInterest.length || profileExtra?.clinicalExperience.length
-      ? { href: '#clinical-expertise', label: 'Clinical Focus' }
-      : null,
-    hasScore ? { href: '#mssm-score', label: 'MSSM Score' } : null,
-    { href: '#request-review', label: 'Free Opinion' },
-  ].filter((x): x is { href: string; label: string } => x !== null)
+  // Some records are thin (parsed from a stub document); fall back to the
+  // verified practice fields so those profiles never render as an empty page.
+  const profileSections = profileExtra
+    ? [
+        profileExtra.whyStandsOut,
+        profileExtra.areasOfSpecialInterest,
+        profileExtra.clinicalExperience,
+        profileExtra.awardsAndAchievements,
+        profileExtra.qualificationsAndTraining,
+        profileExtra.researchAcademicsInnovation,
+        profileExtra.bestSuitedFor,
+        profileExtra.internationalSuitability,
+      ].filter((list) => list.length > 0).length
+    : 0
+  const hasRichProfile = profileSections >= 2
+
+  const credentialChips = (doctor.qualifications || '')
+    .split(/[,;]/)
+    .map((q) => q.trim())
+    .filter((q) => q.length > 1 && !/^senior specialist$/i.test(q))
+
+  const rawRating = (profileExtra?.patientRatingValue || `${doctor.rating.toFixed(1)} / 5`).trim()
+  const ratingMatch = rawRating.match(/^(\d+(?:\.\d+)?)\s*\/\s*5/)
+  const ratingValue = ratingMatch ? `${ratingMatch[1]} / 5` : rawRating
+  const ratingSuffix = ratingMatch ? rawRating.slice(ratingMatch[0].length).trim() : ''
+  const ratingNote = profileExtra?.patientRatingNote || 'Based on available patient feedback'
+  const hasSuitability = Boolean(
+    profileExtra?.bestSuitedFor.length || profileExtra?.internationalSuitability.length
+  )
+
+  const ratingCard = (
+    <section className="lg:col-span-3 p-6 rounded-[16px] border border-amber-500/30 bg-amber-500/5 space-y-2 flex flex-col justify-center">
+      <div className="text-xs font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
+        Patient Rating
+      </div>
+      <div className="flex items-center gap-2">
+        <Star className="h-6 w-6 text-amber-500 fill-amber-500 shrink-0" aria-hidden="true" />
+        <span
+          className={
+            ratingMatch
+              ? 'text-3xl font-bold font-mono text-foreground'
+              : 'text-sm font-semibold text-foreground leading-snug'
+          }
+        >
+          {ratingValue}
+        </span>
+      </div>
+      {ratingSuffix && (
+        <div className="text-[11px] font-mono uppercase tracking-wide text-amber-700/80 dark:text-amber-400/80">
+          {ratingSuffix}
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">{ratingNote}</p>
+    </section>
+  )
+
+  const jumpLinks: { href: string; label: string }[] = [{ href: '#mediserve-view', label: 'Overview' }]
+  if (profileExtra?.whyStandsOut.length) jumpLinks.push({ href: '#why-stands-out', label: 'Why This Doctor' })
+  if (profileExtra?.areasOfSpecialInterest.length || profileExtra?.clinicalExperience.length) {
+    jumpLinks.push({ href: '#clinical-expertise', label: 'Clinical Focus' })
+  }
+  if (!hasRichProfile) jumpLinks.push({ href: '#credentials', label: 'Credentials' })
+  if (hasScore) jumpLinks.push({ href: '#mssm-score', label: 'MSSM Score' })
+  jumpLinks.push({ href: '#request-review', label: 'Free Opinion' })
 
   return (
     <div className="bg-background min-h-screen pb-16">
@@ -220,6 +275,72 @@ export function DoctorExecutiveBento({
           ))}
         </section>
 
+        {/* 2b. SPARSE PROFILE FALLBACK: VERIFIED PRACTICE FACTS */}
+        {!hasRichProfile && (
+          <div id="credentials" className={`${ANCHOR_OFFSET} grid lg:grid-cols-12 gap-6`}>
+            {credentialChips.length > 0 && (
+              <section className="lg:col-span-5 p-6 rounded-[16px] border border-border bg-card space-y-4">
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="h-5 w-5 text-[#0891b2] dark:text-[#22d3ee]" aria-hidden="true" />
+                  <h2 className="text-lg font-bold text-foreground">Clinical Credentials</h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {credentialChips.map((q, i) => (
+                    <span
+                      key={i}
+                      className="px-3.5 py-2 rounded-[10px] bg-muted/50 border border-border text-xs sm:text-sm font-medium text-foreground"
+                    >
+                      {q}
+                    </span>
+                  ))}
+                  <span className="px-3.5 py-2 rounded-[10px] bg-[#0891b2]/10 border border-[#0891b2]/25 text-xs sm:text-sm font-medium text-[#0e7490] dark:text-[#22d3ee]">
+                    {doctor.speciality}
+                  </span>
+                </div>
+              </section>
+            )}
+
+            <section
+              className={`${credentialChips.length > 0 ? 'lg:col-span-4' : 'lg:col-span-9'} p-6 rounded-[16px] border border-border bg-card space-y-3`}
+            >
+              <div className="flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-[#0891b2] dark:text-[#22d3ee]" aria-hidden="true" />
+                <h2 className="text-lg font-bold text-foreground">Practice Details</h2>
+              </div>
+              <dl className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div>
+                  <dt className="text-[11px] font-mono uppercase text-muted-foreground">Hospital</dt>
+                  <dd className="font-semibold text-foreground">
+                    <Link href={hospitalHref} className="hover:underline underline-offset-4">
+                      {hospitalName}
+                    </Link>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-mono uppercase text-muted-foreground">Location</dt>
+                  <dd className="font-semibold text-foreground">{doctor.location}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-mono uppercase text-muted-foreground">Experience</dt>
+                  <dd className="font-semibold text-foreground">{doctor.experience}+ years</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-mono uppercase text-muted-foreground">Patient Rating</dt>
+                  <dd className="font-semibold text-foreground">
+                    {doctor.rating.toFixed(1)} / 5
+                    <span className="text-muted-foreground font-normal"> ({doctor.reviews} reviews)</span>
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-xs text-muted-foreground leading-relaxed pt-1">
+                A detailed clinical dossier for this doctor is being prepared. The facts above are verified practice
+                details, and a Mediserve care manager will confirm current availability before any appointment.
+              </p>
+            </section>
+            {ratingCard}
+          </div>
+        )}
+
         {/* 3. WHY THIS DOCTOR STANDS OUT (3-COL BENTO) */}
         {profileExtra?.whyStandsOut && profileExtra.whyStandsOut.length > 0 && (
           <section id="why-stands-out" className={`${ANCHOR_OFFSET} space-y-4`}>
@@ -341,6 +462,7 @@ export function DoctorExecutiveBento({
         </div>
 
         {/* 9. BEST SUITED FOR, 10. INTERNATIONAL SUITABILITY, 11. PATIENT RATING */}
+        {hasSuitability && (
         <div id="suitability" className={`${ANCHOR_OFFSET} grid lg:grid-cols-12 gap-6`}>
           {profileExtra?.bestSuitedFor && profileExtra.bestSuitedFor.length > 0 && (
             <section className="lg:col-span-5 p-6 rounded-[16px] border border-border bg-card space-y-3">
@@ -376,21 +498,9 @@ export function DoctorExecutiveBento({
             </section>
           )}
 
-          <section className="lg:col-span-3 p-6 rounded-[16px] border border-amber-500/30 bg-amber-500/5 space-y-2 flex flex-col justify-center">
-            <div className="text-xs font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
-              Patient Rating
-            </div>
-            <div className="flex items-center gap-2">
-              <Star className="h-6 w-6 text-amber-500 fill-amber-500" aria-hidden="true" />
-              <span className="text-3xl font-bold font-mono text-foreground">
-                {profileExtra?.patientRatingValue || `${doctor.rating.toFixed(1)}/5`}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {profileExtra?.patientRatingNote || 'Based on available patient feedback'}
-            </p>
-          </section>
+          {ratingCard}
         </div>
+        )}
 
         {/* 12. MSSM BREAKDOWN & SCORE MEANING */}
         {hasScore && profileExtra && (
