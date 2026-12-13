@@ -20,14 +20,16 @@ import {
   CornerDownLeft,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { formatProcedurePrice } from '@/lib/procedure-price'
 
 interface ProcedureResult {
   id: string
   name: string
   category: string
-  startingPriceUSD: number
-  startingPriceINR: number
-  durationStay: string
+  startingPrice: number
+  inrPrice?: number | null
+  priceCurrency?: string | null
+  duration?: string
   description?: string
 }
 
@@ -504,16 +506,16 @@ export function GlobalCommandPalette() {
                             </span>
                           </div>
                           <div className="text-[11px] text-muted-foreground truncate">
-                            Stay: {p.durationStay || '3-5 Days'} in accredited Indian hospital
+                            Stay: {p.duration || '3-5 Days'} in an accredited Indian hospital
                           </div>
                         </div>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="text-xs font-bold text-primary font-mono">
-                          from ${p.startingPriceUSD?.toLocaleString() || '1,800'}
+                          from {formatProcedurePrice(p, 'USD')}
                         </div>
                         <div className="text-[10px] text-muted-foreground font-mono">
-                          ₹{p.startingPriceINR?.toLocaleString() || '1,50,000'}
+                          {formatProcedurePrice(p, 'INR')}
                         </div>
                       </div>
                     </div>

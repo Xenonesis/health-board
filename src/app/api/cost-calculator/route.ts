@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { procedurePriceInr } from '@/lib/procedure-price'
+import { USD_TO_INR_RATE } from '@/lib/utils'
 
 // Cost calculation based on procedure base price + destination multiplier + room type + duration
 const destinationMultipliers: Record<string, number> = {
@@ -45,19 +47,22 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Procedure not found' }, { status: 404 })
     }
 
-    const basePrice = procedure.startingPrice
+    const currency = searchParams.get('currency') || 'INR'
+    const isINR = currency === 'INR'
+    // Rows store a USD starting price plus an INR companion figure; normalise to
+    // INR first so the multipliers never mix currencies.
+    const baseInr = procedurePriceInr(procedure)
+    const basePrice = isINR ? baseInr : Math.round(baseInr / USD_TO_INR_RATE)
     const destMultiplier = destinationMultipliers[destination] || 1.0
     const roomMultiplier = roomTypeMultipliers[roomType] || 1.15
     const companion = companionOptions.find(c => c.id === companions) || companionOptions[0]
 
     const medicalCost = Math.round(basePrice * destMultiplier * roomMultiplier)
-    const currency = searchParams.get('currency') || 'INR'
-    const isINR = currency === 'INR'
     const accommodationRate = isINR ? 1200 : 120
     const logisticsRate = isINR ? 500 : 45
 
     const accommodationCost = Math.round(days * accommodationRate)
-    const companionCost = companion.cost
+    const companionCost = isINR ? companion.cost : Math.round(companion.cost / USD_TO_INR_RATE)
     const logisticsCost = Math.round(days * logisticsRate)
     const mediserveDiscount = Math.round(medicalCost * 0.05) // 5% discount
 
@@ -108,19 +113,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Procedure not found' }, { status: 404 })
     }
 
-    const basePrice = procedure.startingPrice
+    const currency = reqCurrency || 'INR'
+    const isINR = currency === 'INR'
+    const baseInr = procedurePriceInr(procedure)
+    const basePrice = isINR ? baseInr : Math.round(baseInr / USD_TO_INR_RATE)
     const destMultiplier = destinationMultipliers[destination] || 1.0
     const roomMultiplier = roomTypeMultipliers[roomType] || 1.15
     const companion = companionOptions.find(c => c.id === companions) || companionOptions[0]
 
-    const currency = reqCurrency || 'INR'
-    const isINR = currency === 'INR'
     const accommodationRate = isINR ? 1200 : 120
     const logisticsRate = isINR ? 500 : 45
 
     const medicalCost = Math.round(basePrice * destMultiplier * roomMultiplier)
     const accommodationCost = Math.round(days * accommodationRate)
-    const companionCost = companion.cost
+    const companionCost = isINR ? companion.cost : Math.round(companion.cost / USD_TO_INR_RATE)
     const logisticsCost = Math.round(days * logisticsRate)
     const mediserveDiscount = Math.round(medicalCost * 0.05)
 

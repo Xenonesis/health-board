@@ -11,7 +11,8 @@ import {
   X,
   RefreshCw,
 } from 'lucide-react'
-import { formatPrice } from '@/lib/utils'
+import { USD_TO_INR_RATE } from '@/lib/utils'
+import { formatProcedurePrice, procedurePriceInr } from '@/lib/procedure-price'
 
 interface Procedure {
   id: string
@@ -90,7 +91,7 @@ export function TreatmentsManager() {
       description: proc.description || '',
       image: proc.image,
       icon: proc.icon || 'Heart',
-      startingPrice: proc.startingPrice,
+      startingPrice: procedurePriceInr(proc),
       duration: proc.duration || '5-7 Days',
       destinationsText: Array.isArray(proc.destinations) ? proc.destinations.join(', ') : '',
     })
@@ -120,13 +121,18 @@ export function TreatmentsManager() {
       .map((s) => s.trim())
       .filter(Boolean)
 
+    // The form edits rupees; the row keeps a USD starting price alongside it so
+    // every reader (cards, calculator, exports) agrees on the pair.
+    const inrPrice = Number(formData.startingPrice)
     const payload = {
       name: formData.name,
       category: formData.category,
       description: formData.description,
       image: formData.image,
       icon: formData.icon,
-      startingPrice: Number(formData.startingPrice),
+      inrPrice,
+      startingPrice: Math.round(inrPrice / USD_TO_INR_RATE),
+      priceCurrency: 'USD',
       duration: formData.duration,
       destinations,
     }
@@ -280,9 +286,9 @@ export function TreatmentsManager() {
                       </span>
                     </td>
                     <td className="py-3.5 px-4 font-mono font-medium text-foreground">
-                      <div>{formatPrice(proc.startingPrice, 'INR')}</div>
+                      <div>{formatProcedurePrice(proc, 'INR')}</div>
                       <div className="text-[10px] text-muted-foreground">
-                        {formatPrice(proc.startingPrice, 'USD')}
+                        {formatProcedurePrice(proc, 'USD')}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 text-muted-foreground">

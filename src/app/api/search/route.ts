@@ -1,6 +1,19 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 
+function parseStringList(value: unknown, fallback: string[]): string[] {
+  if (Array.isArray(value)) return value as string[]
+  if (typeof value !== 'string') return fallback
+  try {
+    const parsed = JSON.parse(value.replace(/\r?\n/g, ' '))
+    if (Array.isArray(parsed)) return parsed as string[]
+  } catch {
+    const parts = value.split(',').map((part) => part.trim()).filter(Boolean)
+    if (parts.length > 0) return parts
+  }
+  return fallback
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
@@ -50,8 +63,14 @@ export async function GET(request: Request) {
     ])
 
     return NextResponse.json({
-      procedures: procedures.map(p => ({ ...p, destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse(p.destinations || '[]') })),
-      hospitals: hospitals.map(h => ({ ...h, specialities: Array.isArray(h.specialities) ? h.specialities : JSON.parse(h.specialities || '[]') })),
+      procedures: procedures.map((p) => ({
+        ...p,
+        destinations: parseStringList(p.destinations, ['India']),
+      })),
+      hospitals: hospitals.map((h) => ({
+        ...h,
+        specialities: parseStringList(h.specialities, []),
+      })),
       doctors,
     })
   } catch (error) {

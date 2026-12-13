@@ -23,6 +23,13 @@ export function convertToCurrency(amountInInr: number | null | undefined, target
   return num
 }
 
+/** Format an amount that is already expressed in the target currency (no conversion). */
+export function formatAmount(amount: number | null | undefined, currency: CurrencyCode = 'INR'): string {
+  const num = typeof amount === 'number' && !isNaN(amount) ? amount : Number(amount) || 0
+  if (currency === 'USD') return `$${Math.round(num).toLocaleString('en-US')}`
+  return `₹${Math.round(num).toLocaleString('en-IN')}`
+}
+
 /** Format price safely with proper currency conversion: ₹3,50,000 or $4,216 */
 export function formatPrice(amountInInr?: number | null, currency: CurrencyCode = 'INR'): string {
   const num = typeof amountInInr === 'number' && !isNaN(amountInInr) ? amountInInr : (Number(amountInInr) || 0)

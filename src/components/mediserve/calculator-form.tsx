@@ -7,7 +7,8 @@ import {
 } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
-import { cn, formatPrice } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { formatProcedurePrice } from '@/lib/procedure-price'
 import { destinations, roomTypes, companionOptions } from '@/components/mediserve/data/calculator-form'
 import type { Procedure, CostResult } from '@/lib/types'
 
@@ -131,7 +132,7 @@ export function CalculatorForm({
           </select>
           {selectedProc && (
             <p className="text-[11px] text-muted-foreground">
-              Starting hospital base cost: <span className="font-mono font-medium text-foreground">{formatPrice(selectedProc.startingPrice, currency)}</span>
+              Starting hospital base cost: <span className="font-mono font-medium text-foreground">{formatProcedurePrice(selectedProc, currency)}</span>
             </p>
           )}
         </div>

@@ -8,6 +8,10 @@ import {
   Dna,
   Activity,
   Circle,
+  Baby,
+  Shield,
+  Sparkles,
+  Scale,
   Clock,
   MapPin,
   ShieldCheck,
@@ -15,7 +19,8 @@ import {
   DollarSign,
   IndianRupee,
 } from 'lucide-react'
-import { formatPrice, type CurrencyCode } from '@/lib/utils'
+import type { CurrencyCode } from '@/lib/utils'
+import { formatProcedurePrice } from '@/lib/procedure-price'
 
 export interface Procedure {
   id: string
@@ -37,6 +42,10 @@ const iconMap: Record<string, typeof Heart> = {
   Dna,
   Activity,
   Circle,
+  Baby,
+  Shield,
+  Sparkles,
+  Scale,
 }
 
 interface TreatmentCardProps {
@@ -110,7 +119,7 @@ export function TreatmentCard({
               <span>Starting Price Band</span>
             </span>
             <span className="font-mono font-bold text-foreground text-sm">
-              {formatPrice(procedure.startingPrice, currency)}
+              {formatProcedurePrice(procedure, currency)}
             </span>
           </div>
 

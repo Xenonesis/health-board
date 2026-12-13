@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { Search, Heart, Building2, Stethoscope, Star } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { cn, formatPrice } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { formatProcedurePrice } from '@/lib/procedure-price'
 import type { SearchResult } from '@/lib/types'
 
 const tabs = [
@@ -137,7 +138,9 @@ export function HeroSearch({ openModal }: HeroSearchProps) {
                     <div className="text-xs font-semibold text-foreground">{r.name}</div>
                     <div className="text-[11px] text-muted-foreground">
                       {r.location || r.speciality || (r.hospital ? `at ${r.hospital}` : '')}
-                      {r.startingPrice && ` · From ${formatPrice(r.startingPrice, 'INR')}`}
+                      {r.startingPrice
+                        ? ` · From ${formatProcedurePrice({ startingPrice: r.startingPrice, inrPrice: r.inrPrice, priceCurrency: r.priceCurrency }, 'INR')}`
+                        : ''}
                     </div>
                   </div>
                 </div>

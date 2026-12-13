@@ -7,7 +7,7 @@ import {
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { formatPrice } from '@/lib/utils'
+import { formatAmount } from '@/lib/utils'
 import type { CostResult } from '@/lib/types'
 
 interface CostResultPanelProps {
@@ -62,7 +62,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
           </div>
 
           <div className="text-3xl sm:text-4xl font-semibold font-mono text-white mb-1">
-            {formatPrice(result.total, currency)}
+            {formatAmount(result.total, currency)}
           </div>
           <p className="text-xs text-[#a3a3a3]">
             Indicative package for {procDisplayName} ({result.days || 7} days)
@@ -81,7 +81,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
               Surgery, Surgeon &amp; OT Fees
             </span>
             <span className="font-mono font-semibold text-foreground">
-              {formatPrice(procedureCost, currency)}
+              {formatAmount(procedureCost, currency)}
             </span>
           </div>
 
@@ -91,7 +91,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
               Hospital Stay ({result.roomType || 'Private Room'})
             </span>
             <span className="font-mono font-semibold text-foreground">
-              {formatPrice(roomCost, currency)}
+              {formatAmount(roomCost, currency)}
             </span>
           </div>
 
@@ -102,7 +102,7 @@ export function CostResultPanel({ result, currency, onOpenQuote }: CostResultPan
                 Attendant / Companion Stay
               </span>
               <span className="font-mono font-semibold text-foreground">
-                {formatPrice(companionCost, currency)}
+                {formatAmount(companionCost, currency)}
               </span>
             </div>
           )}

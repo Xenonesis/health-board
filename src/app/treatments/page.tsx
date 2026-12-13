@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
@@ -11,8 +11,8 @@ import { useQuoteStore } from '@/lib/quote-store'
 import { TreatmentHero } from '@/components/treatments/treatment-hero'
 import { TreatmentCatalogSection } from '@/components/treatments/treatment-catalog-section'
 import { Procedure } from '@/components/treatments/treatment-card'
+import { buildProcedureCategories, canonicalProcedureCategory } from '@/lib/procedure-category'
 
-const categories = ['All', 'Cardiology', 'Orthopedics', 'Oncology', 'Transplants', 'Neurology', 'Bariatric Surgery']
 const PAGE_SIZE = 12
 
 export default function TreatmentsPage() {
@@ -24,17 +24,16 @@ export default function TreatmentsPage() {
   const { currency } = useCurrencyStore()
   const { openModal } = useQuoteStore()
 
+  // Built from the rows that exist, so a department with no procedures is never
+  // offered as a filter and new departments appear automatically.
+  const categories = useMemo(() => buildProcedureCategories(procedures), [procedures])
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const catParam = params.get('category')
     const qParam = params.get('q') || params.get('search')
-    if (catParam) {
-      const matched = categories.find((c) => c.toLowerCase() === catParam.toLowerCase() || catParam.toLowerCase().includes(c.toLowerCase()))
-      if (matched) setActiveCategory(matched)
-    }
-    if (qParam) {
-      setSearch(qParam)
-    }
+    if (qParam) setSearch(qParam)
+    if (catParam) setActiveCategory(canonicalProcedureCategory(catParam))
   }, [])
 
   useEffect(() => {
@@ -45,19 +44,28 @@ export default function TreatmentsPage() {
     fetch('/api/procedures')
       .then((r) => r.json())
       .then((data) => {
-        const procs = (data.procedures || []).map((p: Procedure & { destinations: string | string[] }) => ({
-          ...p,
-          destinations: Array.isArray(p.destinations) ? p.destinations : JSON.parse((p.destinations as string) || '[]'),
-        }))
-        setProcedures(procs)
+        setProcedures(data.procedures || [])
         setLoading(false)
       })
       .catch(() => setLoading(false))
   }, [])
 
+  // Keep the URL shareable: ?category=Cardiology&q=knee
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (activeCategory !== 'All') params.set('category', activeCategory)
+    else params.delete('category')
+    if (search) params.set('q', search)
+    else params.delete('q')
+    const query = params.toString()
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`)
+  }, [activeCategory, search])
+
   const filtered = procedures.filter((p) => {
-    const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())
-    const matchesCat = activeCategory === 'All' || p.category.toLowerCase().includes(activeCategory.toLowerCase())
+    const needle = search.trim().toLowerCase()
+    const matchesSearch =
+      !needle || p.name.toLowerCase().includes(needle) || p.description.toLowerCase().includes(needle)
+    const matchesCat = activeCategory === 'All' || p.category === activeCategory
     return matchesSearch && matchesCat
   })
 

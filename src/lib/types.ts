@@ -117,6 +117,8 @@ export interface SearchResult {
   speciality?: string
   hospital?: string
   startingPrice?: number
+  inrPrice?: number | null
+  priceCurrency?: string | null
   rating?: number
 }
 
