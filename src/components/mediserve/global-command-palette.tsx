@@ -288,6 +288,14 @@ export function GlobalCommandPalette() {
     ...filteredPages.map((p) => ({ type: 'page' as const, data: p })),
   ]
 
+  const tabCounts: Record<string, number> = {
+    all: procedures.length + hospitals.length + doctors.length + filteredPages.length,
+    procedures: procedures.length,
+    hospitals: hospitals.length,
+    doctors: doctors.length,
+    pages: filteredPages.length,
+  }
+
   const handleSelect = (item: ActionItem) => {
     if (item.type === 'procedure') {
       addRecentSearch(item.data.name)
@@ -388,14 +396,26 @@ export function GlobalCommandPalette() {
               )}
             >
               {tab.label}
+              {query && tabCounts[tab.id] > 0 && (
+                <span
+                  className={cn(
+                    'ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono',
+                    activeTab === tab.id
+                      ? 'bg-primary-foreground/20 text-primary-foreground'
+                      : 'bg-muted text-muted-foreground'
+                  )}
+                >
+                  {tabCounts[tab.id]}
+                </span>
+              )}
             </button>
           ))}
         </div>
 
         {/* Body Content Area */}
         <div ref={listRef} className="overflow-y-auto max-h-[55vh] p-2 space-y-4">
-          {/* Query is Empty: Show Recent + Trending + Quick Nav */}
-          {!query && (
+          {/* Query is Empty: Show Recent + Trending + Quick Nav on the General tab */}
+          {!query && (activeTab === 'all' || activeTab === 'pages') && (
             <div className="p-2 space-y-5">
               {/* Recent Searches */}
               {recentSearches.length > 0 && (
@@ -486,6 +506,47 @@ export function GlobalCommandPalette() {
                     )
                   })}
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* Typed-Category Tab with no query yet */}
+          {!query && activeTab !== 'all' && activeTab !== 'pages' && (
+            <div className="py-10 px-4 text-center space-y-3">
+              <div className="mx-auto h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                {activeTab === 'doctors' ? (
+                  <User className="h-5 w-5" />
+                ) : activeTab === 'hospitals' ? (
+                  <Building2 className="h-5 w-5" />
+                ) : (
+                  <Stethoscope className="h-5 w-5" />
+                )}
+              </div>
+              <div className="text-sm font-bold text-foreground">
+                {activeTab === 'doctors'
+                  ? 'Search specialists by name, speciality or hospital'
+                  : activeTab === 'hospitals'
+                    ? 'Search hospitals by name, city or speciality'
+                    : 'Search surgeries and treatments by name or department'}
+              </div>
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                Start typing in the search box above — matches update as you type.
+              </p>
+              <div className="flex flex-wrap justify-center gap-1.5 pt-1">
+                {(activeTab === 'doctors'
+                  ? ['Dr. Naresh Trehan', 'Cardiology', 'Medanta']
+                  : activeTab === 'hospitals'
+                    ? ['Medanta', 'Apollo', 'Cardiology']
+                    : ['Knee Replacement', 'CABG', 'Transplant']
+                ).map((example) => (
+                  <button
+                    key={example}
+                    onClick={() => setQuery(example)}
+                    className="px-2.5 py-1 rounded-full text-xs font-medium bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/80 transition-all duration-150"
+                  >
+                    {example}
+                  </button>
+                ))}
               </div>
             </div>
           )}
