@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import {
-  Phone,
   Mail,
   MapPin,
   ArrowRight,
@@ -59,7 +58,7 @@ export function Footer() {
       {/* 2. Main Footer Directory */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-14">
-          {/* Brand & Clinical Hotline */}
+          {/* Brand & Contact */}
           <div className="col-span-2 lg:col-span-2 space-y-5">
             <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[6px]">
               <BrandWordmark size="md" variant="inverted" tagline="CARE CONCIERGE · NEW DELHI" />
@@ -71,26 +70,28 @@ export function Footer() {
 
             <div className="space-y-2.5 text-xs text-[#f5f5f5]">
               <a
-                href="tel:+919810147453"
+                href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20would%20like%20assistance%20with%20medical%20treatment%20in%20India."
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
-                <Phone className="h-4 w-4 text-[#a3a3a3] shrink-0" />
-                <span className="font-mono tabular-nums">+91 981 014 7453 (24/7 International Desk)</span>
+                <MessageSquare className="h-4 w-4 text-[#a3a3a3] shrink-0" />
+                <span>WhatsApp Desk</span>
               </a>
 
               <a
-                href="mailto:care@mediserveindia.com"
+                href="mailto:connect@mediserveindia.com"
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <Mail className="h-4 w-4 text-[#a3a3a3] shrink-0" />
-                <span>care@mediserveindia.com</span>
+                <span>connect@mediserveindia.com</span>
               </a>
 
               <div className="flex items-start gap-2.5 text-[#a3a3a3]">
                 <MapPin className="h-4 w-4 text-[#a3a3a3] mt-0.5 shrink-0" />
-                <span className="text-xs">
-                  Mediserve India Health Concierge<br />
-                  Sector 44, Institutional Area, Gurgaon, Delhi NCR, India
+                <span className="text-xs leading-relaxed">
+                  Office: G-8/B, Sector 39, Noida 201301, UP, India<br />
+                  Gurgaon: B709, Sushant Lok-1, Gurugram 122002
                 </span>
               </div>
             </div>

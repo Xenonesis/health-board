@@ -4,7 +4,6 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Phone,
   Mail,
   ShieldCheck,
   Sparkles,
@@ -28,39 +27,19 @@ export function TopBar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="hidden md:flex items-center justify-between h-9.5 text-[11.5px]">
           
-          {/* Left: Hotline & Records Email with Micro-Hover Animations */}
+          {/* Left: Official Contact Email */}
           <div className="flex items-center gap-3.5 sm:gap-4">
-            
-            {/* Phone Link */}
             <motion.a
-              href="tel:+919810147453"
-              aria-label="Direct Patient Care Desk Hotline"
+              href="mailto:connect@mediserveindia.com"
+              aria-label="Email MediserveIndia"
               className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors font-medium group py-1"
               whileHover={{ x: 1 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
             >
               <div className="w-5 h-5 rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center group-hover:bg-[#0891b2] group-hover:border-[#0891b2] transition-colors">
-                <Phone className="h-2.8 w-2.8 text-[#22d3ee] group-hover:text-white transition-colors" aria-hidden="true" />
+                <Mail className="h-2.8 w-2.8 text-[#22d3ee] group-hover:text-white transition-colors" aria-hidden="true" />
               </div>
-              <span className="font-mono tabular-nums tracking-tight font-semibold">+91 981 014 7453</span>
-              <span className="text-[10px] text-slate-400 font-normal hidden xl:inline-block ml-0.5">
-                (24/7 International Desk)
-              </span>
-            </motion.a>
-
-            <span className="text-slate-700 select-none">|</span>
-
-            {/* Email Link */}
-            <motion.a
-              href="mailto:care@mediserveindia.com"
-              aria-label="Email Medical Records"
-              className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors font-medium group py-1"
-              whileHover={{ x: 1 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-            >
-              <Mail className="h-3 w-3 text-slate-500 group-hover:text-blue-400 transition-colors shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[11px] hidden lg:inline">care@mediserveindia.com</span>
-              <span className="font-mono text-[11px] lg:hidden">Email Desk</span>
+              <span className="font-mono text-[11px] tracking-tight font-semibold">connect@mediserveindia.com</span>
             </motion.a>
 
           </div>
@@ -190,17 +169,14 @@ export function TopBar() {
       {/* 2. Mobile View (< md) with Full Responsiveness */}
       <div className="md:hidden px-3.5 py-1.5 flex items-center justify-between gap-2 text-[11px] bg-[#070e1b]">
         
-        {/* Left: Quick Call / Live Indicator */}
+        {/* Left: Official Contact Email */}
         <div className="flex items-center gap-2">
           <a
-            href="tel:+919810147453"
+            href="mailto:connect@mediserveindia.com"
             className="flex items-center gap-1.5 font-mono text-slate-200 hover:text-white font-semibold"
           >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>+91 981 014 7453</span>
+            <Mail className="h-3 w-3 text-slate-400 shrink-0" aria-hidden="true" />
+            <span className="text-[10px] truncate max-w-[170px]">connect@mediserveindia.com</span>
           </a>
         </div>
 

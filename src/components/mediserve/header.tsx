@@ -16,6 +16,7 @@ import {
   Building2,
   Stethoscope,
   Phone,
+  Mail,
   Clock,
   Search,
   Calculator,
@@ -639,23 +640,23 @@ export function Header() {
                   </div>
                 </a>
 
-                {/* 24/7 International Calling Hotline */}
+                {/* Official Email Desk */}
                 <a
-                  href="tel:+919810147453"
+                  href="mailto:connect@mediserveindia.com"
                   className="p-3 rounded-xl bg-card border border-border/70 dark:border-border/60 flex flex-col justify-between text-left space-y-2 hover:bg-accent transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="h-7 w-7 rounded-[4px] bg-[#080808] dark:bg-white text-white dark:text-[#080808] flex items-center justify-center">
-                      <Phone className="h-3.5 w-3.5" />
+                      <Mail className="h-3.5 w-3.5" />
                     </div>
                     <span className="text-[9px] font-mono text-muted-foreground">
-                      24/7
+                      Email
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground leading-tight">Call Desk</div>
+                    <div className="text-xs font-semibold text-foreground leading-tight">Email Desk</div>
                     <div className="text-[10px] text-muted-foreground font-mono truncate">
-                      +91 981 014 7453
+                      connect@mediserveindia.com
                     </div>
                   </div>
                 </a>
@@ -849,7 +850,7 @@ export function Header() {
                 >
                   <div className="flex items-center gap-2.5">
                     <Phone className="h-4 w-4 text-foreground" />
-                    <span>24/7 Contact &amp; Care Desk</span>
+                    <span>Contact &amp; Care Desk</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
                 </Link>

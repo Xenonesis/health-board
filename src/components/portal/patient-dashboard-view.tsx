@@ -378,15 +378,20 @@ export function PatientDashboardView({
                 <span className="font-mono text-foreground font-medium">&lt; 24h Second Opinion</span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
-                <span>Direct Hotline:</span>
-                <a href="tel:+919810147453" className="font-mono text-foreground hover:underline">
-                  +91 981 014 7453
+                <span>WhatsApp Desk:</span>
+                <a
+                  href={`https://wa.me/919810147453?text=Hello%2C%20I%20would%20like%20a%20clinical%20update%20on%20my%20Case%20%23${activeCase.referenceNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-foreground hover:underline"
+                >
+                  Chat on WhatsApp
                 </a>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>Email Dossier:</span>
-                <a href="mailto:care@mediserveindia.com" className="font-mono text-foreground hover:underline">
-                  care@mediserveindia.com
+                <a href="mailto:connect@mediserveindia.com" className="font-mono text-foreground hover:underline">
+                  connect@mediserveindia.com
                 </a>
               </div>
             </div>

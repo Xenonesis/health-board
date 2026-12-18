@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Phone, MessageCircle, ArrowUp, X } from 'lucide-react'
+import { Mail, MessageCircle, ArrowUp, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function StickyContact() {
@@ -50,11 +50,11 @@ export function StickyContact() {
       {/* Mobile sticky bottom bar */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-background/95 backdrop-blur-xl border-t border-border grid grid-cols-3 divide-x divide-border shadow-layered pb-[env(safe-area-inset-bottom,0px)]">
         <a
-          href="tel:+919810147453"
+          href="mailto:connect@mediserveindia.com"
           className="flex flex-col items-center justify-center min-h-[52px] py-2 text-foreground hover:bg-accent active:scale-95 transition-all"
         >
-          <Phone className="h-4 w-4 text-[#0891b2]" />
-          <span className="text-[11px] font-medium mt-0.5">Call Desk</span>
+          <Mail className="h-4 w-4 text-[#0891b2]" />
+          <span className="text-[11px] font-medium mt-0.5">Email</span>
         </a>
         <a
           href="https://wa.me/919810147453"

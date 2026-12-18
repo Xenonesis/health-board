@@ -247,7 +247,7 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
                   rel="noopener noreferrer"
                   className="h-10 px-5 rounded-[6px] border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 transition-colors"
                 >
-                  <span>Chat on WhatsApp (+91 981 014 7453)</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>

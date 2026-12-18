@@ -24,10 +24,10 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
   // General Settings Form
   const [generalSettings, setGeneralSettings] = useState({
     platformName: 'MediserveIndia Healthcare Facilitation Network',
-    hotline: '+91 981 014 7453',
+    hotline: '',
     whatsapp: '+91 981 014 7453',
-    supportEmail: 'care@mediserveindia.com',
-    address: 'Sector 44, Institutional Area, Gurgaon, Delhi NCR - 122003, India',
+    supportEmail: 'connect@mediserveindia.com',
+    address: 'Office: G-8/B, Sector 39, Noida 201301, UP, India | Gurgaon: B709, Sushant Lok-1, Gurugram 122002',
     timezone: 'Asia/Kolkata (IST +5:30)',
     operatingHours: '24/7/365 Emergency & Inpatient Response',
   })
@@ -233,7 +233,7 @@ export function SettingsManager({ adminEmail }: { adminEmail: string }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-foreground mb-1">24/7 Clinical Hotline Phone</label>
+              <label className="block text-xs font-semibold text-foreground mb-1">Clinical Hotline Phone (optional)</label>
               <input
                 type="text"
                 value={generalSettings.hotline}

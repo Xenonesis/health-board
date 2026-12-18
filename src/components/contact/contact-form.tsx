@@ -1,11 +1,14 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import {
   Sparkles,
   Send,
   ShieldCheck,
   CheckCircle2,
+  Paperclip,
+  ArrowRight,
 } from 'lucide-react'
 
 export function ContactForm() {
@@ -160,6 +163,30 @@ export function ContactForm() {
                 className="w-full p-3 text-xs rounded-[6px] bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all shadow-xs"
               />
             </div>
+
+            {/* Secure Attachment Link */}
+            <Link
+              href="/medical-inquiry"
+              className="group flex items-center justify-between gap-3 rounded-[8px] border border-dashed border-border bg-muted/30 hover:bg-muted/50 hover:border-primary/50 px-3.5 py-3 transition-all"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="h-8 w-8 rounded-[6px] bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Paperclip className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-foreground">
+                    Need to send medical reports or scans?
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">
+                    Upload PDF, JPG or PNG attachments securely with our medical team
+                  </div>
+                </div>
+              </div>
+              <span className="text-xs font-semibold text-primary flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                <span>Attach files</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
 
             <div className="pt-2">
               <button
