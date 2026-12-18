@@ -41,7 +41,7 @@ export function ContactChannels() {
       {/* Direct Channel Cards with Glowing Hover Effects */}
       <div className="space-y-3.5">
         <a
-          href="https://wa.me/919810147453?text=Hello%20MediserveIndia,%20I%20would%20like%20assistance%20with%20medical%20treatment%20in%20India."
+          href="https://wa.me/919217070594?text=Hello%20MediserveIndia,%20I%20would%20like%20assistance%20with%20medical%20treatment%20in%20India."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with MediserveIndia on WhatsApp"

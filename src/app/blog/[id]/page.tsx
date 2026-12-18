@@ -242,7 +242,7 @@ export default async function SingleArticlePage({ params }: { params: Promise<{ 
                   <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
                 <a
-                  href="https://wa.me/919810147453"
+                  href="https://wa.me/919217070594"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-10 px-5 rounded-[6px] border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 transition-colors"

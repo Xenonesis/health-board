@@ -5,7 +5,7 @@ import { ShieldCheck, MessageCircle, Clock, Award, PhoneCall, Lock } from 'lucid
 
 export function TrustSidebar() {
   const whatsappSupportUrl =
-    'https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20completing%20the%20medical%20inquiry%20form.'
+    'https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20completing%20the%20medical%20inquiry%20form.'
 
   return (
     <aside aria-label="Patient Assistance and Trust Guarantee" className="space-y-4">

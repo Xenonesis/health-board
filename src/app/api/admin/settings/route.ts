@@ -10,7 +10,7 @@ const DEFAULT_SETTINGS = {
   generalSettings: {
     platformName: 'MediserveIndia Healthcare Facilitation Network',
     hotline: '',
-    whatsapp: '+91 981 014 7453',
+    whatsapp: '+91 921 707 0594',
     supportEmail: 'connect@mediserveindia.com',
     address: 'Office: G-8/B, Sector 39, Noida 201301, UP, India | Gurgaon: B709, Sushant Lok-1, Gurugram 122002',
     timezone: 'Asia/Kolkata (IST +5:30)',

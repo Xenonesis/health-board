@@ -355,7 +355,7 @@ export function Header() {
 
               {/* Branded Emerald WhatsApp Concierge Button */}
               <a
-                href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
+                href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-9 px-2.5 xl:px-3 rounded-[4px] bg-emerald-500/10 dark:bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-2xs group"
@@ -619,7 +619,7 @@ export function Header() {
               <div className="grid grid-cols-2 gap-2.5">
                 {/* WhatsApp Desk */}
                 <a
-                  href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
+                  href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-[8px] bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 dark:border-emerald-500/40 flex flex-col justify-between text-left space-y-2 hover:bg-emerald-500/20 transition-colors"

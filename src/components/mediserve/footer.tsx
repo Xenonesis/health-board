@@ -35,7 +35,7 @@ export function Footer() {
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0 relative z-10">
             <a
-              href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20want%20to%20consult%20a%20doctor%20panel."
+              href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20want%20to%20consult%20a%20doctor%20panel."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto h-11 px-6 rounded-[4px] bg-white/10 hover:bg-white/20 text-white font-medium text-xs flex items-center justify-center gap-2 border border-white/20 transition-colors cursor-pointer"
@@ -70,7 +70,7 @@ export function Footer() {
 
             <div className="space-y-2.5 text-xs text-[#f5f5f5]">
               <a
-                href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20would%20like%20assistance%20with%20medical%20treatment%20in%20India."
+                href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20would%20like%20assistance%20with%20medical%20treatment%20in%20India."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 hover:text-white transition-colors"

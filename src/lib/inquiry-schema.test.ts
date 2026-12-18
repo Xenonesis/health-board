@@ -24,14 +24,14 @@ describe('generateInquiryReference', () => {
 
 describe('createWhatsAppChatUrl', () => {
   it('generates standard WhatsApp Click-to-Chat URL with encoded reference', () => {
-    const url = createWhatsAppChatUrl('+91 98101 47453', 'MSI-2026-001245')
-    expect(url).toContain('https://wa.me/919810147453?text=')
+    const url = createWhatsAppChatUrl('+91 92170 70594', 'MSI-2026-001245')
+    expect(url).toContain('https://wa.me/919217070594?text=')
     expect(url).toContain(encodeURIComponent('MSI-2026-001245'))
   })
 
   it('includes patient name and treatment if provided', () => {
     const url = createWhatsAppChatUrl(
-      '+91 98101 47453',
+      '+91 92170 70594',
       'MSI-2026-001245',
       'John Doe',
       'Heart Surgery'

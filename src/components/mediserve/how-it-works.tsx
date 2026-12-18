@@ -955,7 +955,7 @@ export function HowItWorks() {
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
             <a
-              href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20have%20an%20urgent%20case%20to%20review."
+              href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20have%20an%20urgent%20case%20to%20review."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto h-11 px-5 rounded-[8px] bg-background hover:bg-accent text-foreground border border-border font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"

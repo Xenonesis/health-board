@@ -271,7 +271,7 @@ export function PulseFitHero({
                 </button>
 
                 <a
-                  href="https://wa.me/919810147453?text=Hello%20MediserveIndia%20Team,%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
+                  href="https://wa.me/919217070594?text=Hello%20MediserveIndia%20Team,%20I%20need%20assistance%20with%20medical%20treatment%20in%20India."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-emerald-500/15 dark:bg-[#25D366]/20 hover:bg-emerald-500/25 dark:hover:bg-[#25D366]/30 border border-emerald-500/40 dark:border-[#25D366]/50 text-emerald-700 dark:text-[#25D366] text-xs sm:text-sm font-semibold transition-all active:scale-95 cursor-pointer"

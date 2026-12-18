@@ -69,7 +69,7 @@ export function PatientNavbar({ patientName, referenceNumber, email }: PatientNa
         <div className="flex items-center gap-3">
           {/* WhatsApp Direct Concierge */}
           <a
-            href={`https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20am%20logged%20into%20Patient%20Portal%20for%20Case%20%23${referenceNumber || 'General'}`}
+            href={`https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20am%20logged%20into%20Patient%20Portal%20for%20Case%20%23${referenceNumber || 'General'}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-1.5 h-8 px-3 rounded-[4px] bg-[#008f17]/10 dark:bg-[#00d722]/15 text-[#008f17] dark:text-[#00d722] border border-[#008f17]/30 text-xs font-medium hover:bg-[#008f17]/20 transition-colors"

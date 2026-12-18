@@ -33,7 +33,7 @@ export function StickyContact() {
 
         {/* WhatsApp Floating */}
         <a
-          href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20a%20medical%20inquiry."
+          href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20need%20assistance%20with%20a%20medical%20inquiry."
           target="_blank"
           rel="noopener noreferrer"
           className="group relative h-11 w-11 rounded-full bg-[#00d722] hover:bg-[#00be1e] text-[#080808] shadow-layered flex items-center justify-center hover:scale-110 hover:shadow-[0_0_24px_rgba(0,215,34,0.6)] active:scale-95 transition-all duration-200 cursor-pointer"
@@ -57,7 +57,7 @@ export function StickyContact() {
           <span className="text-[11px] font-medium mt-0.5">Email</span>
         </a>
         <a
-          href="https://wa.me/919810147453"
+          href="https://wa.me/919217070594"
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center min-h-[52px] py-2 text-foreground hover:bg-accent active:scale-95 transition-all"

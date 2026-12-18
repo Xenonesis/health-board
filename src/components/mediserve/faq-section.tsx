@@ -142,7 +142,7 @@ export function FAQSection() {
             Our medical coordination desk answers case queries and provides doctor evaluations 24/7.
           </p>
           <a
-            href="https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20have%20questions%20about%20treatment%20in%20India."
+            href="https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20have%20questions%20about%20treatment%20in%20India."
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-7 py-3 rounded-[4px] bg-primary hover:bg-[#222222] dark:hover:bg-[#f0f0f0] text-primary-foreground font-medium text-xs transition-all duration-200 active:scale-95 cursor-pointer shadow-xs hover:shadow-md"

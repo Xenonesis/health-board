@@ -139,7 +139,7 @@ export function CaseTrackerView() {
             </div>
 
             <a
-              href={`https://wa.me/919810147453?text=Hello%2C%20I%20am%20tracking%20Case%20%23${caseData.referenceNumber}`}
+              href={`https://wa.me/919217070594?text=Hello%2C%20I%20am%20tracking%20Case%20%23${caseData.referenceNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="h-9 px-4 rounded-md bg-[#008f17] hover:bg-[#007a14] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer w-fit shadow-xs"

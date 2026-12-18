@@ -217,7 +217,7 @@ export function PatientDashboardView({
 
           <div className="flex items-center gap-2">
             <a
-              href={`https://wa.me/919810147453?text=Hello%20MediserveIndia%2C%20I%20am%20following%20up%20on%20my%20Case%20%23${activeCase.referenceNumber}%20(${activeCase.treatmentName})`}
+              href={`https://wa.me/919217070594?text=Hello%20MediserveIndia%2C%20I%20am%20following%20up%20on%20my%20Case%20%23${activeCase.referenceNumber}%20(${activeCase.treatmentName})`}
               target="_blank"
               rel="noopener noreferrer"
               className="h-9 px-4 rounded-[4px] bg-[#008f17] hover:bg-[#007a14] text-white text-xs font-medium flex items-center gap-1.5 transition-colors shadow-xs"
@@ -380,7 +380,7 @@ export function PatientDashboardView({
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>WhatsApp Desk:</span>
                 <a
-                  href={`https://wa.me/919810147453?text=Hello%2C%20I%20would%20like%20a%20clinical%20update%20on%20my%20Case%20%23${activeCase.referenceNumber}`}
+                  href={`https://wa.me/919217070594?text=Hello%2C%20I%20would%20like%20a%20clinical%20update%20on%20my%20Case%20%23${activeCase.referenceNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono text-foreground hover:underline"
@@ -397,7 +397,7 @@ export function PatientDashboardView({
             </div>
 
             <a
-              href={`https://wa.me/919810147453?text=Hello%2C%20I%20would%20like%20a%20clinical%20update%20on%20my%20Case%20%23${activeCase.referenceNumber}`}
+              href={`https://wa.me/919217070594?text=Hello%2C%20I%20would%20like%20a%20clinical%20update%20on%20my%20Case%20%23${activeCase.referenceNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full h-10 rounded-[4px] bg-[#008f17] hover:bg-[#007a14] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"

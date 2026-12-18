@@ -509,7 +509,7 @@ export function ComparisonDrawer() {
                 <span>All comparisons use verified hospital data. Side-by-side, transparent comparison.</span>
               </div>
               <a
-                href="https://wa.me/919810147453?text=Hi%20Mediserve%20team%2C%20please%20help%20me%20compare%20these%20hospitals%20and%20doctors."
+                href="https://wa.me/919217070594?text=Hi%20Mediserve%20team%2C%20please%20help%20me%20compare%20these%20hospitals%20and%20doctors."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"

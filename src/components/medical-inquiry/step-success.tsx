@@ -34,7 +34,7 @@ export function StepSuccess({
   const [copied, setCopied] = React.useState(false)
 
   // MediserveIndia WhatsApp Desk number
-  const supportWhatsAppNumber = '+919810147453'
+  const supportWhatsAppNumber = '+919217070594'
   const whatsappUrl = createWhatsAppChatUrl(
     supportWhatsAppNumber,
     referenceNumber,

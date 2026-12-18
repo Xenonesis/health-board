@@ -49,7 +49,7 @@ export function TeleconsultationCTA() {
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <a
-                href="https://wa.me/919810147453"
+                href="https://wa.me/919217070594"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-[4px] text-xs transition-all duration-200 border border-white/20 hover:border-white/40 cursor-pointer hover:-translate-y-1 hover:scale-[1.02] active:scale-95"
