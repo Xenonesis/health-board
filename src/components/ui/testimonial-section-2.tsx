@@ -262,7 +262,6 @@ export function Testimonial2({
                   <div className="text-left">
                     <h4 className="font-semibold text-sm text-foreground flex items-center gap-1.5">
                       <span>{selected.name}</span>
-                      {selected.flag && <span>{selected.flag}</span>}
                     </h4>
                     <p className="text-xs text-muted-foreground">
                       {selected.role || selected.country}
@@ -306,7 +305,6 @@ function Capsule({
       <div className="flex flex-col items-start leading-tight">
         <span className="text-xs font-semibold text-foreground flex items-center gap-1 group-hover:text-primary transition-colors">
           <span>{testimonial.name}</span>
-          {testimonial.flag && <span className="text-xs">{testimonial.flag}</span>}
         </span>
         <span className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
           {testimonial.role || testimonial.treatment || testimonial.country}
