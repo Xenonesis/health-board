@@ -578,11 +578,26 @@ export function Header() {
             {/* Scrollable Navigation Body */}
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-background pb-32">
               {/* Quick Search Input */}
-              <div className="relative">
-                <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <form
+                role="search"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const query = mobileSearch.trim()
+                  setMobileOpen(false)
+                  setMobileSearch('')
+                  window.dispatchEvent(
+                    new CustomEvent('open-command-palette', {
+                      detail: query ? { query } : undefined,
+                    })
+                  )
+                }}
+                className="relative"
+              >
+                <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                 <input
-                  type="text"
-                  placeholder="Search 55+ surgeries &amp; partner hospitals..."
+                  type="search"
+                  placeholder="Search doctors, hospitals & treatments..."
+                  aria-label="Search doctors, hospitals and treatments"
                   value={mobileSearch}
                   onChange={(e) => setMobileSearch(e.target.value)}
                   className="w-full h-11 pl-10 pr-9 text-xs rounded-md bg-background border border-border/80 focus:border-foreground focus:outline-none placeholder:text-muted-foreground"
@@ -592,11 +607,12 @@ export function Header() {
                     type="button"
                     onClick={() => setMobileSearch('')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                    aria-label="Clear search"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 )}
-              </div>
+              </form>
 
               {/* Direct Contact Action Cards Grid */}
               <div className="grid grid-cols-2 gap-2.5">

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { matchesSpecialty } from '@/lib/speciality-match'
 
 export async function GET(request: Request) {
   try {
@@ -9,9 +10,6 @@ export async function GET(request: Request) {
     const limit = searchParams.get('limit')
 
     const where: Record<string, unknown> = {}
-    if (speciality && speciality !== 'All') {
-      where.speciality = speciality
-    }
     if (q) {
       where.OR = [
         { name: { contains: q } },
@@ -21,6 +19,14 @@ export async function GET(request: Request) {
     }
 
     let doctors = await db.doctor.findMany({ where, orderBy: { rating: 'desc' } })
+
+    // Keyword match so "Neurology" hits "Neurology & Neurosurgery" and
+    // "Transplants" hits every transplant speciality, not just an exact row.
+    if (speciality && speciality !== 'All') {
+      doctors = doctors.filter((doctor) =>
+        matchesSpecialty(speciality, String(doctor.speciality ?? ''))
+      )
+    }
 
     if (limit) {
       doctors = doctors.slice(0, parseInt(limit))

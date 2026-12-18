@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { useApi } from '@/lib/hooks/use-api'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getSpecialtyIconPath } from '@/lib/specialty-icons'
+import { canonicalProcedureCategory } from '@/lib/procedure-category'
+import { resolveSpecialtyGroupId } from '@/lib/speciality-match'
 
 interface DbProcedure {
   id: string
@@ -55,10 +57,13 @@ export function PopularProcedures() {
             {columns.map((column, colIdx) => (
               <div key={colIdx} className="flex flex-col space-y-9">
                 {column.map((item) => {
-                  const speciality = item.category || 'Multi-Specialty'
-                  const doctorsHref = `/doctors?speciality=${encodeURIComponent(speciality)}`
+                  const speciality = canonicalProcedureCategory(item.category)
+                  const groupId = resolveSpecialtyGroupId(speciality)
+                  const doctorsHref = `/doctors?speciality=${encodeURIComponent(
+                    groupId && groupId !== 'all' ? groupId : speciality
+                  )}`
                   const hospitalsHref = `/hospitals?speciality=${encodeURIComponent(speciality)}`
-                  const treatmentHref = `/treatments?search=${encodeURIComponent(item.name)}`
+                  const treatmentHref = `/treatments?q=${encodeURIComponent(item.name)}`
                   const imgSrc = item.image || getSpecialtyIconPath(speciality) || '/images/icons/ortho.png'
 
                   return (

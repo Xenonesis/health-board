@@ -48,7 +48,7 @@ interface DoctorResult {
   name: string
   speciality: string
   hospital: string
-  experienceYears?: number
+  experience?: number
   image?: string
 }
 
@@ -127,6 +127,8 @@ export function GlobalCommandPalette() {
   const [hospitals, setHospitals] = useState<HospitalResult[]>([])
   const [doctors, setDoctors] = useState<DoctorResult[]>([])
   const [loading, setLoading] = useState(false)
+  const [searchError, setSearchError] = useState(false)
+  const [retryTick, setRetryTick] = useState(0)
   const [, startTransition] = useTransition()
   
   const router = useRouter()
@@ -156,7 +158,12 @@ export function GlobalCommandPalette() {
       }
     }
 
-    const handleCustomOpen = () => setIsOpen(true)
+    const handleCustomOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ query?: string } | undefined>).detail
+      const prefill = detail?.query?.trim()
+      if (prefill) setQuery(prefill)
+      setIsOpen(true)
+    }
 
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('open-command-palette', handleCustomOpen)
@@ -197,6 +204,7 @@ export function GlobalCommandPalette() {
       setProcedures([])
       setHospitals([])
       setDoctors([])
+      setSearchError(false)
       setLoading(false)
       return
     }
@@ -204,23 +212,31 @@ export function GlobalCommandPalette() {
     setLoading(true)
     const timeoutId = setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(query.trim())}`)
-        .then((res) => res.json())
+        .then((res) => {
+          if (!res.ok) throw new Error(`Search failed with ${res.status}`)
+          return res.json()
+        })
         .then((data) => {
           startTransition(() => {
             setProcedures(data.procedures || [])
             setHospitals(data.hospitals || [])
             setDoctors(data.doctors || [])
+            setSearchError(false)
             setLoading(false)
             setSelectedIndex(0)
           })
         })
         .catch(() => {
+          setProcedures([])
+          setHospitals([])
+          setDoctors([])
+          setSearchError(true)
           setLoading(false)
         })
     }, 180)
 
     return () => clearTimeout(timeoutId)
-  }, [query])
+  }, [query, retryTick])
 
   // Helper to save recent searches
   const addRecentSearch = (text: string) => {
@@ -275,7 +291,7 @@ export function GlobalCommandPalette() {
   const handleSelect = (item: ActionItem) => {
     if (item.type === 'procedure') {
       addRecentSearch(item.data.name)
-      router.push(`/treatments?search=${encodeURIComponent(item.data.name)}`)
+      router.push(`/treatments?q=${encodeURIComponent(item.data.name)}`)
     } else if (item.type === 'hospital') {
       addRecentSearch(item.data.name)
       router.push(`/hospitals/${item.data.id}`)
@@ -585,7 +601,7 @@ export function GlobalCommandPalette() {
                             {d.name}
                           </div>
                           <div className="text-[11px] text-muted-foreground truncate">
-                            {d.speciality} • {d.hospital} {d.experienceYears ? `(${d.experienceYears}+ Yrs Exp)` : ''}
+                            {d.speciality} • {d.hospital} {d.experience ? `(${d.experience}+ Yrs Exp)` : ''}
                           </div>
                         </div>
                       </div>
@@ -634,8 +650,25 @@ export function GlobalCommandPalette() {
             </div>
           )}
 
+          {/* Search Request Failed */}
+          {query && !loading && searchError && (
+            <div className="py-12 text-center space-y-2">
+              <Search className="h-8 w-8 text-muted-foreground mx-auto opacity-50" />
+              <div className="text-sm font-bold text-foreground">Search is temporarily unavailable</div>
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                Check your connection and try again, or reach our medical desk on WhatsApp.
+              </p>
+              <button
+                onClick={() => setRetryTick((tick) => tick + 1)}
+                className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-primary text-primary-foreground text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
+              >
+                Retry Search <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* No Results Found */}
-          {query && !loading && combinedItems.length === 0 && (
+          {query && !loading && !searchError && combinedItems.length === 0 && (
             <div className="py-12 text-center space-y-2">
               <Search className="h-8 w-8 text-muted-foreground mx-auto opacity-50" />
               <div className="text-sm font-bold text-foreground">No matches found for &quot;{query}&quot;</div>

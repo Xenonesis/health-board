@@ -17,26 +17,7 @@ import {
 import { cn } from '@/lib/utils'
 import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 import type { Doctor } from '@/lib/types'
-
-export interface SpecialtyGroup {
-  id: string
-  label: string
-  shortLabel: string
-  keywords: string[]
-}
-
-export const SPECIALTY_GROUPS: SpecialtyGroup[] = [
-  { id: 'all', label: 'All Specialties', shortLabel: 'All', keywords: [] },
-  { id: 'cardio', label: 'Cardiology & Cardiac Sciences', shortLabel: 'Cardiology', keywords: ['cardio', 'cardiac', 'vascular'] },
-  { id: 'onco', label: 'Oncology & Cancer Care', shortLabel: 'Oncology', keywords: ['onco', 'cancer', 'radiation'] },
-  { id: 'ortho', label: 'Orthopaedics & Joint Surgery', shortLabel: 'Orthopaedics', keywords: ['ortho', 'joint', 'spine'] },
-  { id: 'gastro', label: 'Gastroenterology & GI Surgery', shortLabel: 'Gastroenterology', keywords: ['gastro', 'gi '] },
-  { id: 'nephro', label: 'Nephrology & Urology', shortLabel: 'Nephro / Urology', keywords: ['nephro', 'uro'] },
-  { id: 'transplants', label: 'Organ & Stem Cell Transplants', shortLabel: 'Transplants', keywords: ['transplant', 'hematology', 'bone marrow'] },
-  { id: 'neuro', label: 'Neurology & Neurosurgery', shortLabel: 'Neurology', keywords: ['neuro'] },
-  { id: 'bariatric', label: 'Bariatric & Metabolic', shortLabel: 'Bariatrics', keywords: ['bariatric', 'metabolic'] },
-  { id: 'cosmetic', label: 'Cosmetic & Plastic Surgery', shortLabel: 'Cosmetic', keywords: ['cosmetic', 'plastic', 'aesthetic'] },
-]
+import { SPECIALTY_GROUPS } from '@/lib/speciality-match'
 
 // Backward compatibility export
 export const specialities = SPECIALTY_GROUPS.map((g) => g.shortLabel)

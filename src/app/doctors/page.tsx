@@ -15,9 +15,12 @@ import { StickyContact } from '@/components/mediserve/sticky-contact'
 import { QuoteModal } from '@/components/mediserve/quote-modal'
 import {
   DoctorFilterBar,
-  SPECIALTY_GROUPS,
+  CITY_HUBS,
+  EXPERIENCE_TIERS,
+  SORT_OPTIONS,
 } from '@/components/doctors/doctor-filter-bar'
 import { DoctorDirectoryCard } from '@/components/doctors/doctor-directory-card'
+import { SPECIALTY_GROUPS, resolveSpecialtyGroupId } from '@/lib/speciality-match'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Doctor } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -33,12 +36,63 @@ export default function DoctorsPage() {
   const [selectedExperience, setSelectedExperience] = useState('all')
   const [sortBy, setSortBy] = useState('rating')
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [urlReady, setUrlReady] = useState(false)
 
   // Pagination States
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState<number | 'all'>(12)
 
   const directoryRef = useRef<HTMLDivElement>(null)
+
+  // Apply deep links first: /doctors?speciality=cardio&q=trehan&city=mumbai
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+
+    const specParam = params.get('speciality') || params.get('specialty')
+    if (specParam) {
+      const groupId = resolveSpecialtyGroupId(specParam)
+      if (groupId) setSelectedSpeciality(groupId)
+      else setSearch(specParam.trim())
+    }
+
+    const qParam = params.get('q') || params.get('search')
+    if (qParam) setSearch(qParam)
+
+    const cityParam = params.get('city')
+    if (cityParam && CITY_HUBS.some((hub) => hub.id === cityParam)) setSelectedCity(cityParam)
+
+    const expParam = params.get('experience')
+    if (expParam && EXPERIENCE_TIERS.some((tier) => tier.id === expParam)) setSelectedExperience(expParam)
+
+    const sortParam = params.get('sort')
+    if (sortParam && SORT_OPTIONS.some((option) => option.id === sortParam)) setSortBy(sortParam)
+
+    setUrlReady(true)
+  }, [])
+
+  // Keep the URL shareable once the incoming deep link has been applied
+  useEffect(() => {
+    if (!urlReady) return
+    const params = new URLSearchParams(window.location.search)
+    if (selectedSpeciality !== 'all') params.set('speciality', selectedSpeciality)
+    else params.delete('speciality')
+    params.delete('specialty')
+    if (search.trim()) params.set('q', search.trim())
+    else params.delete('q')
+    params.delete('search')
+    if (selectedCity !== 'all') params.set('city', selectedCity)
+    else params.delete('city')
+    if (selectedExperience !== 'all') params.set('experience', selectedExperience)
+    else params.delete('experience')
+    if (sortBy !== 'rating') params.set('sort', sortBy)
+    else params.delete('sort')
+    const query = params.toString()
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+    )
+  }, [urlReady, selectedSpeciality, search, selectedCity, selectedExperience, sortBy])
 
   // Fetch doctors on mount
   useEffect(() => {

@@ -12,7 +12,12 @@ function parseStringArray(val: unknown, fallback: string[] = []): string[] {
   return fallback;
 }
 function parseSpecialities(val: unknown): string[] {
-  return parseStringArray(val);
+  return parseStringArray(val)
+}
+/** Strip characters that break PostgREST `or()` filter syntax. */
+function sanitizeSearchTerm(term: unknown): string {
+  if (typeof term !== 'string') return ''
+  return term.replace(/[,()":]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)
 }
 export type ArticleRecord = {
   id: string;
@@ -47,9 +52,13 @@ export const db = {
           query = query.ilike('location', `%${args.where.location}%`);
         }
         if (args?.where?.OR && Array.isArray(args.where.OR)) {
-          const searchVal = args.where.OR[0]?.name?.contains || args.where.OR[0]?.location?.contains || args.where.OR[0]?.description?.contains;
+          const searchVal = sanitizeSearchTerm(
+            args.where.OR[0]?.name?.contains ||
+            args.where.OR[0]?.location?.contains ||
+            args.where.OR[0]?.description?.contains
+          );
           if (searchVal) {
-            query = query.or(`name.ilike.%${searchVal}%,location.ilike.%${searchVal}%,description.ilike.%${searchVal}%`);
+            query = query.or(`name.ilike.%${searchVal}%,location.ilike.%${searchVal}%,country.ilike.%${searchVal}%,description.ilike.%${searchVal}%`);
           }
         }
         if (args?.orderBy?.rating) {
@@ -155,7 +164,12 @@ export const db = {
           query = query.ilike('location', `%${args.where.location}%`);
         }
         if (args?.where?.OR && Array.isArray(args.where.OR)) {
-          const searchVal = args.where.OR[0]?.name?.contains || args.where.OR[0]?.hospital?.contains || args.where.OR[0]?.qualifications?.contains || args.where.OR[0]?.speciality?.contains;
+          const searchVal = sanitizeSearchTerm(
+            args.where.OR[0]?.name?.contains ||
+            args.where.OR[0]?.hospital?.contains ||
+            args.where.OR[0]?.qualifications?.contains ||
+            args.where.OR[0]?.speciality?.contains
+          );
           if (searchVal) {
             query = query.or(`name.ilike.%${searchVal}%,hospital.ilike.%${searchVal}%,qualifications.ilike.%${searchVal}%,speciality.ilike.%${searchVal}%`);
           }
@@ -238,6 +252,16 @@ export const db = {
         let query = supabase.from('Procedure').select('*');
         if (args?.where?.category && args?.where?.category !== 'All') {
           query = query.eq('category', args.where.category);
+        }
+        if (args?.where?.OR && Array.isArray(args.where.OR)) {
+          const searchVal = sanitizeSearchTerm(
+            args.where.OR[0]?.name?.contains ||
+            args.where.OR[0]?.description?.contains ||
+            args.where.OR[0]?.category?.contains
+          );
+          if (searchVal) {
+            query = query.or(`name.ilike.%${searchVal}%,description.ilike.%${searchVal}%,category.ilike.%${searchVal}%`);
+          }
         }
         query = query.order('name', { ascending: true });
         if (args?.take) {

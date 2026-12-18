@@ -22,6 +22,7 @@ import {
 import { useComparisonStore } from '@/lib/comparison-store'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
+import { getSpecialtyGroup, matchesSpecialty } from '@/lib/speciality-match'
 import { TopBar } from '@/components/mediserve/top-bar'
 import { Header } from '@/components/mediserve/header'
 import { Footer } from '@/components/mediserve/footer'
@@ -60,7 +61,7 @@ export default function HospitalsPage() {
     const spec = params.get('speciality')
     const cityParam = params.get('city')
     const searchParam = params.get('search')
-    if (spec) setSelectedSpeciality(spec)
+    if (spec) setSelectedSpeciality(getSpecialtyGroup(spec)?.shortLabel ?? spec)
     if (cityParam) setSelectedCity(cityParam)
     if (searchParam) setSearch(searchParam)
   }, [])
@@ -118,8 +119,10 @@ export default function HospitalsPage() {
         : locLower.includes(selectedCity.toLowerCase()))
     const matchesSpec =
       selectedSpeciality === 'All' ||
-      specs.some((s) => s.toLowerCase().includes(selectedSpeciality.toLowerCase())) ||
-      h.description.toLowerCase().includes(selectedSpeciality.toLowerCase())
+      matchesSpecialty(
+        selectedSpeciality,
+        `${h.name} ${h.description} ${specs.join(' ')}`
+      )
     return matchesSearch && matchesCity && matchesSpec
   })
 
