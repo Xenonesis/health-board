@@ -40,7 +40,7 @@ const testimonials = [
   },
   {
     id: 'test-2',
-    patientName: 'Rachel Green',
+    patientName: 'Aisha Mohammed',
     country: 'Dhaka, Bangladesh',
     flag: '🇧🇩',
     treatment: 'CABG Cardiac Bypass Surgery',
@@ -51,7 +51,7 @@ const testimonials = [
   },
   {
     id: 'test-3',
-    patientName: 'Jack Turner',
+    patientName: 'Daniel Bekele',
     country: 'Addis Ababa, Ethiopia',
     flag: '🇪🇹',
     treatment: 'Living Donor Kidney Transplant',
@@ -62,7 +62,7 @@ const testimonials = [
   },
   {
     id: 'test-4',
-    patientName: 'Chloe Martin',
+    patientName: 'Grace Wanjiku',
     country: 'Nairobi, Kenya',
     flag: '🇰🇪',
     treatment: 'Robotic Knee Replacement',
@@ -73,7 +73,7 @@ const testimonials = [
   },
   {
     id: 'test-5',
-    patientName: 'Adam Clarke',
+    patientName: 'Emeka Obi',
     country: 'Lagos, Nigeria',
     flag: '🇳🇬',
     treatment: 'Bone Marrow Transplant',
@@ -84,7 +84,7 @@ const testimonials = [
   },
   {
     id: 'test-6',
-    patientName: 'Victoria Lane',
+    patientName: 'Fatima Al-Rashid',
     country: 'Dubai, UAE',
     flag: '🇦🇪',
     treatment: 'Proton Beam Cancer Therapy',
@@ -95,7 +95,7 @@ const testimonials = [
   },
   {
     id: 'test-7',
-    patientName: 'Daniel Foster',
+    patientName: 'Ahmed Hassan',
     country: 'Muscat, Oman',
     flag: '🇴🇲',
     treatment: 'Living Donor Liver Transplant',
@@ -106,7 +106,7 @@ const testimonials = [
   },
   {
     id: 'test-8',
-    patientName: 'Hannah Pierce',
+    patientName: 'Fatuma Said',
     country: 'Dar es Salaam, Tanzania',
     flag: '🇹🇿',
     treatment: 'Gamma Knife Brain Surgery',
@@ -118,8 +118,8 @@ const testimonials = [
   {
     id: 'test-9',
     patientName: 'Sarah Mitchell',
-    country: 'Sydney, Australia',
-    flag: '🇦🇺',
+    country: 'New York, United States',
+    flag: '🇺🇸',
     treatment: 'Minimally Invasive Spine Surgery',
     hospital: 'Manipal Hospital, Bengaluru',
     rating: 5,
@@ -139,7 +139,7 @@ const testimonials = [
   },
   {
     id: 'test-11',
-    patientName: 'Laura Simmons',
+    patientName: 'Sarah Nakato',
     country: 'Kampala, Uganda',
     flag: '🇺🇬',
     treatment: 'Pediatric Heart Surgery',
@@ -150,7 +150,7 @@ const testimonials = [
   },
   {
     id: 'test-12',
-    patientName: 'Sophie Turner',
+    patientName: 'Mwansa Banda',
     country: 'Lusaka, Zambia',
     flag: '🇿🇲',
     treatment: 'Spinal Fusion & Disc Surgery',
