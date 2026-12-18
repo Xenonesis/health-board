@@ -44,7 +44,7 @@ const careSteps = [
   {
     step: '01',
     icon: FileUp,
-    image: '/images/concierge/step-intake.jpg',
+    image: '/images/concierge/step-intake-v2.jpg',
     title: 'Secure Report Intake',
     subtitle: 'Encrypted Digital Dossier',
     description: 'Submit your recent MRI scans, biopsy reports, or medical history through our private, secure form. Zero upfront fees.',
@@ -66,7 +66,7 @@ const careSteps = [
   {
     step: '02',
     icon: Stethoscope,
-    image: '/images/concierge/step-doctors.jpg',
+    image: '/images/concierge/step-doctors-v2.jpg',
     title: 'Doctor Panel Review',
     subtitle: '3 Multi-Hospital Quotes',
     description: 'Chief surgeons across 2–3 accredited Indian hospitals (Apollo, Fortis, Max, Medanta) evaluate your case and provide itemized pricing.',
