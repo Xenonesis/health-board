@@ -56,19 +56,18 @@ export function CinematicTrustHero() {
               className="mb-4 px-3 py-1.5 rounded-full bg-slate-900/90 border-[#0891b2]/40 text-[#67e8f9] text-[11px] font-semibold tracking-wider uppercase backdrop-blur-md"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#22d3ee] mr-1.5" />
-              30 Years of Trusted Medical Care Navigation
+              MEDISERVE INDIA &middot; Your Trusted Medical Advisory Platform
             </Badge>
 
             {/* Primary Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-[48px] font-semibold text-white leading-[1.1] tracking-tight mb-4 text-balance">
-              World-Class Medical Care in India,{' '}
-              <span className="text-[#22d3ee]">Zero Paperwork Stress.</span>
+              World-Class Medical Treatment.{' '}
+              <span className="text-[#22d3ee]">Exceptional Personal Care.</span>
             </h1>
 
             {/* Hard Fact Subtitle */}
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-5">
-              Compare <strong className="text-white font-semibold">35+ JCI &amp; NABH accredited hospitals</strong> and{' '}
-              <strong className="text-white font-semibold">730+ verified specialists</strong>. Receive clear cost estimates and direct doctor opinions within 48 hours.
+              We connect you with India&apos;s leading hospitals and specialists, providing expert medical guidance, personalised assistance and dedicated support at every step of your treatment journey.
             </p>
 
             {/* Primary & Secondary CTAs (Mobile-first 44px+ targets) */}
