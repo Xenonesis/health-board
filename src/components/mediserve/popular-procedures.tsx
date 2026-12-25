@@ -64,7 +64,8 @@ export function PopularProcedures() {
                   )}`
                   const hospitalsHref = `/hospitals?speciality=${encodeURIComponent(speciality)}`
                   const treatmentHref = `/treatments?q=${encodeURIComponent(item.name)}`
-                  const imgSrc = item.image || getSpecialtyIconPath(speciality) || '/images/icons/ortho.png'
+                  const specialtyIcon = getSpecialtyIconPath(`${item.name} ${speciality}`)
+                  const imgSrc = specialtyIcon || item.image || '/icons/Icon%20Ortho.png'
 
                   return (
                     <div
@@ -76,7 +77,7 @@ export function PopularProcedures() {
                         <img
                           src={imgSrc}
                           alt={item.name}
-                          className="w-full h-full object-cover"
+                          className={`w-full h-full object-cover ${specialtyIcon ? 'object-left' : 'object-center'}`}
                         />
                       </div>
 
