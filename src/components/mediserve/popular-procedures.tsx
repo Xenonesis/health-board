@@ -53,9 +53,9 @@ export function PopularProcedures() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 lg:gap-y-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {columns.map((column, colIdx) => (
-              <div key={colIdx} className="flex flex-col space-y-9">
+              <div key={colIdx} className="flex flex-col gap-5">
                 {column.map((item) => {
                   const speciality = canonicalProcedureCategory(item.category)
                   const groupId = resolveSpecialtyGroupId(speciality)
@@ -70,10 +70,10 @@ export function PopularProcedures() {
                   return (
                     <div
                       key={item.id}
-                      className="group flex items-start gap-3.5 p-2.5 -m-1 rounded-[10px] hover:bg-muted/60 hover:shadow-xs transition-all duration-200 cursor-pointer"
+                      className="group flex items-start gap-3.5 p-3.5 rounded-[12px] border border-border/60 bg-card/50 hover:bg-card hover:border-[#0891b2]/40 hover:shadow-md transition-all duration-200 cursor-pointer"
                     >
                       {/* Procedure Photo / Specialty Icon */}
-                      <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-[10px] overflow-hidden relative shadow-xs border border-border bg-muted transition-all duration-300 ease-out group-hover:scale-105 group-hover:shadow-md">
+                      <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-[10px] overflow-hidden relative shadow-xs border border-border/70 bg-muted transition-all duration-300 ease-out group-hover:scale-105 group-hover:shadow-md">
                         <img
                           src={imgSrc}
                           alt={item.name}
@@ -82,24 +82,25 @@ export function PopularProcedures() {
                       </div>
 
                       {/* Content: Title and Doctor/Hospital Links */}
-                      <div className="flex flex-col items-start leading-snug pt-0.5 min-w-0">
+                      <div className="flex flex-col items-start leading-snug min-w-0 flex-1">
                         <Link
                           href={treatmentHref}
-                          className="text-[17px] font-bold text-foreground group-hover:text-[#0891b2] dark:group-hover:text-[#22d3ee] transition-colors truncate max-w-full"
+                          title={item.name}
+                          className="text-[15px] font-bold leading-snug text-foreground group-hover:text-[#0891b2] dark:group-hover:text-[#22d3ee] transition-colors line-clamp-2 max-w-full"
                         >
                           {item.name}
                         </Link>
 
-                        <div className="flex flex-col items-start gap-0.5 mt-1">
+                        <div className="flex flex-col items-start gap-0.5 mt-1.5">
                           <Link
                             href={doctorsHref}
-                            className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
+                            className="text-[13px] font-medium text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
                           >
                             Top Doctors
                           </Link>
                           <Link
                             href={hospitalsHref}
-                            className="text-[13px] text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
+                            className="text-[13px] font-medium text-[#0891b2] dark:text-[#22d3ee] hover:underline transition-colors"
                           >
                             Top Hospitals
                           </Link>
