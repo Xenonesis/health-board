@@ -92,6 +92,11 @@ export function DoctorDirectoryCard({
                 <ShieldCheck className="h-3 w-3" />
                 <span>Verified Lead</span>
               </span>
+              {typeof doc.mssmScore === 'number' && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20 shrink-0">
+                  mSSM {doc.mssmScore}
+                </span>
+              )}
             </div>
 
             {/* Qualifications */}
@@ -182,12 +187,20 @@ export function DoctorDirectoryCard({
       transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.25) }}
       className="group p-5 rounded-2xl border border-border/80 bg-card hover:border-primary/40 hover:shadow-[0_12px_32px_-8px_rgba(0,132,209,0.15)] dark:hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
     >
-      {/* Top Bar: Verified Badge + Compare Button */}
+      {/* Top Bar: Verified Badge + mSSM Score + Compare Button */}
       <div className="flex items-center justify-between gap-2 mb-4">
-        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-          <ShieldCheck className="h-3 w-3" />
-          <span>Verified Faculty</span>
-        </span>
+        <div className="flex items-center gap-1.5 min-w-0">
+          {typeof doc.mssmScore === 'number' ? (
+            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0">
+              mSSM {doc.mssmScore}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 shrink-0">
+              <ShieldCheck className="h-3 w-3" />
+              <span>Verified Faculty</span>
+            </span>
+          )}
+        </div>
 
         <button
           type="button"

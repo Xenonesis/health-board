@@ -39,6 +39,9 @@ export interface Doctor {
   reviews: number
   qualifications: string
   about: string
+  mssmScore?: number | null
+  mssmTier?: string | null
+  isDelhiNcr?: boolean
 }
 
 // ── Review ──

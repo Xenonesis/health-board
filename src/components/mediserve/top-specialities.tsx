@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Stethoscope, ArrowRight, Star, Award, Building2, ShieldCheck } from 'lucide-react'
+import { Stethoscope, ArrowRight, Star, Award, Building2, MapPin } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { SectionWrapper } from '@/components/mediserve/section-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -11,20 +11,8 @@ import { useCurrencyStore } from '@/lib/currency-store'
 import { formatProcedurePrice } from '@/lib/procedure-price'
 import { getSpecialtyIconPath } from '@/lib/specialty-icons'
 import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
-
-interface Doctor {
-  id: string
-  name: string
-  speciality: string
-  hospital: string
-  location: string
-  image: string
-  experience: number
-  rating: number
-  reviews: number
-  qualifications: string
-  about: string
-}
+import { PROMOTED_REGION } from '@/lib/doctor-ranking'
+import type { Doctor } from '@/lib/types'
 
 interface ProcedureItem {
   id: string
@@ -54,10 +42,12 @@ export function TopSpecialities() {
   const [loading, setLoading] = useState(true)
   const { currency } = useCurrencyStore()
 
-  // Fetch doctors for selected speciality
+  // Fetch promoted Delhi NCR doctors ranked by mSSM score for selected speciality
   useEffect(() => {
     let cancelled = false
-    fetch(`/api/doctors?speciality=${encodeURIComponent(activeSpeciality)}`)
+    fetch(
+      `/api/doctors?speciality=${encodeURIComponent(activeSpeciality)}&region=${PROMOTED_REGION}&sort=mssm&limit=4`
+    )
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled) {
@@ -109,7 +99,7 @@ export function TopSpecialities() {
       variant="white"
     >
       {/* Speciality tabs (4px buttons with spring layoutId) */}
-      <div className="flex flex-wrap justify-center gap-2 mb-10 pb-2">
+      <div className="flex flex-wrap justify-center gap-2 mb-5 pb-2">
         {specialityTabs.map((s) => {
           const isActive = activeSpeciality === s
           const iconPath = getSpecialtyIconPath(s)
@@ -137,6 +127,21 @@ export function TopSpecialities() {
             </button>
           )
         })}
+      </div>
+
+      {/* Delhi NCR mSSM Promotion Indicator */}
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-8">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[11px] font-medium text-foreground">
+          <MapPin className="h-3 w-3 text-primary" />
+          <span>Delhi NCR Specialists · Ranked by mSSM Score</span>
+        </span>
+        <Link
+          href={`/doctors?city=${PROMOTED_REGION}&sort=mssm`}
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+        >
+          <span>View all Delhi NCR doctors</span>
+          <ArrowRight className="h-3 w-3" />
+        </Link>
       </div>
 
       {/* Doctors grid (8px cards) */}
@@ -169,7 +174,18 @@ export function TopSpecialities() {
                 className="p-6 text-center rounded-[8px] border border-border bg-card hover:border-primary/50 dark:hover:border-primary/40 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.14)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.6)] hover:-translate-y-2.5 transition-all duration-300 ease-out flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative w-20 h-20 mx-auto mb-4 overflow-hidden rounded-[6px] border border-border group-hover:border-primary/50 group-hover:shadow-md transition-all duration-300">
+                  <div className="flex items-center justify-center gap-1.5 mb-3 min-h-[20px]">
+                    {typeof doc.mssmScore === 'number' && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-[10px] font-mono font-semibold text-primary">
+                        <span>mSSM {doc.mssmScore}</span>
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted border border-border text-[10px] font-medium text-muted-foreground">
+                      <MapPin className="h-2.5 w-2.5" />
+                      <span>Delhi NCR</span>
+                    </span>
+                  </div>
+                  <Link href={`/doctors/${doc.id}`} className="block relative w-20 h-20 mx-auto mb-4 overflow-hidden rounded-[6px] border border-border group-hover:border-primary/50 group-hover:shadow-md transition-all duration-300">
                     <img
                       src={doc.image}
                       alt={doc.name}
@@ -178,10 +194,12 @@ export function TopSpecialities() {
                     <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-[3px] bg-[#080808] text-white flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
                       <Award className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
                     </div>
-                  </div>
-                  <h3 className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
-                    {doc.name}
-                  </h3>
+                  </Link>
+                  <Link href={`/doctors/${doc.id}`} className="block">
+                    <h3 className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
+                      {doc.name}
+                    </h3>
+                  </Link>
                   <div className="text-xs text-[#5a5a5a] dark:text-[#a3a3a3] font-medium mt-0.5">{doc.speciality}</div>
                   <div className="text-xs text-muted-foreground mt-1 line-clamp-1">{doc.hospital}</div>
 
@@ -199,7 +217,7 @@ export function TopSpecialities() {
                 </div>
 
                 <Link
-                  href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}`}
+                  href={`/medical-inquiry?speciality=${encodeURIComponent(doc.speciality)}&doctor=${encodeURIComponent(doc.name)}&hospital=${encodeURIComponent(doc.hospital)}`}
                   className="inline-flex items-center justify-center w-full h-10 mt-5 rounded-[4px] border border-border bg-background group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary group-hover:shadow-md text-foreground text-xs font-medium transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs"
                 >
                   Request Doctor Review

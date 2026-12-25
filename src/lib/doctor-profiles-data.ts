@@ -51,6 +51,52 @@ export interface DoctorProfileExtra {
 
 const PROFILES_BY_KEY = profilesJson as Record<string, DoctorProfileExtra>
 
+const DOCTOR_KEY_ALIASES: Record<string, string> = {
+  kushalmadan: 'kaushalmadan',
+}
+
+function extractFallbackMssm(
+  profile: DoctorProfileExtra
+): { score: number; tier: string } | null {
+  for (const metric of profile.heroMetrics || []) {
+    const value = (metric.value || '').trim()
+    const label = (metric.label || '').trim()
+
+    // Case 1: { value: "MSSM Score", label: "94 / 100 | HIGHLY RECOMMENDED" }
+    if (/mssm|mediserve\s*score/i.test(value)) {
+      const labelMatch = label.match(/(\d{1,3})\s*\/\s*100(?:\s*[|·\-]\s*([^|()]+))?/i)
+      if (labelMatch) {
+        const score = Number(labelMatch[1])
+        if (Number.isFinite(score) && score >= 0 && score <= 100) {
+          return { score, tier: (labelMatch[2] || '').trim() }
+        }
+      }
+      // Case 2: { value: "MEDISERVE SCORE89 / 100 (RECOMMENDED)" }
+      const valueMatch = value.match(/(\d{1,3})\s*\/\s*100(?:\s*\(([^)]+)\))?/i)
+      if (valueMatch) {
+        const score = Number(valueMatch[1])
+        if (Number.isFinite(score) && score >= 0 && score <= 100) {
+          return { score, tier: (valueMatch[2] || '').trim() }
+        }
+      }
+    }
+  }
+  return null
+}
+
+function withRecoveredMssm(profile: DoctorProfileExtra): DoctorProfileExtra {
+  if (typeof profile.mssmScore === 'number' && Number.isFinite(profile.mssmScore)) {
+    return profile
+  }
+  const recovered = extractFallbackMssm(profile)
+  if (!recovered) return profile
+  return {
+    ...profile,
+    mssmScore: recovered.score,
+    mssmTier: profile.mssmTier || recovered.tier,
+  }
+}
+
 export function normalizeDoctorKey(name: string): string {
   return name
     .toLowerCase()
@@ -62,13 +108,14 @@ export function normalizeDoctorKey(name: string): string {
 
 export function getDoctorProfileExtra(doctorName: string): DoctorProfileExtra | null {
   if (!doctorName) return null
-  const key = normalizeDoctorKey(doctorName)
-  if (!key) return null
-  if (PROFILES_BY_KEY[key]) return PROFILES_BY_KEY[key]
+  const rawKey = normalizeDoctorKey(doctorName)
+  if (!rawKey) return null
+  const key = DOCTOR_KEY_ALIASES[rawKey] || rawKey
+  if (PROFILES_BY_KEY[key]) return withRecoveredMssm(PROFILES_BY_KEY[key])
 
   for (const [k, val] of Object.entries(PROFILES_BY_KEY)) {
     if (k.includes(key) || key.includes(k)) {
-      return val
+      return withRecoveredMssm(val)
     }
   }
   return null

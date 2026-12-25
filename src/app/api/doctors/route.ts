@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { enrichAndRankDoctors } from '@/lib/doctor-ranking-server'
+import { resolveDoctorSortKey } from '@/lib/doctor-ranking'
 import { matchesSpecialty } from '@/lib/speciality-match'
+import type { Doctor } from '@/lib/types'
 
 export async function GET(request: Request) {
   try {
@@ -8,6 +11,8 @@ export async function GET(request: Request) {
     const speciality = searchParams.get('speciality')
     const q = searchParams.get('q')
     const limit = searchParams.get('limit')
+    const region = searchParams.get('region')
+    const sort = resolveDoctorSortKey(searchParams.get('sort'))
 
     const where: Record<string, unknown> = {}
     if (q) {
@@ -18,7 +23,7 @@ export async function GET(request: Request) {
       ]
     }
 
-    let doctors = await db.doctor.findMany({ where, orderBy: { rating: 'desc' } })
+    let doctors = (await db.doctor.findMany({ where, orderBy: { rating: 'desc' } })) as unknown as Doctor[]
 
     // Keyword match so "Neurology" hits "Neurology & Neurosurgery" and
     // "Transplants" hits every transplant speciality, not just an exact row.
@@ -28,11 +33,25 @@ export async function GET(request: Request) {
       )
     }
 
-    if (limit) {
-      doctors = doctors.slice(0, parseInt(limit))
-    }
+    const ranked = enrichAndRankDoctors(doctors, { region, sort })
+    const total = ranked.length
+    const delhiNcrCount = ranked.filter((d) => d.isDelhiNcr).length
 
-    return NextResponse.json({ doctors })
+    const parsedLimit = limit ? parseInt(limit, 10) : NaN
+    const finalDoctors =
+      Number.isFinite(parsedLimit) && parsedLimit > 0
+        ? ranked.slice(0, parsedLimit)
+        : ranked
+
+    return NextResponse.json({
+      doctors: finalDoctors,
+      meta: {
+        region: region || 'all',
+        sort,
+        total,
+        delhiNcrCount,
+      },
+    })
   } catch (error) {
     console.error('Failed to fetch doctors:', error)
     return NextResponse.json({ error: 'Failed to fetch doctors' }, { status: 500 })

@@ -21,6 +21,7 @@ import {
 } from '@/components/doctors/doctor-filter-bar'
 import { DoctorDirectoryCard } from '@/components/doctors/doctor-directory-card'
 import { SPECIALTY_GROUPS, resolveSpecialtyGroupId } from '@/lib/speciality-match'
+import { isDoctorInDelhiNcr, resolveDoctorSortKey, sortDoctors } from '@/lib/doctor-ranking'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Doctor } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -34,7 +35,7 @@ export default function DoctorsPage() {
   const [selectedSpeciality, setSelectedSpeciality] = useState('all')
   const [selectedCity, setSelectedCity] = useState('all')
   const [selectedExperience, setSelectedExperience] = useState('all')
-  const [sortBy, setSortBy] = useState('rating')
+  const [sortBy, setSortBy] = useState('mssm')
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [urlReady, setUrlReady] = useState(false)
 
@@ -84,7 +85,7 @@ export default function DoctorsPage() {
     else params.delete('city')
     if (selectedExperience !== 'all') params.set('experience', selectedExperience)
     else params.delete('experience')
-    if (sortBy !== 'rating') params.set('sort', sortBy)
+    if (sortBy !== 'mssm') params.set('sort', sortBy)
     else params.delete('sort')
     const query = params.toString()
     window.history.replaceState(
@@ -116,83 +117,63 @@ export default function DoctorsPage() {
     setSelectedSpeciality('all')
     setSelectedCity('all')
     setSelectedExperience('all')
-    setSortBy('rating')
+    setSortBy('mssm')
     setCurrentPage(1)
   }
 
   // Filtered & Sorted Doctors
   const filteredAndSorted = useMemo(() => {
-    return doctors
-      .filter((d) => {
-        // Search Keyword Match
-        const query = search.trim().toLowerCase()
-        const matchesSearch =
-          !query ||
-          d.name.toLowerCase().includes(query) ||
-          d.hospital.toLowerCase().includes(query) ||
-          d.speciality.toLowerCase().includes(query) ||
-          (d.qualifications || '').toLowerCase().includes(query) ||
-          (d.location || '').toLowerCase().includes(query)
+    const filtered = doctors.filter((d) => {
+      // Search Keyword Match
+      const query = search.trim().toLowerCase()
+      const matchesSearch =
+        !query ||
+        d.name.toLowerCase().includes(query) ||
+        d.hospital.toLowerCase().includes(query) ||
+        d.speciality.toLowerCase().includes(query) ||
+        (d.qualifications || '').toLowerCase().includes(query) ||
+        (d.location || '').toLowerCase().includes(query)
 
-        // Specialty Category Match
-        let matchesSpec = true
-        if (selectedSpeciality !== 'all') {
-          const group = SPECIALTY_GROUPS.find((g) => g.id === selectedSpeciality)
-          if (group && group.keywords.length > 0) {
-            const specLower = (d.speciality || '').toLowerCase()
-            matchesSpec = group.keywords.some((kw) => specLower.includes(kw))
-          }
+      // Specialty Category Match
+      let matchesSpec = true
+      if (selectedSpeciality !== 'all') {
+        const group = SPECIALTY_GROUPS.find((g) => g.id === selectedSpeciality)
+        if (group && group.keywords.length > 0) {
+          const specLower = (d.speciality || '').toLowerCase()
+          matchesSpec = group.keywords.some((kw) => specLower.includes(kw))
         }
+      }
 
-        // City/Hub Match
-        let matchesCity = true
-        if (selectedCity !== 'all') {
-          const locLower = (d.location || '').toLowerCase()
-          if (selectedCity === 'delhi-ncr') {
-            matchesCity =
-              locLower.includes('delhi') ||
-              locLower.includes('gurgaon') ||
-              locLower.includes('gurugram') ||
-              locLower.includes('noida') ||
-              locLower.includes('ghaziabad')
-          } else if (selectedCity === 'gurgaon') {
-            matchesCity = locLower.includes('gurgaon') || locLower.includes('gurugram')
-          } else if (selectedCity === 'new-delhi') {
-            matchesCity = locLower.includes('new delhi')
-          } else if (selectedCity === 'bengaluru') {
-            matchesCity = locLower.includes('bengaluru') || locLower.includes('bangalore')
-          } else {
-            matchesCity = locLower.includes(selectedCity.replace(/-/g, ' ').toLowerCase())
-          }
+      // City/Hub Match
+      let matchesCity = true
+      if (selectedCity !== 'all') {
+        const locLower = (d.location || '').toLowerCase()
+        if (selectedCity === 'delhi-ncr') {
+          matchesCity = isDoctorInDelhiNcr(d)
+        } else if (selectedCity === 'gurgaon') {
+          matchesCity = locLower.includes('gurgaon') || locLower.includes('gurugram')
+        } else if (selectedCity === 'new-delhi') {
+          matchesCity = locLower.includes('new delhi')
+        } else if (selectedCity === 'bengaluru') {
+          matchesCity = locLower.includes('bengaluru') || locLower.includes('bangalore')
+        } else {
+          matchesCity = locLower.includes(selectedCity.replace(/-/g, ' ').toLowerCase())
         }
+      }
 
-        // Experience Match
-        let matchesExp = true
-        if (selectedExperience !== 'all') {
-          const minExp = parseInt(selectedExperience, 10)
-          if (!isNaN(minExp)) {
-            matchesExp = (d.experience || 0) >= minExp
-          }
+      // Experience Match
+      let matchesExp = true
+      if (selectedExperience !== 'all') {
+        const minExp = parseInt(selectedExperience, 10)
+        if (!isNaN(minExp)) {
+          matchesExp = (d.experience || 0) >= minExp
         }
+      }
 
-        return matchesSearch && matchesSpec && matchesCity && matchesExp
-      })
-      .sort((a, b) => {
-        if (sortBy === 'rating') {
-          if (b.rating !== a.rating) return b.rating - a.rating
-          return b.reviews - a.reviews
-        }
-        if (sortBy === 'experience') {
-          return b.experience - a.experience
-        }
-        if (sortBy === 'reviews') {
-          return b.reviews - a.reviews
-        }
-        if (sortBy === 'name') {
-          return a.name.localeCompare(b.name)
-        }
-        return 0
-      })
+      return matchesSearch && matchesSpec && matchesCity && matchesExp
+    })
+
+    return sortDoctors(filtered, resolveDoctorSortKey(sortBy))
   }, [doctors, search, selectedSpeciality, selectedCity, selectedExperience, sortBy])
 
   // Pagination Calculations

@@ -22,6 +22,7 @@ import {
 import type { Doctor } from '@/lib/types'
 import type { DoctorProfileExtra } from '@/lib/doctor-profiles-data'
 import { DoctorReviewForm } from '@/app/doctors/[id]/doctor-review-form'
+import { ShareDoctorButton } from '@/components/doctor-profile/share-doctor-button'
 import { PATIENT_FEEDBACK_NOTE } from '@/lib/feedback'
 
 interface DoctorExecutiveBentoProps {
@@ -216,6 +217,12 @@ export function DoctorExecutiveBento({
                 <span>Request Free Opinion</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
+              <ShareDoctorButton
+                doctorName={displayName}
+                speciality={doctor.speciality}
+                hospitalName={hospitalName}
+                variant="hero"
+              />
               <p className="text-[11px] text-cyan-100/75 leading-relaxed">
                 Reviewed by the doctor&apos;s clinical team, usually within 24–48 hours. No obligation.
               </p>
@@ -245,17 +252,25 @@ export function DoctorExecutiveBento({
         className="sticky top-[65px] lg:top-[152px] z-30 border-b border-border bg-background/95 backdrop-blur-md transition-colors"
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <ListOrdered className="h-3.5 w-3.5 text-[#0891b2] dark:text-[#22d3ee] shrink-0" aria-hidden="true" />
-            {jumpLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="whitespace-nowrap px-3 py-1.5 rounded-[8px] text-xs font-medium text-muted-foreground border border-transparent hover:text-foreground hover:bg-muted/60 hover:border-border transition-colors cursor-pointer"
-              >
-                {l.label}
-              </a>
-            ))}
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0">
+              <ListOrdered className="h-3.5 w-3.5 text-[#0891b2] dark:text-[#22d3ee] shrink-0" aria-hidden="true" />
+              {jumpLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="whitespace-nowrap px-3 py-1.5 rounded-[8px] text-xs font-medium text-muted-foreground border border-transparent hover:text-foreground hover:bg-muted/60 hover:border-border transition-colors cursor-pointer"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+            <ShareDoctorButton
+              doctorName={displayName}
+              speciality={doctor.speciality}
+              hospitalName={hospitalName}
+              variant="bar"
+            />
           </div>
         </div>
       </nav>

@@ -43,6 +43,8 @@ export const EXPERIENCE_TIERS = [
 ]
 
 export const SORT_OPTIONS = [
+  { id: 'mssm', label: 'Delhi NCR First (mSSM Score)' },
+  { id: 'mssm-global', label: 'Highest mSSM Score (All Cities)' },
   { id: 'rating', label: 'Highest Rated (⭐ 4.9+)' },
   { id: 'experience', label: 'Most Experienced' },
   { id: 'reviews', label: 'Most Patient Reviews' },
